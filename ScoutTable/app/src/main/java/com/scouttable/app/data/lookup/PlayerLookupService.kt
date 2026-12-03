@@ -100,10 +100,10 @@ object PlayerLookupService {
         url.endsWith(WIKI_PROBALLERS_MARKER, ignoreCase = true) && parseWikipediaUrl(url) != null
 
     /**
-     * Basket, fonte "Wikipedia + Proballers": si incolla solo la voce Wikipedia (it o en) e il link
-     * Proballers si ricava dalla voce stessa (vedi [ProballersFromWikipedia]). I dati di Wikipedia
-     * restano dove ci sono; Proballers li completa (campi vuoti o a zero) e aggiunge quelli che
-     * Wikipedia non ha mai (Eff, minuti, secondo logo, ultima stagione per lo stato).
+     * Basket, fonte "Wikipedia + Proballers": si incolla solo la voce Wikipedia (it o en), il link
+     * Proballers si ricava dalla voce stessa (vedi [ProballersFromWikipedia]) e poi parte la
+     * generazione Proballers normale, identica a quella con il link Proballers incollato a mano.
+     * Solo se la voce non porta a nessuna pagina Proballers resta la ricerca da Wikipedia.
      */
     private suspend fun lookupWikiPlusProballers(
         name: String,
@@ -113,67 +113,18 @@ object PlayerLookupService {
         onProgress: (Float) -> Unit,
     ): LookupResult {
         val wikiUrl = markedUrl.substringBefore('#')
-        val link = parseWikipediaUrl(wikiUrl) ?: return lookupCore(name, Sport.BASKET, existingId, wikiUrl, expectedYear, onProgress)
-        val proballersUrl = withContext(Dispatchers.IO) { ProballersFromWikipedia.findUrl(link.lang, link.title) }
-        onProgress(0.05f)
-        val proballers = proballersUrl?.let { url -> withContext(Dispatchers.IO) { ProballersCareerStats.fetchCareerTotals(url) } }
-        onProgress(0.25f)
-        val wiki = lookupCore(
-            name = name,
-            sport = Sport.BASKET,
-            existingId = existingId,
-            extraUrl = wikiUrl,
-            expectedYear = expectedYear ?: proballers?.annoNascita,
-            onProgress = { onProgress(0.25f + it * 0.7f) },
-        )
-        if (proballers == null) {
-            // Nessun link Proballers nella voce (o pagina non leggibile): resta il solo Wikipedia,
-            // con il segnaposto salvato per ritentare Proballers al prossimo aggiornamento.
+        val link = parseWikipediaUrl(wikiUrl)
+        val proballersUrl = link?.let { withContext(Dispatchers.IO) { ProballersFromWikipedia.findUrl(it.lang, it.title) } }
+        onProgress(0.1f)
+        if (proballersUrl == null) {
+            // Nessun link Proballers nella voce né su Wikidata: resta il solo Wikipedia, con il
+            // segnaposto salvato per ritentare Proballers al prossimo aggiornamento.
+            val wiki = lookupCore(name, Sport.BASKET, existingId, wikiUrl, expectedYear) { onProgress(0.1f + it * 0.9f) }
             return if (wiki is LookupResult.Found) LookupResult.Found(wiki.row.copy(proballersUrl = markedUrl)) else wiki
         }
-        return withContext(Dispatchers.IO) {
-            runCatching {
-                val base = (wiki as? LookupResult.Found)?.row
-                    // Wikipedia senza dati utili: la scheda nasce tutta da Proballers.
-                    ?: return@runCatching lookupCore(name, Sport.BASKET, existingId, proballersUrl, expectedYear, onProgress)
-                        .let { if (it is LookupResult.Found) LookupResult.Found(it.row.copy(proballersUrl = markedUrl)) else it }
-                onProgress(1f)
-                LookupResult.Found(mergeProballersExtra(base, proballers, markedUrl))
-            }.getOrElse { LookupResult.Error(name, it.message ?: "errore sconosciuto") }
-        }
-    }
-
-    /** Wikipedia prima, Proballers solo dove Wikipedia non dice nulla (vedi [lookupWikiPlusProballers]). */
-    private fun mergeProballersExtra(row: PlayerImportRow, pb: ProballersTotals, url: String): PlayerImportRow {
-        val needsClub = row.carrieraMigliore.isBlank() && !pb.squadraPrincipale.isNullOrBlank()
-        val teamInfo = if (needsClub) fetchTeamInfo(pb.squadraPrincipale!!, Sport.BASKET) ?: proballersLogo(pb) else null
-        val hasSecondLogo = row.secondLogoClub.isNotBlank()
-        return row.copy(
-            anno = if (row.anno == 0) pb.annoNascita ?: 0 else row.anno,
-            nazione = row.nazione.ifBlank { pb.nazione.orEmpty() },
-            ruolo = row.ruolo.ifBlank { pb.posizione?.let { translateRole(it, Sport.BASKET) }.orEmpty() },
-            carrieraMigliore = if (needsClub) pb.squadraPrincipale!! else row.carrieraMigliore,
-            logoPath = if (needsClub) teamInfo?.badge ?: row.logoPath else row.logoPath,
-            competizione = row.competizione.ifBlank { pb.competizione },
-            stato = if (row.stato.isBlank()) PlayerStatusFromSeasons.fromLastSeason(pb.ultimaStagione) ?: row.stato else row.stato,
-            presenze = row.presenze.takeIf { it > 0 } ?: pb.presenze,
-            punteggio = row.punteggio.takeIf { it > 0 } ?: pb.punteggio,
-            assist = row.assist.takeIf { it > 0 } ?: pb.assist,
-            rimbalzi = row.rimbalzi.takeIf { it > 0 } ?: pb.rimbalzi,
-            palleRecuperate = row.palleRecuperate.takeIf { it > 0 } ?: pb.palleRecuperate,
-            percentualeTiriDaDue = row.percentualeTiriDaDue.takeIf { it > 0 } ?: pb.percentualeTiriDaDue,
-            percentualeTiriDaTre = row.percentualeTiriDaTre.takeIf { it > 0 } ?: pb.percentualeTiriDaTre,
-            presenzeNazionale = row.presenzeNazionale.takeIf { it > 0 } ?: pb.presenzeNazionale,
-            punteggioNazionale = row.punteggioNazionale.takeIf { it > 0 } ?: pb.punteggioNazionale,
-            effMedio = row.effMedio.takeIf { it > 0 } ?: pb.effMedio,
-            minutiCarriera = row.minutiCarriera.takeIf { it > 0 } ?: pb.minutiCarriera,
-            minutiNazionale = row.minutiNazionale.takeIf { it > 0 } ?: pb.minutiNazionale,
-            secondLogoClub = if (hasSecondLogo) row.secondLogoClub else pb.bestEffTeam.orEmpty(),
-            secondLogoPath = if (hasSecondLogo) row.secondLogoPath else pb.bestEffLogoUrl,
-            secondLogoPeriodo = if (hasSecondLogo) row.secondLogoPeriodo else pb.bestEffStagione.orEmpty(),
-            secondLogoEff = if (hasSecondLogo) row.secondLogoEff else pb.bestEffValue ?: 0,
-            proballersUrl = url,
-        )
+        // Da qui è la generazione da Proballers di sempre; sul giocatore resta salvato il link
+        // Proballers, così "Aggiorna dal link" rilegge direttamente quella pagina.
+        return lookupCore(name, Sport.BASKET, existingId, proballersUrl, expectedYear) { onProgress(0.1f + it * 0.9f) }
     }
 
     /**

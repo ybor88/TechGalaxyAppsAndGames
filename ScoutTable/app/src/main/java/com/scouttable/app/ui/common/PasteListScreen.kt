@@ -139,7 +139,7 @@ private enum class LinkSource(
     WIKIPEDIA_PROBALLERS(
         Sport.BASKET, "Wikipedia + Proballers",
         "Incolli solo il link Wikipedia: l'app trova da sola la pagina Proballers del giocatore (link in fondo alla voce o Wikidata). " +
-            "I dati di Wikipedia restano; Proballers aggiunge quelli mancanti, Eff, minuti e secondo logo.",
+            "Poi genera come da Proballers (Eff, minuti, secondo logo); se la voce non porta a Proballers, usa Wikipedia.",
         "Un link Wikipedia per riga", "https://it.wikipedia.org/wiki/Gianmarco_Pozzecco",
     ),
     WIKIPEDIA_BASKET(

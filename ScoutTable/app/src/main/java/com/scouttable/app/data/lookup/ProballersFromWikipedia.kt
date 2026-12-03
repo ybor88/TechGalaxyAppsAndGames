@@ -23,11 +23,31 @@ object ProballersFromWikipedia {
 
     /** URL Proballers del giocatore della voce [title] su [lang].wikipedia, null se non c'è. */
     fun findUrl(lang: String, title: String): String? {
-        extLink(lang, title)?.let { return it }
-        val otherLang = if (lang == "it") "en" else "it"
-        val otherTitle = WikipediaItCareerStats.linkedTitle(lang, title, otherLang)
-        otherTitle?.let { extLink(otherLang, it) }?.let { return it }
-        return wikidataId(lang, title)?.let { "https://www.proballers.com/basketball/player/$it" }
+        val raw = extLink(lang, title)
+            ?: (if (lang == "it") "en" else "it").let { otherLang ->
+                WikipediaItCareerStats.linkedTitle(lang, title, otherLang)?.let { extLink(otherLang, it) }
+            }
+            ?: wikidataId(lang, title)?.let { "https://www.proballers.com/basketball/player/$it" }
+            ?: return null
+        return withSlug(ProballersCareerStats.canonicalProfileUrl(raw), title)
+    }
+
+    /**
+     * Wikipedia e Wikidata danno l'URL senza nome in coda (".../player/5997"), ma Proballers lascia
+     * quella forma ferma per sempre sulla verifica di Cloudflare ("Just a moment..."), mentre
+     * ".../player/5997/gianmarco-pozzecco" si apre subito (verificato con Chrome su Pozzecco e Melli):
+     * per questo la generazione non leggeva Proballers. Si aggiunge il nome come lo scrive
+     * Proballers: minuscolo, senza accenti, parole separate da "-".
+     */
+    internal fun withSlug(url: String, title: String): String {
+        if (!Regex("""/player/\d+/?$""").containsMatchIn(url)) return url
+        val name = title.replace('_', ' ').replace(Regex("""\s*\([^)]*\)"""), "")
+        val slug = java.text.Normalizer.normalize(name, java.text.Normalizer.Form.NFD)
+            .replace(Regex("""\p{Mn}+"""), "")
+            .lowercase()
+            .replace(Regex("""[^a-z0-9]+"""), "-")
+            .trim('-')
+        return if (slug.isBlank()) url else url.trimEnd('/') + "/" + slug
     }
 
     private fun extLink(lang: String, title: String): String? = runCatching {
