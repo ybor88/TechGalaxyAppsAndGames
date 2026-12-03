@@ -136,6 +136,12 @@ private enum class LinkSource(
         "Consigliato: statistiche stagione per stagione, Eff, minuti e secondo logo.",
         "Un link Proballers per riga", "https://www.proballers.com/basketball/player/2765/michael-jordan",
     ),
+    WIKIPEDIA_PROBALLERS(
+        Sport.BASKET, "Wikipedia + Proballers",
+        "Incolli solo il link Wikipedia: l'app trova da sola la pagina Proballers del giocatore (link in fondo alla voce o Wikidata). " +
+            "I dati di Wikipedia restano; Proballers aggiunge quelli mancanti, Eff, minuti e secondo logo.",
+        "Un link Wikipedia per riga", "https://it.wikipedia.org/wiki/Gianmarco_Pozzecco",
+    ),
     WIKIPEDIA_BASKET(
         Sport.BASKET, "Wikipedia (italiano o inglese)",
         "Piano B se il giocatore non è su Proballers: totali di carriera da Wikipedia inglese e italiana.",
@@ -400,7 +406,7 @@ fun PasteListScreen(
             modifier = Modifier.fillMaxWidth().height(180.dp),
         )
         Text(
-            "Incolla l'URL della pagina ${linkSource.label.substringBefore(" (")} di ogni giocatore, es: ${linkSource.example}",
+            "Incolla l'URL della pagina ${linkSource.label.substringBefore(" (").substringBefore(" +")} di ogni giocatore, es: ${linkSource.example}",
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 4.dp),
@@ -435,7 +441,12 @@ fun PasteListScreen(
                         // concluso e restava a 0% per tutto il primo, o per sempre con un solo link.
                         // maxOf: un nuovo tentativo dopo un errore non fa tornare indietro la barra.
                         var playerFraction = 0f
-                        val result = PlayerLookupService.lookupWithRetry(name, sport, extraUrl = sourceUrl) { step ->
+                        // "Wikipedia + Proballers": la voce Wikipedia porta con sé il segnaposto che
+                        // chiede di cercare anche la pagina Proballers indicata nella voce.
+                        val lookupUrl = if (linkSource == LinkSource.WIKIPEDIA_PROBALLERS &&
+                            sourceUrl?.contains("wikipedia.org/wiki/", ignoreCase = true) == true
+                        ) PlayerLookupService.withProballersMarker(sourceUrl) else sourceUrl
+                        val result = PlayerLookupService.lookupWithRetry(name, sport, extraUrl = lookupUrl) { step ->
                             playerFraction = maxOf(playerFraction, step)
                             val overall = (index + playerFraction) / lines.size
                             // Il callback arriva dal thread di rete: lo stato UI si aggiorna sul main.
