@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LifeHub AI — icona: calendario con spunta e scintilla AI. © Roberto Di Flumeri -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- corpo del calendario -->
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.18"
+        android:pathData="M32,34 H72 Q78,34 78,40 V72 Q78,78 72,78 H32 Q26,78 26,72 V40 Q26,34 32,34 Z" />
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="4" android:fillColor="#00000000"
+        android:pathData="M32,34 H72 Q78,34 78,40 V72 Q78,78 72,78 H32 Q26,78 26,72 V40 Q26,34 32,34 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M26,40 Q26,34 32,34 H72 Q78,34 78,40 V46 H26 Z" />
+    <!-- anelli -->
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="4.5" android:strokeLineCap="round" android:pathData="M39,28 V38 M65,28 V38" />
+    <!-- spunta -->
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="5.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000"
+        android:pathData="M39,61 L48,69 L65,52" />
+    <!-- scintilla AI -->
+    <path android:fillColor="#FDE68A"
+        android:pathData="M80,22 L82.6,29.4 L90,32 L82.6,34.6 L80,42 L77.4,34.6 L70,32 L77.4,29.4 Z" />
+</vector>
