@@ -1,0 +1,503 @@
+{{Sportivo
+|Nome = Pep Guardiola
+|Immagine = Josep Guardiola 2023-10-04 Fußball, Männer, UEFA Champions League, RB Leipzig - Manchester City FC 1DX 2797 (cropped).jpg
+|Didascalia = Guardiola nel 2023
+|Sesso = M
+|CodiceNazione = {{ESP}}
+|Disciplina = Calcio
+|Ruolo = [[Allenatore]] <small>(ex [[centrocampista]])</small>
+|Squadra = albanova
+|TermineCarriera = 14 novembre 2006 - giocatore
+|SquadreGiovanili = {{Carriera sportivo
+ |sport = calcio
+ |1981-1984|Gimnastic Manresa|
+ |1984-1990|Barcellona|
+}}
+|Squadre = {{Carriera sportivo
+ |sport = calcio |pos = G
+ |1988-1989|Barcellona Aficionados|8 (1)
+ |1989-1992|Barcellona B<ref>Il nome era [[Futbol Club Barcelona Atlètic|Barcelona Atlético]] dal 1989-1991</ref>|53 (5)<ref>59 (5) se si considerano anche i play-off.</ref>
+ |1990-2001|Barcellona|263 (6)
+ |2001-2002|Brescia|11 (2)
+ |2002-2003|Roma|4 (0) 
+ |2003|Brescia|13 (1)
+ |2003-2005|Al Ahly Doha|36 (7)
+ |2005-2006|Dorados|10 (1)
+}}
+|SquadreNazionali = {{Carriera sportivo
+ |1991-1992|{{NazU|CA|ESP|M|21}}|2 (0)
+ |1992-2001|{{Naz|CA|ESP|M}}|47 (5)
+}}
+|Allenatore = {{Carriera sportivo
+ |sport = calcio |pos = A
+ |2007-2008|Barcellona B|
+ |2008-2012|Barcellona|
+ |2013-2016|Bayern Monaco|
+ |2016-2026|Manchester City|
+}}
+|Vittorie = {{MedaglieCompetizione|Olimpiadi}}
+{{MedaglieOro|{{OE|Calcio|1992}}}}
+|Aggiornato = 1º luglio 2026
+}}
+{{Bio
+|Nome = Josep
+|Cognome = Guardiola i Sala
+|Soprannome = Pep
+|PostCognome = (<small>{{abbr|pron.|pronuncia}} [[lingua catalana|catalana]]:</small> {{IPA|[ʒuˈzɛb ɡwəɾðiˈɔɫə i ˈsaɫə]}})
+|PreData = {{IPA|[ˈpɛb]}}
+|Sesso = M
+|LuogoNascita = Santpedor
+|GiornoMeseNascita = 18 gennaio
+|AnnoNascita = 1971
+|LuogoMorte = 
+|GiornoMeseMorte = 
+|AnnoMorte = 
+|Epoca = 1900
+|Epoca2 = 2000
+|Attività = allenatore di calcio
+|Attività2 = ex calciatore
+|Nazionalità = spagnolo
+|PostNazionalità = , di ruolo [[centrocampista]]
+}}
+
+Da giocatore ha vinto sei [[Primera División (Spagna)|campionati spagnoli]], due [[Coppa del Re|Coppe di Spagna]], quattro [[Supercopa de España|Supercoppe di Spagna]], una [[UEFA Champions League]], una [[Supercoppa UEFA]] e una [[Coppa delle Coppe UEFA]] con il {{Calcio Barcellona|N}}, oltre ad un [[Calcio ai Giochi olimpici|oro olimpico]] con la [[Nazionale olimpica di calcio della Spagna|nazionale spagnola]].
+
+Diventato allenatore del Barcellona nel 2008, ha condotto la squadra alla vittoria di tre campionati, due coppe nazionali, tre Supercoppe di Spagna, due UEFA Champions League (divenendo il sesto a farlo sia da calciatore che da allenatore), due Supercoppe UEFA e due [[Coppa del mondo per club FIFA|Coppe del mondo per club FIFA]]; con quattordici trofei vinti in quattro anni è l'allenatore più titolato della storia blaugrana. Nel 2009 è diventato il primo allenatore della storia del calcio a centrare il [[Sextuple#Sextuple internazionale|sextuple internazionale per club]], vincendo sei trofei in una singola stagione. Dal 2013 al 2016 ha allenato il {{Calcio Bayern Monaco|N}}, con cui ha vinto una Supercoppa UEFA, una Coppa del mondo per club (raggiungendo in entrambi i casi il primato personale di vittorie nella competizione), tre [[Fußball-Bundesliga|campionati tedeschi]] e due [[DFB-Pokal|Coppe di Germania]]. Dal 2016 al 2026 ha guidato il {{Calcio Manchester City|N}}, con cui ha vinto sei [[Premier League]], tre [[FA Cup]], cinque [[English Football League Cup|League Cup]], tre [[FA Community Shield|Community Shield]], una [[UEFA Champions League]], una [[Supercoppa UEFA]] e una [[Coppa del mondo per club FIFA]]. Grazie al ''[[treble]]'' coi ''Citizens'' nel 2023 è diventato il primo allenatore nella storia a realizzarlo per due volte, eguagliato dal connazionale [[Luis Enrique]] due anni dopo.
+
+Considerato uno dei migliori tecnici della storia del calcio<ref>{{cita web|url=http://www.espn.com/soccer/news/story/_/id/1513648/pep-guardiola|titolo=Greatest Managers, No. 18: Pep Guardiola|data=5 agosto 2013}}</ref><ref>{{cita web|url=https://www.mcfcwatch.com/2017/12/20/tim-sherwood-pep-guardiola-is-the-best-manager-in-the-history-of-football/|titolo=Tim Sherwood: Pep Guardiola is the best manager in the history of football|data=20 dicembre 2017|accesso=30 agosto 2018|urlarchivio=https://web.archive.org/web/20190401144900/https://www.mcfcwatch.com/2017/12/20/tim-sherwood-pep-guardiola-is-the-best-manager-in-the-history-of-football/|urlmorto=sì}}</ref><ref>{{Cita web|url=https://www.gazzetta.it/Calcio/19-03-2019/france-football-classifica-migliori-allenatori-sacchi-3-ancelotti-8-33030970308.shtml|titolo=France Football, classifica migliori allenatori|sito=La Gazzetta dello Sport|data=19 marzo 2019|accesso=24 agosto 2023}}</ref>, nel 2011 e nel 2023 si è aggiudicato rispettivamente il [[FIFA World Coach of the Year]] e il [[The Best FIFA Football Coach]] tra gli allenatori di calcio maschile; inoltre, è stato eletto per tre volte [[Miglior allenatore dell'anno IFFHS|Allenatore dell'anno IFFHS]] (2009, 2011 e 2023). Nel 2020 è stato nominato Allenatore del secolo (2001-2020) ai [[Globe Soccer Awards]].
+
+Con 42 trofei vinti è il secondo allenatore più vincente della storia dietro ad [[Alex Ferguson]] (49).
+
+== Caratteristiche tecniche ==
+=== Giocatore ===
+Centrocampista centrale,<ref name=sormani>{{cita news|url=http://www.archiviolastampa.it/component/option,com_lastampa/task,search/mod,libera/action,viewer/Itemid,3/page,35/articleid,0743_01_1994_0165_0037_10168424/|titolo=Guardiola è la sorpresa del Parma|autore=Nino Sormani|pubblicazione=La Stampa|data=19 giugno 1994|p=35}}</ref> era in possesso di ottime doti tecniche e visione di gioco, pur non essendo né molto rapido,<ref>{{cita news|url=http://ricerca.repubblica.it/repubblica/archivio/repubblica/2002/09/11/la-sfida-di-guardiola-vi-offriro-la.html|titolo=La sfida di Guardiola: "Vi offro la qualità"|autore=Francesca Ferrazza|pubblicazione=la Repubblica|data=11 settembre 2002}}</ref> né particolarmente dotato sul piano fisico o nel gioco aereo.<ref name=":0">{{Cita web|url=http://archiviostorico.gazzetta.it/2001/settembre/27/Guardiola_sposa_Brescia_ga_0_0109274885.shtml|titolo=Guardiola sposa il Brescia|autore=Bencivenga Marco, Olivero Giovanni Battista|sito=La Gazzetta dello Sport|data=27 settembre 2001|accesso=10 ottobre 2021}}</ref> Abile nel dettare i tempi della squadra con passaggi di prima o lanci lunghi, il suo ruolo principale era quello di regista basso davanti alla difesa.<ref name=":0" />
+
+=== Allenatore ===
+Durante la sua esperienza al {{Calcio Barcellona|N}}, Guardiola utilizzò come modulo di base il [[4-3-3]] senza [[Attaccante (calcio)#Prima punta|centravanti]] (''[[Tiki-taka#Il calcio senza prime punte|falso nueve]]''), una tecnica di gioco che richiedeva ad ogni calciatore la partecipazione a tutte le fasi del gioco, producendo molteplici variazioni tattiche. Guardiola è riconosciuto essere il primo e principale utilizzatore dello stile di gioco noto come ''[[tiki-taka]]'', basato su un possesso palla di grande qualità, sviluppato soprattutto per vie orizzontali, e sul possesso di posizione, che chiama ogni calciatore ad offrire appoggio al compagno.<ref>{{cita web|url=http://assoanalisti.it/analisi-tattica-barcellona-pep-guardiola/|titolo=Analisi Tattica: il Barcellona di Pep Guardiola|autore=Mario De Francesco|data=20 luglio 2017}}</ref> La grande forza del Barcellona di Guardiola era rappresentata dalla riconquista immediata del pallone o contro-pressing; l'azione era svolta da tutta la squadra attaccando in avanti e nella zona di campo in cui era stata persa la palla. Queste caratteristiche, unite ad una mentalità propositiva a prescindere dal risultato, consacrarono quel Barcellona come una delle squadre più forti di sempre e Guardiola come il terzo allenatore capace di innovare il gioco, così come avevano fatto prima di lui [[Rinus Michels]] con il ''[[calcio totale]]'' e [[Arrigo Sacchi]] con il [[Difesa a zona|gioco a zona]].<ref name="assoanalisti">{{cita web|url=http://assoanalisti.it/analisi-tattica-manchester-city-pep-guardiola-2017-2018/|titolo=Analisi Tattica: il Manchester City di Pep Guardiola 2017-18|autore=Alessio Babini|data=5 febbraio 2018}}</ref>
+
+Il principio di recupero immediato del pallone ha accompagnato Guardiola anche nelle successive esperienze al {{Calcio Bayern Monaco|N}} e al {{Calcio Manchester City|N}}, seppur in maniera meno esasperata rispetto al passato; al City, infatti, Guardiola ha ricorso più volte alla verticalizzazione verso il centravanti.<ref name="assoanalisti"/>
+
+== Carriera ==
+=== Giocatore ===
+==== Club ====
+===== Barcellona =====
+[[File:AmorFerrerMussonsGuardiola.jpg|thumb|left|Guardiola (a destra) al Barcellona nella stagione [[Futbol Club Barcelona 1992-1993|1992-1993]] con [[Guillermo Amor|Amor]], [[Albert Ferrer|Ferrer]] e il vicepresidente Mussons]]
+
+Approdato nel settore giovanile del Barcellona dal [[Gimnàstic Manresa]], vi giocò fino al 1990. Da quell'anno l'allenatore [[Johan Cruijff]] lo utilizzò come [[Centrocampista#Centrocampisti puri|centrocampista centrale]] in prima squadra.
+
+Il 20 maggio 1992 giocando a Wembley contro la {{Calcio Sampdoria|N}} di [[Gianluca Vialli|Vialli]] e [[Roberto Mancini|Mancini]] conquistò, insieme a giocatori come [[Hristo Stoičkov]], [[José Mari Bakero]], [[Albert Ferrer]], [[Ronald Koeman]], [[Andoni Zubizarreta]] e [[Michael Laudrup]], la [[Coppa dei Campioni 1991-1992]], la prima nella storia del club, terminando qualche giorno dopo la stagione con la vittoria della Liga spagnola, grazie al successo all'ultima giornata del {{Calcio Tenerife|N}} contro il {{Calcio Real Madrid|N}}.
+
+Il 1993 e il 1994 terminarono allo stesso modo, con campionati vinti in extremis all'ultima giornata. Affermatosi come importante tassello del centrocampo ''blaugrana'',<ref name=sormani/> Guardiola divenne capitano della squadra dopo il ritiro di Bakero.
+[[File:Josep Guardiola - FC Barcelona 1996-97.jpg|thumb|Guardiola, [[Capitano (calcio)|capitano]] ''blaugrana'', dopo aver segnato alla {{Calcio Fiorentina|N}} nelle semifinali della [[Coppa delle Coppe 1996-1997]]; lo insegue il compagno [[Miguel Ángel Nadal|Nadal]]]]
+
+Il periodo agli ordini dell'allenatore [[Louis van Gaal]] fu più avaro nello spettacolo, a dispetto della vittoria di numerosi titoli, come i campionati [[Primera División 1997-1998 (Spagna)|1997-98]] e [[Primera División 1998-1999 (Spagna)|1998-99]]. Un grave infortunio subito il 31 agosto 2000 lo tenne per qualche mese lontano dai campi di gioco. Altri infortuni gli impedirono di partecipare ai [[Campionato mondiale di calcio 1998|Mondiali di Francia]] (1998) e di [[Campionato mondiale di calcio 2002|Corea e Giappone]] (2002).
+
+Guardiola lasciò il Barcellona l'11 aprile 2001, dopo 379 presenze, 224 vittorie, 82 pareggi, 73 sconfitte e 8 cartellini rossi, che fanno di lui il giocatore più espulso della storia ''Blaugrana'' a pari merito con [[Hristo Stoičkov]].
+
+===== Brescia e Roma =====
+Nell'autunno 2001 si trasferì in [[Serie A]], al {{Calcio Brescia|N}} del presidente [[Luigi Corioni]] e dell'allenatore [[Carlo Mazzone]].<ref>{{cita news |url=http://archiviostorico.gazzetta.it/2001/settembre/27/Guardiola_sposa_Brescia_ga_0_0109274885.shtml|titolo=Guardiola sposa il Brescia|autore=Marco Bencivenga |autore2=Giovanni Battista Olivero|pubblicazione=La Gazzetta dello Sport|data=27 settembre 2001}}</ref> L'esperienza fu tuttavia segnata dalla squalifica per doping<ref>{{cita news|url=http://www1.adnkronos.com/Archivio/AdnAgenzia/2001/11/22/Sport/Calcio/CALCIO-GUARDIOLA-POSITIVO-AL-NANDROLONE-SUBITO-SOSPESO_190400.php|titolo=Calcio: Guardiola positivo al nandrolone, subito sospeso|pubblicazione=Adnkronos|data=22 novembre 2001}}</ref>, con l'iberico risultato positivo al [[nandrolone]] in due circostanze<ref>{{cita news |url=http://www1.adnkronos.com/Archivio/AdnAgenzia/2001/11/28/Sport/Calcio/CALCIO-DOPING-GUARDIOLA-POSITIVO-ANCHE-DOPO-LAZIO-BRESCIA_154000.php|titolo=Calcio: doping, Guardiola positivo anche dopo Lazio-Brescia|pubblicazione=Adnkronos|data=28 novembre 2001}}</ref><ref>{{cita web |url=https://www.repubblica.it/online/calcio/guardiobis/guardiobis/guardiobis.html|titolo=Doping, Guardiola positivo anche per Lazio-Brescia|data=28 novembre 2001}}</ref>: dopo la squalifica di un anno richiesta dalla Procura<ref>{{cita web |url=https://www.repubblica.it/online/calcio/guardi/guardi/guardi.html|titolo=Doping, Guardiola: la Procura chiede un anno di squalifica|data=21 dicembre 2001}}</ref>, nel gennaio 2002 fu sanzionato con quattro mesi di stop.<ref>{{cita web|url=https://www.repubblica.it/online/calcio/condanna/condanna/condanna.html|titolo=Doping, 5 mesi a Stam e 4 a Guardiola|data=24 gennaio 2002}}</ref><ref>{{cita web|url=https://www.legaseriea.it/uploads/default/attachments/comunicati/comunicati_m/6540/files/allegati/6545/cu2332345.pdf|titolo=Comunicato ufficiale n. 233|data=24 gennaio 2002|p=5|formato=PDF|accesso=6 maggio 2021|dataarchivio=6 maggio 2021|urlarchivio=https://web.archive.org/web/20210506173230/https://www.legaseriea.it/uploads/default/attachments/comunicati/comunicati_m/6540/files/allegati/6545/cu2332345.pdf|urlmorto=sì}}</ref> A seguito del provvedimento<ref>{{cita news|url=http://archiviostorico.gazzetta.it/2002/gennaio/25/Nadrolone_mesi_Stam_Guardiola_mezzofondista_ga_0_020125580.shtml|titolo=Nandrolone: 5 mesi a Stam, 4 a Guardiola|autore=Antonello Capone|pubblicazione=La Gazzetta dello Sport|data=25 gennaio 2002|p=11}}</ref>, la società lombarda presentò un ricorso che venne respinto<ref>{{cita news|url=http://www1.adnkronos.com/Archivio/AdnAgenzia/2002/02/08/Sport/Calcio/CALCIO-LAZIO-CAF-RIDUCE-SQUALIFICA-PER-STAM-DA-5-A-4-MESI_215500.php|titolo=Calcio: Lazio, CAF riduce squalifica per Stam, da 5 a 4 mesi|pubblicazione=Adnkronos|data=8 febbraio 2002}}</ref><ref>{{cita news|url=http://archiviostorico.gazzetta.it/2002/febbraio/14/Stam_Guardiola_squalifiche_agli_sgoccioli_ga_0_0202141398.shtml|titolo=Stam e Guardiola, squalifiche agli sgoccioli|autore=Stefano Cieri|autore2=Marco Bencivenga|pubblicazione=La Gazzetta dello Sport|data=14 febbraio 2002}}</ref>: il giocatore fece quindi ritorno in campo nella primavera 2002<ref>{{cita news |url=http://archiviostorico.gazzetta.it/2002/marzo/22/Guardiola_rientro_con_rabbia_ga_0_0203225978.shtml|titolo=Guardiola, rientro con rabbia |autore=Pierfrancesco Archetti|pubblicazione=La Gazzetta dello Sport|data=22 marzo 2002}}</ref>, vestendo la fascia di capitano in attesa del rientro di [[Roberto Baggio]].<ref>{{cita news |url=http://archiviostorico.gazzetta.it/2002/aprile/22/Guardiola_consegna_fascia_Baggio_resta_ga_0_0204223143.shtml|titolo=Guardiola consegna la fascia a Baggio, ma resta capitano|pubblicazione=La Gazzetta dello Sport|data=22 aprile 2002}}</ref>
+
+Per la stagione 2002-03 fu acquistato dalla {{Calcio Roma|N}}<ref>{{cita news|url=https://ricerca.repubblica.it/repubblica/archivio/repubblica/2002/09/11/la-sfida-di-guardiola-vi-offriro-la.html|titolo=La sfida di Guardiola|autore=Francesca Ferrazza|pubblicazione=la Repubblica|data=11 settembre 2002|p=12}}</ref>, trovandovi tuttavia poco spazio tanto da fare ritorno a Brescia già nel mercato invernale.<ref>{{cita news|url=http://archiviostorico.gazzetta.it/2003/gennaio/31/Guardiola_riabbraccia_Brescia_ga_0_030131785.shtml|titolo=Guardiola riabbraccia Brescia|autore=Stefano Boldrini|pubblicazione=La Gazzetta dello Sport|data=31 gennaio 2003}}</ref> Circa la vicenda che ne aveva comportato la squalifica, nel 2005 fu condannato a sette mesi di reclusione dalla giustizia ordinaria nonché al pagamento delle spese processuali e all'ammenda di {{Formatnum:9000}} euro<ref>{{cita news|url=http://archiviostorico.gazzetta.it/2005/maggio/12/Doping_condanna_mesi_Guardiola_ga_10_0505121599.shtml|titolo=Doping: condanna di 7 mesi a Guardiola|autore=Marco Bencivenga|pubblicazione=La Gazzetta dello Sport|data=12 maggio 2005}}</ref>: ricorrendo in appello, fu definitivamente assolto nell'ottobre 2007 poiché il fatto non sussisteva.<ref>{{cita web|url=https://www.quotidiano.net/sport/2007/10/24/43428-guardiola_assolto_dalle_accuse_doping.shtml|titolo=Guardiola assolto dalle accuse di doping|data=23 ottobre 2007}}</ref>
+
+===== Al-Ahly Doha, Dorados e ritiro =====
+Nel 2003 fu messo sotto contratto dall'{{Calcio Al Ahly Doha|N}}, club del [[Campionato qatariota di calcio|campionato qatariota]]. I due anni passati in Qatar servirono a Guardiola per conoscere un'altra cultura, giocare un campionato con [[Gabriel Batistuta]], [[Claudio Caniggia]], [[Fernando Hierro]] ed essere nominato miglior giocatore straniero esordiente.
+
+Dopo l'esperienza in Qatar, Guardiola iniziò un corso di allenatore in Spagna. L'11 agosto 2005 si aggregò al {{Calcio Manchester City|N}} per un periodo di prova,<ref>{{cita web|url=http://www.tuttomercatoweb.com/calcio-estero/guardiola-manchester-city-periodo-di-prova-12632|titolo=Guardiola-Manchester City: periodo di prova|editore=tuttomercatoweb.com|data=11 agosto 2005|accesso=16 marzo 2016|urlarchivio=https://web.archive.org/web/20180516103631/https://www.tuttomercatoweb.com/calcio-estero/guardiola-manchester-city-periodo-di-prova-12632|urlmorto=sì}}</ref> ma il 20 agosto rifiuta la proposta dei ''Citizens''.<ref>{{cita web|url=http://www.tuttomercatoweb.com/calcio-estero/guardiola-rifiuta-l-offerta-del-manchester-city-12930|titolo=Guardiola rifiutò l'offerta del Manchester City|editore=tuttomercatoweb.com|data=20 agosto 2005|accesso=16 marzo 2016|urlarchivio=https://web.archive.org/web/20180516103415/https://www.tuttomercatoweb.com/calcio-estero/guardiola-rifiuta-l-offerta-del-manchester-city-12930|urlmorto=sì}}</ref> Il 3 gennaio 2006 firmò per i messicani del {{Calcio Dorados|N}} di [[Culiacán]], dove trovò [[Juan Manuel Lillo]] come allenatore.<ref>{{cita web|url=http://www.tuttomercatoweb.com/calcio-estero/pep-guardiola-emigra-in-messico-17758|titolo=Pep emigra in Messico|editore=tuttomercatoweb.com|data=10 dicembre 2005|accesso=16 marzo 2016|urlarchivio=https://web.archive.org/web/20180516103413/https://www.tuttomercatoweb.com/calcio-estero/pep-guardiola-emigra-in-messico-17758|urlmorto=sì}}</ref><ref>{{cita web|url=http://www.tuttomercatoweb.com/calcio-estero/guardiola-firma-per-il-los-dorados-18828|titolo=Guardiola firma per i Los Dorados|editore=tuttomercatoweb.com|data=3 gennaio 2006|accesso=16 marzo 2016|urlarchivio=https://web.archive.org/web/20180516103611/https://www.tuttomercatoweb.com/calcio-estero/guardiola-firma-per-il-los-dorados-18828|urlmorto=sì}}</ref> Giocò soltanto il torneo di [[Campionato di Apertura e Clausura|Clausura]] 2006 della [[Primera División messicana]], che si concluse nel mese di marzo.
+
+Dopo mesi di inattività, il 14 novembre 2006 annunciò il ritiro dal calcio professionistico.<ref>{{cita web|url=http://www.tuttomercatoweb.com/calcio-estero/si-ritira-pep-guardiola-43256|titolo=Si ritira Pep Guardiola|editore=tuttomercatoweb.com|data=14 novembre 2006|accesso=16 marzo 2016|urlarchivio=https://web.archive.org/web/20180516103434/https://www.tuttomercatoweb.com/calcio-estero/si-ritira-pep-guardiola-43256|urlmorto=sì}}</ref>
+
+==== Nazionale ====
+L'8 agosto 1992 vinse da [[capitano (calcio)|capitano]] con la [[Nazionale olimpica di calcio della Spagna|nazionale olimpica spagnola]] la medaglia d'oro ai [[Calcio ai Giochi della XXV Olimpiade|giochi olimpici di Barcellona]], nella finale giocata al [[Camp Nou]] contro la [[Nazionale olimpica di calcio della Polonia|Polonia]].
+
+Il 14 ottobre 1992 esordì nella [[Nazionale di calcio della Spagna|nazionale maggiore]], schierato da [[Javier Clemente]] a [[Belfast]] contro l'{{NazNB|CA|NIR|M}} nelle qualificazioni a {{WC2|1994}}.<ref name="elconfidencial">{{cita news|url=https://www.elconfidencial.com/deportes/futbol/liga/2012-03-03/guardiola-clemente-estilos-antagonicos-desde-el-buen-rollo_658931|titolo=Guardiola-Clemente, estilos antagónicos desde el buen rollo|lingua=es}}</ref> Con la selezione spagnola disputò il {{WC|1994}}, chiuso dalla Spagna ai quarti di finale. Escluso per scelta tecnica dal {{EC|1996}},<ref>{{cita news|url=https://es.besoccer.com/noticia/futbol-vintage-clemente-derrota-cruel-euro-inglaterra-96-988208|titolo=Fútbol vintage: Clemente y la derrota cruel en la Euro de Inglaterra '96|lingua=es}}</ref> saltò anche il {{WC|1998}} a causa di un grave infortunio,<ref name="elconfidencial"/> e concluse la militanza in nazionale il 14 novembre 2001 al termine dell'[[amichevole]] contro il {{NazNB|CA|MEX|M}}. Conta 47 presenze e 5 reti con la ''Roja''.
+
+=== Allenatore ===
+==== Barcellona B ====
+Tornato a Barcellona, nel club dove aveva mosso i primi passi da giocatore, l'8 giugno 2007 diventa allenatore del {{Calcio Barcellona B|N}}.<ref>{{cita testo|titolo=Ufficiale: Guardiola torna al Barcellona come allenatore del Barça "B"|editore=tuttomercatoweb.com|data=8 giugno 2007}}</ref> Ottiene la qualificazione ai play-off di [[Tercera División (Spagna)|Tercera División]], essendo giunto primo nel ''Gruppo 5 - Catalogna''. Vincendo i play-off ha conquistato la promozione in [[Segunda División B]].
+
+==== Barcellona ====
+[[File:Pep Guardiola 2.jpg|thumb|left|Guardiola dirige un allenamento del Barcellona alla vigilia della vittoriosa finale di [[UEFA Champions League 2008-2009]]]]
+
+L'8 maggio 2008, a 37 anni, viene promosso al ruolo di allenatore della prima squadra dal presidente [[Joan Laporta]], succedendo a [[Frank Rijkaard]].<ref>{{cita web|url=http://www.tuttomercatoweb.com/calcio-estero/ufficiale-guardiola-nuovo-allenatore-del-barcellona-103140|titolo=Ufficiale: Guardiola nuovo allenatore del Barcellona |editore=tuttomercatoweb.com|data=8 maggio 2008|accesso=16 marzo 2016 |urlarchivio=https://web.archive.org/web/20170923193741/https://www.tuttomercatoweb.com/calcio-estero/ufficiale-guardiola-nuovo-allenatore-del-barcellona-103140|urlmorto=sì}}</ref> Sotto la sua guida tecnica, la squadra catalana raggiunge la media realizzativa di tre gol a partita. Il 13 maggio 2009 vince il suo primo trofeo da allenatore, la [[Coppa del Re 2008-2009|Coppa del Re]] (la venticinquesima della storia ''blaugrana''), battendo in finale l'{{Calcio Athletic Bilbao|N}} per 4-1. Tre giorni più tardi, dopo aver guidato la classifica per quasi tutta la stagione, si aggiudica matematicamente anche il suo primo campionato spagnolo da allenatore, grazie alla sconfitta subita nell'anticipo dal Real Madrid ad opera del {{Calcio Villarreal|N}}.<ref>{{cita testo|url=http://www.gazzetta.it/Calcio/Estero/Liga/16-05-2009/barca-campione-spagna-50412565680.shtml|titolo=Barça campione di Spagna: il Real cade a Villarreal}}</ref> Anche in [[UEFA Champions League 2008-2009|Champions League]] il rendimento è molto alto e, dopo aver eliminato in semifinale il {{Calcio Chelsea|N}} con un 1-1 nel ritorno con un arbitraggio discusso del norvegese [[Tom Henning Øvrebø]],<ref>{{cita news|url=https://it.eurosport.yahoo.com/notizie/ovrebo-ancora-mi-minacciano-di-125042511.html|titolo=Ovrebo "Ancora mi minacciano di morte"|pubblicazione=[[Eurosport]] |data=18 aprile 2012 |accesso=19 marzo 2015 |urlmorto=sì |urlarchivio=https://web.archive.org/web/20150402094100/https://it.eurosport.yahoo.com/notizie/ovrebo-ancora-mi-minacciano-di-125042511.html }}</ref><ref>{{cita news|url=http://www.gazzetta.it/Calcio/Estero/Primo_Piano/2009/05/06/chelsea-barcellona.shtml|pubblicazione=La Gazzetta dello Sport|titolo=Iniesta beffa il Chelsea Barça in paradiso al 93'|autore=Riccardo Pratesi|data=6 maggio 2009 |accesso=26 dicembre 2015}}</ref><ref>{{cita news |url=http://sport.sky.it/sport/champions_league/2009/05/06/Chelsea_Barcellona_cronaca.html |pubblicazione=Sky Sport |titolo=Champions, Iniesta beffa il Chelsea: 1-1. Finale Barça-Man U |data=6 maggio 2009 |accesso=26 dicembre 2015|urlarchivio=https://web.archive.org/web/20140512231033/http://sport.sky.it/sport/champions_league/2009/05/06/Chelsea_Barcellona_cronaca.html|urlmorto=sì}}</ref><ref>{{cita news|url=http://www.repubblica.it/2009/04/sezioni/sport/calcio/champions_league/champions-semifinali/diretta-chelsea-barcellona/diretta-chelsea-barcellona.html|pubblicazione=[[La Repubblica (quotidiano)|La Repubblica]]|titolo=Chelsea beffato al 93' A Roma vola il Barça|autore=Jacopo Manfredi |data=6 maggio 2009 |accesso=26 dicembre 2015}}</ref> la squadra catalana batte nella finale di [[Roma]] il {{Calcio Manchester United|N}} per 2-0. Guardiola centra così la conquista del ''[[triplete]]'' al suo primo anno in panchina. Nelle interviste a bordo campo al termine della finale di Champions League dedica il titolo appena vinto al neo-ritirato [[Paolo Maldini]].<ref>{{Cita web |url=http://sport.sky.it/sport/champions_league/2009/05/27/guardiola_dedica_champions_a_maldini.html |titolo=Guardiola dedica la vittoria a Maldini: un esempio per tutti - Sport - Sky.it<!-- Titolo generato automaticamente --> |accesso=28 agosto 2011 |urlarchivio=https://web.archive.org/web/20120611025009/http://sport.sky.it/sport/champions_league/2009/05/27/guardiola_dedica_champions_a_maldini.html |urlmorto=sì }}</ref><ref>{{cita testo|url=http://www.gazzetta.it/Speciali/Champions/27-05-2009/guardiola-per-maldini-50460011435.shtml|titolo=Guardiola: "Per Maldini" - Risultati e ultime notizie calcio e calciomercato - La Gazzetta dello Sport<!-- Titolo generato automaticamente -->}}</ref><ref>{{cita testo|url=http://www.repubblica.it/2009/04/sezioni/sport/calcio/champions_league/finale-a-roma/maldini/maldini.html|titolo=Guardiola: "Vittoria dedicata a Maldini" - Champions League - Calcio - Sport - Repubblica.it<!-- Titolo generato automaticamente -->}}</ref>
+
+Il secondo anno inizia bene per l'allenatore catalano, che ottiene il suo primo trofeo stagionale il 23 agosto 2009 conquistando la [[Supercopa de España 2009|Supercoppa di Spagna]] contro l'Athletic Bilbao; il secondo, la [[Supercoppa UEFA 2009|Supercoppa europea]], arriva il 28 agosto battendo lo {{Calcio Shakhtar|N}}, detentore della [[Coppa UEFA 2008-2009|Europa League]], allo [[Stadio Louis II]] di [[Principato di Monaco|Monaco]]. Il 19 dicembre consegue un ''[[sextuple]]'' internazionale alla guida del Barça, evento mai accaduto prima nella storia del calcio, battendo gli argentini dell'{{Calcio Estudiantes|N}} nella finale della [[Coppa del mondo per club FIFA 2009|Coppa del mondo per club]]. A gennaio 2010 vince il premio come [[Miglior allenatore dell'anno IFFHS|miglior allenatore dell'anno]] del 2009 dall'[[IFFHS]], piazzandosi davanti ad [[Alex Ferguson]] e a [[José Mourinho]].<ref>{{cita testo|url=http://www.brividosportivo.it/?p=14723|titolo=Guardiola miglior allenatore del mondo (per l'IFFHS). Mourinho terzo|urlarchivio=https://web.archive.org/web/20140924171651/http://www.brividosportivo.it/?p=14723 }}</ref> Il 13 gennaio viene eliminato agli ottavi di finale della [[Coppa del Re 2009-2010|Coppa del Re]] dal {{Calcio Siviglia|N}}. Il 28 aprile viene eliminato in semifinale di [[UEFA Champions League 2009-2010|Champions League]] dall'{{Calcio Inter|N}}. Il 16 maggio vince il [[Primera División 2009-2010 (Spagna)|campionato]].
+
+Il 21 agosto 2010 vince per la seconda volta consecutiva la [[Supercopa de España 2010|Supercoppa di Spagna]], battendo il Siviglia per 4-0. Il 3 gennaio 2011 si piazza al secondo posto dietro a [[José Mourinho]] come [[Miglior allenatore dell'anno IFFHS|miglior allenatore dell'anno]] del 2010 dall'[[IFFHS]],<ref>{{cita web|url=http://www.sportmediaset.mediaset.it/news/2011/01/03/6418884.shtml|titolo=Iffhs: è Mourinho il miglior tecnico del 2010|editore=sportmediaset.it|data=3 gennaio 2011}}</ref> dopo sette giorni arriva un nuovo prestigioso riconoscimento individuale: Guardiola si piazza terzo, dietro a José Mourinho e [[Vicente del Bosque]], nella graduatoria per il [[FIFA World Coach of the Year]] tra gli allenatori di calcio maschile.<ref>{{cita web|url=http://www.gazzetta.it/Calcio/Estero/10-01-2011/mou-suo-pure-pallone-d-oro-712432538242.shtml|titolo=Mou, suo pure il Pallone d'oro|editore=gazzetta.it|data=10 gennaio 2011}}</ref> Il 23 febbraio il sito ufficiale del club catalano annuncia il rinnovo del contratto di Pep fino al 30 giugno 2012.<ref>{{cita web|lingua=en|url=http://www.fcbarcelona.com/web/english/noticies/futbol/temporada10-11/02/23/n110223115902.html|titolo=Rosell and Guardiola sign the new contract|editore=fcbarcelona.com|data=23 febbraio 2011|urlmorto=sì|accesso=8 marzo 2011|urlarchivio=https://web.archive.org/web/20110226085300/http://www.fcbarcelona.com/web/english/noticies/futbol/temporada10-11/02/23/n110223115902.html}}</ref><ref>{{cita web|url=http://m.tuttomercatoweb.com/?action=read&id=255271|titolo=Ufficiale: Guardiola al Barcellona sino al 2012, ecco la firma|editore=tuttomercatoweb.com|data=23 febbraio 2011}}</ref> Il 20 aprile perde la finale della [[Coppa del Re 2010-2011|Coppa del Re]] contro gli storici rivali del Real Madrid. I blaugrana si rifaranno il 3 maggio conquistando la finale di Champions League, dopo aver sconfitto in semifinale proprio i ''galacticos''.<ref>{{cita web |url=http://www.corrieredellosport.it/calcio/champions_league/2011/04/27-168920/Messi+lancia+il+Barcellona.+Real+ko+2-0,+espulso+Mou |titolo=Messi lancia il Barcellona Real ko 2-0, espulso Mou |editore=Il Corriere dello Sport |urlmorto=sì |urlarchivio=https://web.archive.org/web/20140226222559/http://www.corrieredellosport.it/calcio/champions_league/2011/04/27-168920/Messi+lancia+il+Barcellona.+Real+ko+2-0,+espulso+Mou }}</ref> Dopo otto giorni si aggiudica anche la terza [[Primera División 2010-2011 (Spagna)|Liga]] consecutiva dopo il pareggio per 1-1 col Levante. Il 28 maggio conquista infine la sua seconda [[UEFA Champions League 2010-2011|Champions League]] da allenatore del Barcellona battendo il {{Calcio Manchester United|N}} per 3-1 nella finale di [[Wembley Stadium (2007)|Wembley]].
+[[File:Final SuperCopa ESP 2011 (6056409704).jpg|thumb|Guardiola (a destra) istruisce [[Gerard Piqué]] nel corso della vittoriosa [[Supercopa de España 2011]]]]
+
+Il 17 agosto dello stesso anno, conquistando la terza [[Supercoppa di Spagna 2011|Supercoppa di Spagna]] della sua carriera, eguaglia Johan Cruijff come allenatore più vincente della storia ''blaugrana'' con 11 successi. Il sorpasso avviene qualche giorno più tardi, il 26 agosto, con la conquista della [[Supercoppa UEFA 2011|Supercoppa UEFA]] ai danni del [[Futebol Clube do Porto|Porto]]. Il 18 dicembre 2011 vince la seconda [[Coppa del mondo per club FIFA 2011|Coppa del mondo per club]] della sua gestione battendo in finale il {{Calcio Santos|N}} per 4-0 e salendo così a quota 13 titoli conquistati su 16 competizioni disputate in appena tre stagioni e mezzo. Nel 2011 conquista il [[FIFA World Coach of the Year]] degli allenatori di calcio maschile.<ref>{{cita web|url=http://www.corriere.it/sport/12_gennaio_09/messi-pallone_7085c206-3af6-11e1-8a43-34573d1838c1.shtml|titolo=Messi, terzo Pallone d'oro di fila. Come Platini|editore=corriere.it|data=12 gennaio 2012}}</ref> Dopo la sconfitta nello scontro diretto contro il Real Madrid – quando mancavano ancora cinque turni di campionato – e l'eliminazione dalla Champions League per mano del Chelsea in semifinale, il 27 aprile 2012 annuncia di voler abbandonare la carica di allenatore del Barcellona al termine della stagione, lasciando la panchina al suo vice [[Tito Vilanova]].<ref>{{cita web|url=http://m.tuttomercatoweb.com/europa/barcellona-guardiola-un-ora-per-dirsi-addio-alle-1330-la-conferenza-348194|titolo=Barcellona-Guardiola, un'ora per dirsi addio: alle 13.30 la conferenza|editore=tuttomercatoweb.com|data=27 aprile 2012}}</ref><ref>{{cita web|url=http://m.tuttomercatoweb.com/europa/barcellona-ecco-perche-e-stato-scelto-vilanova-348391|titolo=Barcellona, ecco perché è stato scelto Vilanova|editore=tuttomercatoweb.com|data=28 aprile 2012}}</ref> Il presidente [[Sandro Rosell]] ha dichiarato: «Per Guardiola proveremo gratitudine eterna».<ref>{{cita testo|url=http://www.gazzetta.it/Calcio_Estero/Liga/27-04-2012/ufficiale-guardiola-lasciail-barca-tito-vilanova--911057266638.shtml|titolo=Guardiola annuncia l'addio}}, la Gazzetta dello Sport</ref>. Il 25 maggio seguente, grazie alla vittoria nella [[Coppa del Re 2011-2012|Coppa del Re]] per 3-0 sull'Athletic Bilbao, conquista il suo quattordicesimo e ultimo trofeo alla guida della società catalana. Il 18 giugno Tito Vilanova gli subentra ufficialmente come nuovo tecnico del Barcellona.
+
+==== Bayern Monaco ====
+[[File:Guardiola training cropped.jpg|thumb|left|Guardiola alla guida del Bayern Monaco nel 2013]]
+
+Il 16 gennaio 2013 Guardiola viene annunciato come nuovo allenatore del {{Calcio Bayern Monaco|N}} in sostituzione di [[Jupp Heynckes]], che si sarebbe ritirato al termine di quella stagione.<ref>{{cita web|url=https://sport.sky.it/calciomercato/2013/01/16/pep_guardiola_bayern_monaco_accordo_ufficiale.html|titolo=Guardiola a Monaco è fatta, allenerà il Bayern fino al 2016|data=16 gennaio 2013|urlmorto=sì}}</ref> Esordisce in gare ufficiali affrontando il {{Calcio Borussia Dortmund|N}} in occasione della [[Supercoppa di Germania 2013|Supercoppa di Germania]], perdendola. Il 30 agosto vince ai [[tiri di rigore]] la [[Supercoppa UEFA 2013|Supercoppa UEFA]] contro il {{Calcio Chelsea|N}}, aggiudicandosi il quindicesimo titolo da allenatore, il primo con una squadra diversa dal Barcellona.<ref>{{cita web|url=http://www.gazzetta.it/Calcio_Estero/30-08-2013/supercoppa-uefa-bayern-chelsea-7-6-tedeschi-trionfano-rigori-201065280108.shtml|titolo=Supercoppa, Bayern-Chelsea 7-6 ai rigori, Guardiola batte Mou|editore=gazzetta.it|data=30 agosto 2013|accesso=10 maggio 2015}}</ref> Con tre successi, realizza il record di vittorie per un allenatore nella competizione. Il 21 dicembre 2013 la squadra di Pep Guardiola, si aggiudica l'ultimo trofeo dell'anno, battendo per 2-0 i marocchini del {{Calcio Raja Casablanca|N}} nella finale della [[Coppa del mondo per club FIFA 2013|Coppa del mondo per club]].<ref>{{cita web|url=http://www.gazzetta.it/Calcio_Estero/21-12-2013/mondiale-club-trionfa-bayern-raja-casablanca-battuto-2-0-201887993745.shtml|titolo=Mondiale per club: trionfa il Bayern. Raja Casablanca battuto 2-0|editore=gazzetta.it|data=21 dicembre 2013|accesso=10 maggio 2015}}</ref> Il 24 marzo 2014 il Bayern di Guardiola si laurea campione di Germania con sette turni d'anticipo, vincendo il [[Fußball-Bundesliga 2013-2014|campionato tedesco]].<ref>{{cita web|url=http://www.gazzetta.it/Calcio/Bundesliga/25-03-2014/bayern-monaco-campione-germania-titolo-guardiola-kroos-gotze-ribery-record-24-festa-80312287437.shtml|titolo=Festa Bayern Monaco: 24º titolo con 7 giornate d'anticipo|editore=gazzetta.it|data=25 marzo 2014|accesso=10 maggio 2015}}</ref> Il 29 aprile viene eliminato in semifinale di [[UEFA Champions League 2013-2014|UEFA Champions League]] dal [[Real Madrid Club de Fútbol|Real Madrid]]. Il 17 maggio Guardiola mette in bacheca la [[DFB-Pokal 2013-2014|Coppa di Germania]], grazie al successo per 2-0 ai supplementari nella finale contro il Borussia Dortmund.<ref>{{cita web|url=http://www.gazzetta.it/notizie-ultima-ora/Calcio/Bayern-Monaco-vince-Coppa-Germania/17-05-2014/2-A_000268415.shtml|titolo=Bayern Monaco vince Coppa di Germania|editore=gazzetta.it|data=17 maggio 2014|accesso=10 maggio 2015|dataarchivio=20 luglio 2014|urlarchivio=https://web.archive.org/web/20140720065608/http://www.gazzetta.it/notizie-ultima-ora/Calcio/Bayern-Monaco-vince-Coppa-Germania/17-05-2014/2-A_000268415.shtml|urlmorto=sì}}</ref>
+
+Il secondo anno di Guardiola alla guida dei bavaresi comincia male, con la sconfitta nella [[Supercoppa di Germania 2014|Supercoppa di Germania]], di nuovo contro il Borussia Dortmund, stavolta per 0-2. Il 26 aprile 2015 il tecnico spagnolo vince il secondo [[Fußball-Bundesliga 2014-2015|campionato]] di fila alla guida del club bavarese. Dopo due giorni, la squadra viene eliminata in semifinale di [[DFB-Pokal 2014-2015|Coppa di Germania]] dal Borussia Dortmund. Il 12 maggio viene eliminata in semifinale di [[UEFA Champions League 2014-2015|UEFA Champions League]] dal Barcellona.
+
+Il 1º agosto il tecnico iberico perde per la terza volta consecutiva la [[Supercoppa di Germania 2015|Supercoppa di Germania]], stavolta contro il {{Calcio Wolfsburg|N}} ai [[tiri di rigore]], dopo che i tempi regolamentari si erano conclusi sull'1-1. Il 17 dicembre annuncia che non rinnoverà il contratto con il club, in scadenza a giugno.<ref>{{cita web|url=http://www.raisport.rai.it/dl/raiSport/Articoli/Guardiola-non-rinnova-pronto-Ancelotti-58650d7a-8fcc-4383-85e1-4df5967eb4a1.html|titolo=Guardiola non rinnova, pronto Ancelotti|editore=rai.it|data=17 dicembre 2015}}</ref> Il 14 maggio vince per la terza volta il [[Fußball-Bundesliga 2015-2016|campionato tedesco]] e una settimana dopo, per la seconda volta, la [[DFB-Pokal 2015-2016|Coppa di Germania]]; in [[UEFA Champions League 2015-2016|Champions League]] il Bayern si ferma in semifinale, eliminato dall'{{Calcio Atletico Madrid|N}}. Al termine della stagione, come annunciato ufficialmente a inizio febbraio, si chiude l'esperienza di Guardiola al Bayern Monaco.
+
+==== Manchester City ====
+[[File:Otamendi's turn to hear it from Pep (36593750266) (cropped).jpg|thumb|Guardiola, al Manchester City, dà indicazioni a [[Nicolás Otamendi]] durante l'[[International Champions Cup]] del 2017]]
+
+Il 1º febbraio 2016 viene annunciato come nuovo allenatore del {{Calcio Manchester City|N}}, in sostituzione di [[Manuel Pellegrini]], con decorrenza dalla stagione successiva. Lo spagnolo firma un contratto triennale.<ref>{{cita web|url=https://www.gazzetta.it/Calcio/Estero/01-02-2016/guardiola-city-ufficiale-ha-firmato-tre-anni-140499618945.shtml|titolo=Guardiola-Manchester City: è ufficiale. Ha firmato per tre anni|data=1º febbraio 2016}}</ref> Il 28 agosto successivo diviene il primo allenatore del club a vincere le prime cinque partite stagionali, stabilendo un primato per il Manchester City.<ref>{{cita web|url=http://www.mancity.com/news/first-team/2016/08/29/guardiolas-record-start/1472500259945|editore=mancity.com|titolo=GUARDIOLA SETS NEW CITY RECORD|autore=David Clayton|lingua=en|data=29 agosto 2016|accesso=30 agosto 2016|urlarchivio=https://web.archive.org/web/20160901041901/http://www.mancity.com/news/first-team/2016/08/29/guardiolas-record-start/1472500259945|urlmorto=sì}}</ref> Chiude la prima stagione senza vincere titoli, con la squadra eliminata al quarto turno della [[English Football League Cup 2016-2017|Coppa di Lega inglese]] dal [[Manchester United]], in [[UEFA Champions League 2016-2017|UEFA Champions League]] agli ottavi di finale dal [[Association Sportive de Monaco Football Club|Monaco]] e nella [[FA Cup 2016-2017|Coppa d'Inghilterra]] in semifinale dall'{{Calcio Arsenal|N}}, per poi chiudere il [[Premier League 2016-2017|campionato]] al terzo posto. La seconda stagione di Guardiola sulla panchina dei ''Citizens'' si rivela ben più soddisfacente di quella precedente. Il 13 dicembre 2017, battendo per 4-0 lo Swansea, il Manchester City centra la quindicesima vittoria consecutiva e stabilisce un nuovo primato per il campionato inglese;<ref>{{cita web|url=http://www.goal.com/it/notizie/manchester-city-da-record-15-vittorie-di-fila-in-premier/1xkrukqjshau019wisvfx95jny|titolo=Manchester City da record: 15 vittorie di fila in Premier League|sito=goal.com|data=13 dicembre 2017}}</ref> la striscia di successi si interrompe il 31 dicembre, con il pareggio per 0-0 sul campo del {{Calcio Bournemouth|N}}, ma le 18 vittorie consecutive permettono a Guardiola di realizzare il miglior inizio di stagione dopo 20 turni nella storia dei cinque maggiori campionati europei, con 18 vittorie e 2 pareggi.<ref>{{cita web|url=https://sport.sky.it/calcio-estero/premier-league/2017/12/28/manchester-city-record-guardiola-batte-guardiola.html|titolo=Manchester City, altro record: Guardiola batte...Guardiola|sito=sport.sky.it|data=28 dicembre 2017}}</ref> A febbraio l'allenatore catalano vince il primo trofeo con il City, la [[English Football League Cup 2017-2018|Coppa di Lega]].<ref>{{cita web|url=http://www.goal.com/it/partita/arsenal-vs-manchester-city/3w8k3g3o1e9736fw0ur4akewa|titolo=Arsenal-Manchester City 0-3: Primo titolo inglese per Guardiola|sito=goal.com|data=25 febbraio 2018}}</ref> Qualche mese dopo, il 15 aprile, arriva anche l'aritmetica certezza della vittoria della [[Premier League 2017-2018|Premier League]].<ref>{{cita web|url=https://www.gazzetta.it/Calcio/Premier-League/15-04-2018/premier-manchester-city-campione-d-inghilterra-titolo-regala-mourinho-260554536279.shtml?refresh_ce-cp|titolo=Premier, Manchester City campione d'Inghilterra. Il titolo lo regala Mourinho|sito=gazzetta.it|data=15 aprile 2018}}</ref> Deludente è, invece, il cammino del City in [[UEFA Champions League 2017-2018|UEFA Champions League]], chiusosi ai quarti di finale, e quello in [[FA Cup 2017-2018|FA Cup]], con l'eliminazione al quinto turno. Il 17 maggio 2018 Guardiola rinnova fino al giugno 2021 il contratto con la società inglese.<ref>{{cita web|url=https://www.gazzetta.it/Calcio/Estero/17-05-2018/manchester-city-guardiola-rinnovo-citizens-2021-premier-league-270175928280.shtml|titolo=Manchester City, Guardiola rinnova: il catalano firma coi Citizens fino al 2021|data=17 maggio 2018}}</ref>
+
+La [[Manchester City Football Club 2018-2019|terza stagione]] dello spagnolo al Manchester City si apre con la vittoria della [[FA Community Shield 2018|Supercoppa d'Inghilterra]]. In [[Premier League 2018-2019|campionato]] l'annata è caratterizzata da un serrato duello con il {{Calcio Liverpool|N}}, che si conclude solo all'ultima giornata in favore della squadra di Manchester, che così si aggiudica il titolo per la seconda volta consecutiva, un fatto che non si verificava in Premier League da dieci anni. In [[English Football League Cup 2018-2019|Coppa di Lega inglese]] e in [[FA Cup 2018-2019|Coppa d'Inghilterra]] arrivano altri due successi: Guardiola diventa così il primo allenatore nella storia del calcio inglese a centrare un ''[[Treble (calcio)|treble]]'' domestico. La vittoria della supercoppa nazionale rende il Manchester City la prima squadra inglese capace di vincere tutti i trofei nazionali in una stagione,<ref>{{cita web |url=https://www.goal.com/it/notizie/manchester-city-watford-6-0-guardiola-nella-storia-vince-la/1e5kiiowrgjx41ko1b1cxg2qmr|titolo=City e Guardiola pigliatutto: 6-0 al Watford in finale di FA Cup, è 'domestic treble'|sito=goal.com|data=18 maggio 2019}}</ref> mentre in [[UEFA Champions League 2018-2019|UEFA Champions League]] il cammino della squadra si arresta ai quarti di finale.<ref>{{Cita web|url=https://www.gazzetta.it/Calcio/Champions-League/17-04-2019/champions-league-manchester-city-tottenham-4-3-decide-llorente-330849322458.shtml|titolo=Champions League: Manchester City-Tottenham 4-3, decide Llorente|accesso=9 gennaio 2020}}</ref> La [[Manchester City Football Club 2019-2020|quarta stagione]] di Guardiola alla guida dei ''Citizens'' si apre con una nuova vittoria nella [[FA Community Shield 2019|Supercoppa d'Inghilterra]]<ref>{{Cita web |url=https://www.repubblica.it/sport/calcio/esteri/2019/08/04/news/community_shield_manchester_city_batte_liverpool_ai_rigori-232801023/|titolo=Community Shield al Manchester City, Liverpool battuto 6-5 ai rigori|data=4 agosto 2019|accesso=9 gennaio 2020}}</ref> e prosegue con il trionfo in [[English Football League Cup 2019-2020|Coppa di Lega]], mentre in [[UEFA Champions League 2019-2020|UEFA Champions League]] giunge la terza eliminazione consecutiva ai quarti di finale e il campionato viene concluso al secondo posto.
+[[File:2023-10-04 Fußball, Männer, UEFA Champions League, RB Leipzig - Manchester City FC 1DX 2779.jpg|thumb|left|Guardiola (a destra) a quattrocchi con [[Jack Grealish]] al termine di una gara della [[UEFA Champions League 2023-2024]]]]
+
+Nel [[Manchester City Football Club 2020-2021|2020-2021]] Guardiola ottiene il trentesimo trofeo da allenatore, guidando il Manchester City alla vittoria della [[English Football League Cup 2019-2020|Coppa di Lega]] per la quarta volta consecutiva e diventando così il primo allenatore a realizzare questa striscia di successi nella competizione.<ref name="rivistaundici.com">{{cita news|url=https://www.rivistaundici.com/2021/04/26/guardiola-trofei-allenatore/|titolo=Con la vittoria in Carabao Cup, Guardiola è diventato il quinto tecnico più vincente della storia|editore=rivistaundici.com|data=26 aprile 2021}}</ref><ref>{{cita news|url=https://www.mancity.com/news/mens/manchester-city-tottenham-hotspur-carabao-cup-final-2021-match-report-63754959|titolo=City beat Spurs to win fourth consecutive Carabao Cup|editore=mancity.com|data=25 aprile 2021|lingua=en}}</ref> Raggiunta la finale di [[UEFA Champions League 2020-2021|UEFA Champions League]],<ref>{{cita news|url=https://ricerca.repubblica.it/repubblica/archivio/repubblica/2021/05/05/guardiola-torna-in-finale-e-la-prima-volta-del-city37.html|titolo=Guardiola torna in finale, è la prima volta del City|autore=Antonello Guerrera|pubblicazione=la Repubblica|data=5 maggio 2021|p=37}}</ref> la perde contro i connazionali del {{Calcio Chelsea|N}}, ma vince nuovamente il [[Premier League 2020-2021|campionato inglese]].<ref>{{cita web|url=https://sport.sky.it/calcio/premier-league/2021/05/11/manchester-city-campione-reazioni-giocatori-social|titolo=Il Manchester City vince la Premier|data=11 maggio 2021}}</ref> Nel [[Manchester City Football Club 2021-2022|2021-2022]] vince il [[Premier League 2021-2022|campionato inglese]] all'ultima giornata,<ref>{{Cita web|url=https://www.mancity.com/news/mens/manchester-city-crowned-2021-22-premier-league-champions-63788835|titolo=Manchester City crowned 2021/22 Premier League champions|autore=Rob Pollard|sito=www.mancity.com|lingua=en|accesso=2022-05-22}}</ref> perde la [[FA Community Shield 2021|Supercoppa d'Inghilterra]]<ref>{{Cita web|url=https://sport.sky.it/calcio/premier-league/2021/08/07/leicester-manchester-city-community-shield-risultato-gol|titolo=Al Manchester City sfugge anche il Community Shield|autore=Sky Sport|sito=sport.sky.it|lingua=it|accesso=2022-05-22}}</ref> e diventa l'allenatore con più vittorie (221) nella storia del club superando [[Les McDowall]].<ref>{{Cita web |url=https://www.sportmediaset.mediaset.it/calcio/calcioestero/guardiola-un-altro-record-e-il-tecnico-con-piu-vittorie-nella-storia-del-city_38609745-202102k.shtml |titolo=Guardiola, un altro record: è il tecnico con più vittorie nella storia del City|accesso=27 settembre 2021}}</ref> Eliminata dalla [[English Football League Cup 2021-2022|Coppa di Lega]] al quarto turno<ref>{{Cita web|url=https://www.gazzetta.it/Calcio/Premier-League/27-10-2021/carabao-cup-manchester-city-eliminato-rigori-west-ham-4202101756577.shtml|titolo=Ahi City, addio record in Coppa: ai rigori passa il West Ham|sito=La Gazzetta dello Sport|lingua=it-IT|accesso=2022-05-22}}</ref> la squadra esce in semifinale dalla [[FA Cup 2021-2022|FA Cup]] e dalla [[UEFA Champions League 2021-2022|UEFA Champions League]].<ref>{{Cita web|url=https://www.sportmediaset.mediaset.it/calcio/championsleague/real-madrid-ancelotti-in-finale-di-champions-i-giocatori-ci-hanno-sempre-creduto-al-bernabeu-basta-una-scintilla_49694372-202202k.shtml|titolo=Real Madrid, Ancelotti in finale di Champions: "I giocatori ci hanno sempre creduto, al Bernabeu basta una scintilla"|sito=Sportmediaset.it|lingua=IT|accesso=2022-05-22}}</ref>
+
+Nell'[[Manchester City Football Club 2022-2023|annata 2022-2023]] centra il ''[[treble]]'' con il Manchester City, grazie alle vittorie di [[Premier League 2022-2023|campionato]],<ref>{{Cita web|url=https://www.premierleague.com/tables|titolo=Premier League Table, Form Guide & Season Archives|sito=www.premierleague.com|lingua=en|accesso=2023-06-11}}</ref> [[FA Cup 2022-2023|FA Cup]]<ref>{{Cita news|lingua=en|autore=David Hytner |url=https://www.theguardian.com/football/2023/jun/03/manchester-city-manchester-united-fa-cup-final-match-report|titolo=Manchester City hold off Manchester United to win FA Cup and strike Double|pubblicazione=The Observer|data=2023-06-03|accesso=2023-06-11}}</ref> e [[UEFA Champions League 2022-2023|UEFA Champions League]], quest'ultima ottenuta dopo aver sconfitto in finale l'[[Football Club Internazionale Milano|Inter]];<ref name=":1">{{Cita news|lingua=en|autore=Jamie Jackson|url=https://www.theguardian.com/football/2023/jun/11/you-have-to-be-lucky-manchester-citys-pep-guardiola-grateful-for-small-margins|titolo=‘You have to be lucky’: Manchester City’s Pep Guardiola grateful for small margins|pubblicazione=The Observer|data=2023-06-10|accesso=2023-06-11}}</ref> per il club inglese è il primo successo nella massima competizione europea. Guardiola diviene così il primo allenatore a conseguire il ''treble'' per due volte, dopo averlo realizzato con il Barcellona nel 2008-2009.<ref name=":1" /> Nella [[Manchester City Football Club 2023-2024|stagione 2023-2024]] conduce i ''Citizens'' al trionfo in [[Supercoppa UEFA 2023|Supercoppa UEFA]] battendo ai [[tiri di rigore]] il {{Calcio Siviglia|N}},<ref>{{Cita web|url=https://www.gazzetta.it/Calcio/Estero/16-08-2023/supercoppa-europea-city-siviglia-6-5-dopo-i-rigori.shtml|titolo=Pep e il City vincono un'altra Coppa: i rigori condannano il Siviglia|data=16 agosto 2023}}</ref> nella [[Coppa del mondo per club FIFA 2023|Coppa del mondo per club FIFA]], battendo in finale per 4-0 il {{Calcio Fluminense|N}}<ref>{{Cita web|url=https://www.gazzetta.it/calcio/coppa-mondo-club/22-12-2023/mondiale-per-club-il-manchester-city-travolge-il-fluminense.shtml|titolo=Mondiale per club, trionfo del City: Fluminense travolto 4-0|data=22 dicembre 2023}}</ref> (diventando così il tecnico più vincente in tale competizione), e nella [[Premier League 2023-2024|Premier League]] per la quarta volta di fila, stabilendo un primato per il campionato inglese.<ref>{{cita news|url=https://news.sky.com/story/manchester-city-win-record-breaking-fourth-premier-league-title-in-a-row-13139671|titolo=Manchester City win record-breaking fourth Premier League title in a row|data=19 maggio 2024}}</ref>
+
+La [[Manchester City Football Club 2024-2025|stagione 2024-2025]] è la più difficile sulla panchina dei ''Citizens'':<ref>{{Cita web|url=https://www.goal.com/it/liste/che-succede-manchester-city-perche-non-vince-piu-motivi-crisi/blt527af791b8a03e4d|titolo=Che succede al Manchester City: perché non vince più e i motivi della crisi}}</ref> in campionato arriva terzo garantendosi la qualificazione in Champions League solo all’ultima giornata, e dalla stessa Champions viene eliminato agli spareggi dal {{Calcio Real Madrid|N}} dopo che nel nuovo format era arrivato 22º nella classifica generale,<ref>{{Cita web|url=https://www.gazzetta.it/Calcio/Champions-League/20-02-2025/real-madrid-manchester-city-3-1-stampa-inglese-scatenata-contro-guardiola-e-i-suoi.shtml|titolo=Disastro City, la stampa infierisce: "Surclassati". E dà consigli: "Pep, riposati un anno"}}</ref> mentre perde la finale di [[FA Cup 2024-2025|FA Cup]] contro il {{Calcio Crystal Palace|N}} ed è eliminato dalla [[English Football League Cup 2024-2025|Coppa di Lega]] ai quarti di finale.<ref>{{Cita web|url=https://www.gazzetta.it/Calcio/Premier-League/17-05-2025/fa-cup-il-crystal-palace-vince-la-finale-contro-il-manchester-city-la-partita.shtml|titolo=Estasi Palace: affonda il City e vince la sua prima FA Cup. Pep a secco}}</ref> In questa annata riesce a vincere solo il [[FA Community Shield 2024|Community Shield]] contro lo United.<ref>{{Cita web|url=https://www.gazzetta.it/Calcio/Premier-League/10-08-2024/community-shield-il-manchester-city-vince-ai-rigori-nel-derby-contro-il-manchester-united.shtml|titolo=Vince sempre Pep: il Community Shield è del City! United battuto ai rigori}}</ref>
+
+La sua [[Manchester City Football Club 2025-2026|decima stagione]] con gli ''Sky Blues'' lo vede lottare nuovamente per il titolo contro l'[[Arsenal Football Club|Arsenal]] sebbene il campionato inglese vada poi ad appannaggio dei ''gunners''.<ref>{{Cita web|url=https://www.gazzetta.it/Calcio/Premier-League/19-05-2026/l-arsenal-vince-la-premier-il-capolavoro-di-mikel-arteta-1.shtml|titolo=Dopo 22 anni l'Arsenal ha vinto la Premier League: un capolavoro costruito attorno ad Arteta}}</ref> In [[UEFA Champions League 2025-2026|Champions League]] è eliminato agli ottavi di finale nuovamente dal Real Madrid mentre si assicura sia la [[FA Cup 2025-2026|FA Cup]] che la [[English Football League Cup 2025-2026|Coppa di Lega]], diventando il tecnico più vincente nella storia di quest'ultima competizione, rispettivamente contro Arsenal e Chelsea;<ref>{{Cita web|url=https://www.gazzetta.it/Calcio/Premier-League/22-03-2026/carabao-cup-vince-il-manchester-city-contro-l-arsenal-doppietta-di-o-reilly.shtml?refresh_ce|titolo=Disastro Kepa, due gol di O'Reilly e Pep solito cannibale: Arsenal battuto, al City la Carabao Cup}}</ref><ref>{{Cita web|url=https://www.gazzetta.it/Calcio/Premier-League/16-05-2026/fa-cup-manchester-city-chelsea.shtml?refresh_ce|titolo=Semenyo di tacco regala al City la FA Cup: Chelsea battuto, 20° trofeo per Guardiola in Inghilterra}}</ref> questi si riveleranno poi i suoi ultimi due trionfi con il Manchester City dato che al termine della stagione annuncia l'addio al club inglese.<ref>{{Cita web|url=https://www.mancity.com/news/mens/pep-guardiola-official-announcement-63915039|titolo=Guardiola to step down after incredible decade as City Manager}}</ref>
+
+== Statistiche ==
+=== Statistiche da giocatore ===
+==== Presenze e reti nei club ====
+{| class="wikitable center" style="text-align:center; font-size:90%"
+|-
+!rowspan="2"|Stagione
+!rowspan="2"|Squadra
+!colspan="3"|Campionato
+!colspan="3"|Coppe nazionali
+!colspan="3"|Coppe continentali
+!colspan="3"|Altre coppe
+!colspan="2"|Totale
+|-
+!Comp
+!Pres
+!Reti
+!Comp
+!Pres
+!Reti
+!Comp
+!Pres
+!Reti
+!Comp
+!Pres
+!Reti
+!Pres
+!Reti
+|-
+| [[Futbol Club Barcellona Aficionados 1988-1989|1988-1989]] || {{Bandiera|ESP}} {{Calcio Barcellona Aficionados|N}} || [[Segunda División B 1988-1989|SDB]] || 8 || 1 || - || - || - || - || - || - || - || - || - || 8 || 1
+|-
+| [[Club de Futbol Barcelona Atlético 1989-1990|1989-1990]] || rowspan="3"|{{Bandiera|ESP}} [[Futbol Club Barcelona Atlètic|Barcellona B]] || [[Segunda División B 1989-1990|SDB]] || 11 || 0 || - || - || - || - || - || - || - || - || - || 11 || 0
+|-
+| [[Club de Futbol Barcelona Atlético 1990-1991|1990-1991]] || [[Segunda División B 1990-1991|SDB]] || 33+6<ref name=off>[[Regular season]]+[[Play-off]]</ref> || 3+0<ref name=off/> || - || - || - || - || - || - || - || - || - || 39 || 3
+|-
+| [[Futbol Club Barcelona B 1991-1992|1991-1992]] || [[Segunda División 1991-1992 (Spagna)|SD]] || 9 || 2 || - || - || - || - || - || - || - || - || - || 9 || 2
+|-
+!colspan="3"|Totale Barcellona B|| 53+6 || 5+0 || || - || - || ||- ||- || || - || - ||59||5
+|-
+| [[Futbol Club Barcelona 1990-1991|1990-1991]] || rowspan="11"|{{Bandiera|ESP}} {{Calcio Barcellona|N}} || [[Primera División 1990-1991 (Spagna)|PD]] || 4 || 0 || [[Coppa del Re 1990-1991|CR]] || 2 || 0 || - || - || - || [[Supercoppa di Spagna 1990|SS]] || 0 || 0 || 6 || 0
+|-
+| [[Futbol Club Barcelona 1991-1992|1991-1992]] || [[Primera División 1991-1992 (Spagna)|PD]] || 26 || 0 || [[Coppa del Re 1991-1992|CR]] || 2 || 0 || [[Coppa dei Campioni 1991-1992|CC]] || 11 || 0 || [[Supercoppa di Spagna 1991|SS]] || 2 || 0 || 41 || 0
+|-
+| [[Futbol Club Barcelona 1992-1993|1992-1993]] || [[Primera División 1992-1993 (Spagna)|PD]] || 28 || 0 || [[Coppa del Re 1992-1993|CR]] || 3 || 1 || [[UEFA Champions League 1992-1993|UCL]] || 4 || 0 || [[Supercoppa di Spagna 1992|SS]]+[[Supercoppa UEFA 1992|SU]]+[[Coppa Intercontinentale 1992 (calcio)|Cint]] || 2+1+1 || 0 || 39 || 1
+|-
+| [[Futbol Club Barcelona 1993-1994|1993-1994]] || [[Primera División 1993-1994 (Spagna)|PD]] || 34 || 0 || [[Coppa del Re 1993-1994|CR]] || 3 || 0 || [[UEFA Champions League 1993-1994|UCL]] || 9 || 0 || [[Supercoppa di Spagna 1993|SS]] || 2 || 0 || 48 || 0
+|-
+| [[Futbol Club Barcelona 1994-1995|1994-1995]] || [[Primera División 1994-1995 (Spagna)|PD]] || 24 || 2 || [[Coppa del Re 1994-1995|CR]] || 2 || 0 || [[UEFA Champions League 1994-1995|UCL]] || 6 || 0 || [[Supercoppa di Spagna 1994|SS]] || 2 || 0 || 34 || 2
+|-
+| [[Futbol Club Barcelona 1995-1996|1995-1996]] || [[Primera División 1995-1996 (Spagna)|PD]] || 32 || 1 || [[Coppa del Re 1995-1996|CR]] || 7 || 0 || [[Coppa UEFA 1995-1996|CU]] || 8 || 1 || - || - || - || 47 || 2
+|-
+| [[Futbol Club Barcelona 1996-1997|1996-1997]] || [[Primera División 1996-1997 (Spagna)|PD]] || 38 || 0 || [[Coppa del Re 1996-1997|CR]] || 6 || 0 || [[Coppa delle Coppe 1996-1997|CC]] || 7 || 1 || [[Supercoppa di Spagna 1996|SS]] || 2 || 0 || 53 || 1
+|-
+| [[Futbol Club Barcelona 1997-1998|1997-1998]] || [[Primera División 1997-1998 (Spagna)|PD]] || 6 || 0 || [[Coppa del Re 1997-1998|CR]] || 1 || 0 || [[UEFA Champions League 1997-1998|UCL]] || 5 || 0 || [[Supercoppa di Spagna 1997|SS]]+[[Supercoppa UEFA 1997|SU]] || 2+0 || 0 || 14 || 0
+|-
+| [[Futbol Club Barcelona 1998-1999|1998-1999]] || [[Primera División 1998-1999 (Spagna)|PD]] || 22 || 1 || [[Coppa del Re 1998-1999|CR]] || 3 || 0 || [[UEFA Champions League 1998-1999|UCL]] || 1 || 0 || [[Supercoppa di Spagna 1998|SS]] || 0 || 0 || 26|| 1
+|-
+| [[Futbol Club Barcelona 1999-2000|1999-2000]] || [[Primera División 1999-2000 (Spagna)|PD]] || 25 || 0 || [[Coppa del Re 1999-2000|CR]] || 2 || 0 || [[UEFA Champions League 1999-2000|UCL]] || 12 || 1 || [[Supercoppa di Spagna 1999|SS]] || 2 || 0 || 41 || 1
+|-
+| [[Futbol Club Barcelona 2000-2001|2000-2001]] || [[Primera División 2000-2001 (Spagna)|PD]] || 24 || 2 || [[Coppa del Re 2000-2001|CR]] || 6 || 1 || [[Coppa UEFA 2000-2001|CU]] || 7 || 0 || - || - || - || 37 || 3
+|-
+!colspan="3"|Totale Barcellona|| 263 || 6 || || 37 || 2 || || 70 || 3 || || 16 || 0 || 386 || 11
+|-
+| [[Brescia Calcio 2001-2002|set. 2001-2002]] || {{Bandiera|ITA}} {{Calcio Brescia|N}} || [[Serie A 2001-2002|A]] || 11 || 2 || [[Coppa Italia 2001-2002|CI]] || 2 || 0 || - || - || - || - || - || - || 13|| 2
+|-
+| [[Associazione Sportiva Roma 2002-2003|2002-gen. 2003]] || {{Bandiera|ITA}} {{Calcio Roma|N}} || [[Serie A 2002-2003|A]] || 4 || 0 || [[Coppa Italia 2002-2003|CI]] || 1 || 0 || [[UEFA Champions League 2002-2003|UCL]] || 1 || 0 || - || - || - || 6 || 0
+|-
+| [[Brescia Calcio 2002-2003|gen.-giu. 2003]] || {{Bandiera|ITA}} {{Calcio Brescia|N}} || [[Serie A 2002-2003|A]] || 13 || 1 ||[[Coppa Italia 2002-2003|CI]] || 0 || 0 || - || - || - || - || - || - || 13 || 1
+|-
+!colspan="3"|Totale Brescia|| 24 || 3 || || 2 || 0 || || - || - || || - || - || 26 || 3
+|-
+| [[Al-Ahli Sports Club (Doha) 2003-2004|2003-2004]] ||rowspan="2"|{{Bandiera|QAT}} {{Calcio Al Ahli Doha|N}} || [[Q-League 2003-2004|QSL]] || 18 || 2 || [[Qatar Crown Prince Cup|QPC]]+[[Emir of Qatar Cup|EQC]] || ? || ? || - || - || - || - || - || - || 18<sup>+</sup> || 2<sup>+</sup>
+|-
+| [[Al-Ahli Sports Club (Doha) 2004-2005|2004-2005]] || [[Q-League 2004-2005|QSL]] || 18 || 5 || [[Qatar Crown Prince Cup|QPC]]+[[Emir of Qatar Cup|EQC]] || ? || ? || - || - || - || - || - || - || 18<sup>+</sup> || 5<sup>+</sup>
+|-
+!colspan="3"|Totale Al-Ahli Doha|| 36 || 7 || || ? || ? || || - || - || || - || - || 36<sup>+</sup> || 7<sup>+</sup>
+|-
+| [[Club Social y Deportivo Dorados de Sinaloa 2005-2006|dic. 2005-2006]] || {{Bandiera|MEX}} {{Calcio Dorados|N}} || [[Primera División de México 2005-2006|PDM]]<ref>Il nome dalla stagione 2012-2013 è [[Liga MX]]</ref> || 10 || 1 || - || - || - || - || - || - || - || - || - || 10 || 1
+|-
+!colspan="3"|Totale carriera|| 398+6 || 23+0 || || 40<sup>+</sup> || 2<sup>+</sup> || || 71 || 3 || || 16 || 0 || 531<sup>+</sup> || 28<sup>+</sup>
+|}
+
+==== Cronologia presenze e reti in nazionale ====
+{{Cronoini|ESP||M}}
+{{Cronopar|14-10-1992|Belfast|NIR|0|0|ESP|-|QMondiali|1994|13={{sostin|67}}}}
+{{Cronopar|16-12-1992|Siviglia|ESP|5|0|LVA|1|QMondiali|1994}}
+{{Cronopar|24-2-1993|Siviglia|ESP|5|0|LTU 1989-2004|-|QMondiali|1994}}
+{{Cronopar|31-3-1993|Copenaghen|DNK|1|0|ESP|-|QMondiali|1994|13={{sostout|46}}}}
+{{Cronopar|8-9-1993|Alicante|ESP|2|0|CHL|-|Amichevole|13={{sostout|46}}}}
+{{Cronopar|22-9-1993|Tirana|ALB|1|5|ESP|-|QMondiali|1994|13={{sostin|55}}}}
+{{Cronopar|13-10-1993|Dublino|IRL|1|3|ESP|-|QMondiali|1994|13={{sostin|67}}}}
+{{Cronopar|9-2-1994|Santa Cruz de Tenerife|ESP|1|1|POL|-|Amichevole|13={{sostin|46}}}}
+{{Cronopar|23-3-1994|Valencia|ESP|0|2|HRV|-|Amichevole|13={{sostin|46}}}}
+{{Cronopar|2-6-1994|Tampere|FIN|1|2|ESP|-|Amichevole}}
+{{Cronopar|10-6-1994|Montreal|CAN|0|2|ESP|-|Amichevole|13={{sostin|57}}}}
+{{Cronopar|21-6-1994|Chicago|DEU|1|1|ESP|-|Mondiali|1994|1º turno|13={{sostout|67}}}}
+{{Cronopar|27-6-1994|Chicago|BOL|1|3|ESP|1|Mondiali|1994|1º turno|13={{sostout|68}}}}
+{{Cronopar|7-9-1994|Limassol|CYP|1|2|ESP|-|QEuro|1996|13={{sostout|63}}}}
+{{Cronopar|4-9-1996|Toftir|FRO|2|6|ESP|-|QMondiali|1998}}
+{{Cronopar|9-10-1996|Praga|CZE|0|0|ESP|-|QMondiali|1998|13={{sostin|52}}}}
+{{Cronopar|13-11-1996|Santa Cruz de Tenerife|ESP|4|1|SVK|-|QMondiali|1998|13={{sostin|58}}}}
+{{Cronopar|14-12-1996|Valencia|ESP|2|0|YUG 1992-2003|1|QMondiali|1998}}
+{{Cronopar|18-12-1996|Ta' Qali|MLT|0|3|ESP|-|QMondiali|1998|13={{sostout|61}}}}
+{{Cronopar|12-2-1997|Alicante|ESP|4|0|MLT|1|QMondiali|1998|13={{sostout|73}}}}
+{{Cronopar|30-4-1997|Belgrado|YUG 1992-2003|1|1|ESP|-|QMondiali|1998}}
+{{Cronopar|8-6-1997|Valladolid|ESP|1|0|CZE|-|QMondiali|1998}}
+{{Cronopar|11-10-1997|Gijón|ESP|3|1|FRO|-|QMondiali|1998|13={{sostin|57}}}}
+{{Cronopar|27-3-1999|Valencia|ESP|9|0|AUT|-|QEuro|2000}}
+{{Cronopar|31-3-1999|Serravalle|SMR|0|6|ESP|-|QEuro|2000|13={{sostout|70}}|14=Serravalle (San Marino)}}
+{{Cronopar|5-5-1999|Siviglia|ESP|3|1|HRV|-|Amichevole|13={{sostout|69}}}}
+{{Cronopar|5-6-1999|Vila-real|ESP|9|0|SMR|-|QEuro|2000}}
+{{Cronopar|4-9-1999|Vienna|AUT|1|3|ESP|-|QEuro|2000|13={{Cartellinogiallo|51}}}}
+{{Cronopar|8-9-1999|Badajoz|ESP|8|0|CYP 1960-2006|-|QEuro|2000}}
+{{Cronopar|10-10-1999|Albacete|ESP|3|0|ISR|-|QEuro|2000}}
+{{Cronopar|13-11-1999|Vigo|ESP|0|0|BRA|-|Amichevole|14=Vigo (Spagna)}}
+{{Cronopar|17-11-1999|Siviglia|ESP|0|2|ARG|-|Amichevole}}
+{{Cronopar|26-1-2000|Cartagena|ESP|3|0|POL|-|Amichevole|13={{Sostout|65}}|14=Cartagena (Spagna)}}
+{{Cronopar|29-3-2000|Barcellona|ESP|2|0|ITA|-|Amichevole|13={{Sostout|77}}}}
+{{Cronopar|3-6-2000|Göteborg|SWE|1|1|ESP|1|Amichevole}}
+{{Cronopar|13-6-2000|Rotterdam|ESP|0|1|NOR|-|Euro|2000|1º turno}}
+{{Cronopar|18-6-2000|Amsterdam|SVN|1|2|ESP|-|Euro|2000|1º turno|13={{Sostout|81}}}}
+{{Cronopar|21-6-2000|Bruges|YUG 1992-2003|3|4|ESP|-|Euro|2000|1º turno}}
+{{Cronopar|25-6-2000|Bruges|ESP|1|2|FRA|-|Euro|2000|Quarti di finale|13={{Cartellinogiallo|61}}}}
+{{Cronopar|16-8-2000|Hannover|DEU|4|1|ESP|-|Amichevole|13={{Cartellinogiallo|11}}}}
+{{Cronopar|28-2-2001|Birmingham|ENG|3|0|ESP|-|Amichevole|13={{Sostout|81}}}}
+{{Cronopar|24-3-2001|Alicante|ESP|5|0|LIE|-|QMondiali|2002|13={{Sostout|83}}}}
+{{Cronopar|28-3-2001|Valencia|ESP|2|1|FRA|-|Amichevole}}
+{{Cronopar|25-4-2001|Cordova|ESP|1|0|JPN|-|Amichevole|13={{Sostout|75}}}}
+{{Cronopar|2-6-2001|Oviedo|ESP|4|1|BIH|-|QMondiali|2002}}
+{{Cronopar|6-6-2001|Tel Aviv|ISR|1|1|ESP|-|QMondiali|2002|13={{Sostout|59}}}}
+{{Cronopar|14-11-2001|Huelva|ESP|1|0|MEX|-|Amichevole|13={{Sostout|57}}}}
+{{Cronofin|47|5}}
+
+=== Statistiche da allenatore ===
+''Statistiche aggiornate al 24 maggio 2026. In '''grassetto''' le competizioni vinte.''
+
+{| class=wikitable style="font-size:85%; width:99%; text-align:center"
+!rowspan="2"|Stagione
+!rowspan="2"|Squadra
+!colspan="5"|Campionato
+!colspan="5"|Coppe nazionali
+!colspan="5"|Coppe continentali
+!colspan="5"|Altre coppe
+!colspan="4"|Totale
+!% Vittorie
+!rowspan="2"|Piazzamento
+|-
+! Comp || G || V || N || P || Comp || G || V || N || P || Comp || G || V || N || P || Comp || G || V || N || P || G || V || N || P || %
+|-
+| 2007-2008 || {{Bandiera|ESP}} {{Calcio Barcellona B|N}} || '''TD''' || {{zwsp|38|+4<ref>Play-off.</ref>}} || 25+3 || 8+1 || 5+0 || - || - || - || - || - || - || - || - || - || - || - || - || - || - || - {{WDL|42|28|9|5}} || '''1º''' '''''(prom.)'''''
+|-
+| [[Futbol Club Barcelona 2008-2009|2008-2009]] || rowspan="4" | {{Bandiera|ESP}} {{Calcio Barcellona|N}} || '''[[Primera División 2008-2009 (Spagna)|PD]]''' || 38 || 27 || 6 || 5|| '''[[Coppa del Re 2008-2009|CR]]''' || 9 || 7 || 2 || 0 || '''[[UEFA Champions League 2008-2009|UCL]]''' || 15<ref>2 nei turni preliminari</ref>|| 8 || 5 || 2 || - || - || - || - || - {{WDL|62|42|13|7}} || '''1º'''
+|-
+| [[Futbol Club Barcelona 2009-2010|2009-2010]] || '''[[Primera División 2009-2010 (Spagna)|PD]]''' || 38 || 31 || 6 || 1 || [[Coppa del Re 2009-2010|CR]] || 4 || 3 || 0 || 1 || [[UEFA Champions League 2009-2010|UCL]] || 12 || 6 || 4 || 2 || {{zwsp|'''[[Supercoppa di Spagna 2009|SS]]'''+'''[[Supercoppa UEFA 2009|SU]]'''|+'''[[Coppa del mondo per club FIFA 2009|Cmc]]'''}} || 5 || {{zwsp|2+1|+2}} || {{zwsp|0+0|+0}} || {{zwsp|0+0|+0}} {{WDL|59|45|10|4}} || '''1º'''
+|-
+| [[Futbol Club Barcelona 2010-2011|2010-2011]] || '''[[Primera División 2010-2011 (Spagna)|PD]]''' || 38 || 30 || 6 || 2 || [[Coppa del Re 2010-2011|CR]] || 9 || 5 || 2 || 2 || '''[[UEFA Champions League 2010-2011|UCL]]''' || 13 || 9 || 3 || 1 || '''[[Supercoppa di Spagna 2010|SS]]''' || 2 || 1 || 0 || 1 {{WDL|62|45|11|6}} || '''1º'''
+|-
+| [[Futbol Club Barcelona 2011-2012|2011-2012]] || [[Primera División 2011-2012 (Spagna)|PD]] || 38 || 28 || 7 || 3 || '''[[Coppa del Re 2011-2012|CR]]''' || 9 || 7 || 2 || 0 || [[UEFA Champions League 2011-2012|UCL]] || 12 || 8 || 3 || 1 || {{zwsp|'''[[Supercoppa di Spagna 2011|SS]]'''+'''[[Supercoppa UEFA 2011|SU]]'''|+'''[[Coppa del mondo per club FIFA 2011|Cmc]]'''}} || 5 || {{zwsp|1+1|+2}} || {{zwsp|1+0|+0}} || {{zwsp|0+0|+0}} {{WDL|64|47|13|4}} || 2º
+|-
+!colspan="3"| Totale Barcellona || 152 || 116 || 25 || 11 || || 31 || 22 || 6 || 3 || || 52 || 31 || 15 || 6 || || 12 || 10 || 1 || 1 {{WDLtot|247|179|47|21}} ||
+|-
+| [[Fußball-Club Bayern München 2013-2014|2013-2014]] || rowspan=3|{{Bandiera|DEU}} {{Calcio Bayern Monaco|N}} || '''[[Fußball-Bundesliga 2013-2014|BL]]''' || 34 || 29 || 3 || 2 || '''[[Coppa di Germania 2013-2014|CG]]''' || 6 || 6 || 0 || 0 || [[UEFA Champions League 2013-2014|UCL]] || 12 || 7 || 2 || 3 || {{zwsp|[[Supercoppa di Germania 2013|SG]]+'''[[Supercoppa UEFA 2013|SU]]'''|+'''[[Coppa del mondo per club FIFA 2013|Cmc]]'''}} || 4 || {{zwsp|0+0|+2}} || {{zwsp|0+1|+0}} || {{zwsp|1+0|+0}} {{WDL|56|44|6|6}} || '''1º'''
+|-
+| [[Fußball-Club Bayern München 2014-2015|2014-2015]] || '''[[Fußball-Bundesliga 2014-2015|BL]]''' || 34 || 25 || 4 || 5 || [[Coppa di Germania 2014-2015|CG]] || 5 || 3 || 2 || 0 || [[UEFA Champions League 2014-2015|UCL]] || 12 || 8 || 1 || 3 || [[Supercoppa di Germania 2014|SG]]|| 1 || 0 || 0 || 1 {{WDL|52|36|7|9}} || '''1º'''
+|-
+| [[Fußball-Club Bayern München 2015-2016|2015-2016]] || '''[[Fußball-Bundesliga 2015-2016|BL]]''' || 34 || 28 || 4 || 2 || '''[[Coppa di Germania 2015-2016|CG]]''' || 6 || 5 || 1 || 0 || [[UEFA Champions League 2015-2016|UCL]] || 12 || 8 || 2 || 2 || [[Supercoppa di Germania 2015|SG]] || 1 || 0 || 1 || 0 {{WDL|53|41|8|4}} || '''1º'''
+|-
+!colspan="3"| Totale Bayern Monaco || 102 || 82 || 11 || 9 || || 17 || 14 || 3 || 0 || || 36 || 23 || 5 || 8 || || 6 || 2 || 2 || 2 {{WDLtot|161|121|21|19}} ||
+|-
+| [[Manchester City Football Club 2016-2017|2016-2017]] || rowspan=10|{{Bandiera|ENG}} {{Calcio Manchester City|N}} || [[Premier League 2016-2017|PL]] || 38 || 23 || 9 || 6 || {{zwsp|[[FA Cup 2016-2017|FACup]]|+[[English Football League Cup 2016-2017|CdL]]}} || 6+2 || 4+1 || 1+0 || 1+1 || [[UEFA Champions League 2016-2017|UCL]] || 10<ref>2 nei playoff</ref>|| 5 || 3 || 2 || - || - || - || - || - {{WDL|56|33|13|10}} || 3º
+|-
+| [[Manchester City Football Club 2017-2018|2017-2018]] || '''[[Premier League 2017-2018|PL]]''' || 38 || 32 || 4 || 2 || {{zwsp|[[FA Cup 2017-2018|FACup]]|+'''[[Football League Cup 2017-2018|CdL]]'''}} || 3+6 || 2+4 || 0+2 || 1+0 || [[UEFA Champions League 2017-2018|UCL]] || 10 || 6 || 0 || 4 || - || - || - || - || - {{WDL|57|44|6|7}} || '''1º'''
+|-
+| [[Manchester City Football Club 2018-2019|2018-2019]] || '''[[Premier League 2018-2019|PL]]''' || 38 || 32 || 2 || 4 || {{zwsp|'''[[FA Cup 2018-2019|FACup]]'''|+'''[[English Football League Cup 2018-2019|CdL]]'''}} || 6+6 || 6+4 || 0+2 || 0+0 || [[UEFA Champions League 2018-2019|UCL]] || 10 || 7 || 1 || 2 || '''[[FA Community Shield 2018|CS]]''' || 1 || 1 || 0 || 0 {{WDL|61|50|5|6}} || '''1º'''
+|-
+| [[Manchester City Football Club 2019-2020|2019-2020]] || [[Premier League 2019-2020|PL]] || 38 || 26 || 3 || 9 || {{zwsp|[[FA Cup 2019-2020|FACup]]|+'''[[English Football League Cup 2019-2020|CdL]]'''}} || 5+6 || 4+5 || 0+0 || 1+1 || [[UEFA Champions League 2019-2020|UCL]] || 9 || 6 || 2 || 1 || '''[[FA Community Shield 2019|CS]]''' || 1 || 0 || 1 || 0 {{WDL|59|41|6|12}} || 2º
+|-
+| [[Manchester City Football Club 2020-2021|2020-2021]] || '''[[Premier League 2020-2021|PL]]''' || 38 || 27 || 5 || 6 || {{zwsp|[[FA Cup 2020-2021|FACup]]|+'''[[English Football League Cup 2020-2021|CdL]]'''}} || 5+5 || 4+5 || 0+0 || 1+0 || [[UEFA Champions League 2020-2021|UCL]] || 13 || 11 || 1 || 1 || - || - || - || - || - {{WDL|61|47|6|8}} || '''1º'''
+|-
+| [[Manchester City Football Club 2021-2022|2021-2022]] || '''[[Premier League 2021-2022|PL]]''' || 38 || 29 || 6 || 3 || {{zwsp|[[FA Cup 2021-2022|FACup]]|+[[English Football League Cup 2021-2022|CdL]]}} || 5+2 || 4+1 || 0+1 || 1+0 || [[UEFA Champions League 2021-2022|UCL]] || 12 || 7 || 2 || 3 || [[FA Community Shield 2021|CS]] || 1 || 0 || 0 || 1 {{WDL|58|41|9|8}} || '''1º'''
+|-
+| [[Manchester City Football Club 2022-2023|2022-2023]] || '''[[Premier League 2022-2023|PL]]''' || 38 || 28 || 5 || 5 || {{zwsp|'''[[FA Cup 2022-2023|FACup]]'''|+[[English Football League Cup 2022-2023|CdL]]}} || 6+3 || 6+2 || 0 || 0+1 || '''[[UEFA Champions League 2022-2023|UCL]]''' || 13 || 8 || 5 || 0 || [[FA Community Shield 2022|CS]] || 1 || 0 || 0 || 1 {{WDL|61|44|10|7}} || '''1º'''
+|-
+| [[Manchester City Football Club 2023-2024|2023-2024]] || '''[[Premier League 2023-2024|PL]]''' || 38 || 28 || 7 || 3 || {{zwsp|[[FA Cup 2023-2024|FACup]]|+[[English Football League Cup 2023-2024|CdL]]}} || 6+1 || 5+0 || 0 || 1+1 || [[UEFA Champions League 2023-2024|UCL]] || 10 || 8 || 2 || 0 || {{zwsp|[[FA Community Shield 2023|CS]]+'''[[Supercoppa UEFA 2023|SU]]'''|+'''[[Coppa del mondo per club FIFA 2023|Cmc]]'''}} || {{zwsp|1+1|+2}} || {{zwsp|0+0|+2}} || {{zwsp|1+1|+0}} || 0 {{WDL|59|43|11|5}} || '''1º'''
+|-
+| [[Manchester City Football Club 2024-2025|2024-2025]] || [[Premier League 2024-2025|PL]] || 38 || 21 || 8 || 9 || {{zwsp|[[FA Cup 2024-2025|FACup]]|+[[English Football League Cup 2024-2025|CdL]]}} || 6+2 || 5+1 || 0+0 || 1+1 || [[UEFA Champions League 2024-2025|UCL]] || 10 || 3 || 2 || 5 || {{zwsp|'''[[FA Community Shield 2024|CS]]'''|+[[Coppa del mondo per club FIFA 2025|Cmc]]}} || 1+4 || 0+3 || 1+0 || 0+1 {{WDL|61|33|11|17}} || 3º
+|-
+| [[Manchester City Football Club 2025-2026|2025-2026]] || [[Premier League 2025-2026|PL]] || 38 || 23 || 9 || 6 || {{zwsp|'''[[FA Cup 2025-2026|FACup]]'''|+'''[[English Football League Cup 2025-2026|CdL]]'''}} || 6+6 || 6+6 || 0+0 || 0+0 || [[UEFA Champions League 2025-2026|UCL]] || 10 || 5 || 1 || 4 || - || - || - || - || - {{WDL|60|40|10|10}} || 2°
+|-
+!colspan="3"| Totale Manchester City || 380 || 269 || 58 || 53 || || 93 || 75 || 6 || 12 || || 107 || 66 || 19 || 22 || || 13 || 6 || 4 || 3 {{WDLtot|593|416|87|90}} ||
+|-
+!colspan="3"| Totale carriera || 675 || 495 || 102 || 78 || || 141 || 111 || 15 || 15 || || 195 || 120 || 39 || 36 || || 31 || 18 || 7 || 6 {{WDLtot|1042|744|163|135}} ||
+|}
+
+=== Record ===
+* Allenatore con la più alta percentuale di vittorie nella storia della Premier League (70,8%).
+* Allenatore con la più lunga serie di partite senza sconfitta nella storia della [[Champions League]] (26) (dal 6 settembre 2022 al 5 novembre 2024).<ref name="it.uefa.com">{{Cita web|url=https://it.uefa.com/uefachampionsleague/news/0243-0e9cafe88e22-3c9a4d092ca1-1000--champions-league-longest-unbeaten-runs-winning-streaks-and/|titolo=Champions League: Longest unbeaten runs, winning streaks and consecutive clean sheets|data=29 gennaio 2025|lingua=en}}</ref><ref>{{Cita web|url=https://www.uefa.com/uefachampionsleague/news/0287-196782f0d175-dc828561e59f-1000--pep-guardiola-in-champions-league-records-and-statistics/|titolo=Pep Guardiola in Champions League: Records and statistics|data=7 novembre 2023|lingua=en}}</ref>
+* Allenatore con la più lunga serie di partite senza sconfitta in gare casalinghe nella storia della [[Champions League]] (35) (dal 7 novembre 2018 all'11 febbraio 2025).<ref name="it.uefa.com"/>
+* Allenatore con il maggior numero di vittorie nelle partite ad eliminazione diretta nella storia della Champions League (43).<ref>{{Cita web|url=https://onefootball.com/en/news/guardiola-sets-record-for-most-champions-league-knockout-wins-29274294|titolo=Guardiola sets record for most Champions League knockout wins|data=26 febbraio 2020|lingua=en}}</ref>
+* Allenatore più giovane ad aver vinto la Champions League (38 anni e 129 giorni).<ref>{{Cita web|url=https://www.uefa.com/uefaeuropaleague/news/0253-0d82a16b1ed2-774dc2fe87c0-1000--wenger-looks-to-join-oldest-uefa-competition-winning-coaches/|titolo=Wenger looks to join oldest UEFA competition-winning coaches|data=20 febbraio 2018|lingua=en}}</ref>
+* Primo allenatore, e unico insieme a [[Luis Enrique]], a realizzate il [[treble]] con due squadre diverse (2009 [[Futbol Club Barcelona|Barcellona]] e 2023 [[Manchester City]]).
+
+== Palmarès ==
+=== Giocatore ===
+[[File:Pep Guardiola - Trofeo Bravo 1992.jpg|thumb|Guardiola premiato con il [[Trofeo Bravo]] quale migliore under 21 d'Europa nel 1992]]
+
+==== Club ====
+===== Competizioni nazionali =====
+* [[File:Liga trophy (adjusted).png|20px]]  {{Calciopalm|Campionato spagnolo|6}}
+:Barcellona: [[Primera División 1990-1991 (Spagna)|1990-1991]], [[Primera División 1991-1992 (Spagna)|1991-1992]], [[Primera División 1992-1993 (Spagna)|1992-1993]], [[Primera División 1993-1994 (Spagna)|1993-1994]], [[Primera División 1997-1998 (Spagna)|1997-1998]], [[Primera División 1998-1999 (Spagna)|1998-1999]]
+* [[File:RFEF - Supercopa de España.svg|20px]]  {{Calciopalm|Supercoppa spagnola|4}}
+:Barcellona: [[Supercoppa di Spagna 1991|1991]], [[Supercoppa di Spagna 1992|1992]], [[Supercoppa di Spagna 1994|1994]], [[Supercoppa di Spagna 1996|1996]]
+* {{Calciopalm|Coppa del Re|2}}
+:Barcellona: [[Coppa del Re 1996-1997|1996-1997]], [[Coppa del Re 1997-1998|1997-1998]]
+
+===== Competizioni internazionali =====
+* {{Calciopalm|Coppa dei Campioni|1}}
+:Barcellona: [[Coppa dei Campioni 1991-1992|1991-1992]]
+* {{Calciopalm|Supercoppa UEFA|2}}
+:Barcellona: [[Supercoppa UEFA 1992|1992]], [[Supercoppa UEFA 1997|1997]]
+* {{Calciopalm|Coppa delle Coppe|1}}
+:Barcellona: [[Coppa delle Coppe 1996-1997|1996-1997]]
+
+==== Nazionale ====
+* {{Calciopalm|Oro olimpico|1}}
+:{{OE|Calcio|1992}}
+
+==== Individuale ====
+* [[Trofeo Bravo]]: 1
+:1992
+* ''All-star team UEFA'' del [[Campionato europeo di calcio|Campionato europeo]]: 1
+:{{EC2|2000}}
+* Candidato al [[Dream Team del Pallone d'oro]] (2020)
+
+=== Allenatore ===
+[[File:FC Barcelona Team 2011.jpg|thumb|Guardiola portato in trionfo dai giocatori del Barcellona al termine della vittoriosa [[Coppa del mondo per club FIFA 2011]]]]
+
+==== Club ====
+===== Competizioni nazionali =====
+* {{Calciopalm|Tercera División (Spagna)|1}}
+:Barcellona B: 2007-2008 <small>(Grupo V, Cataluña)</small>
+* [[File:Liga trophy (adjusted).png|20px]]  {{Calciopalm|Campionato spagnolo|3}}
+:Barcellona: [[Primera División 2008-2009 (Spagna)|2008-2009]], [[Primera División 2009-2010 (Spagna)|2009-2010]], [[Primera División 2010-2011 (Spagna)|2010-2011]]
+* {{Calciopalm|Coppa del Re|2}}
+:Barcellona: [[Coppa del Re 2008-2009|2008-2009]], [[Coppa del Re 2011-2012|2011-2012]]
+* [[File:RFEF - Supercopa de España.svg|20px]]  {{Calciopalm|Supercoppa di Spagna|3}} (record condiviso con [[Johan Cruijff]])
+:Barcellona: [[Supercoppa di Spagna 2009|2009]], [[Supercoppa di Spagna 2010|2010]], [[Supercoppa di Spagna 2011|2011]]
+* [[File:Meisterschale.png|25px]] {{Calciopalm|Campionato tedesco|3}}
+:Bayern Monaco: [[Fußball-Bundesliga 2013-2014|2013-2014]], [[Fußball-Bundesliga 2014-2015|2014-2015]], [[Fußball-Bundesliga 2015-2016|2015-2016]]
+* {{Calciopalm|Coppa di Germania|2}}
+:Bayern Monaco: [[DFB-Pokal 2013-2014|2013-2014]], [[DFB-Pokal 2015-2016|2015-2016]]
+* {{Calciopalm|Coppa di Lega inglese|5}} (record)
+:Manchester City: [[English Football League Cup 2017-2018|2017-2018]], [[English Football League Cup 2018-2019|2018-2019]], [[English Football League Cup 2019-2020|2019-2020]], [[English Football League Cup 2020-2021|2020-2021]], [[English Football League Cup 2025-2026|2025-2026]]
+* {{Calciopalm|Campionato inglese|6}}
+:Manchester City: [[Premier League 2017-2018|2017-2018]], [[Premier League 2018-2019|2018-2019]], [[Premier League 2020-2021|2020-2021]], [[Premier League 2021-2022|2021-2022]], [[Premier League 2022-2023|2022-2023]], [[Premier League 2023-2024|2023-2024]]
+* {{Calciopalm|Community Shield|3}}
+:Manchester City: [[FA Community Shield 2018|2018]], [[FA Community Shield 2019|2019]], [[FA Community Shield 2024|2024]]
+* {{Calciopalm|Coppa d'Inghilterra|3}}
+:Manchester City: [[FA Cup 2018-2019|2018-2019]], [[FA Cup 2022-2023|2022-2023]], [[FA Cup 2025-2026|2025-2026]]
+
+===== Competizioni internazionali =====
+* {{Calciopalm|Champions League|3}}
+:Barcellona: [[UEFA Champions League 2008-2009|2008-2009]], [[UEFA Champions League 2010-2011|2010-2011]]
+:Manchester City: [[UEFA Champions League 2022-2023|2022-2023]]
+* {{Calciopalm|Supercoppa UEFA|4}}
+:Barcellona: [[Supercoppa UEFA 2009|2009]], [[Supercoppa UEFA 2011|2011]]
+:Bayern Monaco: [[Supercoppa UEFA 2013|2013]]
+:Manchester City: [[Supercoppa UEFA 2023|2023]]
+* {{Calciopalm|Coppa del mondo per club|4}} (record)
+:Barcellona: [[Coppa del mondo per club FIFA 2009|2009]], [[Coppa del mondo per club FIFA 2011|2011]]
+:Bayern Monaco: [[Coppa del mondo per club FIFA 2013|2013]]
+:Manchester City: [[Coppa del mondo per club FIFA 2023|2023]]
+
+==== Individuale ====
+* [[Premi LFP|Miglior allenatore della Liga spagnola]]: 3
+:[[Primera División 2008-2009 (Spagna)|2008-2009]], [[Primera División 2010-2011 (Spagna)|2010-2011]], [[Primera División 2011-2012 (Spagna)|2011-2012]]
+* [[Trofeo Miguel Muñoz]]: 2
+:2009, 2010
+* [[World Soccer|Allenatore dell'anno ''World Soccer'']]: 2
+:2009, 2011
+* [[Squadra dell'anno UEFA]]: 2
+:2009, 2011
+* [[Allenatore dell'anno IFFHS]]: 3
+:2009, 2011, 2023
+* [[Onze d'or|Premio Onze]] al miglior allenatore europeo dell'anno: 3
+:2009, 2011, 2012
+* {{Calciopalm|FIFA World Coach of the Year|1}}
+:[[Pallone d'oro FIFA 2011|2011]]
+* [[Globe Soccer Awards]]: 4
+:Premio alla carriera per allenatori: 2013
+:Premio per la maggior attrazione mediatica: 2013
+:Allenatore del secolo (2001-2020): 2020
+:Allenatore dell'anno: 2023
+* Premier League Manager of the Season: 5
+:2017-2018, 2018-2019, 2020-2021, 2022-2023, 2023-2024
+* [[Manager dell'anno LMA|Allenatore dell'anno League Managers Association]]: 3
+: 2018, 2021, 2023
+* [[UEFA Club Football Awards#Allenatore dell'anno|Allenatore dell'anno UEFA]]: 1
+:2022-2023
+* [[The Best FIFA Football Coach|The Best FIFA Men's Coach]]: 1
+:[[The Best FIFA Football Awards 2023|2023]]
+
+== Onorificenze ==
+{{Onorificenze
+|immagine = 200px ribbon bar of the Royal Order of Sports Merit.svg
+|nome_onorificenza = Medaglia d'oro dell'Ordine reale del merito sportivo
+|collegamento_onorificenza = Ordine reale del merito sportivo
+|motivazione = 
+|data = 24 maggio 2010<ref>{{cita web|url=http://www.csd.gob.es/csd/competicion/06distincionesDeporte/real-orden-del-merito-deportivo/galardonados-2010/|titolo=Galardonados 2010|lingua=es|urlarchivio=https://web.archive.org/web/20131129000026/http://www.csd.gob.es/csd/competicion/06distincionesDeporte/real-orden-del-merito-deportivo/galardonados-2010/}}</ref>
+}}
+{{Onorificenze
+|immagine = Olive wreath.svg
+|nome_onorificenza = [[Laurea honoris causa]]
+|luogo = [[Università di Manchester]], 9 giugno 2025<ref>{{Cita web|url=https://apnews.com/article/pep-guardiola-university-manchester-honor-d69ee9e6df46e08fcd560a19d53d301f|titolo=Guardiola picks up another honor in Manchester. This one is from its university|lingua=en|data=9 giugno 2025|accesso=11 giugno 2025}}</ref>
+}}
+
+== Note ==
+<references />
+
+== Bibliografia ==
+* ''La meva gent, el meu futbol'', di Josep Guardiola, trascritto da Miguel Rico y Luís Martín. 2001, Edito da Edecasa (Grupo Z), Colección Sport. Depósito legal: B-17.637-2001.
+
+== Altri progetti ==
+{{interprogetto}}
+
+== Collegamenti esterni ==
+* {{collegamenti esterni}}
+* {{Lega Calcio|A=18602}}
+* {{mediotiempo|josep-guardiola}}
+* {{cita web|url=http://www.rsssf.com/miscellaneous/guardiola-intl.html|titolo=Josep Guardiola Sala - International Matches|lingua=en}}
+
+{{Spagna maschile calcio olimpiadi 1992}}
+{{Spagna maschile calcio mondiale 1994}}
+{{Spagna maschile calcio europeo 2000}}
+{{FIFA World Coach of the Year}}
+{{Allenatori di calcio vincitori della Coppa del mondo per club FIFA}}
+{{Allenatori vincitori della Coppa dei Campioni d'Europa e UEFA Champions League}}
+{{Allenatori vincitori Supercoppa UEFA}}
+{{Controllo di autorità}}
+{{Portale|biografie|calcio}}
+
+[[Categoria:Allenatori di calcio campioni d'Europa di club]]
+[[Categoria:Allenatori di calcio campioni del mondo di club]]
+[[Categoria:Calciatori campioni d'Europa di club]]
+[[Categoria:Calciatori della nazionale spagnola]]
+[[Categoria:Casi di doping nel calcio]]
+[[Categoria:Vincitori di medaglia d'oro olimpica per la Spagna]]
+[[Categoria:Calciatori vincitori di medaglia d'oro olimpica]]
+[[Categoria:Vincitori del FIFA World Coach of the Year]]
+[[Categoria:Catalani]]

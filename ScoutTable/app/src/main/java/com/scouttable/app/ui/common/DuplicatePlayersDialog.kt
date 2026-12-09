@@ -40,7 +40,9 @@ import com.scouttable.app.data.rememberPlayerRepository
 import kotlinx.coroutines.launch
 
 /**
- * Bottone "Elimina duplicati" delle liste: cerca le schede doppie di [sport], le mostra divise per
+ * Bottone "Correggi lista" (icona copia) delle liste: dopo i duplicati completa anche gli stemmi
+ * mancanti con quelli dei compagni dello stesso club ([com.scouttable.app.data.PlayerRepository.fixClubLogos]).
+ * Duplicati: cerca le schede doppie di [sport], le mostra divise per
  * gruppo e chiede conferma. Niente viene eliminato senza conferma; per ogni gruppo si può scegliere
  * quale scheda tenere o escludere il gruppo. [onResult] riceve il messaggio dell'esito.
  */
@@ -58,11 +60,17 @@ fun DuplicatePlayersButton(sport: Sport, onResult: (String) -> Unit) {
             searching = true
             scope.launch {
                 val found = repository.findDuplicates(sport)
-                searching = false
-                if (found.isEmpty()) onResult("Nessun duplicato trovato in ${sport.label}.") else groups = found
+                if (found.isEmpty()) {
+                    val fixed = repository.fixClubLogos(sport)
+                    searching = false
+                    onResult("Nessun duplicato trovato in ${sport.label}." + logosMessage(fixed))
+                } else {
+                    searching = false
+                    groups = found
+                }
             }
         }) {
-            Icon(Icons.Default.ContentCopy, contentDescription = "Elimina duplicati")
+            Icon(Icons.Default.ContentCopy, contentDescription = "Correggi lista: elimina duplicati e completa gli stemmi")
         }
     }
 
@@ -74,9 +82,11 @@ fun DuplicatePlayersButton(sport: Sport, onResult: (String) -> Unit) {
                 groups = null
                 scope.launch {
                     val removed = repository.removeDuplicates(confirmed)
+                    val fixed = repository.fixClubLogos(sport)
                     onResult(
-                        if (removed == 0) "Nessun duplicato eliminato."
-                        else "Eliminati $removed duplicati (${confirmed.size} ${if (confirmed.size == 1) "giocatore" else "giocatori"} unificati).",
+                        (if (removed == 0) "Nessun duplicato eliminato."
+                        else "Eliminati $removed duplicati (${confirmed.size} ${if (confirmed.size == 1) "giocatore" else "giocatori"} unificati).") +
+                            logosMessage(fixed),
                     )
                 }
             },
@@ -159,6 +169,12 @@ private fun DuplicatePlayersDialog(
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Annulla") } },
     )
+}
+
+private fun logosMessage(fixed: Int): String = when (fixed) {
+    0 -> ""
+    1 -> " Completato lo stemma di 1 giocatore preso da un compagno di squadra."
+    else -> " Completati gli stemmi di $fixed giocatori presi da compagni di squadra."
 }
 
 /** Riga di riconoscimento: anno, nazione, club, dati principali e fonte. */

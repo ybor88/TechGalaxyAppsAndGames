@@ -126,10 +126,23 @@ private val MIGRATION_16_17 = object : Migration(16, 17) {
     }
 }
 
-@Database(entities = [Player::class], version = 17, exportSchema = false)
+// Schede degli allenatori (calcio e basket): tabella nuova, i giocatori non cambiano.
+private val MIGRATION_17_18 = object : Migration(17, 18) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS coaches (id TEXT NOT NULL, sport TEXT NOT NULL, nome TEXT NOT NULL, " +
+                "anno INTEGER NOT NULL, nazione TEXT NOT NULL, squadra TEXT NOT NULL, fotoUrl TEXT, " +
+                "partite INTEGER NOT NULL, vinte INTEGER NOT NULL, pareggiate INTEGER NOT NULL, perse INTEGER NOT NULL, " +
+                "dettaglio TEXT NOT NULL, sourceUrl TEXT NOT NULL, updatedAt INTEGER NOT NULL, PRIMARY KEY(id))",
+        )
+    }
+}
+
+@Database(entities = [Player::class, com.scouttable.app.data.coach.Coach::class], version = 18, exportSchema = false)
 @TypeConverters(SportConverter::class)
 abstract class ScoutTableDatabase : RoomDatabase() {
     abstract fun playerDao(): PlayerDao
+    abstract fun coachDao(): com.scouttable.app.data.coach.CoachDao
 
     companion object {
         const val DB_NAME = "scouttable.db"
@@ -143,7 +156,7 @@ abstract class ScoutTableDatabase : RoomDatabase() {
                     context.applicationContext,
                     ScoutTableDatabase::class.java,
                     DB_NAME,
-                ).addMigrations(MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15, MIGRATION_15_16, MIGRATION_16_17)
+                ).addMigrations(MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15, MIGRATION_15_16, MIGRATION_16_17, MIGRATION_17_18)
                     .fallbackToDestructiveMigration()
                     .build().also { instance = it }
             }

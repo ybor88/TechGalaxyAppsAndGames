@@ -51,4 +51,23 @@ class PlayerDuplicatesTest {
         ))
         assertEquals(3, g.single().players.size)
     }
+
+    @Test fun milleOttocentoSessantaGiocatoriInPocoTempo() {
+        // 1860 schede (come una lista calcio reale) con 300 doppioni: la ricerca deve finire subito.
+        val base = (0 until 1560).map { p("$it", "Giocatore Numero $it", 1980 + it % 25, url = "it.wikipedia.org/wiki/G$it") }
+        val doppi = (0 until 300).map { p("d$it", "Giocatore Numero ${it * 5}", 1980 + (it * 5) % 25) }
+        val t0 = System.nanoTime()
+        val g = PlayerDuplicates.find(base + doppi)
+        val ms = (System.nanoTime() - t0) / 1_000_000
+        println("1860 giocatori: ${g.size} gruppi in $ms ms")
+        assertEquals(300, g.size)
+        assertTrue("troppo lento: $ms ms", ms < 1500)
+    }
+
+    @Test fun schedaSenzaAnnoNonUnisceOmonimiDiAnniDiversi() {
+        val g = PlayerDuplicates.find(listOf(
+            p("1", "Paolo Maldini", 0), p("2", "Paolo Maldini", 1968), p("3", "Paolo Maldini", 2001),
+        ))
+        assertTrue(g.none { gr -> gr.players.map { it.id }.containsAll(listOf("2", "3")) })
+    }
 }

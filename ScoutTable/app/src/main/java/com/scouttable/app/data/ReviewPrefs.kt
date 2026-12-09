@@ -21,6 +21,15 @@ class ReviewPrefs(private val context: Context) {
         context.reviewDataStore.edit { it[keyFor(sport)] = System.currentTimeMillis() }
     }
 
+    /** Ultimo controllo delle revisioni degli allenatori di [sport] (0 se mai): la notifica
+     *  segnala solo chi è scaduto dopo quel momento, non ogni giorno gli stessi. */
+    suspend fun lastCoachCheckMillis(sport: Sport): Long =
+        context.reviewDataStore.data.first()[longPreferencesKey("last_coach_review_${sport.name}")] ?: 0L
+
+    suspend fun markCoachCheck(sport: Sport, at: Long) {
+        context.reviewDataStore.edit { it[longPreferencesKey("last_coach_review_${sport.name}")] = at }
+    }
+
     /** Anno dell'ultimo avviso di fine stagione mandato per [key] ("BASKET"/"CALCIO"), 0 se mai. */
     suspend fun seasonEndNotifiedYear(key: String): Long =
         context.reviewDataStore.data.first()[longPreferencesKey("season_end_$key")] ?: 0L

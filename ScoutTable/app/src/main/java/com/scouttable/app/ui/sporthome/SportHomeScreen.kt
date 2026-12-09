@@ -13,6 +13,7 @@ import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.MilitaryTech
 import androidx.compose.material.icons.filled.Public
+import androidx.compose.material.icons.filled.Sports
 import androidx.compose.material.icons.filled.TravelExplore
 import androidx.compose.material.icons.filled.UploadFile
 import androidx.compose.material.icons.filled.WorkspacePremium
@@ -75,6 +76,9 @@ private enum class ScoutTab(val label: String) {
     // Solo basket (non regionale), dall'icona in alto: bilancio e albo d'oro delle partite tra
     // squadre NBA e squadre internazionali (vedi NbaInternationalScreen).
     NBA_MONDO("NBA vs mondo"),
+    // Calcio e basket, dall'icona in alto (fischietto): schede degli allenatori con partite
+    // allenate, vinte e perse lette da Wikipedia (vedi CoachScreen).
+    ALLENATORI("Allenatori"),
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -113,6 +117,7 @@ fun SportHomeScreen(sport: Sport, onSwitchSport: () -> Unit, onOpenPlayer: (Stri
                     }
                 },
                 actions = {
+                    if (sport == Sport.CALCIO || sport == Sport.BASKET) TopTabIcon(ScoutTab.ALLENATORI, Icons.Default.Sports, tab) { tab = it }
                     TopTabIcon(ScoutTab.TALENTI, Icons.Default.TravelExplore, tab) { tab = it }
                     if (sport == Sport.BASKET) TopTabIcon(ScoutTab.NBA_MONDO, Icons.Default.Public, tab) { tab = it }
                     // Basket regionale: niente Detentori (non ci sono competizioni da seguire).
@@ -181,6 +186,7 @@ fun SportHomeScreen(sport: Sport, onSwitchSport: () -> Unit, onOpenPlayer: (Stri
             ScoutTab.DETENTORI -> CompetitionsScreen(sport = sport, padding = padding, onOpenPlayer = onOpenPlayer)
             ScoutTab.TALENTI -> TalentScreen(sport = sport, padding = padding)
             ScoutTab.NBA_MONDO -> NbaInternationalScreen(padding = padding)
+            ScoutTab.ALLENATORI -> com.scouttable.app.ui.coach.CoachScreen(sport = sport, padding = padding)
         }
     }
 }

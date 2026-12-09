@@ -1,0 +1,758 @@
+{{Sportivo
+|Nome = Carlo Ancelotti
+|Immagine = 26.01.2026 - Reunião com o Presidente da Federação Internacional de Futebol (FIFA), Gianni Infantino - 55062589679 (Carlo Ancelotti) (cropped2).jpg
+|Didascalia = Ancelotti nel 2026
+|Sesso = M
+|CodiceNazione = {{ITA}}
+|Disciplina = Calcio
+|Ruolo = [[Allenatore]] <small>(ex [[centrocampista]])</small>
+|Squadra = {{Naz|CA|BRA|M}}
+|TermineCarriera = 25 maggio 1992 - giocatore
+|SquadreGiovanili = {{Carriera sportivo
+ |sport = calcio
+ |1973-1975|Reggiolo|
+ |1975-1976|Parma|
+}}
+|Squadre = {{Carriera sportivo
+ |sport = calcio |pos = G
+ |1976-1979|Parma|55 (13)
+ |1979-1987|Roma|171 (12)
+ |1987-1992|Milan|112 (10)
+}}
+|SquadreNazionali = {{Carriera sportivo
+ |1980|{{NazU|CA|ITA|M|21}}|3 (0)
+ |1979-1988|{{Naz|CA|ITA||olimpica}}|11 (1)<ref>4 presenze e 1 gol nel 1979-1980, e 7 presenze nel 1987-1988, cfr. {{chiarire|{{cita libro|titolo=Almanacco illustrato del calcio|editore=Panini|città=Modena}}|di che anno?}}</ref>
+ |1981-1991|{{Naz|CA|ITA|M}}|26 (1)
+}}
+|Allenatore = {{Carriera sportivo
+ |sport = calcio |pos = A
+ |1992-1995|{{Naz|CA|ITA|M}}|<small>Vice</small>
+ |1995-1996|Reggiana| 
+ |1996-1998|Parma|
+ |1999-2001|Juventus|
+ |2001-2009|Milan|
+ |2009-2011|Chelsea|
+ |2011-2013|PSG|
+ |2013-2015|Real Madrid|
+ |2016-2017|Bayern Monaco|
+ |2018-2019|Napoli|
+ |2019-2021|Everton|
+ |2021-2025|Real Madrid|
+ |2025-|{{Naz|CA|BRA|M}}|
+}}
+|Vittorie = {{MedaglieCompetizione|Mondiali di calcio}}
+{{MedaglieBronzo|{{WC2|1990}}}}
+|Aggiornato = 26 maggio 2025
+}}
+{{Bio
+|Nome = Carlo
+|Cognome = Ancelotti
+|Sesso = M
+|LuogoNascita = Reggiolo
+|GiornoMeseNascita = 10 giugno
+|AnnoNascita = 1959
+|LuogoMorte = 
+|GiornoMeseMorte = 
+|AnnoMorte = 
+|Epoca = 1900
+|Epoca2 = 2000
+|Attività =  allenatore di calcio
+|Attività2 =  ex calciatore
+|Nazionalità = italiano
+|PostNazionalità = , di ruolo [[centrocampista]], [[commissario tecnico]] della [[nazionale maschile di calcio del Brasile|nazionale brasiliana]]
+}}
+[[File:Carlo Ancelotti Signature.svg|thumb|Firma di Carlo Ancelotti]]
+
+Da giocatore ha esordito in [[Serie C]] nel {{Calcio Parma|N}}, per poi passare prima alla {{Calcio Roma|N}}, con cui ha vinto un [[Serie A|campionato italiano]] e quattro [[Coppa Italia|Coppe Italia]], e poi al {{Calcio Milan|N}}, con cui ha conquistato due scudetti, una [[Supercoppa italiana]], due [[UEFA Champions League|Coppe dei Campioni]], due [[Supercoppa UEFA|Supercoppe UEFA]] e due [[Coppa Intercontinentale (calcio)|Coppe intercontinentali]].
+
+Dopo aver ricoperto l'incarico di vice dell'ex [[commissario tecnico]] della [[nazionale di calcio dell'Italia|nazionale italiana]] [[Arrigo Sacchi]], ha iniziato la carriera di allenatore alla {{Calcio Reggiana|N}}, in [[Serie B]] nel 1995. Successivamente, dal 1996 al 2001, ha allenato Parma (1996-1998) e {{Calcio Juventus|N}} (1999-2001), vincendo una [[Coppa Intertoto UEFA]] nel 1999 con quest'ultima squadra. Dal 2001 al 2009 è stato sulla panchina del Milan, vincendo uno scudetto, una Coppa Italia, una Supercoppa italiana, oltre a due UEFA Champions League, due Supercoppe UEFA e una [[Coppa del mondo per club FIFA]]. Tra il 2009 e il 2011 ha allenato il {{Calcio Chelsea|N}}, centrando un [[Double (calcio)|''double'' nazionale]] di [[Premier League]] e [[FA Cup]] nella sua prima stagione, aggiudicandosi anche una [[FA Community Shield]]. In seguito, dal 2011 al 2013 è stato allenatore del {{Calcio PSG|N}}, con cui ha vinto un [[Ligue 1|campionato francese]]. Nell'estate del 2013 è stato ingaggiato dal Real Madrid, con cui si è aggiudicato una [[Coppa del Re]], una UEFA Champions League, una Supercoppa UEFA e una Coppa del mondo per club FIFA. Approdato al {{Calcio Bayern Monaco|N}} nel 2016, con i bavaresi ha vinto un [[Bundesliga|campionato tedesco]] e due [[Supercoppe di Germania]]. Dopo un anno sabbatico, tra il 2018 e il 2021 ha allenato prima il {{Calcio Napoli|N}} e poi l'{{Calcio Everton|N}}. Dal 2021 al 2025 siede nuovamente sulla panchina del Real Madrid, dove ha vinto due [[Primera División (Spagna)|campionati spagnoli]], due [[Supercopa de España|Supercoppe spagnole]], una Coppa del Re, due UEFA Champions League, due Supercoppe UEFA, una Coppa del mondo per club FIFA e una [[Coppa Intercontinentale FIFA]]. Dal 2025 è commissario tecnico della [[Nazionale maschile di calcio del Brasile|nazionale brasiliana]], che ha guidato fino agli ottavi di finale del [[Campionato mondiale di calcio 2026|Mondiale 2026]].
+
+Con un palmarès di 31 trofei, è il quinto tecnico più vincente nella storia del calcio. Soprannominato ''Carlo Magno,'' ''Re Carlo'' o ''Carletto'',<ref>{{Cita web|url=http://www.sportstadio.it/articoli/calcio/campionati-esteri/ancelotti-re-di-spagna-ora-diventa-carlo-magno/1044182/|titolo=Ancelotti re di Spagna: ora diventa 'Carlo Magno'|data=27 ottobre 2014|accesso=27 ottobre 2014}}</ref><ref>{{Cita web|url=http://www.tuttomercatoweb.com/rassegna-stampa/real-madrid-marca-celebra-ancelotti-in-prima-pagina-carlo-magno-607316|titolo=Real Madrid, Marca celebra Ancelotti in prima pagina: "Carlo Magno"|data=27 ottobre 2014|accesso=27 ottobre 2014|urlarchivio=https://web.archive.org/web/20141027141943/http://www.tuttomercatoweb.com/rassegna-stampa/real-madrid-marca-celebra-ancelotti-in-prima-pagina-carlo-magno-607316|urlmorto=sì}}</ref><ref>{{Cita web|url=https://sport.sky.it/calcio/ancelotti-trofei-carriera|titolo=Re Carlo}}</ref> è l'unico allenatore nella [[storia del calcio]] ad aver vinto il titolo nei cinque principali campionati europei ovvero Italia, Inghilterra, Francia, Germania e Spagna (nel caso di Inghilterra e Francia è stato il primo italiano a riuscirci),<ref name="cinque-campionati">{{cita web|autore=Simone Pace |url=https://www.eurosport.it/calcio/liga/2021-2022/ancelotti-campione-di-spagna-col-real-madrid-primo-allenatore-a-vincere-tutti-i-top-5-campionati-d-e_sto8893951/story.shtml |titolo=Ancelotti campione di Spagna col Real Madrid: primo allenatore a vincere tutti i Top 5 campionati d'Europa |data=30 aprile 2022}}</ref> il solo ad aver vinto la UEFA Champions League per cinque volte (due col Milan e tre con il Real Madrid),<ref>{{Cita web|url=https://corrieredellosport.it/news/calcio/champions-league/2022/05/28-93332806/ancelotti_nella_storia_primo_tecnico_a_vincere_quattro_champions_league|titolo=Nessuno come Ancelotti: record di Champions vinte|accesso=2022-05-29}}</ref> nonché l'unico allenatore ad aver partecipato a sei finali della massima competizione europea per club.<ref>{{Cita web|url=https://www.eurosport.it/calcio/champions-league/2021-2022/champions-league-2021-22-carlo-ancelotti-nessuno-come-te-5-finali-della-massima-competizione-europea_sto8911961/story.shtml|titolo=Champions League 2021-22 - Carlo Ancelotti, nessuno come te: 5 finali della massima competizione europea per club |data=2022-05-05 |accesso=2022-05-29}}</ref> Inoltre, detiene il record di presenze e di successi in UEFA Champions League<ref name="Altro record per Ancelotti">{{Cita web |url=https://sport.sky.it/calcio/champions-league/champions-allenatori-piu-presenze|titolo=Altro record per Ancelotti: primo nella storia a raggiungere questo traguardo|autore=Sky Sport|data=2024-04-10|accesso=2024-04-10}}</ref> e di vittorie in Supercoppa UEFA (5 trofei) e nelle [[competizioni UEFA per club]] (11 trofei).<ref>{{Cita web|https://www.si.com/planet-futbol/2016/05/26/best-club-managers-world-simeone-pep-guardiola-jose-mourinho-klopp|World's Top 10 Managers: Ranking Pep, Mourinho, more - Sports Illustrated}}</ref><ref>{{Cita web|https://www.ilgiornale.it/news/sport/piero-ancelotti-migliore-sempre-ecco-altri-grandi-mister-1041934.html|Per Del Piero Ancelotti migliore di sempre, ma ecco gli altri grandi Mister - ilGiornale.it}}</ref><ref>{{Cita web|url=http://www.sportfair.it/2016/03/nesta-esalta-ancelotti-nettamente-il-migliore-per-me-e-come-un-padre-su-maldini/350033/|titolo=Copia archiviata |accesso=15 giugno 2016 |urlarchivio=https://web.archive.org/web/20160811053946/http://www.sportfair.it/2016/03/nesta-esalta-ancelotti-nettamente-il-migliore-per-me-e-come-un-padre-su-maldini/350033/|urlmorto=sì}}</ref>
+
+Nel 2014 entra a far parte della [[Hall of Fame del calcio italiano]], mentre nel 2019 la rivista francese ''[[France Football]]'' lo ha inserito fra i 50 migliori allenatori della storia del calcio. Nel 2020 – in occasione del cinquantenario del Paris Saint-Germain – viene nominato miglior allenatore della storia del club.<ref>{{Cita web |url=https://www.sportface.it/calcio/calcio-estero/psg-carlo-ancelotti-eletto-miglior-allenatore-storia-club/1143552|titolo=Psg, Carlo Ancelotti eletto miglior allenatore della storia del club|data=2 ottobre 2020}}</ref>
+
+== Biografia ==
+[[File:Carlo e Davide Ancelotti 1992.jpg|miniatura|Ancelotti con il figlio Davide nel 1992]]
+È stato sposato per 25 anni, dal 1983 al 2008, con Luisa Gibellini, da cui ha divorziato nel 2010.<ref>{{Cita web|url=https://parma.repubblica.it/cronaca/2010/07/07/news/carlo_ancellotti_matrimonio_finito_dopo_25_anni_separazione_da_luisa-5441151/|titolo=Separazione da Luisa Gibellini}}</ref><ref>{{Cita web|url=https://www.gazzetta.it/Calcio/Serie-A/24-05-2021/morta-luisa-gibellini-ex-moglie-ancelotti-4101304026554_amp.shtml|titolo=Morta Luisa Gibellini, ex moglie di Ancelotti|data=24 maggio 2021}}</ref><ref>{{Cita web|url=https://www.repubblica.it/sport/calcio/2021/05/24/news/morta_ex_moglie_ancelotti-302611091/|titolo=Separazione e divorzio di Carlo Ancellotti}}</ref> Da lei ha avuto due figli: Katia e [[Davide Ancelotti|Davide]], anch'egli allenatore. Dopo la fine del suo matrimonio, ha avuto una relazione di qualche anno con una giornalista rumena, Marina Cretu. Nel 2011, mentre era al {{Calcio Chelsea|N}}, ha conosciuto Mariann Barrena McClay, una donna d'affari [[Canada|canadese]] di origini [[Spagna|spagnole]], con la quale si è sposato nel luglio 2014 a [[Vancouver]].<ref>{{Cita web|url=http://www.vanityfair.it/people/italia/14/07/08/carlo-ancelotti-sposato-nozze-canada-foto|titolo=Carlo Ancelotti si è sposato. L'allenatore del Real Madrid ha detto sì alla compagna Mariann Barrena McClay|data=8 luglio 2014|accesso=10 luglio 2014|dataarchivio=10 aprile 2021|urlarchivio=https://web.archive.org/web/20210410151538/https://www.vanityfair.it/people/italia/14/07/08/carlo-ancelotti-sposato-nozze-canada-foto|urlmorto=sì}}</ref>
+
+Il 12 novembre 2007 l'Università bulgara di Plovdiv 'Paisii Hilendarski' gli ha conferito una [[laurea honoris causa]] in ''Comunicazione e sport''.<ref>{{Cita web|url=https://www.tio.ch/sport/356623/calcio-laurea-honoris-causa-per-ancelotti-da-ateneo-bulgaro|titolo=Calcio: laurea "Honoris causa" per Ancelotti da ateneo bulgaro|sito=Ticinonline|data=2007-10-18|lingua=it|accesso=2024-07-07}}</ref><ref>{{Cita web|url=https://uni-plovdiv.bg/en/pages/index/489/|titolo=Bulgarian & Italian {{!}} Paisii Hilendarski - University of Plovdiv|sito=uni-plovdiv.bg|lingua=en|accesso=2024-07-07}}</ref> L'11 ottobre 2023 l'Università degli Studi di Parma gli ha conferito, invece, una [[laurea honoris causa]] in ''Scienze e Tecniche delle Attività Motorie Preventive e Adattate''.
+
+Nel 2009 ha pubblicato l'autobiografia intitolata ''Preferisco la coppa: vita, partite e miracoli di un normale fuoriclasse'', i cui proventi sono stati destinati alla "Fondazione [[Stefano Borgonovo|Borgonovo]]" per la lotta alla [[Sclerosi laterale amiotrofica|SLA]].
+
+== Caratteristiche tecniche ==
+=== Giocatore ===
+[[File:Serie A 1984-85 - Napoli vs Roma - Ancelotti e Maradona.jpg|thumb|left|Il romanista Ancelotti (a sinistra), aiutato dal fisico, protegge il pallone dal possibile ''tackle'' del napoletano [[Diego Armando Maradona|Maradona]] durante un [[derby del Sole]] nel campionato [[Serie A 1984-1985|1984-1985]]]]
+
+Iniziata la sua carriera come [[Attaccante (calcio)|centravanti]], è stato spostato indietro prima nel ruolo di trequartista e poi come regista. [[Centrocampista]] forte sia fisicamente sia in fase d'interdizione del gioco, possedeva doti tecniche e di manovra oltreché un tiro potente dalla lunga distanza.<ref>{{Cita web|url=http://www.magliarossonera.it/protagonisti/Gioc-Ancelotti.html|titolo=Carlo Ancelotti|accesso=13 febbraio 2020|dataarchivio=12 settembre 2017|urlarchivio=https://web.archive.org/web/20170912150432/http://www.magliarossonera.it/protagonisti/Gioc-Ancelotti.html|urlmorto=sì}}</ref> Durante la sua esperienza al Milan, è stato l'alter ego del tecnico [[Arrigo Sacchi]], imponendosi come perno della squadra rossonera dopo esserlo già stato alla Roma.<ref name="acmilan.com">{{Cita web |url=https://www.acmilan.com/it/carlo-ancelotti|titolo=Carlo Ancelotti: scheda tecnica calciatore |accesso=24 febbraio 2020}}</ref>
+
+=== Allenatore ===
+Caratterizzato dalla capacità unica di adattarsi ad ambiente, rosa e richieste della dirigenza – diventata con l'andare degli anni il suo tratto distintivo –, in panchina Ancelotti ha saputo farsi apprezzare ''in primis'' sul piano umano: ciò grazie soprattutto alla sua cosiddetta «''leadership calma''», incentrata sul confronto diretto e onesto tra calciatore e tecnico.<ref name="Spinella">{{Cita web|autore=Vanni Spinella|url=https://sport.sky.it/calcio/serie-a/2019/06/10/carlo-ancelotti-60-anni-tattica|titolo=Ancelotti il flessibile: evoluzione tattica dell'allenatore più amato dai giocatori|data=10 giugno 2019}}</ref> Ritrovatosi ad allenare calciatori anche molto diversi tra loro, ha sempre trovato il modo di farli coesistere, riuscendo così a vincere svariati trofei in ogni club in cui ha lavorato.<ref name="Spinella"/>
+
+La filosofia calcistica di Ancelotti ricalca inizialmente quella del suo mentore [[Arrigo Sacchi]], risultando rigidamente improntata sul [[4-4-2]], studiato da vice dello stesso Sacchi in [[Nazionale di calcio dell'Italia|nazionale]]. Schierando il {{Calcio Parma|N}} con questo [[Modulo (calcio)|modulo]], ha lanciato la prolifica coppia d'attacco [[Hernán Crespo|Crespo]]-[[Enrico Chiesa|Chiesa]], esportando poi questi dettami alla {{Calcio Juventus|N}}, prima di modificarli durante le sue otto stagioni alla guida del {{Calcio Milan|N}}:<ref name="Spinella"/> sulla panchina rossonera ha avuto il merito di arretrare definitivamente [[Andrea Pirlo]] da [[Centrocampista|trequartista a regista]] (esperimento già avviato da [[Carlo Mazzone]] al {{Calcio Brescia|N}}), virando verso un [[4-3-2-1]] nel quale il tecnico poteva così disporre in campo, contemporaneamente, ben quattro potenziali ''numeri dieci'' – il succitato Pirlo, [[Clarence Seedorf|Seedorf]], [[Rui Costa]] e [[Kaká]] – a supporto di un'unica [[Attaccante (calcio)|punta]]; con questa particolare disposizione in campo, il suo Milan ha vinto, tra gli altri, uno [[Serie A|scudetto]] e due [[UEFA Champions League|Champions League]].<ref name="Spinella"/>
+
+Nelle successive esperienze in giro per l'[[Europa]], che lo hanno portato in [[Inghilterra]], in [[Francia]], in [[Spagna]] e in [[Germania]], Ancelotti ha continuato a sperimentare ogni genere di modulo calcistico, optando anche per il [[4-3-3]], il [[4-2-3-1]] o il [[4-3-1-2]].<ref name="Spinella"/>
+
+== Carriera ==
+=== Giocatore ===
+==== Club ====
+===== Gli inizi, Parma =====
+[[File:Carlo Ancelotti Parma.jpg|miniatura|verticale|Un giovane Ancelotti agli esordi nel Parma]]
+
+Ancelotti inizia a giocare a calcio nella squadra del suo paese natale, il [[Reggiolo]], dove entra a far parte della formazione Juniores.<ref>{{cita web |url=http://www.usreggiolo.it/art10.htm |autore=Aldo Ferrari |titolo=Giuseppe "Peppino" Ancelotti |accesso=20 gennaio 2012 |urlmorto=sì }}</ref> A 16 anni passa alle giovanili del {{Calcio Parma|N}}.<ref>{{cita web |url=http://www.gazzetta.it/altrimondi/catalogodeiviventi09/scheda_personaggio.shtml?lettera=a&id=165 |autore=Giorgio Dell'Arti |titolo=Catalogo dei viventi 2007 - Ancelotti Carlo |accesso=20 gennaio 2012}}</ref> Dopo l'esordio nella stagione 1976-1977, e le 21 presenze (con 8 reti) dell'anno successivo, nel maggio del 1978 andò in prova all'{{Calcio Inter|N}}, con cui disputò il Torneo del Tirreno contro l'{{Calcio Hertha Berlino|N}}; il passaggio a Milano non venne formalizzato a causa del costo del cartellino, ritenuto eccessivo dal club nerazzurro.<ref>{{cita|Galasso|p. 163|titolo=L'avaro Fraizzoli}}.</ref>
+
+Tornato in Emilia, nel campionato 1978-1979 Ancelotti è ormai diventato un tassello fondamentale della formazione parmense: in panchina è arrivato [[Cesare Maldini]], che ha intuito le doti di centrocampista di Ancelotti ma anche il suo fiuto per il gol, e lo schiera come attaccante arretrato alle spalle delle punte di ruolo<ref name="laroma24">{{cita web |url=https://www.laroma24.it/archivio/42623/la-prima-volta-che-ancelotti-non-ha-mai-dimenticato.html |titolo=La prima volta che Ancelotti non ha mai dimenticato |data=7 maggio 2011 |accesso=3 settembre 2012}}</ref>. Il secondo posto conquistato nel girone A della C1 porta il Parma allo spareggio. A Vicenza, contro la {{Calcio Triestina|N}}, il diciannovenne Ancelotti è l'eroe della promozione: sull'1-1 segna la doppietta che regala la [[Serie B]] al Parma.<ref>{{cita web |url=http://www.storiadelparmacalcio.com/storia-parma-calcio/stagione-1978-1979.htm |titolo=Ritorno in Serie B: lo spareggio di Vicenza con la Triestina |accesso=31 dicembre 2011 |urlarchivio=https://web.archive.org/web/20121213173458/http://www.storiadelparmacalcio.com/storia-parma-calcio/stagione-1978-1979.htm |urlmorto=sì }}</ref>
+
+Quel giorno, in tribuna al [[Stadio Romeo Menti|Menti]], c'è lo stato maggiore della Roma al completo: il presidente [[Dino Viola]], il tecnico [[Nils Liedholm|Liedholm]], il ds [[Luciano Moggi]].
+
+===== Roma =====
+Una volta in forza ai capitolini, il tecnico [[Nils Liedholm]] decide di spostare Ancelotti in una posizione arretrata, impiegandolo come mediano, ruolo che ne esaltava le doti.<ref name="laroma24" /> L'esordio in [[Serie A]] arriva il 16 settembre 1979, in un Roma-Milan terminato a reti inviolate, e conclusa la sua prima stagione in ''giallorosso,'' porta a casa il suo primo trofeo in carriera: la [[Coppa Italia 1979-1980]].<ref name="laroma24" />
+[[File:Carlo Ancelotti - AS Roma 1983-84.jpg|miniatura|verticale|sinistra|Ancelotti alla Roma nella stagione 1983-1984]]
+
+Riuscito a superare un normale primo attimo di sbandamento, ''Carletto'' ci mette poco a farsi voler bene dai tifosi e introdursi nei meccanismi della squadra, la quale sfiora il titolo di campione d'Italia [[Serie A 1980-1981|1980-1981]] e vince ancora la [[Coppa Italia 1980-1981|Coppa Italia]], nella cui finale Ancelotti va a segno. Durante la [[Associazione Sportiva Roma 1981-1982|stagione 1981-1982]] inizia però ad essere afflitto da problemi alle [[ginocchio|ginocchia:]] dapprima nell'ottobre 1981 (durante una partita contro la {{Calcio Fiorentina|N}}), e poi in un allenamento del gennaio 1982 (alla vigilia dell'incontro con l'{{Calcio Ascoli|N}}) si infortuna infatti al ginocchio destro, collezionando così appena 5 presenze in [[Serie A 1981-1982|campionato]], chiuso al terzo posto dalla Roma, ed è costretto a saltare il vittorioso [[Campionato mondiale di calcio 1982|mondiale di Spagna del 1982]] in maglia azzurra.
+
+Si riscatta però nella [[Associazione Sportiva Roma 1982-1983|stagione seguente]], in cui è una delle colonne - assieme a [[Roberto Pruzzo|Pruzzo]], [[Bruno Conti|Conti]], [[Pietro Vierchowod|Vierchowod]] e [[Paulo Roberto Falcão|Falcao]] - della formazione che si aggiudica lo [[Serie A 1982-1983|scudetto 1982-1983]], il secondo nella storia dei ''giallorossi''. Nel dicembre 1983, durante una gara contro la [[Juventus]], Ancelotti si infortuna al ginocchio sinistro, restando di conseguenza fuori dalla fase conclusiva della [[Coppa dei Campioni 1983-1984|Coppa dei Campioni]] di quell'anno, persa dai capitolini in casa contro il {{Calcio Liverpool|N}} dopo i [[tiri di rigore]];<ref>{{cita web |url=http://www.enciclopediagiallorossa.com/8384.htm |titolo=Le annate: 1983-84 |accesso=31 maggio 2013 |urlmorto=sì |urlarchivio=https://web.archive.org/web/20160304190931/http://www.enciclopediagiallorossa.com/8384.htm }}</ref> torna però in campo riuscendo ad aggiudicarsi la [[Coppa Italia 1983-1984]].
+
+La [[Associazione Sportiva Roma 1984-1985|stagione seguente]] [[Sven-Göran Eriksson|Sven Goran Eriksson]] prende il posto di Liedholm in panchina, e schiera Carletto costantemente, rendendolo leader del centrocampo. Nel 1985, Ancelotti diventa [[Capitano (calcio)|capitano]] della Roma, e la sua squadra arriva a un passo dallo scudetto nella [[Associazione Sportiva Roma 1985-1986|stagione 1985-1986]], ma vince ancora la [[Coppa Italia 1985-1986|Coppa Italia]]. Dopo un altro anno di ''Carletto'' nella [[Roma|Capitale]], il presidente Viola pensa di aver già spremuto il meglio dall’Ancelotti giocatore, lasciandolo così partire dopo otto anni in giallorosso coronati da uno [[Scudetto (sport)|scudetto]] ([[Serie A 1982-1983|1982-1983]]) e 4 [[Coppa Italia|Coppe Italia]] ([[Coppa Italia 1979-1980|1979-1980]], [[Coppa Italia 1980-1981|1980-1981]], [[Coppa Italia 1983-1984|1983-1984]] e [[Coppa Italia 1985-1986|1985-1986]]).
+
+===== Milan =====
+[[File:Carlo Ancelotti Milan.jpg|miniatura|verticale|Ancelotti con la maglia del Milan nel 1988-1989]]
+
+Il nuovo allenatore ''rossonero'' [[Arrigo Sacchi]] è convinto che un giocatore come ''Carletto'' possa far comodo al suo rivoluzionario {{Calcio Milan|N}}, e così nel 1987 convince il presidente [[Silvio Berlusconi]] a sborsare 5,8 miliardi di [[lira italiana|lire]] per prelevarlo dai capitolini.<ref>{{cita|Panini (2012)|p. 10}}.</ref> Ancelotti diventa l’uomo nuovo del calcio ''sacchiano'', nonché suo miglior interprete e perfetto intermediario tra tecnico e squadra, imponendosi fin da subito e vincendo lo scudetto [[Serie A 1987-1988|1987-1988]].
+
+La sorte continua però ad accanirsi contro di lui, e nel 1988 si blocca di nuovo per l’asportazione del menisco del ginocchio destro; riesce però a riprendersi e a tornare in campo, vincendo la [[Supercoppa italiana 1988|Supercoppa Italiana]] e la sua prima [[Coppa dei Campioni 1988-1989|Coppa dei Campioni]], della quale si ricorda il suo gol segnato con tiro dalla lunga distanza nella semifinale vinta per 5 a 0 contro il {{Calcio Real Madrid|N}}.<ref name="acmilan.com"/>
+
+La [[Milan Associazione Calcio 1989-1990|stagione seguente]], dopo aver trionfato in [[Supercoppa UEFA 1989|Supercoppa UEFA]] e [[Coppa Intercontinentale 1989 (calcio)|Coppa Intercontinentale]], si infortuna al ginocchio sinistro nei quarti di finale della [[Coppa dei Campioni 1989-1990]] contro il {{Calcio Malines|N}}, saltando le semifinali ma facendo in tempo a presentarsi in campo per la [[Finale della Coppa dei Campioni 1989-1990|finale]] di [[Vienna]] vinta sul {{Calcio Benfica|N}}.
+
+Bissa i trionfi in [[Supercoppa UEFA 1990|Supercoppa UEFA]] e [[Coppa Intercontinentale 1990 (calcio)|Coppa Intercontinentale]] nella [[Milan Associazione Calcio 1990-1991|stagione 1990-1991]], mentre nella sua [[Milan Associazione Calcio 1991-1992|ultima stagione]] al Milan Carlo Ancelotti trova in panchina [[Fabio Capello]], nuovo tecnico che guida la squadra verso lo [[Serie A 1991-1992|scudetto]] utilizzando con parsimonia il vecchio campione, al terzo successo personale. Il 17 maggio 1992, nella sua ultima partita a [[Stadio Giuseppe Meazza|San Siro]] vinta per 4-0 dai rossoneri sul {{Calcio Verona|N}}, realizza una doppietta prima di chiudere la carriera a 33 anni.<ref name="HallofFameMilan">{{cita web |url = https://www.acmilan.com/it/archive/show_player/Carlo-Ancelotti |titolo = Hall of Fame - Carlo Ancelotti |accesso = 31 dicembre 2011}}</ref>
+
+==== Nazionale ====
+Conta 26 presenze e un gol con la maglia della [[Nazionale di calcio dell'Italia|nazionale italiana]], con la quale prende parte (pur senza scendere in campo) al {{WC|1986}} e, successivamente, al {{EC|1988}} e al {{WC|1990}}, durante i quali è protagonista attivo in campo.
+
+Il suo unico gol azzurro risale all'esordio in nazionale, il 6 gennaio 1981, durante la gara {{NazNB|CA|NLD|M}}-Italia (1-1), valida per il [[Coppa d'Oro dei Campioni del Mondo|Mundialito 1980-1981]]; nel torneo, risulta l'unico marcatore azzurro. Gli infortuni al ginocchio gli impediscono di prender parte alla spedizione di Spagna 1982, così, per rivederlo nella lista dei convocati azzurri in un grande torneo occorre attendere il 1986: è l'anno del [[Campionato mondiale di calcio 1986|Mondiale]] in [[Messico]]. Ancelotti è nella lista dei 22 convocati da [[Enzo Bearzot|Bearzot]], ma le caratteristiche altimetriche della zona (circa 2.000 [[Livello del mare|m s.l.m.]]) lo penalizzano nei test atletici, tanto che il centrocampista reggiano rimane in tribuna per tutta la durata del torneo, a vantaggio di [[Fernando De Napoli]].
+[[File:Italia vs Cina - 1986 - Napoli.jpg|miniatura|sinistra|Ancelotti (in piedi, terzo da sinistra) in nazionale alla vigilia del {{WC|1986}}]]
+
+Nel 1988 è tra i convocati della giovane nazionale che, guidata da [[Azeglio Vicini]], arriva alla semifinale dell'[[Campionato europeo di calcio 1988|Europeo]] di [[Germania]]; nel torneo, scende in campo in tutte le gare disputate dagli azzurri. Nel successivo [[Campionato mondiale di calcio 1990|Mondiale italiano del 1990]], gioca invece soltanto 3 gare (tra cui la finale del terzo posto) anche a causa di una [[contrattura]] al [[Muscolo quadricipite femorale|quadricipite femorale]] della [[coscia]] destra<ref>{{cita news|url=http://archiviostorico.unita.it/cgi-bin/highlightPdf.cgi?t=ebook&file=/archivio/uni_1990_06/19900611_0025.pdf |autore=Stefano Boldrini |titolo=Per Ancelotti, la grande paura è già passata |pubblicazione=l'Unità |formato=PDF |p=25 |data=11 giugno 1990 |accesso=30 maggio 2012 |urlmorto=sì |urlarchivio=https://web.archive.org/web/20160304083134/http://archiviostorico.unita.it/cgi-bin/highlightPdf.cgi?t=ebook&file=%2Farchivio%2Funi_1990_06%2F19900611_0025.pdf }}</ref> (postumo di uno [[strappo muscolare]])<ref>{{cita news|url=http://archiviostorico.unita.it/cgi-bin/highlightPdf.cgi?t=ebook&file=/archivio/uni_1990_06/19900621_0027.pdf |autore=Francesco Zucchini |titolo=«Distrutto? No, solo felice» |pubblicazione=l'Unità |formato=PDF |p=27 |data=22 giugno 1990 |accesso=30 maggio 2012 |urlmorto=sì |urlarchivio=https://web.archive.org/web/20160304105740/http://archiviostorico.unita.it/cgi-bin/highlightPdf.cgi?t=ebook&file=%2Farchivio%2Funi_1990_06%2F19900621_0027.pdf }}</ref>, subita nel corso della gara d'esordio contro l'{{NazNB|CA|AUT|M}}.<ref>{{cita news |url=http://archiviostorico.unita.it/cgi-bin/highlightPdf.cgi?t=ebook&file=/archivio/uni_1990_06/19900610_0024.pdf |autore=Stefano Boldrini |titolo=Il pianto e la rabbia di Ancelotti |pubblicazione=l'Unità |formato=PDF |p=24 |data=10 giugno 1990 |accesso=30 maggio 2012 |urlmorto=sì |urlarchivio=https://web.archive.org/web/20160304120216/http://archiviostorico.unita.it/cgi-bin/highlightPdf.cgi?t=ebook&file=%2Farchivio%2Funi_1990_06%2F19900610_0024.pdf }}</ref>
+
+=== Allenatore ===
+==== Gli inizi, Reggiana ====
+Ancelotti inizia la carriera di allenatore come vice del suo ex tecnico [[Arrigo Sacchi]] nella [[Nazionale di calcio dell'Italia|nazionale italiana]] tra il 1992 e il 1995.
+
+Il suo esordio ufficiale arriva nel 1995, appena trentaseienne, quando passa in forza alla {{Calcio Reggiana|N}}, in [[Serie B]], dove, non essendo ancora in possesso del patentino per allenare, viene affiancato da Giorgio Ciaschini nel ruolo di tutor.<ref name="ilfoglio.it">{{Cita web|url=https://www.ilfoglio.it/sport/2019/12/08/news/l-audace-ritorno-della-reggiana-291210/|titolo=L'Audace ritorno della Reggiana|accesso=19 febbraio 2020}}</ref> Dopo un brutto inizio che vede dopo sette giornate la sua squadra all'ultimo posto, la fiducia datagli dalla società viene ripagata grazie ai successi contro {{Calcio Venezia|N}}, {{Calcio Salernitana|N}}, {{Calcio Bologna|N}}, {{Calcio Verona|N}}, {{Calcio Avellino|N}} e {{Calcio Brescia|N}}, che portano i ''granata'' in testa alla classifica al termine del girone di andata, nonostante qualche sconfitta subita fuori casa. All'inizio del girone di ritorno la Reggiana accusa un netto calo di prestazioni: vince a stento contro il fanalino di coda {{Calcio Pistoiese|N}}, è sconfitta dal {{Calcio Perugia|N}} e pareggia contro {{Calcio Genoa|N}} e {{Calcio Cosenza|N}}. Alla venticinquesima giornata arriva la vittoria per 2-0 in casa della {{Calcio Lucchese|N}}, dalla quale la squadra di Ancelotti riparte con sei vittorie consecutive in casa, alternandole con pareggi importanti e perdendo solo nella trasferta di [[Salerno]]. Con la vittoria per 1-0 a [[Verona]] contro l'Hellas già promosso in [[Serie A|massima serie]], Ancelotti centra il quarto posto in [[Serie B 1995-1996|campionato]], che vale il ritorno in Serie A per la Reggiana dopo un solo anno di [[Serie B|cadetteria]].<ref name="ilfoglio.it" />
+
+==== Parma ====
+[[File:Carlo Ancelotti - Parma 1996-1997.png|miniatura|verticale|Ancelotti al Parma nella stagione 1996-1997]]
+
+Nel 1996 diventa allenatore del [[Parma Calcio 1913|Parma]], il club che lo aveva lanciato da calciatore.<ref name="ilnapolista.it">{{Cita web |url=https://www.ilnapolista.it/2018/05/ancelotti-parma-collina-espulse-juventus/ |titolo=I due anni di Ancelotti al Parma: Collina lo espulse per proteste dopo un rigore alla Juve|data=28 maggio 2018|accesso=19 febbraio 2020}}</ref> Volendo praticare solamente il [[4-4-2]] ''sacchiano,'' la famiglia Tanzi, a capo della società [[emilia]]na, imposta assieme al tecnico una campagna acquisti improntata sul suo modulo: arrivano così due attaccanti complementari come [[Hernán Crespo|Crespo]] ed [[Enrico Chiesa]], esterni come [[Mario Stanić|Stanic]] e [[Reynald Pedros|Pedros]], e difensori moderni e aggressivi come [[Zé Maria]] e [[Lilian Thuram|Thuram]], mentre partono calciatori poco gestibili tatticamente come [[Faustino Asprilla|Asprilla]] e [[Hristo Stoičkov|Stoichkov]].<ref name="ilnapolista.it"/> Il Parma di Ancelotti inizia bene, superando agevolmente il [[Società Sportiva Calcio Napoli|Napoli]] per 3-0 alla prima giornata del [[Serie A 1996-1997|campionato 1996-1997]], a cui seguono un pareggio a [[Piacenza]] e la vittoria in casa nel [[derby dell'Enza]] contro la {{Calcio Reggiana|N}}, che lo stesso tecnico di [[Reggiolo]] aveva portato Serie A la [[Reggina Calcio 1995-1996|stagione precedente]].<ref name="ilnapolista.it"/> Gli equivoci maturati dal modulo rigidamente impuntato rallentano la corsa in classifica della squadra ducale, che a metà dicembre si ritrova ad aver vinto solo tre partite, e che nel mercato invernale vede partire il fantasista [[Gianfranco Zola|Zola]], sofferente delle imposizioni tattiche del nuovo allenatore.<ref name="ilnapolista.it"/> Anche nelle coppe il Parma ne risente e, già eliminato dal {{Calcio Pescara|N}} nel turno estivo di [[Coppa Italia 1996-1997|Coppa Italia]], cede anche al {{Calcio Vitoria Guimaraes|N}} nei trentaduesimi di finale della [[Coppa UEFA 1996-1997|Coppa UEFA]].<ref name="ilnapolista.it"/> La doppia vittoria contro i campioni uscenti del {{Calcio Milan|N}} e i rivali al titolo della [[Juventus]] rilancia però gli emiliani, che prima di marzo perdono solo a [[Napoli]]. Il 18 maggio a [[Torino]] i gialloblù si giocano lo scontro diretto per lo scudetto contro i bianconeri di [[Marcello Lippi]], primi in classifica a +6 sulla squadra di Ancelotti:<ref name="ilnapolista.it"/> finisce 1-1, e il tecnico reggiolese viene espulso per proteste dopo la concessione di un [[calcio di rigore]] ai padroni di casa. Il Parma termina così il campionato al secondo posto in classifica, tuttora record societario, conquistando inoltre la prima, storica qualificazione ai preliminari di [[UEFA Champions League 1997-1998|Champions League]].<ref name="ilnapolista.it"/>
+
+Nell'estate del 1997, come rinforzo per la Champions, [[Calisto Tanzi]] formalizza l'acquisto dal Milan di [[Roberto Baggio]], ma Ancelotti impedisce l'arrivo del fuoriclasse a Parma, poiché ritiene, come era accaduto con Zola, che l'inserimento del fantasista romperebbe gli equilibri del suo 4-4-2 (a distanza di anni si dichiarerà poi pentito di tale scelta).<ref name="ilnapolista.it"/> Il mercato estivo non riserva acquisti degni di nota e la [[Parma Associazione Calcio 1997-1998|stagione]] si rivela anonima: il Parma supera il preliminare di Champions League, ma viene eliminato ai gironi. Chiude intanto il campionato al sesto posto in classifica, qualificandosi alla [[Coppa UEFA 1998-1999|Coppa UEFA]]; in [[Coppa Italia 1997-1998|Coppa Italia]] viene eliminato in semifinale dal Milan.<ref name="ilnapolista.it"/>
+
+==== Juventus ====
+[[File:Umberto e Gianni Agnelli, Ancelotti - Juventus FC 1998-99.jpg|miniatura|sinistra|Ancelotti alla Juventus nel 1999 tra i due ''patron'' del club, i fratelli [[Umberto Agnelli|Umberto]] (a sinistra) e [[Gianni Agnelli]] (a destra)]]
+
+Nel febbraio 1999 Ancelotti subentra a stagione in corso a [[Marcello Lippi]] alla guida della [[Juventus Football Club|Juventus]],<ref name="Ancelotti">{{cita news |url=https://ricerca.repubblica.it/repubblica/archivio/repubblica/1999/02/15/ancelotti-bella-partenza.html |titolo=Ancelotti, bella partenza|autore=Maurizio Crosetti|pubblicazione=la Repubblica |data=15 febbraio 1999|p=42}}</ref> che guida alla semifinale di [[UEFA Champions League 1998-1999|UEFA Champions League]] persa contro il {{Calcio Manchester United|N}},<ref>{{cita news|url=https://ricerca.repubblica.it/repubblica/archivio/repubblica/1999/04/22/inzaghi-illude-la-juve-trionfo-manchester.html |titolo=Inzaghi illude la Juve, è trionfo Manchester |autore=Maurizio Crosetti |pubblicazione=la Repubblica |data=22 aprile 1999|p=48}}</ref> poi vincitore della competizione. In [[Serie A 1998-1999|campionato]] la squadra bianconera, in lotta per la ''zona UEFA'', si piazza quinta a pari merito con la {{Calcio Roma|N}}, che ottiene subito il ''pass'' europeo grazie alla migliore [[classifica avulsa]], e l'[[Udinese]]: il doppio spareggio di fine campionato contro i friulani, perso per la [[regola dei gol fuori casa]],<ref>{{cita news|autore=Paolo Condò|autore2=Antonello Capone|url=http://archiviostorico.gazzetta.it//1999/giugno/01/Juve_lavori_forzati_Udinese_una_ga_0_9906018962.shtml|titolo=La Juve ai lavori forzati|pubblicazione=La Gazzetta dello Sport |data=1º giugno 1999}}</ref> relega i bianconeri a disputare la [[Coppa Intertoto UEFA|Coppa Intertoto]].<ref>{{cita news|url=http://archiviostorico.gazzetta.it/1999/giugno/05/Intertoto_Juve_giochera_casa_Cesena_ga_0_9906059025.shtml|titolo=Intertoto: la Juve giocherà in casa a Cesena|autore=Salvatore Lo Presti|pubblicazione=La Gazzetta dello Sport|data=5 giugno 1999}}</ref>
+
+Nel precampionato 1999-2000 la Juventus di Ancelotti si aggiudica proprio la [[Coppa Intertoto UEFA 1999|Coppa Intertoto]] e ottiene così la qualificazione alla [[Coppa UEFA 1999-2000|Coppa UEFA]]<ref>{{cita news|autore=Marco Ansaldo|url=http://www.archiviolastampa.it/component/option,com_lastampa/task,search/mod,libera/action,viewer/Itemid,3/page,25/articleid,0506_01_1999_0231_0025_6668341/|titolo=Conte fa la Juve europea|pubblicazione=La Stampa|data=25 agosto 1999|p=25}}</ref> dove, nel corso della stagione, i bianconeri superano i primi tre turni ma vengono eliminati abbastanza clamorosamente agli ottavi di finale dagli spagnoli del {{Calcio Celta|N}}, causa una netta sconfitta per 4-0 in [[Galizia (Spagna)|Galizia]].<ref>{{cita web|url=http://www.repubblica.it/online/sport/cop/buio2/buio2.html|titolo=Coppa UEFA, disfatta totale. Eliminate tutte le italiane|data=9 marzo 2000}}</ref> In [[Serie A 1999-2000|campionato]], dalla fine di ottobre la squadra bianconera, insieme alla {{Calcio Lazio|N}}, scalza l'{{Calcio Inter|N}} dalla vetta della graduatoria e poi chiude il girone d'andata col simbolico titolo di [[campione d'inverno]].<ref>{{cita web|url=https://www.repubblica.it/online/sport/diciassette/commento/commento.html|titolo=Juve campione d'inverno, Lazio pareggio e rissa|data=16 gennaio 2000}}</ref> Pur dominando il girone di ritorno<ref>{{cita news|url=http://archiviostorico.gazzetta.it/2000/marzo/13/Del_Piero_crea_Inzaghi_segna_ga_0_0003132069.shtml|titolo=Del Piero crea, Inzaghi segna e la Juve vola|autore=Alberto Cerruti|pubblicazione=La Gazzetta dello Sport|data=13 marzo 2000}}</ref> e trovandosi, il 19 marzo 2000, ben 9 punti sopra i biancocelesti a 8 giornate dalla fine, la compagine torinese terminerà il campionato al secondo posto a causa della sconfitta per 1-0 maturata all'ultima giornata, al [[Stadio Renato Curi|Curi]], contro il {{Calcio Perugia|NB}}, in una partita molto controversa, prima sospesa e poi ripresa su un campo ai limiti della praticabilità.<ref>{{cita web|url=https://www.repubblica.it/online/sport/giornata/giornata/giornata.html|titolo=Il film degli ultimi novanta minuti a Perugia|data=14 maggio 2000}}</ref><ref>{{cita news|autore=Sebastiano Vernazza|url=http://archiviostorico.gazzetta.it/2003/giugno/02/Collina_uomo_della_pioggia_ga_0_03060210677.shtml|titolo=Collina, l'uomo della pioggia|pubblicazione=La Gazzetta dello Sport|data=2 giugno 2003}}</ref>
+
+Nella stagione [[Juventus Football Club 2000-2001|2000-2001]] Ancelotti è ancora sulla panchina dei bianconeri, che porta al secondo secondo posto di fila, stavolta alle spalle della {{Calcio Roma|N}}. Va molto peggio in [[UEFA Champions League 2000-2001|UEFA Champions League]], dove, nonostante i pronostici favorevoli, la Juventus non riesce a superare la prima fase a gironi, ma chiude financo all'ultimo posto il proprio raggruppamento, perdendo anche la possibilità di essere ripescata in Coppa UEFA.<ref>{{cita web |url=https://www.repubblica.it/online/sport/coppatre/partite/partite.html|titolo=La Juve sprofonda ed è fuori dall'Europa|data=8 novembre 2000}}</ref> Anche per questo, e nonostante i 144 punti in campionato ottenuti in due anni, nel giugno del 2001 si conclude il rapporto, mai idilliaco, tra Ancelotti e il club torinese:<ref>{{cita news |url=http://archiviostorico.gazzetta.it/2001/giugno/18/Juve_troppo_breve_illusione_ga_0_0106184548.shtml |titolo=Juve: è troppo breve l'illusione|autore1=Alberto Cerruti|autore2=Luigi Garlando |pubblicazione=La Gazzetta dello Sport|data=18 giugno 2001}}</ref> gli stessi tifosi bianconeri lo avevano contestato sin dal giorno del suo arrivo, a causa dei trascorsi, sia in campo sia in panchina, con alcune storiche avversarie dei torinesi.<ref>{{cita news|autore=Marco Ansaldo|url=http://www.archiviolastampa.it/component/option,com_lastampa/task,search/mod,libera/action,viewer/Itemid,3/page,35/articleid,0470_01_1999_0015_0035_6140840/|titolo=Dopo Esnaider la Juve annuncia Ancelotti|pubblicazione=La Stampa|data=16 gennaio 1999|p=27}}</ref>
+
+==== Milan ====
+===== 2001-2006 =====
+[[File:Carlo Ancelotti in Russia.jpg|miniatura|Ancelotti in conferenza stampa durante una tournée del Milan in Russia nell'estate del 2007.]]
+
+Dopo esser rimasto senza panchina, il 5 novembre 2001 è chiamato a sostituire in corso d'opera l'esonerato [[Fatih Terim]] sulla panchina del {{Calcio Milan|N}}.<ref>{{cita news|url=https://archiviostorico.gazzetta.it/2004/marzo/20/squillo_che_spiazzo_Ancelotti_ga_10_0403205622.shtml|titolo=Lo squillo che spiazzò Ancelotti|autore=Andrea Schianchi|pubblicazione=La Gazzetta dello Sport|data=20 marzo 2004}}</ref> Chiude la stagione al quarto posto, aggiudicandosi la possibilità di partecipare ai preliminari di [[UEFA Champions League]]. Approda inoltre alle semifinali di entrambe le coppe, subendo l'eliminazione contro la Juventus in [[Coppa Italia 2001-2002|Coppa Italia]] e contro il {{Calcio Borussia Dortmund|N}} in [[Coppa UEFA 2001-2002|Coppa UEFA]].
+
+Nella [[Milan Associazione Calcio 2002-2003|stagione seguente]] sfiora il ''[[treble]]'', vincendo la prima finale tutta italiana di [[UEFA Champions League 2002-2003|UEFA Champions League]] all'[[Old Trafford]] di [[Manchester]] contro la Juventus (0-0 dopo i tempi regolamentari, 3-2 dopo i [[tiri di rigore]]) e la [[Coppa Italia 2002-2003|Coppa Italia]] contro la Roma. In campionato, dopo un girone d'andata chiuso da "campione d'inverno", finisce terzo dietro Juventus e {{Calcio Inter|N}} (pur vincendo il maggior numero di scontri diretti contro le avversarie).
+
+Uno dei suoi meriti più grandi da allenatore è il definitivo spostamento di [[Andrea Pirlo]] da trequartista a regista di centrocampo.<ref>{{cita web |url=http://www.vivoazzurro.it/it/player/andrea-pirlo |titolo=Andrea Pirlo - Biografia |accesso=3 settembre 2012 |urlmorto=sì |urlarchivio=https://web.archive.org/web/20120908121328/http://www.vivoazzurro.it/it/player/andrea-pirlo }}</ref> Questa soluzione, già sperimentata nel 2000 da [[Carlo Mazzone]] al [[Brescia Calcio|Brescia]], dove il trequartista era [[Roberto Baggio]],<ref name="cambioposizione">{{cita news|url=https://ricerca.repubblica.it/repubblica/archivio/repubblica/2008/08/13/da-tardelli-desailly-cambiare-serve.html |autore=Christian Giordano |titolo=Da Tardelli a Desailly, cambiare serve |pubblicazione=la Repubblica |data=13 agosto 2008 |accesso=3 settembre 2012}}</ref> avrebbe dato ottimi risultati e avrebbe portato il giocatore bresciano a laurearsi in quel ruolo [[Campionato mondiale di calcio|campione del mondo]] nel [[Campionato mondiale di calcio 2006|2006]].
+
+La [[Associazione Calcio Milan 2003-2004|stagione successiva]] parte male, con la sconfitta ai rigori nella finale di [[Supercoppa italiana 2003|Supercoppa italiana]] disputata negli [[Stati Uniti d'America|Stati Uniti]] contro la Juventus. Ancelotti si riscatta qualche settimana dopo vincendo la [[Supercoppa UEFA 2003|Supercoppa UEFA]] (1-0 allo [[Stadio Louis II]] contro il {{Calcio Porto|N}} di [[José Mourinho]]). Il Milan vincerà con largo anticipo lo [[Serie A 2003-2004|scudetto]] dopo un duello con la Roma, deciso proprio dalla vittoria dei rossoneri nello scontro diretto del 2 maggio 2004 (i rossoneri avevano sbancato anche l'[[Stadio Olimpico di Roma|Olimpico]] a gennaio).<ref>{{cita web |url=https://www.gazzetta.it/primi_piani/calcio/2004/pp_1.0.366968039.shtml |autore=Gaetano De Stefano |titolo=Lampo Sheva, poi è festa Milan |data=2 maggio 2004 |accesso=20 aprile 2013}}</ref> Non riesce, però, a conquistare a dicembre la [[Coppa Intercontinentale 2003 (calcio)|Coppa Intercontinentale]], battuto ai rigori a [[Yokohama]] dal {{Calcio Boca Juniors|N}} (1-1 dopo i tempi regolamentari), né a bissare il successo in [[UEFA Champions League 2003-2004|Champions League]], a causa della rimonta subita dal {{Calcio Deportivo La Coruna|N}} ai quarti di finale: la squadra galiziana, dopo il 4-1 subito a [[Milano]], ribalta il risultato, vincendo per 4-0 la gara di ritorno al [[Stadio Riazor|Riazor]].
+
+La [[Associazione Calcio Milan 2004-2005|stagione 2004-2005]] comincia con la vittoria della [[Supercoppa italiana di calcio 2004|Supercoppa italiana]] contro la Lazio, ma il Milan non riesce a ripetersi in campionato e deve accontentarsi del secondo posto. In [[UEFA Champions League 2004-2005|UEFA Champions League]] il Milan, giunto a disputare la finale, viene sconfitto il 25 maggio 2005 dal {{Calcio Liverpool|N}} allo [[Stadio olimpico Atatürk|stadio Atatürk]] di [[Istanbul]]: in vantaggio di 3 gol alla fine del primo tempo, si fa rimontare in soli 6 minuti, per poi perdere ai tiri di rigore, dopo un vano assalto alla porta avversaria durato per tutto il secondo tempo e i supplementari.
+
+Anche la [[Associazione Calcio Milan 2005-2006|stagione 2005-2006]] ricalca la falsariga della precedente: il Milan è altamente competitivo in tutte le manifestazioni, ma non riesce a portare a casa alcun titolo. I rossoneri finiscono secondi dietro la Juventus in campionato e vanno fuori nelle semifinali di [[UEFA Champions League 2005-2006|UEFA Champions League]], eliminati dai futuri campioni del {{Calcio Barcellona|N}} (0-1 in casa e 0-0 in [[Catalogna]]).
+
+===== 2006-2009 =====
+[[File:AC Milan team celebrate.jpg|sinistra|miniatura|Ancelotti (in basso a sinistra) e i giocatori del Milan festeggiano la vittoria della [[UEFA Champions League 2006-2007]], appena conquistata nella [[Finale della UEFA Champions League 2006-2007|finale]] di Atene, il 23 maggio]]
+
+A seguito della vicenda di [[Calciopoli]], la stagione [[Associazione Calcio Milan 2006-2007|2006-2007]] vede il Milan ai blocchi di partenza con una penalizzazione iniziale di 8 punti. Costretti a inseguire, i rossoneri non riescono a imporsi nel derby con l'{{Calcio Inter|N}} (che vincerà 4-3 all'andata e 2-1 al ritorno, e a fine stagione si aggiudicherà il titolo) e finiscono fuori dalla [[Coppa Italia 2006-2007|Coppa Italia]] dopo la semifinale persa contro la Roma per 3-1. In Europa, però, il Milan è protagonista in [[UEFA Champions League 2006-2007|UEFA Champions League]]: dopo essersi qualificato solo tramite i turni preliminari a causa della penalizzazione di 30 punti inflitta in campionato dalla sentenza di Calciopoli, supera il girone ottenendo con due turni d'anticipo il primo posto (raggiunto per il quinto anno consecutivo) e conseguentemente, l'accesso agli ottavi di finale, il club rossonero supera {{Calcio Celtic|N}} e squadre blasonate come il {{Calcio Bayern Monaco|N}} e il {{Calcio Manchester United|N}} (sconfitto nettamente a San Siro per 3-0), prima di alzare per la settima volta il più prestigioso trofeo continentale allo [[Stadio Olimpico di Atene]] il 23 maggio 2007, contro il Liverpool. A condannare la squadra che due anni prima aveva compiuto una grande rimonta in [[Turchia]], è una doppietta di [[Filippo Inzaghi]].
+
+Grazie a questa vittoria, il Milan accede direttamente al tabellone della [[UEFA Champions League 2007-2008|UEFA Champions League dell'anno successivo]], senza passare dai preliminari.
+
+Il 31 agosto 2007 Ancelotti si aggiudica per la seconda volta la [[Supercoppa UEFA 2007|Supercoppa UEFA]] da allenatore, questa volta contro il {{Calcio Siviglia|N}}, ribaltando l'iniziale vantaggio degli andalusi grazie ai gol di Filippo Inzaghi, [[Marek Jankulovski]] e [[Kaká]]. Il 16 dicembre Ancelotti chiude il ciclo di vittorie alzando la [[Coppa del mondo per club FIFA 2007|Coppa del mondo per club]] a [[Yokohama]], dopo una finale-rivincita con il {{Calcio Boca Juniors|N}}, vinta per 4-2. Il tecnico emiliano diviene così il terzo allenatore a vincere tale manifestazione dopo averla già conquistata da giocatore.
+
+Secondo l'[[IFFHS|Istituto Internazionale di Storia e Statistica del Calcio]], Carlo Ancelotti è stato il miglior [[Miglior allenatore dell'anno IFFHS|allenatore dell'anno]] nel 2007. Il tecnico del Milan ha ottenuto 193 punti, precedendo [[Alex Ferguson]] (Manchester Utd, 134) e [[Juande Ramos]] ({{Calcio Siviglia|N}}, poi passato al {{Calcio Tottenham|N}}, 104).<ref>{{cita web |url=http://www.iffhs.de/?d443d0b45fdcc02fccad5e99a54505fdcdc3bfcdc0aec70aeedb8a3e08 |titolo=The World's best Club Coach 2007 |lingua=en |urlarchivio=https://archive.is/20120802024814/http://www.iffhs.de/?d443d0b45fdcc02fccad5e99a54505fdcdc3bfcdc0aec70aeedb8a3e08 |accesso=12 gennaio 2014 |urlmorto=sì }}</ref><ref>{{cita web |url=http://www.lastampa.it/sport/cmsSezioni/calcio/200801articoli/13044girata.asp |titolo=Iffhs: "Ancelotti miglior tecnico 2007" |data=22 gennaio 2008 |accesso=15 settembre 2011 |urlmorto=sì }}</ref><ref>{{cita web |url=http://qn.quotidiano.net/sport/2008/01/22/60641-carlo_ancelotti_eletto_miglior_allenatore_mondo.shtml |titolo=Carlo Ancelotti eletto miglior allenatore del mondo |data=22 gennaio 2008 |accesso=15 settembre 2011}}</ref>
+
+La [[Associazione Calcio Milan 2007-2008|stagione 2007-2008]] si conclude con i rossoneri al quinto posto in Serie A. Per la prima volta nel corso della gestione Ancelotti, il Milan fallisce la qualificazione alla Champions League.[[File:Ronaldinho, Beckham, Kaka, Ancelotti.jpg|miniatura|Da destra: Ancelotti in conferenza stampa per il Milan nel 2008, insieme a [[Kaká]], [[David Beckham|Beckham]] e [[Ronaldinho]]]]
+
+Nel [[Serie A 2008-2009|2008-2009]], nonostante un avvio brillante (raggiunge la testa della classifica alla decima giornata dopo che aveva ottenuto zero punti nelle prime due partite), chiude la Serie A al terzo posto e non riesce a qualificarsi agli ottavi di finale di [[Coppa UEFA 2008-2009|Coppa UEFA]]. Ancelotti riceve anche la sua prima espulsione da allenatore rossonero l'11 aprile 2009 per proteste, nella partita esterna contro il {{Calcio Chievo|N}}, a quasi otto anni dal suo esordio come tecnico del Milan. In precedenza, era stato allontanato dal [[arbitro (calcio)|direttore di gara]] per due volte ai tempi del {{Calcio Parma|N}}.<ref>{{cita web |url=http://www.tuttosport.com/calcio/2009/04/11-24207/Chievo-Milan,+Ancelotti+espulso |titolo=Chievo-Milan, Ancelotti espulso |data=11 aprile 2009 |accesso=23 aprile 2009 |urlmorto=sì |urlarchivio=https://web.archive.org/web/20160304112815/http://www.tuttosport.com/calcio/2009/04/11-24207/Chievo-Milan,+Ancelotti+espulso }}</ref>
+
+Al termine dell'ultima giornata della [[Serie A 2008-2009]], l'allenatore emiliano, confermando le numerose voci dei mesi precedenti<ref>{{cita web |url=http://www.calciomercatonews.com/dettaglioNewsCategoria.asp?plink=MILAN-ANcelotti-Seedorf&hdnIdCategoria=1&hdnId=1987 |titolo=Milan-Ancelotti, che enigma! E Seedorf... |data=19 maggio 2009 |accesso=31 maggio 2009 |urlmorto=sì }}</ref>, dichiara ai giornalisti di aver deciso, consensualmente con la società, di interrompere il suo rapporto contrattuale con il Milan con un anno di anticipo,<ref>{{cita web |url=http://www.acmilan.com/it/news/show/86047 |titolo=Con affetto, per sempre |data=2 giugno 2009 |accesso=15 settembre 2011}}</ref> venendo sostituito da [[Leonardo Nascimento de Araújo|Leonardo]]. Con le sue 420 partite da allenatore negli 8 anni in rossonero<ref name="GiornaleOrdine">{{cita web |url=http://www.ilgiornale.it/a.pic1?ID=355281 |autore=Franco Ordine |titolo=Ancelotti si ferma a Firenze: "Il futuro? Nei prossimi giorni" |data=31 maggio 2009 |accesso=1º giugno 2009}}</ref>, diventa il secondo tecnico per numero di panchine con il Milan dopo [[Nereo Rocco]] (459).<ref name="HallofFameMilan" /><ref>{{cita web |url=http://www.acmilan.com/it/news/show/42185 |titolo=Numeri da capogiro |data=12 marzo 2007 |accesso=15 settembre 2011}}</ref><ref>A [[Nereo Rocco]] sono accreditate 323 panchine come allenatore e 136 come [[Direttore tecnico (sport)|direttore tecnico]], 100 delle quali in coppia con un altro allenatore: 58 con [[Cesare Maldini]] ([[Milan Associazione Calcio 1972-1973|stagione 1972-1973]] e [[Milan Associazione Calcio 1973-1974|1973-1974]]), 37 con [[Giovanni Trapattoni]] e 5 con [[Paolo Barison]] ([[Milan Associazione Calcio 1975-1976|stagione 1975-1976]]). Cfr. {{cita|Panini (2005)|pp. 375, 378, 380, 398, 726}}.</ref><ref>{{cita news|url=http://archiviostorico.corriere.it/2009/gennaio/27/Ora_vero_Milan__co_8_090127033.shtml |autore=Alberto Costa |titolo=«Ora è vero Milan» |pubblicazione=Corriere della Sera |data=27 gennaio 2009 |accesso=31 maggio 2009}}</ref><ref>{{cita web |url=https://www.repubblica.it/2008/12/sport/calcio/serie-a/milan/ancelotti-parla/ancelotti-parla.html |autore=Enrico Currò |titolo=Ancelotti-Milan, il lungo addio. "Vado solo se me lo dice Berlusconi" |data=16 maggio 2009 |accesso=31 maggio 2009}}</ref>
+
+==== Chelsea ====
+[[File:Ancellotidouble.jpg|miniatura|sinistra|Ancelotti con il capitano della squadra [[John Terry]] festeggiano il ''[[Double (calcio)|double]]'' [[FA Premier League|Premier League]]-[[FA Cup]] conseguito con il Chelsea nel 2010]]
+
+Il 1º giugno 2009 il [[Chelsea Football Club|Chelsea]] ufficializza il suo ingaggio come nuovo allenatore.<ref>{{cita web |url=http://www.chelseafc.com/page/LatestNews/0,,10268~1678053,00.html |titolo=Ancelotti is new Chelsea manager |lingua=en |data=1º giugno 2009 |accesso=1º giugno 2009 |urlmorto=sì |urlarchivio=https://web.archive.org/web/20090603045512/http://www.chelseafc.com/page/LatestNews/0,,10268~1678053,00.html }}</ref> Il 9 agosto, alla prima partita ufficiale sulla panchina inglese, conquista il [[Community Shield]], battendo per 4-1 ai [[tiri di rigore]] il {{Calcio Manchester United|N}}, dopo il 2-2 dei 90' regolamentari. Vince il proprio girone eliminatorio in Champions League, ma viene eliminato dall'{{Calcio Inter|N}} (che era anche stata l'ultima italiana a vincere in Inghilterra contro l'[[Arsenal Football Club|Arsenal]] nella stagione 2003-2004): le sconfitte per 2-1 a [[Stadio Giuseppe Meazza|San Siro]] e 1-0 a [[Stamford Bridge]] allontanano subito Carlo Ancelotti dal principale obiettivo stagionale, come dichiarato in sede di ingaggio dal patron [[Roman Abramovič]].<ref>{{Cita web |url =http://www.corrieredellosport.it/calcio/champions_league/2010/03/16-102846/Eto%27o%3A+trionfo+dell%27Inter.+Chelsea+ko,+Mourinho+ai+quarti|titolo =Eto'o: trionfo dell'Inter Chelsea ko, Mou ai quarti |urlmorto =sì|urlarchivio =https://web.archive.org/web/20141230115511/http://www.corrieredellosport.it/calcio/champions_league/2010/03/16-102846/Eto%27o%3A+trionfo+dell%27Inter.+Chelsea+ko,+Mourinho+ai+quarti}}</ref> Il 9 maggio 2010, conquista la sua prima [[FA Premier League|Premier League]], grazie alla sonora vittoria per 8-0 contro il {{Calcio Wigan|N}} a [[Stamford Bridge]]; il Chelsea stabilisce anche il record di reti stagionali in Premier League (103).<ref>{{cita web |url=http://www.ilgiornale.it/sport/re_carlo_ancelotti_italiano_sul_trono_calcio_britannico/calcio_estero-ancelotti-chelsea-premier_league/10-05-2010/articolo-id=444290-page=0-comments=1 |autore=Tony Damascelli |titolo=Re Carlo Ancelotti: un italiano sul trono del calcio britannico |data=10 maggio 2010 |accesso=10 maggio 2010}}</ref> Ancelotti è, così, il primo allenatore italiano a vincere il campionato inglese e il secondo straniero a farlo alla prima stagione in [[Inghilterra]], dopo [[José Mourinho]].<ref>{{cita web |url=http://www.ilmessaggero.it/articolo.php?id=101065 |titolo=Ancelotti, primo scudetto inglese. Chelsea vince 8-0 e incorona King Carlo |data=9 maggio 2010 |accesso=10 maggio 2010 |urlarchivio=https://archive.is/20120802151337/http://www.ilmessaggero.it/articolo.php?id=101065# |urlmorto=sì }}</ref> Il 15 maggio 2010, vincendo la [[FA Cup]] contro il {{Calcio Portsmouth|N}} con il risultato di 1-0, è stato anche il primo allenatore nella storia dei ''Blues'' a conseguire il ''[[double (calcio)|double]]'' Premier League-FA Cup (ma non il primo a conseguire un double in assoluto nel Chelsea, dato che il primo fu José Mourinho con l'accoppiata Campionato-Coppa di Lega).<ref>{{cita web |url=https://www.gazzetta.it/Calcio/Estero/15-05-2010/ancelotti-storico-double-603992463380.shtml |autore=Stefano Cantalupi |titolo=Ancelotti, storico "double". Al Chelsea anche la FA Cup |data=15 maggio 2010 |accesso=27 febbraio 2014}}</ref>
+
+Il 22 maggio 2011, in seguito a una stagione inferiore alle aspettative con un secondo posto in [[Premier League 2010-2011|campionato]] e l'eliminazione in [[UEFA Champions League 2010-2011|Champions League]] ai quarti di finale contro il Manchester Utd, il Chelsea decide di esonerare Ancelotti.<ref>{{cita web |url=http://www.chelseafc.com/page/LatestNews/0,,10268~2364758,00.html |titolo=Chelsea statement |lingua=en |data=22 maggio 2011 |accesso=23 maggio 2011 |urlmorto=sì |urlarchivio=https://web.archive.org/web/20110524071506/http://www.chelseafc.com/page/LatestNews/0,,10268~2364758,00.html }}</ref><ref>{{cita web |url=https://www.gazzetta.it/Calcio/Estero/Premierleague/22-05-2011/premier-retrocede-blackpool-801299569486.shtml |autore=Pier Luigi Giganti |titolo=Mancini 3º, Ancelotti cacciato. Giù Blackpool e Birmingham |data=22 maggio 2011 |accesso=23 maggio 2011}}</ref><ref>{{cita web |url=https://www.corriere.it/sport/11_maggio_22/ancelotti-lascia-chelsea_eb1d2466-84a6-11e0-8f6d-f05899f85374.shtml |titolo=Il Chelsea dà il benservito ad Ancelotti |data=22 maggio 2011 |accesso=23 maggio 2011}}</ref> Il suo punteggio (71) era il record negativo da quando Abramovič è proprietario della squadra londinese, poi superato in negativo dal bilancio della stagione 2015-16 (50).<ref>{{Cita news |autore=Massimo Perrone |titolo=Huntelaar a quota 201 |editore=La Gazzetta dello Sport |pubblicazione=Extra Time |data=24 maggio 2011 |p=6}}</ref>
+
+==== Paris Saint-Germain ====
+Dopo sei mesi senza allenare, durante i quali è opinionista nelle partite di [[UEFA Champions League|Champions League]] per [[Sky Italia]],<ref>{{cita web |url=http://sport.sky.it/sport/champions_league/2011/07/25/stagione_2011_2012_sky_champions_league_calcio_estero_carlo_ancelotti.html |titolo=Ancelotti in panchina con Sky per l'avventura Champions |data=25 luglio 2011 |accesso=30 dicembre 2011 |urlarchivio=https://web.archive.org/web/20150619202919/http://sport.sky.it/sport/champions_league/2011/07/25/stagione_2011_2012_sky_champions_league_calcio_estero_carlo_ancelotti.html |urlmorto=sì }}</ref> il 30 dicembre 2011 viene ingaggiato dal {{Calcio PSG|N}};<ref>{{cita web |url=http://www.psg.fr/fr/Article/003001/Article/56398/Carlo-Ancelotti-au-PSG |titolo=Carlo Ancelotti au PSG |lingua=fr |data=30 dicembre 2011 |accesso=30 dicembre 2011 |dataarchivio=17 febbraio 2012 |urlarchivio=https://www.webcitation.org/65WV1s2JM?url=http://www.psg.fr/fr/Article/003001/Article/56398/Carlo-Ancelotti-au-PSG |urlmorto=sì }}</ref> sostituisce [[Antoine Kombouaré]] (il quale aveva portato la squadra [[parigi]]na a chiudere il girone di andata della [[Ligue 1 2011-2012]] al primo posto).<ref>{{cita web |url=https://www.ansa.it/web/notizie/rubriche/calcio/2011/12/30/visualizza_new.html_19328925.html |titolo=Francia: Psg saluta Kombouare |data=30 dicembre 2011 |accesso=30 dicembre 2011}}</ref> Con un ingaggio da 13,5 milioni di [[euro]] lordi l'anno, Ancelotti è all'epoca il secondo allenatore più pagato al mondo dopo [[José Mourinho]]:<ref name="ingaggioPSG">{{cita web |url=http://www.sportmediaset.mediaset.it/calcio/calcio/articoli/93821/ancelotti-guadagna-piu-di-mourinho.shtml |titolo=Ancelotti guadagna più di Mourinho |data=27 novembre 2012 |accesso=28 novembre 2012 |dataarchivio=30 novembre 2012 |urlarchivio=https://web.archive.org/web/20121130023904/http://www.sportmediaset.mediaset.it/calcio/calcio/articoli/93821/ancelotti-guadagna-piu-di-mourinho.shtml |urlmorto=sì }}</ref> secondo un'inchiesta della rivista specializzata [[Brasile|brasiliana]] ''Pluri Consultoria'' del 2012, però, con 7,4 milioni di euro netti rispetto ai 7,3 di Mourinho, risulta essere proprio Ancelotti l'allenatore che guadagna di più al mondo.<ref name="ingaggioPSG" />
+[[File:Carlo Ancelotti 2012-01-02 (1).jpg|miniatura|Ancelotti in conferenza al Paris Saint-Germain nel 2012]]
+
+Il suo esordio ufficiale alla guida del PSG arriva l'8 gennaio 2012 nella partita valida per i trentaduesimi di finale della [[Coppa di Francia 2011-2012]]: vittoria per 2-1 in casa del {{Calcio Saint-Colomban|N}} e passaggio del turno.<ref>{{cita web |url=http://www.psg.fr/fr/Saison/204003/Analyse-de-match/56467/Locmine-PSG-1-2-0-0 |titolo=Locminé-PSG : 1-2 (0-0) |lingua=fr |data=8 gennaio 2012 |accesso=5 febbraio 2012}}</ref><ref>{{cita web |url=http://it.uefa.com/memberassociations/association=fra/news/newsid=1739659.html |titolo=Ancelotti inizia con una vittoria in zona Cesarini |data=8 gennaio 2012 |accesso=5 febbraio 2012}}</ref> Dopo la vittoria all'esordio, Ancelotti porta i suoi ad altri 4 successi (3 in [[Ligue 1 2011-2012|campionato]] e una in Coppa di Francia), diventando il primo allenatore del Paris Saint-Germain a vincere le prime 5 gare disputate sotto la propria guida.<ref>{{cita web |url=http://www.psg.fr/fr/Article/003001/Article/56820/Carlo-Ancelotti-deja-dans-l-histoire-du-club |titolo=Carlo Ancelotti déjà dans l'histoire du club |lingua=fr |data=4 febbraio 2012 |accesso=5 febbraio 2012}}</ref><ref>{{cita web |url=https://www.gazzetta.it/Calcio_Estero/Primo_Piano/04-02-2012/frenano-schalke-gladbach-81241780459.shtml |autore=Alessandro Grandesso |titolo=Il Psg vola con Thiago Motta. Sala spaventa il Bayern: 1-1 |data=4 febbraio 2012 |accesso=5 febbraio 2012}}</ref> La striscia di risultati utili consecutivi si ferma dopo 12 gare (8 vittorie e 4 pareggi), con la sconfitta casalinga nei quarti di finale di Coppa di Francia contro l'{{Calcio Olympique Lione|N}} del 21 marzo 2012, che decreta anche l'eliminazione della squadra parigina dalla competizione.<ref>{{cita web |url=http://www.psg.fr/fr/Saison/204003/Analyse-de-match/57424/PSG-Lyon-1-3-1-2 |titolo=PSG-Lyon : 1-3 (1-2) |lingua=fr |data=21 marzo 2012 |accesso=22 marzo 2012}}</ref><ref>{{cita web |url=https://www.gazzetta.it/Calcio_Estero/Primo_Piano/21-03-2012/coppa-francia-psg-fuori-germania-bayern-ok-rigori-81702142921.shtml |autore=Alessandro Grandesso |titolo=Coppa di Francia, Psg fuori. Germania: Bayern ok ai rigori |data=21 marzo 2012 |accesso=22 marzo 2012}}</ref> Nelle ultime partite di campionato, la squadra di Ancelotti dilapida il vantaggio accumulato dal suo predecessore nel girone d'andata: ne approfitta il {{Calcio Montpellier|N}}, che si aggiudica la Ligue 1 all'ultima giornata<ref>{{cita web |url=https://www.gazzetta.it/Calcio_Estero/Ligue1/20-05-2012/francia-montpellier-campione-vittoria-inutile-il-psg-911284988373.shtml |autore=Alessandro Grandesso |titolo=Francia, Montpellier campione. Ancelotti: "Guardo al futuro" |data=20 maggio 2012 |accesso=21 maggio 2012}}</ref> con 3 punti di vantaggio sui parigini.<ref>{{cita web |url=https://www.repubblica.it/sport/calcio/esteri/2012/05/20/news/francia_montpellier_campione-35581691/ |titolo=Montpellier campione. Ma è finale vergogna |data=20 maggio 2012 |accesso=21 maggio 2012}}</ref>
+
+Nella seconda stagione, Ancelotti porta il PSG ai quarti di finale di [[Coupe de la Ligue 2012-2013|Coppa di Lega]] (eliminazione ai [[tiri di rigore]] contro il {{Calcio Saint-Etienne|N}}, poi vincitore della competizione) e della [[UEFA Champions League 2012-2013|Champions League]] (dalla quale esce, pur senza perdere, per la [[regola dei gol fuori casa]] contro il Barcellona). Eliminato anche in [[Coppa di Francia 2012-2013|Coppa di Francia]] (contro il {{Calcio Thonon Evian|N}} ai rigori), riesce a conquistare il campionato francese con 2 giornate di anticipo. È il terzo titolo per la squadra della capitale francese, conquistato 19 anni dopo il precedente, e il terzo titolo nazionale conquistato da Ancelotti con tre squadre differenti. È inoltre il primo tecnico italiano della storia a vincere il campionato francese.<ref>{{cita web |url=https://www.gazzetta.it/Calcio_Estero/Ligue1/12-05-2013/lione-psg-0-1-menez-gol-ancelotti-campione-francia-20378107729.shtml |autore=Alessandro Grandesso |titolo=Francia: Lione-Psg 0-1, Menez gol, Ancelotti campione, Ibra litiga con Leonardo |data=12 maggio 2013 |accesso=13 maggio 2013}}</ref>
+
+==== Real Madrid ====
+Il 25 giugno 2013 il {{Calcio Real Madrid|N}} ufficializza l'ingaggio di Ancelotti,<ref>{{cita web |url=http://www.realmadrid.com/cs/Satellite/es/Actualidad_Primer_Equipo/1193040472416/1330152682649/noticia/Noticia/Carlo_Ancelotti,_nuevo_entrenador_del_Real_Madrid.htm |autore=Alberto Navarro |titolo=Carlo Ancelotti, nuevo entrenador del Real Madrid |lingua=es |data=25 giugno 2013 |accesso=1º luglio 2013 |urlmorto=sì |urlarchivio=https://web.archive.org/web/20131203045843/http://www.realmadrid.com/cs/Satellite/es/Actualidad_Primer_Equipo/1193040472416/1330152682649/noticia/Noticia/Carlo_Ancelotti,_nuevo_entrenador_del_Real_Madrid.htm }}</ref> che firma un'intesa triennale con il club spagnolo sostituendo [[José Mourinho]].<ref>{{cita web |url=http://www.realmadrid.com/cs/Satellite/es/Actualidad/1193040472416/1330152786245/noticia/ComunicadoOficial/Comunicado_Oficial_2013-06-25.htm |titolo=Comunicado Oficial |lingua=es |data=25 giugno 2013 |accesso=1º luglio 2013 |urlmorto=sì |urlarchivio=https://web.archive.org/web/20131203013540/http://www.realmadrid.com/cs/Satellite/es/Actualidad/1193040472416/1330152786245/noticia/ComunicadoOficial/Comunicado_Oficial_2013-06-25.htm }}</ref> Il 18 gennaio 2014, con la vittoria esterna in casa del [[Real Betis|Betis]], Ancelotti raggiunge la cinquecentesima vittoria da professionista.<ref>{{cita web |url=http://sport.it.msn.com/articoli/calcio/campionati-esteri/manita-real-ancelotti-fa-500/1026058/ |titolo=Manita Real, Ancelotti fa 500 |data=18 gennaio 2014 |accesso=21 gennaio 2014 |urlmorto=sì }}</ref> Il 16 aprile mette in bacheca il suo primo trofeo da madridista, battendo il {{Calcio Barcellona|N}} per 2-1 nella finale di [[Coppa del Re 2013-2014|Coppa del Re]].<ref>{{cita web |url=https://www.gazzetta.it/Calcio/Liga/16-04-2014/coppa-re-barcellona-real-1-2-gol-di-maria-bartra-bale-80465577282.shtml |autore=Adriano Seu |titolo=Coppa del Re, Barcellona-Real 1-2: gol di Di Maria, Bartra e Bale |data=16 aprile 2014 |accesso=17 aprile 2014}}</ref> Tredici giorni più tardi, raggiunge la finale della [[Champions League 2013-2014|Champions League]] battendo 4-0 in trasferta il {{Calcio Bayern Monaco|N}} di [[Pep Guardiola]] (dopo la vittoria 1-0 all'andata).<ref>{{cita web |url=https://it.uefa.com/uefachampionsleague/season=2014/matches/round=2000482/match=2011881/postmatch/report/index.html |autore=Andy James |titolo=La valanga Real travolge il Bayern |data=29 aprile 2014 |accesso=1º maggio 2014}}</ref> Questa è la quarta finale di Champions League per Ancelotti come allenatore, che eguaglia il record di [[Miguel Muñoz]], [[Marcello Lippi]] e [[Alex Ferguson]].<ref>{{cita web |url=https://www.realmadrid.com/en/news/2014/04/fourth-champions-league-final-for-ancelotti?pid=1383833298379 |autore=Antonio M. Leal |titolo=Fourth Champions League final for Ancelotti |lingua=en |data=30 aprile 2014 |accesso=1º maggio 2014}}</ref><ref>{{cita web |url=http://www.goal.com/it/news/173/champions-league/2014/04/30/4785860/ancelotti-quarto-tecnico-con-quattro-finali-di-champions |titolo=Ancelotti, quarto tecnico con quattro finali di Champions League |data=30 aprile 2014 |accesso=1º maggio 2014}}</ref> Il 24 maggio, conquista la sua terza Champions (eguagliando il record di [[Bob Paisley]]<ref>{{cita web |url=https://it.uefa.com/uefachampionsleague/news/newsid=2111116.html |autore=Mike Hammond |titolo=I numeri della finale di UEFA Champions League |data=25 maggio 2014 |accesso=5 giugno 2014}}</ref> stabilito nel 1981) e porta il Real Madrid alla storica ''Décima'', dopo un'attesa di [[UEFA Champions League 2001-2002|dodici anni]]<ref>{{cita web |url=https://it.uefa.com/uefachampionsleague/season=2014/matches/round=2000483/match=2011883/postmatch/report/index.html |autore=Paolo Menicucci |titolo=Real, la Décima diventa realtà |data=24 maggio 2014 |accesso=5 giugno 2014}}</ref>. La vittoria arriva grazie a una ''remuntada'' iniziata nei minuti di recupero: in svantaggio per 0-1 nei confronti dell'[[Atlético Madrid]], le ''Merengues ''ottengono il pari al 93' con [[Sergio Ramos]], per poi dilagare ai supplementari e vincere 4-1. Ancelotti, con questo successo, diventa il quinto allenatore, dopo [[Ernst Happel]], [[Ottmar Hitzfeld]], [[José Mourinho]] e [[Jupp Heynckes]], a vincere il trofeo con due squadre diverse.<ref>{{cita web|url=https://it.uefa.com/uefachampionsleague/news/newsid=2108652.html|titolo=I numeri della UEFA Champions League|data=25 maggio 2014|accesso=5 giugno 2014}}</ref> Come già al Milan nel 2002-2003, il ''triplete ''sfuma: in Campionato, la squadra non va oltre il terzo posto, fermandosi dietro l'Atletico Madrid e il Barcellona, per i risultati degli scontri diretti (a parità di punti complessivi).
+
+La stagione 2014-2015 si apre con una sconfitta nella [[Supercoppa di Spagna 2014|Supercoppa di Spagna]] perdendo il doppio confronto contro i campioni di Spagna dell'Atletico Madrid. Si rifà in [[Supercoppa UEFA 2014|Supercoppa UEFA]] battendo il {{Calcio Siviglia|N}} e conquistando il 20 dicembre il [[Coppa del mondo per club FIFA 2014|Mondiale per club]]. Il finale di stagione si rivela, invece, deludente: il Madrid viene eliminato agli ottavi di finale della [[Coppa del Re 2014-2015|Coppa del Re]] dai rivali dell'Atletico Madrid, in [[UEFA Champions League 2014-2015|Champions League]] arriva fino alle semifinali dove viene eliminato dalla {{Calcio Juventus|N}} mentre in campionato chiude al 2º posto alle spalle del Barcellona (negando al tecnico la possibilità di vincere quattro campionati in quattro Paesi diversi).
+Il 25 maggio 2015 viene così esonerato.<ref>{{cita web|url=https://m.tuttomercatoweb.com/europa/ufficiale-carlo-ancelotti-non-e-piu-l-allenatore-del-real-madrid-684436|titolo=UFFICIALE: Carlo Ancelotti non è più l'allenatore del Real Madrid|data=25 maggio 2015|accesso=25 maggio 2015}}</ref>
+
+==== Bayern Monaco ====
+[[File:Carlo Ancelotti 2016 cropped.jpg|miniatura|verticale|sinistra|Ancelotti alla guida del Bayern Monaco nel 2016]]
+
+Il 19 dicembre 2015 viene ufficializzato come nuovo allenatore del {{Calcio Bayern Monaco|N}} a partire dalla [[Fußball-Club Bayern München 2016-2017|stagione successiva]], per le successive tre stagioni. Prende il posto di [[Josep Guardiola]], ingaggiato dal {{Calcio Manchester City|N}}.<ref>{{de}} [http://www.fcbayern.de/de/news/news/2015/presseerklaerung-guardiola-verlaengert-nicht-ancelotti-wird-neuer-fcb-trainer-201215.php Guardiola verlängert nicht - Ancelotti wird neuer FCB-Trainer], FCBayern.de.</ref>
+
+Il 14 agosto vince il primo trofeo alla guida dei bavaresi, la Supercoppa di Germania, battendo per 2-0 il {{Calcio Borussia Dortmund|N}}. Il 25 febbraio 2017 colleziona la millesima partita da allenatore in carriera nella partita contro l'{{Calcio Amburgo|N}}, vinta 8-0. Il 29 aprile 2017, dopo la vittoria per 6-0 in casa del {{calcio Wolfsburg|N}}, vince il titolo di Bundesliga con 3 giornate di anticipo.<ref>{{cita web |url=https://it.uefa.com/uefachampionsleague/news/newsid=2444745.html |titolo=Ancelotti, otto per mille |accesso=25 febbraio 2017}}</ref><ref>{{cita web |url=https://www.gazzetta.it/Calcio/Bundesliga/24-02-2017/bayern-monaco-ancelotti-mille-panchine-carriera-milan-juventus-180974342676.shtml|titolo=Bayern Monaco, Ancelotti festeggia oggi le 1.000 panchine in carriera|accesso=25 febbraio 2017}}</ref> È il secondo tecnico italiano della storia della Bundesliga a riuscirci, dopo [[Giovanni Trapattoni]] nel [[Fußball-Bundesliga 1996-1997|1996-1997]], sempre coi bavaresi. Con la vittoria del campionato tedesco, entra nella stretta cerchia di allenatori capaci di vincere il titolo in quattro paesi diversi (nel suo caso Italia, Inghilterra, Francia, Germania), raggiungendo Trapattoni, [[Ernst Happel]], [[Tomislav Ivić]], [[José Mourinho]] ed [[Eric Gerets]].<ref name="bundesliga">{{cita web|url=https://www.lastampa.it/2017/04/29/sport/calcio/la-prima-di-ancelotti-in-bundesliga-bayern-campione-QIROEXFfu8oHqLk4NYRJkM/pagina.html|titolo=La prima di Ancelotti in Bundesliga: Bayern campione|autore=Matteo De Santis|data=29 aprile 2017}}</ref>
+
+Il 28 settembre 2017 viene esonerato dal Bayern Monaco in seguito alla sconfitta per 0-3 in [[UEFA Champions League 2017-2018|Champions League]] contro il {{Calcio PSG|N}}<ref>{{Cita web|url = https://www.repubblica.it/sport/calcio/esteri/2017/09/28/news/bayern_rummenigge_e_una_furia_ci_saranno_conseguenze_dopo_ko_parigi_-176742370/|titolo = Il Bayern Monaco esonera Ancelotti: fatale il ko col Psg|data = 28 settembre 2017}}</ref> e il non brillante avvio di stagione in [[Fußball-Bundesliga 2017-2018|Bundesliga]].<ref>{{Cita web|url = https://www.lastampa.it/sport/calcio/2017/09/28/news/carlo-ancelotti-non-sara-piu-l-allenatore-del-bayern-monaco-esonerato-1.34427627|titolo = Carlo Ancelotti non è più l’allenatore del Bayern Monaco: rescisso il contratto|data = 28 settembre 2017}}</ref><ref>{{Cita web|url = https://sport.sky.it/calcio-estero/bundesliga/2017/09/28/carlo-ancelotti-bayern-monaco-rischio-esonero.html|titolo = Bayern Monaco, Ancelotti esonerato|data = 28 settembre 2017}}</ref>
+
+==== Napoli ====
+Il 23 maggio 2018 è ufficializzato come nuovo allenatore del {{Calcio Napoli|N}} in sostituzione di [[Maurizio Sarri]], passato ad allenare il Chelsea, tornando ad allenare in [[Italia]] a nove anni dall'esperienza milanista.<ref>{{Cita web|url = http://www.sscnapoli.it/static/news/Il-Napoli-ufficializza-Carlo-Ancelotti-nuovo-allenatore-14854.aspx|titolo = Il Napoli ufficializza Carlo Ancelotti come allenatore|data = 23 maggio 2018|accesso = 23 maggio 2018|dataarchivio = 11 agosto 2020|urlarchivio = https://web.archive.org/web/20200811002518/https://www.sscnapoli.it/static/news/Il-Napoli-ufficializza-Carlo-Ancelotti-nuovo-allenatore-14854.aspx|urlmorto = sì}}</ref> Esordisce sulla panchina partenopea il 18 agosto seguente, allo [[Stadio Olimpico (Roma)|Stadio Olimpico]] di [[Roma]], in occasione della prima giornata di [[Serie A 2018-2019|campionato]], gara vinta per 2-1 contro la {{Calcio Lazio|N}}.<ref>{{Cita web|autore=Gianluca Monti|url=https://www.gazzetta.it/Calcio/Serie-A/Napoli/19-08-2018/napoli-ancelotti-mister-esordio-debutto-non-perde-mai-milik-allan-290288571026.shtml|titolo=Napoli, Ancelotti è mister esordio: al debutto non perde mai|data=19 agosto 2018|accesso=11 gennaio 2019}}</ref> L'11 dicembre il Napoli viene eliminato nella fase a gruppi della [[UEFA Champions League 2018-2019|Champions League]] nel girone che comprendeva anche {{Calcio PSG|N}} e {{Calcio Liverpool|N}}, pur avendo guadagnato 9 punti (gli stessi del Liverpool, che supera il turno a parità di [[differenza reti]], ma per maggior numero di reti segnate) ed avendo perso una sola partita.<ref>{{Cita web|autore=Max Cristina|url=https://www.sportmediaset.mediaset.it/calcio/championsleague/champions-liverpool-napoli-1-0-salah-e-alisson-eliminano-gli-azzurri_1250984-201802a.shtml|titolo=Champions, Liverpool-Napoli 1-0: Salah e Alisson eliminano gli azzurri|data=11 dicembre 2018|accesso=11 gennaio 2019}}</ref><ref>{{Cita web|url=https://sport.sky.it/calcio/champions-league/2018/12/13/champions-league-mancati-guadagni-eliminazione-inter-napoli.html|titolo=Champions League, Inter e Napoli out: devono raggiungere la finale di Europa League per colmare i ricavi mancati|data=13 dicembre 2018|accesso=11 gennaio 2019}}</ref> Il cammino in [[Coppa Italia 2018-2019|Coppa Italia]], invece, si interrompe ai quarti di finale, dove il Napoli è sconfitto per 0-2 a [[Stadio San Siro|San Siro]] dal {{Calcio Milan|N}}. In Europa League gli azzurri superano due turni ed escono di scena ai quarti contro l'{{Calcio Arsenal|N}}, perdendo per 0-2 all'[[Emirates Stadium]] e per 0-1 in casa. In campionato la squadra azzurra termina in seconda posizione, alle spalle della {{Calcio Juventus|N}}.
+[[File:FC Salzburg gegen SSC Napoli (Championsleague 3. Runde 23. Oktober 2019) 77.jpg|thumb|Ancelotti (sullo sfondo) sulla panchina del Napoli nel 2019, mentre segue una fase della trasferta di Champions League contro il {{Calcio Salisburgo|N}}]]
+
+La stagione successiva è segnata da un avvio deludente in campionato, a causa di nervosismi incrociati tra squadra, proprietà e tifosi<ref>{{cita web|autore=Monica Scozzafava|url=https://www.corriere.it/sport/cards/caso-napoli-7-domande-7-risposte-capire-crisi-squadra-ancelotti/squadra-crisi_principale.shtml|titolo=Il caso Napoli: 7 domande e 7 risposte per capire la crisi della squadra di Ancelotti|data=10 novembre 2019}}</ref> e alcuni errori tattici e gestionali direttamente imputabili al Mister di Reggiolo.<ref>{{Cita web|url=https://www.90min.com/it/posts/6515412-gli-errori-di-carlo-ancelotti-al-napoli|titolo=Gli errori di Carlo Ancelotti al Napoli|data=11 dicembre 2019|accesso=26 dicembre 2019|urlmorto=sì|dataarchivio=26 dicembre 2019|urlarchivio=https://web.archive.org/web/20191226165313/https://www.90min.com/it/posts/6515412-gli-errori-di-carlo-ancelotti-al-napoli}}</ref> Il 10 dicembre 2019, al termine della partita vinta per 4-0 contro il {{Calcio Genk|N}}, che sancisce la qualificazione dei partenopei agli ottavi di finale di [[UEFA Champions League 2019-2020|Champions League]] (prima volta da imbattuti nel girone), Ancelotti viene esonerato, con la squadra al settimo posto in Serie A, risultato di 21 punti ottenuti in 15 giornate (5 vinte, 6 pareggiate, 4 perse).<ref>{{cita web|url=https://www.sscnapoli.it/static/news/Comunicato-Stampa-della-SSC-Napoli-19262.aspx|titolo=Comunicato ufficiale SSC Napoli|data=10 dicembre 2019|urlarchivio=https://archive.is/20191212135107/https://www.sscnapoli.it/static/news/Comunicato-Stampa-della-SSC-Napoli-19262.aspx|accesso=11 dicembre 2019}}</ref><ref>{{Cita web|url=https://www.transfermarkt.it/serie-a/jahrestabelle/wettbewerb/IT1|titolo=Serie A - Classifica dell'anno solare|accesso=26 dicembre 2019}}</ref>
+
+==== Everton ====
+Il 21 dicembre 2019 viene ufficializzata la sua nomina a tecnico dell'{{Calcio Everton|N}}, con cui firma un contratto di quattro anni e mezzo.<ref>{{cita web |url=https://www.evertonfc.com/news/1539670/ancelotti-appointed-everton-manager |titolo=Ancelotti Appointed Everton Manager|data=21 dicembre 2019|lingua=en}}</ref> Il 26 dicembre esordisce con una vittoria ai danni del {{Calcio Burnley|N}} (1-0).<ref>{{Cita web |url=https://www.repubblica.it/sport/calcio/esteri/2019/12/26/news/ancelotti_everton_vince-244430728/ |titolo=Inghilterra, esordio vincente per Ancelotti: l'Everton batte il Burnley |data=26 dicembre 2019|accesso=26 dicembre 2019}}</ref> Il cammino in [[FA Cup 2019-2020|FA Cup]] si ferma al terzo turno contro i [[Derby del Merseyside|concittadini]] del {{Calcio Liverpool|N}} (1-0). Termina la stagione al dodicesimo posto in Premier League, con dieci punti di distacco dalla zona utile per la qualificazione all'Europa League.
+
+Alla guida dell'Everton anche per l'annata successiva, inizia la [[Premier League 2020-2021|Premier League]] con quattro vittorie di fila<ref>{{Cita web|url = https://www.gazzetta.it/Calcio/Premier-League/13-09-2020/ancelotti-mourinho-tottenham-everton-0-1-3801935494939.shtml|titolo = Ancelotti batte Mourinho: l'Everton sorride con Calvert-Lewin |autore = Stefano Boldrini|data= 13 settembre 2020|accesso = 25 settembre 2020}}</ref><ref>{{Cita web|url = https://www.theguardian.com/football/live/2020/sep/19/everton-v-west-bromwich-albion-premier-league-live|titolo = Everton 5-2 West Bromwich Albion: Premier League – as it happened |autore = Rob Smyth|data= 19 settembre 2020|accesso = 25 settembre 2020}}</ref> e la [[English Football League Cup 2020-2021|Coppa di Lega]] con tre successi che valgono il superamento dei primi turni ai danni di {{Calcio Salford City|N}}, {{Calcio Fleetwood Town|N}} e {{Calcio West Ham|N}} (il cammino si fermerà ai quarti di finale venendo eliminato dal {{Calcio Manchester United|N}}); l'Everton non vinceva almeno le prime sei gare di una stagione dal 1938-1939 e Ancelotti viene eletto [[Premier League Manager of the Month]] per il mese di settembre.<ref>{{Cita web|url=https://www.calcionews24.com/everton-ancelotti-allenatore-del-mese-in-premier-league/|titolo=Everton, Ancelotti allenatore del mese in Premier League|data=9 ottobre 2020|accesso=9 ottobre 2020}}</ref> Alle vittorie iniziali seguono un pareggio nel derby con il {{Calcio Liverpool|N}}, che coincide con la gara numero 800 di Ancelotti nei vari campionati, e tre sconfitte che compromettono il primo posto in classifica tornando però prima della fine dell’anno al secondo posto dietro al Liverpool grazie a quattro vittorie consecutive. Nel febbraio 2021 il suo Everton elimina il {{Calcio Tottenham|N}} dalla [[FA Cup 2020-2021|FA Cup]] agli ottavi con un rocambolesco 5-4 ai supplementari (verrà poi eliminato ai quarti dal {{Calcio Manchester City|N}}) e batte i rivali del Liverpool ad [[Anfield Road]] dopo 22 anni (2-0) superandoli in classifica.<ref>{{Cita web|https://www.tuttomercatoweb.com/calcio-estero/video-l-everton-batte-il-liverpool-dopo-22-anni-ancelotti-lavoriamo-per-fare-la-storia-1498671|VIDEO - L'Everton batte il Liverpool dopo 22 anni, Ancelotti: "Lavoriamo per fare la storia"}}</ref> Termina il campionato al decimo posto con 59 punti, mancando per tre punti la qualificazione alla [[UEFA Conference League]].
+
+==== Ritorno al Real Madrid ====
+Il 1º giugno 2021, a sei anni dalla fine della prima esperienza, torna ad allenare il {{Calcio Real Madrid|N}}, con il quale sottoscrive un contratto di tre anni, andando a sostituire [[Zinédine Zidane]].<ref>{{Cita web|url=https://www.evertonfc.com/news/2164100/club-statement-ancelotti-leaves-everton|titolo=CLUB STATEMENT: ANCELOTTI LEAVES EVERTON|data=1º giugno 2021|accesso=1º giugno 2021|lingua=en}}</ref><ref>{{Cita web|url=https://www.realmadrid.com/noticias/2021/06/01/comunicado-oficial-ancelotti|titolo=Comunicado Oficial: Ancelotti|data=1º giugno 2021|accesso=1º giugno 2021|lingua=es}}</ref> Il 16 gennaio 2022 guida le ''merengues'' alla vittoria della [[Supercopa de España 2022|Supercoppa di Spagna]], in finale contro l'{{Calcio Athletic Bilbao|N}}, diventando il primo allenatore italiano ad aggiudicarsi il trofeo. Quattro giorni più tardi tocca quota 150 panchine con il Real Madrid, in occasione della vittoria esterna contro l'{{Calcio Elche|N}} negli ottavi di [[Coppa del Re 2021-2022|Coppa del Re]].<ref>{{Cita web|lingua=es|url=https://www.mundodeportivo.com/futbol/real-madrid/20220121/1001740210/ancelotti-150-partidos-real-madrid.html|titolo=Ancelotti, 150 partidos con el Real Madrid|data=2022-01-21|accesso=2025-05-23}}</ref> Il 30 aprile vince con quattro giornate di anticipo il [[Primera División 2021-2022 (Spagna)|campionato]], secondo italiano a trionfare nella Liga dopo [[Fabio Capello]]: contestualmente, Ancelotti diventa l'unico allenatore nella storia del calcio ad aver vinto il titolo nei cinque principali campionati europei ([[Serie A]], [[Premier League]], [[Bundesliga]], [[Ligue 1]] e [[Primera División (Spagna)|Primera División]]).<ref name="cinque-campionati"/> Il 4 maggio, grazie alla vittoria interna per 3-1 sul {{Calcio Manchester City|N}} (6-5 tra andata e ritorno), raggiunge la finale di UEFA Champions League per la quinta volta nella carriera di allenatore, un risultato che non ha precedenti nella competizione.<ref>{{Cita web|url=https://www.gazzetta.it/Calcio/Champions-League/04-05-2022/champions-real-city-3-1-gol-mahrez-doppietta-rodrygo-rigore-benzema-440346067672.shtml|titolo=È un Real infinito: epica rimonta contro il City. Il 28 a Parigi la finale col Liverpool|data=4 maggio 2022}}</ref> Il 28 maggio, battendo il {{Calcio Liverpool|N}} per 1-0 nella [[Finale della UEFA Champions League 2021-2022|finale]] disputata allo [[Stade de France]] di [[Saint-Denis (Senna-Saint-Denis)|Saint-Denis]], si aggiudica la UEFA Champions League per la seconda volta con i ''blancos'' e per la quarta volta individualmente, successo che lo rende l'allenatore più vittorioso nella storia della competizione.<ref>{{Cita web|url=https://www.gazzetta.it/Calcio/Champions-League/28-05-2022/champions-real-madrid-liverpool-1-0-ancelotti-trionfa-440730958031.shtml|titolo=Ancelotti, come te nessuno mai: quarta Champions, il Real Madrid è campione!|data=28 maggio 2022}}</ref>
+
+Comincia la [[Real Madrid Club de Fútbol 2022-2023|stagione 2022-23]] vincendo la sua seconda [[Supercoppa UEFA 2022|Supercoppa UEFA]] alla guida del Real Madrid, grazie al 2-0 ai danni dell'{{Calcio Eintracht Francoforte|N}};<ref>{{Cita web |url=https://www.ansa.it/sito/notizie/sport/calcio/2022/08/11/supercoppa-real-e-sempre-el-rey-deuropa_5ad8be9e-c26c-4d80-a1a5-a774eef5e9d5.html|titolo=Supercoppa: Real è sempre 'el Rey' d'Europa - Calcio|sito=Agenzia ANSA|data=2022-08-11|accesso=2022-08-11}}</ref> per Ancelotti si tratta del quarto successo personale nella competizione, un record assoluto.<ref>{{Cita web |url=https://www.sportmediaset.mediaset.it/calcio/calcioestero/ancelotti-altro-record-e-l-unico-ad-aver-vinto-quattro-supercoppe-europee_53422968-202202k.shtml|titolo=Ancelotti, altro record: è l'unico ad aver vinto quattro Supercoppe europee|sito=Sportmediaset.it|accesso=2022-08-11}}</ref> Il 19 ottobre, con la vittoria in casa dell'{{Calcio Elche|N}} per 3-0, supera [[Claudio Ranieri]] come tecnico italiano con più panchine nella storia del campionato spagnolo, con 124 presenze.<ref>{{Cita news|autore=Filippo Maria Ricci|titolo=Ancelotti raccoglie record e applausi anche dai nemici|pubblicazione=[[La Gazzetta dello Sport]] |data=20 ottobre 2022 |p=27}}</ref> Due settimane più tardi, in occasione della vittoria interna contro il {{Calcio Celtic|N}} per 5-1, supera [[Alex Ferguson]] per numero di vittorie in UEFA Champions League, 103 contro 102.<ref>{{Cita web |url=https://www.sportmediaset.mediaset.it/calcio/champions-ancelotti-supera-ferguson-per-numero-vittorie_56842107-202202k.shtml |titolo=CHAMPIONS: ANCELOTTI SUPERA FERGUSON PER NUMERO VITTORIE - Sportmediaset |sito=amp.sportmediaset.mediaset.it |accesso=2022-11-03}}</ref> Il 15 gennaio 2023 perde la finale di [[Supercopa de España 2023|Supercoppa spagnola]] contro il {{Calcio Barcellona|N}} per 1-3.<ref>{{Cita web|url=https://sport.sky.it/calcio/liga/2023/01/15/supercoppa-di-spagna-real-madrid-barcellona-risultato-gol|titolo=Xavi vince il primo titolo col suo Barcellona |sito=sport.sky.it |accesso=2023-01-28}}</ref> Undici giorni dopo elimina in rimonta l'{{Calcio Atletico Madrid|N}} per 3-1 dopo i [[tempi supplementari]] e si qualifica in semifinale di [[Coppa del Re 2022-2023|Coppa del Re]].<ref>{{Cita web|url=https://sport.sky.it/calcio/liga/2023/01/26/coppa-del-re-risultati-quarti-di-finale|titolo=Al Real il derby di Coppa, Atletico ko 3-1 dts|sito=sport.sky.it|accesso=2023-01-28}}</ref> A febbraio guida il Real Madrid nella [[Coppa del mondo per club FIFA 2022|Coppa del mondo per club FIFA]] in [[Marocco]], dove i ''blancos'' prima superano in semifinale l'{{Calcio Al Ahly|N}} per 4-1<ref>{{Cita web|url=https://www.gazzetta.it/Calcio/Estero/08-02-2023/semifinale-mondiale-club-real-madrid-al-ahly-4-1-460144801546.shtml|titolo=Soffre un po', poi piazza il poker: il Real di Ancelotti batte l'Al Ahly e vola in finale|accesso=11 febbraio 2023}}</ref> e poi battono in finale l'{{Calcio Al Hilal|N}} per 5-3: per il Real Madrid si tratta del quinto successo nel torneo, mentre per Ancelotti è il terzo personale, dopo i precedenti successi con Milan e Real Madrid.<ref>{{Cita web|url=https://www.gazzetta.it/calcio/coppa-mondo-club/11-02-2023/mondiale-club-real-madrid-al-hilal-5-3-nuovo-trionfo-ancelotti-460190244944.shtml|titolo=Il Real si diverte e torna in cima al mondo: 5-3 all'Al Hilal, terzo trionfo per Ancelotti|accesso=11 febbraio 2023}}</ref> Il 6 maggio, dopo aver eliminato il Barcellona in semifinale con un netto 4-0 nella gara di ritorno dopo la sconfitta per 1-0 in quella di andata, vince la seconda volta la [[Coppa del Re 2022-2023|Coppa del Re]], battendo l'{{Calcio Osasuna|N}} per 2-1.<ref>{{Cita web|url=https://www.gazzetta.it/Calcio/Liga/07-05-2023/copa-rey-real-batte-2-1-osasuna-decimo-titolo-madrid-ancelotti-4601463282422.shtml|titolo=Doppietta di Rodrygo: la Coppa del Re è del Real e di Carlo X|data=2023-05-07|accesso=2025-05-23}}</ref> Quattro giorni dopo, in occasione della semifinale di andata contro il {{Calcio Manchester City|N}}, raggiunge Ferguson a quota 190 panchine in UEFA Champions League.<ref name="ANCELOTTI">{{Cita web |url=https://www.sportmediaset.mediaset.it/calcio/ancelotti-190-panchine-in-champions-league-come-ferguson_64535079-202302k.shtml|titolo=ANCELOTTI, 190 PANCHINE IN CHAMPIONS LEAGUE COME FERGUSON - Sportmediaset |sito=amp.sportmediaset.mediaset.it |accesso=2023-05-09}}</ref>
+
+Il 29 dicembre 2023 prolunga il proprio contratto con i ''Blancos'' fino al 30 giugno 2026.<ref>{{Cita web|url=https://www.realmadrid.com/es-ES/noticias/club/comunicados/comunicado-oficial-renovacion-de-carlo-ancelotti-29-12-2023|titolo=Comunicado Oficial: renovación de Carlo Ancelotti|data=29 dicembre 2023|accesso=29 dicembre 2023|lingua=es}}</ref>
+
+Nella [[Real Madrid Club de Fútbol 2023-2024|stagione 2023-24]] vince la sua seconda [[Supercopa de España 2024|Supercoppa spagnola]], sconfiggendo in semifinale l'Atletico Madrid e in finale il Barcellona, col punteggio di 4 a 1.<ref>{{Cita web |url=https://tuttosport.com/news/calcio/calcio-estero/2024/01/14-120516848/vinicius_galattico_il_real_annichilisce_il_barcellona_la_supercoppa_e_sua |titolo=Vinicius galattico, il Real annichilisce il Barcellona: la Supercoppa è sua |sito=tuttosport.com |data=2024-01-14 |accesso=2024-01-15}}</ref> Nella stessa stagione supera le 250 panchine con il Real Madrid e il 9 aprile 2024, in occasione dell'andata dei quarti di finale di Champions League, contro il {{Calcio Manchester City|N}}, diventa il primo allenatore a raggiungere quota 200 panchine nella competizione.<ref name="Altro record per Ancelotti" /> Il 7 maggio 2024, superato il Bayern Monaco, raggiunge nuovamente la finale di Champions League, la sesta personale (la terza col Real Madrid, la seconda dal ritorno) e la diciottesima nella storia del club.<ref>{{Cita web|url=https://www.gazzetta.it/Calcio/Champions-League/08-05-2024/real-madrid-bayern-monaco-2-1-gol-di-davies-doppietta-di-joselu.shtml|titolo=Il Real non muore mai! Ribaltone al 91', va a Wembley. Furia Bayern contro la terna|sito=La Gazzetta dello Sport|lingua=it-IT|accesso=2024-05-17}}</ref> Il 1º giugno il Real Madrid batte il {{Calcio Borussia Dortmund|N}} nella [[Finale della UEFA Champions League 2023-2024|finale]], vincendo la quindicesima coppa per la squadra e la quinta per Ancelotti, su sei finali disputate da allenatore, entrambi record mai raggiunti da altri. Eguaglia inoltre il record di Bob Paisley col Liverpool e di Zinedine Zidane sempre col Real Madrid quali unici allenatori in grado di vincere tre Coppe dei Campioni/UEFA Champions League con la stessa squadra.<ref>{{Cita web|url=https://www.sportmediaset.mediaset.it/calcio/championsleague/champions-league-real-madrid-campione-d-europa-per-la-quindicesima-volta-battuto-2-0-il-borussia-dortmund-pokerissimo-per_83055781-202402k.shtml|titolo=Champions League, Real Madrid campione d'Europa: battuto 2-0 il Borussia Dortmund|accesso=2025-05-23}}</ref>
+
+Il 14 agosto vince per la terza volta la Supercoppa UEFA con il Real Madrid e per la quinta volta in totale come allenatore, dopo aver battuto per 2-0 l'{{Calcio Atalanta|N}} nella finale disputata a [[Varsavia]].<ref>{{Cita web|url=https://www.sportmediaset.mediaset.it/calcio/calcioestero/valverde-e-mbappe-regalano-al-real-la-supercoppa-uefa-atalanta-ko_85978744-202402k.shtml|titolo=Valverde e Mbappé regalano al Real la Supercoppa Uefa: Atalanta ko 2-0|accesso=2025-05-23}}</ref> In seguito a questo successo, Ancelotti eguaglia il record di [[Miguel Muñoz]], collocandosi al primo posto a pari merito con lui nella classifica degli allenatori più vincenti della storia del club, a quota 14 trofei. Il 18 dicembre, in seguito alla vittoria per 3-0 contro i messicani del {{Calcio Pachuca|N}} nella [[Coppa Intercontinentale FIFA]],<ref name=":0">{{Cita web|url=https://www.gazzetta.it/Calcio/Estero/18-12-2024/coppa-intercontinentale-real-madrid-pachuca-3-0-nessuno-come-ancelotti.shtml|titolo=Il Real non lascia scampo al Pachuca: 3-0 e Coppa Intercontinentale in bacheca|accesso=2025-05-23}}</ref><ref name=":1">{{Cita web|url=https://sport.sky.it/calcio/2024/12/18/real-madrid-pachuca-risultato-gol-coppa-interconti|titolo=Il Real Madrid ha vinto la Coppa Intercontinentale|data=2024-12-18|accesso=2025-05-23}}</ref> scavalca Muñoz e diventa l'allenatore più vincente del Real Madrid in solitaria con 15 allori.<ref name=":0" /><ref name=":1" /> Il 23 maggio 2025, al termine di una stagione conclusa al secondo posto in campionato, ai quarti di Champions contro l'Arsenal e con le sconfitte nelle finali della [[Supercopa de España 2024|Supercoppa]] e della [[Coppa del Re 2024-2025|coppa nazionale]] contro il Barcellona, viene annunciato il suo congedo al club madrileno.<ref>{{Cita web|lingua=es|url=https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/comunicado-oficial-ancelotti-23-05-2025|titolo=Comunicado Oficial: Ancelotti|data=23 maggio 2025|accesso=23 maggio 2025}}</ref>
+
+==== Nazionale brasiliana ====
+[[File:Carlo Ancelotti Brazil V Morocco 13 June 2026-47.jpg|thumb|Ancelotti alla guida della [[nazionale maschile di calcio del Brasile|nazionale brasiliana]] al [[campionato mondiale di calcio 2026|mondiale 2026]]]]
+Il 12 maggio 2025 la [[Federazione calcistica del Brasile|CBF]] annuncia ufficialmente il suo ingaggio come nuovo [[commissario tecnico]] della [[Nazionale maschile di calcio del Brasile|nazionale brasiliana]], con un accordo valido dal 26 maggio 2025<ref>{{Cita web|url=https://www.diretta.it/news/calcio-laliga-ancelotti-conferma-dal-26-maggio-saro-l-allenatore-del-brasile-rimpianti-non-ne-ho/IuiT7hyK/|titolo=Ancelotti conferma: "Dal 26 maggio sarò l'allenatore del Brasile, rimpianti? Non ne ho"|sito=Diretta.it|lingua=it-IT|accesso=2025-05-15}}</ref> al termine del [[Campionato mondiale di calcio 2026|campionato mondiale del 2026]]. Guida la squadra dal successivo mese di giugno e, dopo aver pareggiato al debutto contro l'{{NazNB|CA|ECU|M}}, battendo il {{NazNB|CA|PRY|M}} raggiunge la qualificazione con due turni di anticipo al [[Campionato mondiale di calcio 2026|Mondiale 2026]].<ref>{{Cita web|url=https://www.cbf.com.br/selecao-brasileira/noticias/selecao-masculina/a/brasil-vence-paraguai-por-1-a-0-e-confirma-classificacao-para-a-copa-do-mundo|titolo=Brasil vence Paraguai por 1 a 0 e confirma classificação para a Copa do Mundo|data=11 giugno 2025|lingua=pt|accesso=11 giugno 2025}}</ref> Il 14 maggio 2026 la CBF gli prolunga il contratto fino alla Coppa del Mondo 2030. Il mondiale disputato dai Verdeoro appare sottotono e si conclude con l'eliminazione per mano della [[Nazionale maschile di calcio della Norvegia|Norvegia]] agli ottavi di finale.
+
+== Nella cultura ==
+È apparso nei film ''[[L'allenatore nel pallone]]'' (1984) e ''[[L'allenatore nel pallone 2]]'' (2008) con [[Lino Banfi]], interpretando in entrambi sé stesso con i ruoli che aveva nella realtà nelle epoche di realizzazione delle pellicole: nel primo film è un calciatore della Roma, nel ''sequel'' allena il Milan. È apparso nel ruolo di sé stesso anche nel film ''[[Mezzo destro mezzo sinistro - 2 calciatori senza pallone]]'' (1985), con [[Gigi e Andrea]] durante una partita di tennis. Ha recitato anche nel film ''[[Don Camillo (film 1983)|Don Camillo]]'' (1983) con [[Terence Hill]], giocando nei "Devils" di Peppone ([[Colin Blakely]]).
+
+== Controversie ==
+{{controversie}}
+Viene accusato di aver evaso circa un milione di euro tra il 2014 e il 2015 quando allenava il [[Real Madrid Club de Fútbol|Real Madrid]]. Dopo che aveva vinto in primo grado, il 9 luglio 2025 un tribunale [[Spagna|spagnolo]] lo condanna a un anno di detenzione con pena sospesa dalla condizionale, oltre a una multa di oltre 386.000 euro, in relazione al solo 2014, periodo per il quale lui stesso si era dichiarato colpevole, mentre viene assolto per l'esercizio del 2015, quando non era più da considerare come residente in Spagna, al cui riguardo viene rimborsato di parte della multa pagata in precedenza e di quanto versato in più con il cambio di aliquota, per un totale di circa 3 milioni di euro.<ref>{{Cita web|lingua=it|autore=AGI-Agenzia Italia|url=https://www.agi.it/estero/news/2025-07-09/carlo-ancelotti-carcere-frode-fiscale-32256030/|titolo=Frode fiscale, Ancelotti condannato a un anno di carcere|sito=www.agi.it|data=2025-07-09|accesso=2025-07-09}}</ref><ref>{{Cita web|lingua=it-IT|url=https://www.virgilio.it/notizie/carlo-ancelotti-condannato-per-frode-fiscale-a-un-anno-di-carcere-la-sentenza-dei-giudici-di-madrid-1689709|titolo=Carlo Ancelotti condannato per frode fiscale a un anno di carcere, la sentenza dei giudici di Madrid|sito=www.virgilio.it|data=2025-07-09|accesso=2025-07-10}}</ref><ref>{{Cita news|autore=Filippo Maria Ricci|titolo=Ancelotti condannato in Spagna|pubblicazione=[[La Gazzetta dello Sport]]|giorno=10|mese=luglio|anno=2025|p=29}}</ref>
+
+== Statistiche ==
+=== Presenze e reti nei club ===
+
+{| class="wikitable" style="font-size:90%;width:99%;text-align:center;"
+|-
+!rowspan="2"|Stagione
+!rowspan="2"|Squadra
+!colspan="3"|Campionato
+!colspan="3"|Coppe nazionali
+!colspan="3"|Coppe continentali
+!colspan="3"|Altre coppe
+!colspan="2"|Totale
+|-
+!Comp
+!Pres
+!Reti
+!Comp
+!Pres
+!Reti
+!Comp
+!Pres
+!Reti
+!Comp
+!Pres
+!Reti
+!Pres
+!Reti
+|-
+|| [[Parma Associazione Calcio 1976-1977|1976-1977]] || rowspan="3"|{{Bandiera|ITA}} {{Calcio Parma|N}} || [[Serie C 1976-1977|C]] || 1 || 0 || [[Coppa Italia Semiprofessionisti 1976-1977|CI-S]] || 2 || 0 || - || - || - || - || - || - || 3 || 0
+|-
+|| [[Parma Associazione Calcio 1977-1978|1977-1978]] || [[Serie C 1977-1978|C]] || 21 || 8 || [[Coppa Italia Semiprofessionisti 1977-1978|CI-S]] || 2 || 0 || - || - || - || - || - || - || 23 || 8
+|-
+|| [[Parma Associazione Calcio 1978-1979|1978-1979]] || [[Serie C1 1978-1979|C1]] || 33 || 5 || [[Coppa Italia Semiprofessionisti 1978-1979|CI-S]] || 4 || 2 || - || - || - || - || - || - || 37 || 7
+|-
+!colspan="3"|Totale Parma || 55 || 13 || || 8 || 2 || || - || - || || - || - || 63 || 15
+|-
+|| [[Associazione Sportiva Roma 1979-1980|1979-1980]] || rowspan="8"|{{Bandiera|ITA}} {{Calcio Roma|N}} || [[Serie A 1979-1980|A]] || 27 || 3 || [[Coppa Italia 1979-1980|CI]] || 9 || 0 || - || - || - || - || - || - || 36 || 3
+|-
+|| [[Associazione Sportiva Roma 1980-1981|1980-1981]] || [[Serie A 1980-1981|A]] || 29 || 2 || [[Coppa Italia 1980-1981|CI]] || 6 || 2 || [[Coppa delle Coppe 1980-1981|CdC]] || 2 || 1 || [[Torneo di Capodanno|TC]] || 0 || 0 || 37 || 5
+|-
+|| [[Associazione Sportiva Roma 1981-1982|1981-1982]] || [[Serie A 1981-1982|A]] || 5 || 0 || [[Coppa Italia 1981-1982|CI]] || 0 || 0 || [[Coppa delle Coppe 1981-1982|CdC]] || 3 || 1 || - || - || - || 8 || 1
+|-
+|| [[Associazione Sportiva Roma 1982-1983|1982-1983]] || [[Serie A 1982-1983|A]] || 23 || 2 || [[Coppa Italia 1982-1983|CI]] || 3 || 0 || [[Coppa UEFA 1982-1983|CU]] || 6 || 0 || - || - || - || 32 || 2
+|-
+|| [[Associazione Sportiva Roma 1983-1984|1983-1984]] || [[Serie A 1983-1984|A]] || 9 || 0 || [[Coppa Italia 1983-1984|CI]] || 5 || 0 || [[Coppa dei Campioni 1983-1984|CC]] || 4 || 0 || - || - || - || 18 || 0
+|-
+|| [[Associazione Sportiva Roma 1984-1985|1984-1985]] || [[Serie A 1984-1985|A]] || 22 || 3 || [[Coppa Italia 1984-1985|CI]] || 2 || 0 || [[Coppa delle Coppe 1984-1985|CdC]] || 3 || 0 || - || - || - || 27 || 3
+|-
+|| [[Associazione Sportiva Roma 1985-1986|1985-1986]] || [[Serie A 1985-1986|A]] || 29 || 0 || [[Coppa Italia 1985-1986|CI]] || 4 || 0 || - || - || - || - || - || - || 33 || 0
+|-
+|| [[Associazione Sportiva Roma 1986-1987|1986-1987]] || [[Serie A 1986-1987|A]] || 27 || 2 || [[Coppa Italia 1986-1987|CI]] || 7 || 1 || [[Coppa delle Coppe 1986-1987|CdC]] || 2 || 0 || - || - || - || 36 || 3
+|-
+!colspan="3"|Totale Roma || 171 || 12 || || 36 || 3 || || 20 || 2 || || - || - || 227 || 17<ref>{{cita web|url=https://www.almanaccogiallorosso.it/Giocatori/Ancelotti.html|titolo=Carlo Ancelotti|accesso=30 novembre 2014}}</ref>
+|-
+|| [[Milan Associazione Calcio 1987-1988|1987-1988]] || rowspan="5"|{{Bandiera|ITA}} {{Calcio Milan|N}} || [[Serie A 1987-1988|A]] || 27 || 2 || [[Coppa Italia 1987-1988|CI]] || 7 || 0 || [[Coppa UEFA 1987-1988|CU]] || 4 || 0 || - || - || - || 38 || 2
+|-
+|| [[Milan Associazione Calcio 1988-1989|1988-1989]] || [[Serie A 1988-1989|A]] || 28 || 2 || [[Coppa Italia 1988-1989|CI]] || 2 || 0 || [[Coppa dei Campioni 1988-1989|CC]] || 7 || 1 || [[Supercoppa italiana 1988|SI]] || 1 || 0 || 38 || 3
+|-
+|| [[Milan Associazione Calcio 1989-1990|1989-1990]] || [[Serie A 1989-1990|A]] || 24 || 3 || [[Coppa Italia 1989-1990|CI]] || 4 || 0 || [[Coppa dei Campioni 1989-1990|CC]] || 6 || 0 || [[Supercoppa UEFA 1989|SU]]+[[Coppa Intercontinentale 1989 (calcio)|CInt]] || 0+1 || 0 || 35 || 3
+|-
+|| [[Milan Associazione Calcio 1990-1991|1990-1991]] || [[Serie A 1990-1991|A]] || 21 || 1 || [[Coppa Italia 1990-1991|CI]] || 4 || 0 || [[Coppa dei Campioni 1990-1991|CC]] || 4 || 0 || [[Supercoppa UEFA 1990|SU]]+[[Coppa Intercontinentale 1990 (calcio)|CInt]] || 2+0 || 0 || 31 || 1
+|-
+|| [[Milan Associazione Calcio 1991-1992|1991-1992]] || [[Serie A 1991-1992|A]] || 12 || 2 || [[Coppa Italia 1991-1992|CI]] || 6 || 0 || - || - || - || - || - || - || 18 || 2
+|-
+!colspan="3"|Totale Milan<ref name="HallofFameMilan" /><ref>{{cita|Panini (2005)|p. 652}}.</ref> || 112 || 10 || || 23 || 0 || || 21 || 1 || || 4 || 0 || 160 || 11
+|-
+!colspan="3"|Totale carriera || 338 || 35 || || 67 || 5 || || 41 || 3 || || 4 || 0 || 450 || 43
+|}
+
+=== Cronologia presenze e reti in nazionale ===
+{{Cronoini|ITA||M}}
+{{Cronopar|6-1-1981|Montevideo|NLD|1|1|ITA|1|[[Coppa d'Oro dei Campioni del Mondo|Mundialito]] - <small>1º turno</small>}}
+{{Cronopar|25-2-1981|Roma|ITA|0|3|EUR|-|Amichevole|13={{sostin|74}}}}
+{{Cronopar|3-6-1981|Copenaghen|DNK|3|1|ITA|-|QMondiali|1982|13={{sostin|67}}}}
+{{Cronopar|23-9-1981|Bologna|ITA|3|2|BGR 1971-1990|-|Amichevole|1982|13={{sostin|79}}}}
+{{Cronopar|12-2-1983|Limassol|CYP|1|1|ITA|-|QEuro|1984|13={{sostin|46}}}}
+{{Cronopar|5-10-1983|Bari|ITA|3|0|GRC|-|Amichevole}}
+{{Cronopar|15-10-1983|Napoli|ITA|0|3|SWE|-|QEuro|1984}}
+{{Cronopar|16-11-1983|Praga|CSK|2|0|ITA|-|QEuro|1984}}
+{{Cronopar|5-2-1986|Avellino|ITA|1|2|FRG|-|Amichevole}}
+{{Cronopar|26-3-1986|Udine|ITA|2|1|AUT|-|Amichevole}}
+{{Cronopar|11-5-1986|Napoli|ITA|2|0|CHN|-|Amichevole|13={{sostout|46}}}}
+{{Cronopar|8-10-1986|Bologna|ITA|2|0|GRC|-|Amichevole|13={{sostin|57}}}}
+{{Cronopar|15-11-1986|Milano|ITA|3|2|CHE|-|QEuro|1988}}
+{{Cronopar|23-9-1987|Pisa|ITA|1|0|YUG 1943-1992|-|Amichevole|13={{sostin|78}}}}
+{{Cronopar|17-10-1987|Berna|CHE|0|0|ITA|-|QEuro|1988|13={{sostin|80}}}}
+{{Cronopar|14-11-1987|Napoli|ITA|2|1|SWE|-|QEuro|1988|13={{sostin|89}}}}
+{{Cronopar|4-6-1988|Brescia|ITA|0|1|WAL|-|Amichevole|13={{sostout|57}}}}
+{{Cronopar|10-6-1988|Düsseldorf|FRG|1|1|ITA|-|Euro|1988|1º turno}}
+{{Cronopar|14-6-1988|Francoforte|ITA|1|0|ESP|-|Euro|1988|1º turno|14=Francoforte sul Meno}}
+{{Cronopar|17-6-1988|Colonia|ITA|2|0|DNK|-|Euro|1988|1º turno|14=Colonia (Germania)}}
+{{Cronopar|22-6-1988|Stoccarda|SUN 1980-1991|2|0|ITA|-|Euro|1988|Semifinale}}
+{{Cronopar|21-2-1990|Rotterdam|NLD|0|0|ITA|-|Amichevole}}
+{{Cronopar|9-6-1990|Roma|ITA|1|0|AUT|-|Mondiali|1990|1º turno|13={{sostout|46}}}}
+{{Cronopar|30-6-1990|Roma|ITA|1|0|IRL|-|Mondiali|1990|Quarti di finale|13={{sostin|64}}}}
+{{Cronopar|7-7-1990|Bari|ITA|2|1|ENG|-|Mondiali|1990|Finale 3º posto|||<small>3º posto</small>}}
+{{Cronopar|13-11-1991|Genova|ITA|1|1|NOR|-|QEuro|1992}}
+{{Cronofin|26|1|}}
+
+=== Statistiche da allenatore ===
+==== Club ====
+''Statistiche aggiornate al 24 maggio 2025''. 
+In '''grassetto''' le competizioni vinte. 
+{| class="wikitable" style="font-size:85%;width:110%;text-align:center;"
+|-
+!rowspan="2"|Stagione
+!rowspan="2"|Squadra
+!colspan="5"|Campionato
+!colspan="5"|Coppe nazionali
+!colspan="5"|Coppe continentali
+!colspan="5"|Altre coppe
+!colspan="4"|Totale
+!% Vittorie
+!rowspan="2"|Piazzamento
+|-
+! Comp || G || V || N || P || Comp || G || V || N || P || Comp || G || V || N || P || Comp || G || V || N || P || G || V || N || P || %
+|-
+| [[Associazione Calcio Reggiana 1995-1996|1995-1996]] || {{Bandiera|ITA}} {{Calcio Reggiana|N}} || [[Serie B 1995-1996|B]] || 38 || 16 || 13 || 9 || [[Coppa Italia 1995-1996|CI]] || 3 || 1 || 1 || 1 || - || - || - || - || - || [[Coppa Anglo-Italiana 1995-1996|CAI]] || 4 || 0 || 2 || 2 {{WDL|45|17|16|12}} || 4º '''''(prom.)'''''
+|-
+| [[Parma Associazione Calcio 1996-1997|1996-1997]] || rowspan="2"|{{Bandiera|ITA}} {{Calcio Parma|N}} || [[Serie A 1996-1997|A]] || 34 || 18 || 9 || 7 || [[Coppa Italia 1996-1997|CI]] || 1 || 0 || 0 || 1 || [[Coppa UEFA 1996-1997|CU]] || 2 || 1 || 0 || 1 || - || - || - || - || - {{WDL|37|19|9|9}} || 2º
+|-
+| [[Parma Associazione Calcio 1997-1998|1997-1998]] || [[Serie A 1997-1998|A]] || 34 || 15 || 12 || 7 || [[Coppa Italia 1997-1998|CI]] || 8 || 4 || 3|| 1 || [[UEFA Champions League 1997-1998|UCL]] || 8<ref name="2 nei turni preliminari">2 nei turni preliminari</ref> || 4 || 3 || 1 || - || - || - || - || - {{WDL|50|23|18|9}} || 6º
+|-
+!colspan="3"|Totale Parma || 68 || 33 || 21 || 14 || || 9 || 4 || 3 || 2 || || 10 || 5 || 3 || 2 || || - || - || - || - {{WDLtot|87|42|27|18}} ||
+|-
+| [[Juventus Football Club 1998-1999|feb.-giu. 1999]] || rowspan="3"|{{Bandiera|ITA}} {{Calcio Juventus|N}} || [[Serie A 1998-1999|A]] || {{zwsp|14|+2<ref>[[Spareggio#Spareggi accesso all'Europa|Spareggio]] per la [[Coppa UEFA 1999-2000]].</ref>}} || 8+0 || 3+2 || 3+0 || [[Coppa Italia 1998-1999|CI]] || 0 || 0 || 0 || 0 || [[UEFA Champions League 1998-1999|UCL]] || 4 || 1 || 2 || 1 || [[Supercoppa italiana 1998|SI]] || - || - || - || - {{WDL|20|9|7|4}} || ''Sub.'' 7º
+|-
+| [[Juventus Football Club 1999-2000|1999-2000]] || [[Serie A 1999-2000|A]] || 34 || 21 || 8 || 5 || [[Coppa Italia 1999-2000|CI]] || 4 || 3 || 0 || 1 || {{zwsp|'''[[Coppa Intertoto 1999|Int.]]'''|+[[Coppa UEFA 1999-2000|CU]]}} || 6+8 || 3+5 || 3+1 || 0+2 || - || - || - || - || - {{WDL|52|32|12|8}} || 2º
+|-
+| [[Juventus Football Club 2000-2001|2000-2001]] || [[Serie A 2000-2001|A]] || 34 || 21 || 10 || 3 || [[Coppa Italia 2000-2001|CI]] || 2 || 0 || 1 || 1 || [[UEFA Champions League 2000-2001|UCL]] || 6 || 1 || 3 || 2 || - || - || - || - || - {{WDL|42|22|14|6}} || 2º
+|-
+!colspan="3"|Totale Juventus || 84 || 50 || 23 || 11 || || 6 || 3 || 1 || 2 || || 24 || 10 || 9 || 5 || || - || - || - || - {{WDLtot|114|63|33|18}} ||
+|-
+| [[Associazione Calcio Milan 2001-2002|nov. 2001-2002]] || rowspan="8"|{{Bandiera|ITA}} {{Calcio Milan|N}}|| [[Serie A 2001-2002|A]] || 25 || 10 || 10 || 5 || [[Coppa Italia 2001-2002|CI]] || 6 || 3 || 2 || 1 || [[Coppa UEFA 2001-2002|CU]] || 8 || 4 || 1 || 3 || - || - || - || - || - {{WDL|39|17|13|9}} || ''Sub.'' 4º
+|-
+| [[Associazione Calcio Milan 2002-2003|2002-2003]] || [[Serie A 2002-2003|A]] || 34 || 18 || 7 || 9 || '''[[Coppa Italia 2002-2003|CI]]''' || 8 || 4 || 4 || 0 || '''[[UEFA Champions League 2002-2003|UCL]]''' || 19<ref name="2 nei turni preliminari" /> || 10 || 4 || 5 || - || - || - || - || - {{WDL|61|32|15|14}} || 3º
+|-
+| [[Associazione Calcio Milan 2003-2004|2003-2004]] || '''[[Serie A 2003-2004|A]]''' || 34 || 25 || 7 || 2 || [[Coppa Italia 2003-2004|CI]] || 6 || 4 || 0 || 2 || [[UEFA Champions League 2003-2004|UCL]] || 10 || 5 || 2 || 3 || {{zwsp|[[Supercoppa italiana 2003|SI]]+'''[[Supercoppa UEFA 2003|SU]]'''|+[[Coppa Intercontinentale 2003 (calcio)|CInt]]}} || {{zwsp|1+1|+1}} || {{zwsp|0+1|+0}} || {{zwsp|1+0|+1}} || {{zwsp|0+0|+0}} {{WDL|53|35|11|7}} || '''1º'''
+|-
+| [[Associazione Calcio Milan 2004-2005|2004-2005]] || [[Serie A 2004-2005|A]] || 38 || 23 || 10 || 5 || [[Coppa Italia 2004-2005|CI]] || 4 || 3 || 0 || 1 || [[UEFA Champions League 2004-2005|UCL]] || 13 || 9 || 2 || 2 || '''[[Supercoppa italiana 2004|SI]]''' || 1 || 1 || 0 || 0 {{WDL|56|36|12|8}} || 2º
+|-
+| [[Associazione Calcio Milan 2005-2006|2005-2006]] || [[Serie A 2005-2006|A]] || 38 || 28 || 4 || 6 || [[Coppa Italia 2005-2006|CI]] || 4 || 3 || 0 || 1 || [[UEFA Champions League 2005-2006|UCL]] || 12 || 5 || 5 || 2 || - || - || - || - || - {{WDL|54|36|9|9}} || 3º
+|-
+| [[Associazione Calcio Milan 2006-2007|2006-2007]] || [[Serie A 2006-2007|A]] || 38 || 19 || 12 || 7 || [[Coppa Italia 2006-2007|CI]] || 6 || 3 || 1 || 2 || '''[[UEFA Champions League 2006-2007|UCL]]''' || 15<ref name="2 nei turni preliminari" /> || 9 || 3 || 3 || - || - || - || - || - {{WDL|59|31|16|12}} || 4º
+|-
+| [[Associazione Calcio Milan 2007-2008|2007-2008]] || [[Serie A 2007-2008|A]] || 38 || 18 || 10 || 10 || [[Coppa Italia 2007-2008|CI]] || 2 || 0 || 1 || 1 || [[UEFA Champions League 2007-2008|UCL]] || 8 || 4 || 2 || 2 || {{zwsp|'''[[Supercoppa UEFA 2007|SU]]'''|+'''[[Coppa del mondo per club FIFA 2007|Cmc]]'''}} || 1+2 || 1+2 || 0+0 || 0+0 {{WDL|51|25|13|13}} || 5º
+|-
+| [[Associazione Calcio Milan 2008-2009|2008-2009]] || [[Serie A 2008-2009|A]] || 38 || 22 || 8 || 8 || [[Coppa Italia 2008-2009|CI]] || 1 || 0 || 0 || 1 || [[Coppa UEFA 2008-2009|CU]] || 8 || 4 || 4 || 0 || - || - || - || - || - {{WDL|47|26|12|9}} || 3º
+|-
+!colspan="3"|Totale Milan || 283 || 163 || 68 || 52 || || 37 || 20 || 8 || 9 || || 93 || 50 || 23 || 20 || || 7 || 5 || 2 || 0 {{WDLtot|420|238|101|81}} ||
+|-
+| [[Chelsea Football Club 2009-2010|2009-2010]] || rowspan="2"|{{Bandiera|ENG}} {{Calcio Chelsea|N}} || '''[[Premier League 2009-2010|PL]]''' || 38 || 27 || 5 || 6 || {{zwsp|'''[[FA Cup 2009-2010|FACup]]'''|+[[Football League Cup 2009-2010|CdL]]}} || 6+3 || 6+2 || 0+1 || 0+0 || [[UEFA Champions League 2009-2010|UCL]] || 8 || 4 || 2 || 2 || '''[[Community Shield 2009|CS]]''' || 1 || 0 || 1 || 0 {{WDL|56|39|9|8}} || '''1º'''
+|-
+| [[Chelsea Football Club 2010-2011|2010-2011]] || [[Premier League 2010-2011|PL]] || 38 || 21 || 8 || 9 || {{zwsp|[[FA Cup 2010-2011|FACup]]|+[[Football League Cup 2010-2011|CdL]]}} || 3+1 || 1+0 || 2+0 || 0+1 || [[UEFA Champions League 2010-2011|UCL]] || 10 || 6 || 1 || 3 || [[Community Shield 2010|CS]] || 1 || 0 || 0 || 1 {{WDL|53|28|11|14}} || 2º
+|-
+!colspan="3"|Totale Chelsea || 76 || 48 || 13 || 15 || || 13 || 9 || 3 || 1 || || 18 || 10 || 3 || 5 || || 2 || 0 || 1 || 1 {{WDLtot|109|67|20|22}} ||
+|-
+| [[Paris Saint-Germain Football Club 2011-2012|gen.-giu. 2012]] || rowspan="2"|{{Bandiera|FRA}}<br/>{{calcio PSG|N}}|| [[Ligue 1 2011-2012|L1]] || 19 || 11 || 6 || 2 || {{zwsp|[[Coupe de France 2011-2012|CF]]|+[[Coupe de la Ligue 2011-2012|CdL]]}} || 4+0 || 3 || 0 || 1 || [[UEFA Europa League 2011-2012|UEL]] || - || - || - || - || - || - || - || - || - {{WDL|23|14|6|3}} || ''Sub.'' 2º
+|-
+| [[Paris Saint-Germain Football Club 2012-2013|2012-2013]] || '''[[Ligue 1 2012-2013|L1]]''' || 38 || 25 || 8 || 5 || {{zwsp|[[Coupe de France 2012-2013|CF]]|+[[Coupe de la Ligue 2012-2013|CdL]]}} || 4+2 || 3+1 || 1+1 || 0+0 || [[UEFA Champions League 2012-2013|UCL]] || 10 || 6 || 3 || 1 || - || - || - || - || - {{WDL|54|35|13|6}} || '''1º'''
+|-
+!colspan="3"|Totale Paris Saint-Germain || 57 || 36 || 14 || 7 || || 10 || 7 || 2 || 1 || || 10 || 6 || 3 || 1 || || - || - || - || - {{WDLtot|77|49|19|9}} ||
+|-
+| [[Real Madrid Club de Fútbol 2013-2014|2013-2014]] || rowspan="2"|{{Bandiera|ESP}} {{Calcio Real Madrid|N}} || [[Primera División 2013-2014 (Spagna)|PD]] || 38 || 27 || 6 || 5 || '''[[Coppa del Re 2013-2014|CR]]''' || 9 || 8 || 1 || 0 || '''[[UEFA Champions League 2013-2014|UCL]]''' || 13 || 11 || 1 || 1 || - || - || - || - || - {{WDL|60|46|8|6}} || 3º
+|-
+| [[Real Madrid Club de Fútbol 2014-2015|2014-2015]] || [[Primera División 2014-2015 (Spagna)|PD]] || 38 || 30 || 2 || 6 || [[Coppa del Re 2014-2015|CR]] || 4 || 2 || 1 || 1 || [[UEFA Champions League 2014-2015|UCL]] || 12 || 8 || 2 || 2 || {{zwsp|[[Supercopa de España 2014|SS]]+'''[[Supercoppa UEFA 2014|SU]]'''|+'''[[Coppa del mondo per club FIFA 2014|Cmc]]'''}} || {{zwsp|2+1|+2}} || {{zwsp|0+1|+2}} || {{zwsp|1+0|+0}} || {{zwsp|1+0|+0}} {{WDL|59|43|6|10}} || 2º
+|-
+| [[Fußball-Club Bayern München 2016-2017|2016-2017]] || rowspan="2"|{{Bandiera|DEU}}<br/>{{Calcio Bayern Monaco|N}} || '''[[Fußball-Bundesliga 2016-2017|BL]]''' || 34 || 25 || 7 || 2 || [[Coppa di Germania 2016-2017|CG]] || 5 || 4 || 0 || 1 || [[UEFA Champions League 2016-2017|UCL]] || 10 || 6 || 0 || 4 || '''[[Supercoppa di Germania 2016|SG]]''' || 1 || 1 || 0 || 0 {{WDL|50|36|7|7}} || '''1º'''
+|-
+| [[Fußball-Club Bayern München 2017-2018|lug.-set. 2017]] || [[Fußball-Bundesliga 2017-2018|BL]] || 6 || 4 || 1 || 1 || [[Coppa di Germania 2017-2018|CG]] || 1 || 1 || 0 || 0 || [[UEFA Champions League 2017-2018|UCL]] || 2 || 1 || 0 || 1 || '''[[Supercoppa di Germania 2017|SG]]''' || 1 || 0 || 1 || 0 {{WDL|10|6|2|2}} || ''Eson.''
+|-
+!colspan="3"|Totale Bayern Monaco || 40 || 29 || 8 || 3 || || 6 || 5 || 0 || 1 || || 12 || 7 || 0 || 5 || || 2 || 1 || 1 || 0 {{WDLtot|60|42|9|9}} ||
+|-
+| [[Società Sportiva Calcio Napoli 2018-2019|2018-2019]] || rowspan="2"|{{Bandiera|ITA}} {{Calcio Napoli|N}} || [[Serie A 2018-2019|A]] || 38 || 24 || 7 || 7 || [[Coppa Italia 2018-2019|CI]] || 2 || 1 || 0 || 1 || {{zwsp|[[UEFA Champions League 2018-2019|UCL]]|+[[UEFA Europa League 2018-2019|UEL]]}} || 6+6 || 2+3 || 3+0 || 1+3 || - || - || - || - || - {{WDL|52|30|10|12}} || 2º
+|-
+| [[Società Sportiva Calcio Napoli 2019-2020|lug.-dic. 2019]] || [[Serie A 2019-2020|A]] || 15 || 5 || 6 || 4 || [[Coppa Italia 2019-2020|CI]] || 0 || 0 || 0 || 0 || [[UEFA Champions League 2019-2020|UCL]] || 6 || 3 || 3 || 0 || - || - || - || - || - {{WDL|21|8|9|4}} || ''Eson.''
+|-
+!colspan="3"|Totale Napoli || 53 || 29 || 13 || 11 || || 2 || 1 || 0 || 1 || || 18 || 8 || 6 || 4 || || - || - || - || - {{WDLtot|73|38|19|16}} ||
+|-
+| [[Everton Football Club 2019-2020|dic. 2019-2020]] || rowspan="2"|{{Bandiera|ENG}} {{Calcio Everton|N}} || [[Premier League 2019-2020|PL]] || 20 || 8 || 6 || 6 || {{zwsp|[[FA Cup 2019-2020|FACup]]|+[[Football League Cup 2019-2020|CdL]]}} || 1+0 || 0 || 0 || 1 || - || - || - || - || - || - || - || - || - || - {{WDL|21|8|6|7}} || ''Sub.'' 12º
+|-
+| [[Everton Football Club 2020-2021|2020-2021]] || [[Premier League 2020-2021|PL]] || 38 || 17 || 8 || 13 || {{zwsp|[[FA Cup 2020-2021|FACup]]|+[[English Football League Cup 2020-2021|CdL]]}} || 4+4 || 3+3|| 0+0 || 1+1 || - || - || - || - || - || - || - || - || - || - {{WDL|46|23|8|15}} || 10º
+|-
+!colspan="3"|Totale Everton || 58 || 25 || 14 || 19 || || 9 || 6 || 0 || 3 || || - || - || - || - || || - || - || - || - {{WDLtot|67|31|14|22}} ||
+|-
+| [[Real Madrid Club de Fútbol 2021-2022|2021-2022]] || rowspan="4"|{{Bandiera|ESP}} {{Calcio Real Madrid|N}} || '''[[Primera División 2021-2022 (Spagna)|PD]]''' || 38 || 26 || 8 || 4 || [[Coppa del Re 2021-2022|CR]] || 3 || 2 || 0 || 1 || '''[[UEFA Champions League 2021-2022|UCL]]''' || 13 || 9 || 0 || 4 || '''[[Supercopa de España 2022|SS]]''' || 2 || 2 || 0 || 0 {{WDL|56|39|8|9}} || '''1º'''
+|-
+| [[Real Madrid Club de Fútbol 2022-2023|2022-2023]] || [[Primera División 2022-2023 (Spagna)|PD]] || 38 || 24 || 6 || 8 || '''[[Coppa del Re 2022-2023|CR]]''' || 6 || 5 || 0 || 1 || [[UEFA Champions League 2022-2023|UCL]] || 12 || 8 || 2 || 2 || {{zwsp|[[Supercopa de España 2023|SS]]+'''[[Supercoppa UEFA 2022|SU]]'''|+'''[[Coppa del mondo per club FIFA 2022|Cmc]]'''}} || {{zwsp|2+1|+2}} || {{zwsp|0+1|+2}} || {{zwsp|1+0|+0}} || {{zwsp|1+0|+0}} {{WDL|61|40|9|12}} || 2º
+|-
+| [[Real Madrid Club de Fútbol 2023-2024|2023-2024]] || '''[[Primera División 2023-2024 (Spagna)|PD]]''' || 38 || 29 || 8 || 1 || [[Coppa del Re 2023-2024|CR]] || 2 || 1 || 0 || 1 || '''[[UEFA Champions League 2023-2024|UCL]]''' || 13 || 9 || 4 || 0 || '''[[Supercopa de España 2024|SS]]''' || 2 || 2 || 0 || 0 {{WDL|55|41|12|2}} || '''1º'''
+|-
+| [[Real Madrid Club de Fútbol 2024-2025|2024-2025]] || [[Primera División 2024-2025 (Spagna)|PD]] || 38 || 26 || 6 || 6 || [[Coppa del Re 2024-2025|CR]] || 6 || 4 || 1 || 1 || [[UEFA Champions League 2024-2025|UCL]] || 14 || 8 || 0 || 6 || {{zwsp|[[Supercopa de España 2025|SS]]+'''[[Supercoppa UEFA 2024|SU]]'''|+'''[[Coppa Intercontinentale FIFA 2024|CIF]]'''+[[Coppa del mondo per club FIFA 2025|Cmc]]}} || {{zwsp|2+1|+1+0}} || {{zwsp|1+1|+1}} || {{zwsp|0+0|+0}} || {{zwsp|1+0|+0}} {{WDL|62|42|7|14}} || 2º
+|-
+!colspan="3"|Totale Real Madrid || 228 || 162 || 36 || 30 || || 30 || 22 || 3 || 5 || || 77 || 52 || 9 || 16 || || 18 || 13 || 2 || 3 {{WDLtot|353|250|50|53}} ||
+|-
+!colspan="3"|Totale carriera || 985 || 591 || 223 || 171 || || 125 || 79 || 20 || 26 || || 262 || 149 || 56 || 57 || || 33 || 19 || 8 || 6 {{WDLtot|1405|837|308|260}} ||
+|}
+
+==== Nazionale ====
+''Statistiche aggiornate al 17 novembre 2026''.
+
+{| class=wikitable style=text-align:center
+|-
+!rowspan="2"|Squadra
+!rowspan="2"|Naz
+!rowspan="2"|dal
+!rowspan="2"|al
+!colspan=8|Record
+|-
+!width=40|G
+!width=40|V
+!width=40|N
+!width=40|P
+!width=40|GF
+!width=40|GS
+!width=40|DR
+!width=50|% Vittorie
+|-
+|{{NazNB|CA|BRA|M}}
+|{{Bandiera|BRA}}
+|26 maggio 2025
+|''in carica''
+{{WDL|22|13|4|5|for=54|against=21|diff=yes}}
+|}
+
+==== Nazionale brasiliana nel dettaglio ====
+{| class="wikitable center" style="text-align:center; font-size:90%"
+|-
+!rowspan="2"|Stagione
+!rowspan="2"|Squadra
+!rowspan="2"|Competizione
+!rowspan="2"|Piazzamento
+!colspan="5"|Andamento
+!colspan="5"|Reti
+|-
+!Giocate
+!Vittorie
+!Pareggi
+!Sconfitte
+!% Vittorie
+!width=40|GF
+!width=40|GS
+!width=40|DR
+|-
+| giu.-set. 2025 || rowspan="3" | {{Naz|CA|BRA|M}} || [[Qualificazioni al campionato mondiale di calcio 2026 - CONMEBOL|Qual. Mondiale 2026]] || ''Sub.'', '''''5º nel gruppo sudamericano''''', '''''qualificato'''''
+{{WDL|4|2|1|1}} || 4 || 1 || +3
+|-
+| giu.-lug. 2026 || [[Campionato mondiale di calcio 2026|Mondiale 2026]] || ''Ottavi di finale''
+{{WDL|5|3|1|1}} || 10 || 4 || +6
+|-
+| Dal 2025 || [[Amichevole|Amichevoli]] ||
+{{WDL|13|8|2|3}} || 40 || 16 || +24
+|-
+! colspan="4" | Totale Brasile
+{{WDLtot|22|13|4|5}} || 54 || 21 || +33
+|}
+
+==== Panchine da commissario tecnico della nazionale brasiliana ====
+{{Cronoini|BRA||M}}
+{{Cronopar|6-6-2025|Guayaquil|ECU|0|0|BRA||QMondiali|2026|13=<small>Cap: [[Marquinhos (calciatore 1994)|Marquinhos]]</small>}}
+{{Cronopar|10-6-2025|San Paolo|BRA|1|0|PRY|<small>[[Vinícius Júnior]]</small>|QMondiali|2026|13=<small>Cap: [[Marquinhos (calciatore 1994)|Marquinhos]]</small>|14=San Paolo (Brasile)}}
+{{Cronopar|5-9-2025|Rio de Janeiro|BRA|3|0|CHI|<small>[[Estêvão Willian]]<br />[[Lucas Paquetá]]<br />[[Bruno Guimarães]]</small>|QMondiali|2026|13=<small>Cap: [[Marquinhos (calciatore 1994)|Marquinhos]]</small>}}
+{{Cronopar|9-9-2025|El Alto|BOL|1|0|BRA||QMondiali|2026|13=<small>Cap: [[Alisson]]</small>}}
+{{Cronopar|10-10-2025|Seul|KOR|0|5|BRA|<small>2 [[Estêvão Willian]]<br />2 [[Rodrygo Goes]]<br />[[Vinícius Júnior]]</small>|Amichevole|||||13=<small>Cap: [[Casemiro]]</small>}}
+{{Cronopar|14-10-2025|Chōfu|JPN|3|2|BRA|<small>[[Paulo Henrique de Oliveira Alves|Paulo de Oliveira]]<br />[[Gabriel Martinelli]]</small>|Amichevole|||||13=<small>Cap: [[Casemiro]]</small>}}
+{{Cronopar|15-11-2025|Londra|BRA|2|0|SEN|<small>[[Estêvão Willian]]<br />[[Casemiro]]</small>|Amichevole|||||13=<small>Cap: [[Marquinhos (calciatore 1994)|Marquinhos]]</small>}}
+{{Cronopar|18-11-2025|Villeneuve-d'Ascq|BRA|1|1|TUN|<small>[[Estêvão Willian]]</small>|Amichevole|||||13=<small>Cap: [[Marquinhos (calciatore 1994)|Marquinhos]]</small>}}
+{{Cronopar|26-3-2026|Foxborough|BRA|1|2|FRA|<small>[[Gleison Bremer]]</small>|Amichevole|||||13=<small>Cap: [[Casemiro]]</small>}}
+{{Cronopar|31-3-2026|Orlando (Florida)|BRA|3|1|HRV|<small>[[Danilo dos Santos de Oliveira|Danilo]]<br />[[Igor Thiago]] (rig.)<br />[[Gabriel Martinelli]]</small>|Amichevole|||||13=<small>Cap: [[Marquinhos (calciatore 1994)|Marquinhos]]</small>}}
+{{Cronopar|31-5-2026|Rio de Janeiro|BRA|6|2|PAN|<small>[[Vinícius Júnior]]<br />[[Casemiro]]<br />[[Rayan Vitor Simplício Rocha|Rayan]]<br />[[Lucas Paquetá]]<br />[[Igor Thiago]] (rig.)<br />[[Danilo dos Santos de Oliveira|Danilo]]</small>|Amichevole|||||13=<small>Cap: [[Casemiro]]</small>}}
+{{Cronopar|7-6-2026|Cleveland|BRA|2|1|EGY|<small>[[Bruno Guimarães]]<br />[[Endrick]]</small>|Amichevole|||||13=<small>Cap: [[Marquinhos (calciatore 1994)|Marquinhos]]</small>}}
+{{Cronopar|13-6-2026|East Rutherford|BRA|1|1|MAR|<small>[[Vinícius Júnior]]</small>|Mondiali|2026|1º turno|||13=<small>Cap: [[Marquinhos (calciatore 1994)|Marquinhos]]</small>}}
+{{Cronopar|19-6-2026|Filadelfia|BRA|3|0|HAI|<small>2 [[Matheus Cunha]]<br />[[Vinícius Júnior]]</small>|Mondiali|2026|1º turno|||13=<small>Cap: [[Marquinhos (calciatore 1994)|Marquinhos]]</small>}}
+{{Cronopar|24-6-2026|Miami Gardens|SCO|0|3|BRA|<small>2 [[Vinícius Júnior]]<br />[[Matheus Cunha]]</small>|Mondiali|2026|1º turno|||13=<small>Cap: [[Marquinhos (calciatore 1994)|Marquinhos]]</small>}}
+{{Cronopar|29-6-2026|Houston|BRA|2|1|JPN|<small>[[Casemiro]]<br />[[Gabriel Martinelli]]</small>|Mondiali|2026|Sedicesimi di finale|||13=<small>Cap: [[Marquinhos (calciatore 1994)|Marquinhos]]</small>}}
+{{Cronopar|5-7-2026|East Rutherford|BRA|1|2|NOR|<small>[[Neymar]] (rig.)</small>|Mondiali|2026|Ottavi di finale|||13=<small>Cap: [[Marquinhos (calciatore 1994)|Marquinhos]]</small>}}
+{{Cronopar|25-9-2026|Townsville|AUS|1|1|BRA|<small>[[Rayan Vitor Simplício Rocha|Rayan]]</small>|Amichevole|||||13=<small>Cap: [[Marquinhos (calciatore 1994)|Marquinhos]]</small>}}
+{{Cronopar|29-9-2026|Brisbane|AUS|2|4|BRA|<small>[[Vanderson de Oliveira Campos|Vanderson]]<br />[[Raphinha]] (rig.)<br />[[Bruno Guimarães]]<br />[[Vinícius Júnior]] (rig.)</small>|Amichevole|||||13=<small>Cap: [[Raphinha]]</small>}}
+{{Cronopar|3-10-2026|Calcutta|IND|0|4|BRA|<small>[[Estêvão Willian]]<br />[[Pedro Guilherme Abreu dos Santos|Pedro]]<br />2 [[Samuel Lino]]</small>|Amichevole|||||13=<small>Cap: [[Marquinhos (calciatore 1994)|Marquinhos]]</small>}}
+{{Cronopar|13-11-2026|Singapore|JPN|3|2|BRA|<small>2 [[Vinícius Júnior]]</small>|Amichevole|||||13=<small>Cap: [[Raphinha]]</small>}}
+{{Cronopar|17-11-2026|Singapore|SIN|0|7|BRA|<small>3 [[Vinícius Júnior]]<br />[[Endrick]]<br />[[Estêvão Willian]]<br />[[Rayan Vitor Simplício Rocha|Rayan]]<br />autorete</small>|Amichevole|||||13=<small>Cap: [[Bruno Guimarães|B. Guimarães]]</small>}}
+{{Cronofin|22|54}}
+
+=== Record ===
+* Unico allenatore ad avere vinto i cinque [[Coefficiente UEFA#Vertice storico|principali campionati europei]] ([[Serie A]], [[Premier League]], [[Ligue 1]], [[Bundesliga]], [[Primera División (Spagna)|Primera División]]).
+* Allenatore ad avere vinto più [[competizioni UEFA per club]] (11).
+* Allenatore ad avere vinto più [[UEFA Champions League]] (5).
+* Allenatore ad avere vinto più volte la [[Supercoppa UEFA]] (5).
+* Allenatore ad avere vinto più partite in UEFA Champions League, escludendo i turni preliminari (124).<ref name= Champions>{{Cita web|url=https://it.uefa.com/uefachampionsleague/news/0281-180975f33f6d-9d264aff815a-1000--gli-allenatori-piu-presenti-e-vincenti-in-champions-league/|titolo=Gli allenatori più presenti e vincenti in Champions League}}</ref>
+* Allenatore con più presenze in UEFA Champions League, escludendo i turni preliminari (218).<ref name=Champions />
+* Allenatore con più finali in UEFA Champions League (6).
+* Allenatore con più semifinali in UEFA Champions League (11).
+* Allenatore con più quarti di finale in UEFA Champions League (15).
+* Uno dei tre allenatori con più qualificazioni agli ottavi di finale in UEFA Champions League/Coppa dei Campioni (17) assieme a [[Alex Ferguson]] e [[Arsène Wenger]].
+* È uno dei 7 allenatori, insieme a [[Ernst Happel]], [[Ottmar Hitzfeld]], [[José Mourinho]], [[Jupp Heynckes]], [[Pep Guardiola]] e [[Luis Enrique]], ad aver vinto la UEFA Champions League con due squadre diverse, ma l'unico ad averla vinta due volte con entrambe le squadre.
+* È uno dei 7 allenatori, insieme a [[Miguel Muñoz]], [[Giovanni Trapattoni]], [[Johan Cruijff]], [[Frank Rijkaard]], [[Pep Guardiola]] e [[Zinédine Zidane]], ad aver vinto la UEFA Champions League sia da calciatore che da allenatore.<ref>{{Cita web|url=https://it.uefa.com/uefachampionsleague/news/0254-0e99d1ab7832-2aefa5bea9fd-1000--chi-ha-vinto-la-champions-league-da-giocatore-e-allenatore/|titolo=Chi ha vinto la Champions League da giocatore e allenatore?}}</ref>
+* Allenatore con più titoli (15) nella storia del Real Madrid.
+
+== Palmarès ==
+=== Giocatore ===
+==== Club ====
+===== Competizioni nazionali =====
+* {{Calciopalm|Coppa Italia|4}}
+:Roma: [[Coppa Italia 1979-1980|1979-1980]], [[Coppa Italia 1980-1981|1980-1981]], [[Coppa Italia 1983-1984|1983-1984]], [[Coppa Italia 1985-1986|1985-1986]]
+
+* {{Calciopalm|Campionato italiano|3}}
+:Roma: [[Serie A 1982-1983|1982-1983]]
+:Milan: [[Serie A 1987-1988|1987-1988]], [[Serie A 1991-1992|1991-1992]]
+
+* {{Calciopalm|Supercoppa italiana|1}}
+:Milan: [[Supercoppa italiana di calcio 1988|1988]]
+
+===== Competizioni internazionali =====
+* {{Calciopalm|Coppa dei Campioni|2}}
+:Milan: [[Coppa dei Campioni 1988-1989|1988-1989]], [[Coppa dei Campioni 1989-1990|1989-1990]]
+
+* {{Calciopalm|Supercoppa UEFA|2}}
+:Milan: [[Supercoppa UEFA 1989|1989]], [[Supercoppa UEFA 1990|1990]]
+
+* [[File:Trofeo_Copa_Intercontinental_1960-2004.png|15px]] {{Calciopalm|Coppa Intercontinentale|2}}
+:Milan: [[Coppa Intercontinentale 1989 (calcio)|1989]], [[Coppa Intercontinentale 1990 (calcio)|1990]]
+{{Colonne spezza}}
+
+=== Allenatore ===
+==== Club ====
+===== Competizioni nazionali =====
+* {{Calciopalm|Coppa Italia|1}}
+:Milan: [[Coppa Italia 2002-2003|2002-2003]]
+
+* {{Calciopalm|Campionato italiano|1}}
+:Milan: [[Serie A 2003-2004|2003-2004]]
+
+* {{Calciopalm|Supercoppa italiana|1}}
+:Milan: [[Supercoppa italiana di calcio 2004|2004]]
+
+* {{Calciopalm|Supercoppa inglese|1}}
+:Chelsea: [[FA Community Shield 2009|2009]]
+
+* {{Calciopalm|Campionato inglese|1}}
+:Chelsea: [[Premier League 2009-2010|2009-2010]]
+
+* {{Calciopalm|FA Cup|1}}
+:Chelsea: [[FA Cup 2009-2010|2009-2010]]
+
+* [[File:Ligue1 trophy.svg|25 px]]  {{Calciopalm|Campionato francese|1}}
+:Paris Saint-Germain: [[Ligue 1 2012-2013|2012-2013]]
+
+* {{Calciopalm|Coppa di Spagna|2}}
+:Real Madrid: [[Coppa del Re 2013-2014|2013-2014]], [[Coppa del Re 2022-2023|2022-2023]]
+
+* {{Calciopalm|Supercoppa di Germania|2}}
+:Bayern Monaco: [[Supercoppa di Germania 2016|2016]], [[Supercoppa di Germania 2017|2017]]
+
+* [[File:Meisterschale.png|20px]] {{Calciopalm|Campionato tedesco|1}}
+:Bayern Monaco: [[Fußball-Bundesliga 2016-2017|2016-2017]]
+
+* [[File:RFEF - Supercopa de España.svg|20px]]  {{Calciopalm|Supercoppa di Spagna|2}}
+:Real Madrid: [[Supercopa de España 2022|2022]], [[Supercopa de España 2024|2024]]
+
+* [[File:Liga trophy (adjusted).png|20px]]  {{Calciopalm|Campionato spagnolo|2}}
+:Real Madrid: [[Primera División 2021-2022 (Spagna)|2021-2022]], [[Primera División 2023-2024 (Spagna)|2023-2024]]
+
+===== Competizioni internazionali =====
+* {{Calciopalm|Coppa Intertoto|1}}
+:Juventus: [[Coppa Intertoto 1999|1999]]
+
+* {{Calciopalm|Champions League|5}} (record)
+:Milan: [[UEFA Champions League 2002-2003|2002-2003]], [[UEFA Champions League 2006-2007|2006-2007]]
+:Real Madrid: [[UEFA Champions League 2013-2014|2013-2014]], [[UEFA Champions League 2021-2022|2021-2022]], [[UEFA Champions League 2023-2024|2023-2024]]
+
+* {{Calciopalm|Supercoppa UEFA|5}} (record)
+:Milan: [[Supercoppa UEFA 2003|2003]], [[Supercoppa UEFA 2007|2007]]
+:Real Madrid: [[Supercoppa UEFA 2014|2014]], [[Supercoppa UEFA 2022|2022]], [[Supercoppa UEFA 2024|2024]]
+
+* {{Calciopalm|Coppa del mondo per club|3}} 
+:Milan: [[Coppa del mondo per club FIFA 2007|2007]]
+:Real Madrid: [[Coppa del mondo per club FIFA 2014|2014]], [[Coppa del mondo per club FIFA 2022|2022]]
+
+* [[File:IC Trophy 2024.png|10px]] {{Calciopalm|Coppa Intercontinentale FIFA|1}} (record condiviso con [[Luis Enrique]])
+:Real Madrid: [[Coppa Intercontinentale FIFA 2024|2024]]
+
+==== Individuale ====
+* [[Oscar del calcio AIC]]: 2
+:[[Migliore allenatore AIC|Miglior allenatore]]: [[Oscar del calcio AIC 2001|2001]], [[Oscar del calcio AIC 2004|2004]]
+
+* [[Panchina d'oro]]: 2
+:2002-2003, 2003-2004
+
+* [[Panchina d'oro#Panchina d'oro speciale|Panchina d'oro speciale]]: 1
+:2016-2017<ref>{{cita web|url=https://www.gazzetta.it/Calcio/Serie-A/Juventus/26-03-2018/juventus-allegri-vince-panchina-d-oro-2017-26050491766.shtml|titolo=Juventus, Allegri vince la Panchina d'oro 2017 davanti a Gasperini e Sarri|data=26 marzo 2018}}</ref>
+
+* [[Panchina d'oro#Panchina d'oro alla carriera|Panchina d'oro alla carriera]]: 1
+:2025
+
+* [[UEFA Club Football Awards#Allenatore dell'anno|Allenatore dell'anno UEFA]]: 2
+:2002-2003, 2021-2022
+
+* [[World Soccer#Allenatore dell'anno|Allenatore dell'anno ''World Soccer'']]: 2
+:2003, 2024
+
+* [[Miglior allenatore dell'anno IFFHS]]: 4 (record condiviso con [[José Mourinho]])
+:2007, 2014, 2022, 2024
+
+* [[Trophées UNFP du football]]: 1
+:Miglior allenatore della Ligue 1: 2013
+
+* [[Premio Nazionale Enzo Bearzot]]: 1
+:2014
+
+* Inserito nella [[Hall of Fame del calcio italiano]] nella categoria ''Allenatore italiano'' (2014)
+* [[Globe Soccer Awards]]: 4
+:Miglior allenatore dell'anno: [[Globe Soccer Awards#2014|2014]], [[Globe Soccer Awards#2022|2022]], [[Globe Soccer Awards#2024|2024]]
+:Maggior attrazione mediatica: [[Globe Soccer Awards#2014|2014]]
+
+* [[Trofeo Miguel Muñoz]]: 1
+:2015
+
+* [[Onze d'or|Premio Onze]] al miglior allenatore europeo dell'anno: 2
+:2022, 2023
+
+* [[Trofeo Johan Cruijff]]: 1 (record condiviso con [[Luis Enrique]] e [[Luis de la Fuente]])
+:[[Pallone d'oro 2024|2024]]
+
+* [[The Best FIFA Football Coach|The Best FIFA Men's Coach]]: 1
+:[[The Best FIFA Football Awards 2024|2024]]
+{{Colonne fine}}
+
+== Onorificenze ==
+{{Onorificenze
+|immagine=Cavaliere OMRI BAR.svg
+|nome_onorificenza=Cavaliere dell'Ordine al merito della Repubblica italiana
+|collegamento_onorificenza=Ordine al merito della Repubblica italiana
+|motivazione=
+|luogo=[[Roma]], 30 settembre 1991. Di iniziativa del [[Presidente della Repubblica Italiana]].<ref>{{cita web |url=http://www.quirinale.it/elementi/DettaglioOnorificenze.aspx?decorato=211702 |titolo=Ancelotti Sig. Carlo - Cavaliere Ordine al Merito della Repubblica Italiana |accesso=1º febbraio 2010}}</ref>
+}}
+{{Onorificenze
+|immagine = Olive wreath.svg
+|nome_onorificenza = [[Laurea honoris causa]] in Comunicazione e Sport.
+|luogo = Università di [[Plovdiv]] Paisiy Hilendarski, 12 novembre 2007.<ref>{{Cita web|url=https://www.eurosport.it/calcio/calcio-ancelotti-laureato_sto1378442/story.shtml|titolo=CALCIO, ANCELOTTI LAUREATO|editore=eurosport.it|data=12 novembre 2007|accesso=19 gennaio 2024}}</ref>
+}}
+{{Onorificenze
+|immagine=Stella di Italia Ufficiale.png
+|nome_onorificenza=Ufficiale dell'Ordine della Stella d'Italia
+|collegamento_onorificenza=Ordine della Stella d'Italia
+|motivazione= 
+|data=6 febbraio 2014.<ref>{{cita web |url=http://www.quirinale.it/elementi/DettaglioOnorificenze.aspx?decorato=330642 |titolo=Ancelotti Sig. Carlo - Ufficiale dell'Ordine della Stella d'Italia |accesso=21 giugno 2014}}</ref>
+}}
+{{Onorificenze
+|immagine = Olive wreath.svg
+|nome_onorificenza = [[Laurea honoris causa]] in Scienze e Tecniche delle Attività Motorie Preventive e Adattate.
+|luogo = Università degli studi di [[Parma]], 11 ottobre 2023.<ref>{{Cita web|url=https://www.unipr.it/laurea-ad-honorem-carlo-ancelotti|titolo=Laurea ad honorem a Carlo Ancelotti|editore=unipr.it|data=24 ottobre 2023|accesso=19 gennaio 2024}}</ref>
+}}
+
+== Opere ==
+* {{cita libro|altri=con Alessandro Alciato|titolo=Preferisco la coppa. Vita, partite e miracoli di un normale fuoriclasse|editore=Baldini+Castoldi|anno=2009|isbn=978-8893882675}}
+* {{cita libro|titolo=Il mio albero di Natale|editore=BUR Rizzoli |anno=2014|isbn=978-8817076777}}
+* {{cita libro|altri=con Chris Brady e Mike Forde|titolo=Il leader calmo. Come conquistare menti, cuori e vittorie|editore=BUR Rizzoli|anno=2017|isbn=978-8817095907}}
+
+== Note ==
+<references />
+
+== Bibliografia ==
+* {{cita libro|titolo=Almanacco illustrato del Milan|edizione=2|data=marzo 2005 |editore=Panini |città=Modena|cid=Panini (2005)}}
+* {{cita libro|titolo=Calciatori ‒ La raccolta completa Panini 1961-2012 |editore=Panini |città=Modena |edizione=ed. speciale per ''La Gazzetta dello Sport'' |data=28 maggio 2012 |volume=vol. 4 (1987-1988)|cid=Panini (2012)}}
+* {{cita libro|autore=Vito Galasso|titolo=Il romanzo della Grande Inter. Dal 1908 a oggi la storia del mito nerazzurro|città=Roma|editore=Newton & Compton|anno=2016|isbn=978-88-541-9542-4|cid=Galasso}}
+
+== Altri progetti ==
+{{interprogetto}}
+{{interprogetto/notizia|Calcio, Milan: disfatta con il Lugano, Ancelotti a rischio esonero|data=12 settembre 2008}}
+{{interprogetto/notizia|Serie A 2008-2009: Milan, Ancelotti «non corre rischi»|data=14 settembre 2008}}
+
+== Collegamenti esterni ==
+* {{Collegamenti esterni}}
+* {{FIGC|43}}
+*[https://www.giocatoridellaroma.it/carlo-ancelotti/ ''Carlo Ancelotti''] su [https://www.giocatoridellaroma.it/ ''Giocatori della Roma'']
+
+{{Italia maschile Under-21 calcio europeo 1980}}
+{{Italia maschile calcio mundialito}}
+{{Italia maschile calcio mondiale 1986}}
+{{Italia maschile calcio europeo 1988}}
+{{Italia maschile calcio mondiale 1990}}
+{{Brasile maschile calcio mondiale 2026}}
+{{Oscar del calcio AIC|Allenatore=X}}
+{{CT nazionale brasiliana di calcio}}
+{{FIFA Coach of the Year}}
+{{Panchina d'oro}}
+{{Allenatori di calcio vincitori della Coppa del mondo per club FIFA}}
+{{Allenatori vincitori della Coppa Intercontinentale FIFA}}
+{{Allenatori vincitori della Coppa dei Campioni d'Europa e UEFA Champions League}}
+{{Allenatori vincitori Supercoppa UEFA}}
+{{Trofeo Johan Cruijff (calcio maschile)}}
+{{Hall of Fame del calcio italiano}}
+{{Controllo di autorità}}
+{{Portale|biografie|calcio}}
+
+[[Categoria:Allenatori di calcio campioni del mondo di club]]
+[[Categoria:Allenatori di calcio campioni d'Europa di club]]
+[[Categoria:Allenatori di calcio campioni d'Italia]]
+[[Categoria:Calciatori campioni del mondo di club]]
+[[Categoria:Calciatori campioni d'Europa di club]]
+[[Categoria:Calciatori della nazionale italiana]]
+[[Categoria:Cavalieri OMRI]]
+[[Categoria:Laureati honoris causa dell'Università degli Studi di Parma]]
+[[Categoria:Membri della Hall of Fame del calcio italiano]]
+[[Categoria:Oscar del calcio AIC]]

@@ -437,7 +437,7 @@ object WikipediaAthleteStats {
         "olandese" to "Netherlands", "belga" to "Belgium", "svedese" to "Sweden", "russo" to "Russia", "brasiliano" to "Brazil",
     )
 
-    private fun countryFromItalianDemonym(raw: String): String {
+    internal fun countryFromItalianDemonym(raw: String): String {
         val first = raw.split(',', '/', ' ').firstOrNull { it.isNotBlank() }.orEmpty()
         return italianDemonyms[first] ?: italianDemonyms[raw.trim()] ?: ""
     }

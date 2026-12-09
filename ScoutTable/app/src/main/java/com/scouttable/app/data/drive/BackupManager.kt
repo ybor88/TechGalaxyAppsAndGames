@@ -23,7 +23,9 @@ import kotlinx.coroutines.withContext
  *
  * Il file è uno zip con:
  * - il database (giocatori di calcio, basket, football, rugby e hockey e atleti di Lotta, MotoGP e Formula 1, tutti nella
- *   stessa tabella: statistiche, stelle, visionati, URL delle fonti...);
+ *   stessa tabella: statistiche, stelle, visionati, URL delle fonti...), più le card degli
+ *   allenatori di calcio e basket (tabella "coaches", stesso file: nessuna voce a parte nello zip;
+ *   un backup di prima degli allenatori viene aggiornato dalla migrazione 17→18 all'apertura);
  * - le immagini scelte a mano dalla galleria (cartella "logos" della memoria interna): nel
  *   database c'è solo il loro percorso, quindi con il solo database (formato precedente) su un
  *   altro telefono sparivano;

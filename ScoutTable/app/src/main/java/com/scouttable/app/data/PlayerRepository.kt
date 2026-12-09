@@ -128,20 +128,28 @@ class PlayerRepository(
         if (row.anno == 0) return null
         val key = com.scouttable.app.data.lookup.normalizeForMatch(row.nome)
         if (key.isBlank()) return null
-        return dao.getAllBySport(sport).firstOrNull {
-            it.anno == row.anno && com.scouttable.app.data.lookup.normalizeForMatch(it.nome) == key
+        // Solo i giocatori dello stesso anno: prima si caricava tutta la lista per ogni riga
+        // incollata, e con migliaia di schede la generazione rallentava parecchio.
+        return dao.findByAnno(sport, row.anno).firstOrNull {
+            com.scouttable.app.data.lookup.normalizeForMatch(it.nome) == key
         }
     }
 
     /** Stesso club ignorando maiuscole e spazi; un club vuoto nella ricerca conta come invariato. */
     private fun sameClub(old: String, found: String): Boolean =
-        found.isBlank() || old.trim().equals(found.trim(), ignoreCase = true)
+        found.isBlank() || old.trim().equals(found.trim(), ignoreCase = true) ||
+            com.scouttable.app.data.lookup.ClubNames.same(old, found)
 
     private suspend fun borrowClubLogo(sport: Sport, club: String): String? {
         if (club.isBlank()) return null
-        // Tra i giocatori dello stesso club si scartano le foto e si preferiscono gli stemmi messi
-        // a mano (file locali) a quelli scaricati.
-        return (dao.findLogosByCarrieraMigliore(sport, club) + dao.findLogosBySecondLogoClub(sport, club))
+        val key = com.scouttable.app.data.lookup.ClubNames.key(club)
+        if (key.isEmpty()) return null
+        // Stesso club anche se scritto diversamente ("Barcellona"/"Barcelona", "PSG"/"Paris
+        // Saint-Germain"). Si scartano le foto e si preferiscono gli stemmi messi a mano (file
+        // locali) a quelli scaricati.
+        return dao.findClubLogos(sport)
+            .filter { com.scouttable.app.data.lookup.ClubNames.key(it.club) == key }
+            .map { it.logo }
             .filterNot(::looksLikePlayerPhoto)
             .minByOrNull { if (it.startsWith("http", ignoreCase = true)) 1 else 0 }
     }
@@ -185,6 +193,30 @@ class PlayerRepository(
         val ids = groups.flatMap { g -> g.remove.map { it.id } }
         ids.chunked(500).forEach { dao.deleteByIds(it) }
         return ids.size
+    }
+
+    /**
+     * Correzione stemmi: chi non ha lo stemma, o ha la foto del giocatore al suo posto, prende lo
+     * stemma di un compagno dello stesso club già in lista (anche se il club è scritto in modo
+     * diverso, vedi ClubNames). Gli atleti hanno la foto e non vengono toccati. Restituisce quanti
+     * giocatori sono stati corretti.
+     */
+    suspend fun fixClubLogos(sport: Sport): Int {
+        if (sport.isAthlete) return 0
+        val crests = dao.findClubLogos(sport)
+            .filterNot { looksLikePlayerPhoto(it.logo) }
+            .groupBy { com.scouttable.app.data.lookup.ClubNames.key(it.club) }
+            .filterKeys { it.isNotEmpty() }
+            .mapValues { (_, logos) -> logos.map { it.logo }.minBy { if (it.startsWith("http", ignoreCase = true)) 1 else 0 } }
+        var fixed = 0
+        dao.getAllBySport(sport).forEach { p ->
+            val current = p.logoPath
+            if (!current.isNullOrBlank() && !looksLikePlayerPhoto(current)) return@forEach
+            val crest = crests[com.scouttable.app.data.lookup.ClubNames.key(p.carrieraMigliore)] ?: return@forEach
+            dao.setLogo(p.id, crest)
+            fixed++
+        }
+        return fixed
     }
 
     /** Svuota l'intera lista di uno sport (bottone "Svuota lista" in "Mostra lista"): irreversibile. */

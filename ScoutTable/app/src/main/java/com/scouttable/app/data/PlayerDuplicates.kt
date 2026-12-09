@@ -25,11 +25,14 @@ data class DuplicateGroup(
  */
 object PlayerDuplicates {
 
+    private val MARKS = Regex("\\p{M}+")
+    private val NON_ALNUM = Regex("[^a-z0-9]+")
+
     fun normalizeName(nome: String): String =
         Normalizer.normalize(nome, Normalizer.Form.NFD)
-            .replace(Regex("\\p{M}+"), "")
+            .replace(MARKS, "")
             .lowercase()
-            .replace(Regex("[^a-z0-9]+"), " ")
+            .replace(NON_ALNUM, " ")
             .trim()
 
     fun normalizeUrl(url: String?): String? = url?.trim()?.lowercase()
@@ -40,16 +43,21 @@ object PlayerDuplicates {
     private fun normalizeNation(n: String) = normalizeName(n)
 
     /** Perché [a] e [b] sono lo stesso giocatore, o null se non lo sono. */
-    fun reason(a: Player, b: Player): String? {
-        val ua = normalizeUrl(a.proballersUrl)
-        if (ua != null && ua == normalizeUrl(b.proballersUrl)) return "stesso link della fonte"
-        val na = normalizeName(a.nome)
-        if (na.isEmpty() || na != normalizeName(b.nome)) return null
-        if (a.anno != 0 && a.anno == b.anno) return "stesso nome e anno di nascita"
-        if (a.anno == 0 || b.anno == 0) {
-            val xa = normalizeNation(a.nazione)
-            val xb = normalizeNation(b.nazione)
-            if (xa.isEmpty() || xb.isEmpty() || xa == xb) return "stesso nome (anno di nascita mancante)"
+    fun reason(a: Player, b: Player): String? = reason(Key(a), Key(b))
+
+    /** Nome, link e nazione già normalizzati una volta sola per scheda (prima si rifaceva per ogni coppia). */
+    private class Key(val p: Player) {
+        val name = normalizeName(p.nome)
+        val url = normalizeUrl(p.proballersUrl)
+        val nation by lazy { normalizeNation(p.nazione) }
+    }
+
+    private fun reason(a: Key, b: Key): String? {
+        if (a.url != null && a.url == b.url) return "stesso link della fonte"
+        if (a.name.isEmpty() || a.name != b.name) return null
+        if (a.p.anno != 0 && a.p.anno == b.p.anno) return "stesso nome e anno di nascita"
+        if (a.p.anno == 0 || b.p.anno == 0) {
+            if (a.nation.isEmpty() || b.nation.isEmpty() || a.nation == b.nation) return "stesso nome (anno di nascita mancante)"
         }
         return null
     }
@@ -68,23 +76,55 @@ object PlayerDuplicates {
         compareBy<Player> { completeness(it) }.thenBy { it.lastReviewedAt }.thenBy { it.updatedAt },
     )
 
+    /**
+     * Si confrontano solo le schede con lo stesso link o lo stesso nome normalizzato (a gruppi),
+     * non ogni scheda con tutte le altre: con 1860 giocatori erano 1,7 milioni di confronti e la
+     * ricerca non finiva più. Una scheda senza anno non unisce due omonimi con anni diversi.
+     */
     fun find(players: List<Player>): List<DuplicateGroup> {
-        val n = players.size
+        val keys = players.map(::Key)
+        val n = keys.size
         val parent = IntArray(n) { it }
-        fun root(i: Int): Int { var r = i; while (parent[r] != r) r = parent[r]; parent[i] = r; return r }
-        val reasons = mutableMapOf<Pair<Int, Int>, String>()
-        for (i in 0 until n) for (j in i + 1 until n) {
-            val why = reason(players[i], players[j]) ?: continue
-            reasons[i to j] = why
-            val ri = root(i); val rj = root(j)
-            if (ri != rj) parent[rj] = ri
+        // Anni di nascita noti di ogni gruppo: due gruppi con anni diversi restano separati.
+        val years = Array(n) { i -> if (keys[i].p.anno != 0) mutableSetOf(keys[i].p.anno) else mutableSetOf() }
+        val reasons = mutableMapOf<Int, MutableSet<String>>()
+        fun root(i: Int): Int {
+            var r = i
+            while (parent[r] != r) r = parent[r]
+            var c = i
+            while (parent[c] != r) { val next = parent[c]; parent[c] = r; c = next }
+            return r
         }
-        return (0 until n).groupBy { root(it) }.values
+        fun union(i: Int, j: Int, why: String, force: Boolean) {
+            val ri = root(i); val rj = root(j)
+            if (ri == rj) { reasons.getOrPut(ri) { mutableSetOf() }.add(why); return }
+            if (!force && years[ri].isNotEmpty() && years[rj].isNotEmpty() && years[ri] != years[rj]) return
+            parent[rj] = ri
+            years[ri].addAll(years[rj])
+            val merged = reasons.getOrPut(ri) { mutableSetOf() }
+            reasons.remove(rj)?.let(merged::addAll)
+            merged.add(why)
+        }
+        // 1) stesso link della fonte
+        keys.indices.filter { keys[it].url != null }.groupBy { keys[it].url }.values.forEach { idx ->
+            for (k in 1 until idx.size) union(idx[0], idx[k], "stesso link della fonte", force = true)
+        }
+        // 2) stesso nome: prima le coppie con lo stesso anno, poi quelle con l'anno mancante
+        keys.indices.filter { keys[it].name.isNotEmpty() }.groupBy { keys[it].name }.values
             .filter { it.size > 1 }
-            .map { idx ->
+            .forEach { idx ->
+                val ordered = idx.sortedBy { if (keys[it].p.anno != 0) 0 else 1 }
+                for (x in ordered.indices) for (y in x + 1 until ordered.size) {
+                    val i = ordered[x]; val j = ordered[y]
+                    val why = reason(keys[i], keys[j]) ?: continue
+                    union(i, j, why, force = false)
+                }
+            }
+        return (0 until n).groupBy { root(it) }
+            .filter { it.value.size > 1 }
+            .map { (r, idx) ->
                 val group = idx.map { players[it] }.sortedBy { it.nome.lowercase() }
-                val why = reasons.filterKeys { (a, b) -> a in idx && b in idx }.values.distinct()
-                DuplicateGroup(group, best(group).id, why)
+                DuplicateGroup(group, best(group).id, reasons[r].orEmpty().toList())
             }
             .sortedBy { it.keep.nome.lowercase() }
     }

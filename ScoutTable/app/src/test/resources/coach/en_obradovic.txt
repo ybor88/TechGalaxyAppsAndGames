@@ -1,0 +1,631 @@
+{{short description|Serbian basketball player and coach (born 1960)}}
+{{Infobox basketball biography
+| name = Željko Obradović
+| image = Željko Obradović KK Partizan EuroLeague 20241101 (1) (cropped).jpg
+| caption = Obradović as head coach of [[KK Partizan|Partizan]] in 2024
+| team = Panathinaikos
+| position = [[Coach (basketball)|Head coach]]
+| league = [[Greek Basketball League]]<br>[[EuroLeague]]
+| birth_date = {{Birth date and age|1960|3|9|df=y}}
+| birth_place = [[Čačak]], [[Socialist Republic of Serbia|PR Serbia]], [[Socialist Federal Republic of Yugoslavia|Yugoslavia]]
+| height_ft = 6
+| height_in = 1
+| weight_lb = 175
+| draft_year = 1982
+| career_start = 1978
+| career_end = 1991
+| career_position = [[Point guard]]
+| career_number = 
+| coach_start = 1991
+| coach_end = 
+| years1 = 1978–1984
+| team1 = [[KK Borac Čačak|Borac Čačak]]
+| years2 = 1984–1991
+| team2 = [[KK Partizan|Partizan]]
+| coach_years1 = 1991–1993
+| coach_team1 = [[KK Partizan|Partizan]]
+| coach_years2 = 1992–1995
+| coach_team2 = [[Serbia and Montenegro men's national basketball team|FR Yugoslavia]] (assistant)
+| coach_years3 = 1993–1994
+| coach_team3 = [[Joventut Badalona]]
+| coach_years4 = 1994–1997
+| coach_team4 = [[Real Madrid Baloncesto|Real Madrid]]
+| coach_years5 = 1996–2000
+| coach_team5 = FR Yugoslavia
+| coach_years6 = 1997–1999
+| coach_team6 = [[Pallacanestro Treviso|Benetton Treviso]]
+| coach_years7 = 1999–2012
+| coach_team7 = [[Panathinaikos B.C.|Panathinaikos]]
+| coach_years8 = 2004–2005
+| coach_team8 = [[Serbia and Montenegro men's national basketball team|Serbia and Montenegro]]
+| coach_years9 = 2013–2020
+| coach_team9 = [[Fenerbahçe S.K. (basketball)|Fenerbahçe]]
+| coach_years10 = 2021–2025
+| coach_team10 = Partizan
+| coach_years11 = 2026–present
+| coach_team11 = Panathinaikos
+| highlights = '''As player:'''
+* [[FIBA Korać Cup]] champion ([[1988–89 FIBA Korać Cup|1989]])
+* [[First Federal Basketball League|Yugoslav League]] champion ([[1986–87 Yugoslav First Basketball League|1987]])
+* [[Yugoslav Basketball Cup|Yugoslav Cup]] winner ([[1988–89 Yugoslav First Basketball League#Basketball Cup|1989]])
+'''As head coach:'''
+* 9× [[EuroLeague]] champion ([[1991–92 FIBA European League|1992]], [[1993–94 FIBA European League|1994]], [[1994–95 FIBA European League|1995]], [[1999–2000 FIBA EuroLeague|2000]], [[2001–02 Euroleague|2002]], [[2006–07 Euroleague|2007]], [[2008–09 Euroleague|2009]], [[2010–11 Euroleague|2011]], [[2016–17 EuroLeague|2017]])
+* 2× [[FIBA Saporta Cup]] champion ([[1996–97 FIBA EuroCup|1997]], [[1998–99 FIBA Saporta Cup|1999]])
+* 11× [[Greek Basketball League|Greek League]] champion ([[1999–2000 Greek Basket League|2000]], [[2000–01 Greek Basket League|2001]], [[2002–03 Greek Basket League|2003]]–[[2010–11 Greek Basket League|2011]]) 
+* 4× [[Basketbol Süper Ligi|Turkish League]] champion ([[2013–14 Turkish Basketball League|2014]], [[2015–16 Basketbol Süper Ligi|2016]], [[2016–17 Basketbol Süper Ligi|2017]], [[2017–18 Basketbol Süper Ligi|2018]])
+* [[First Federal Basketball League|Yugoslav League]] champion ([[1991–92 YUBA League|1992]])
+* 2× [[ABA League]] champion ([[2022–23 ABA League First Division|2023]], [[2024–25 ABA League First Division|2025]])
+* [[Lliga Catalana de Bàsquet]] champion ([[Lliga Catalana de Bàsquet#Lliga Catalana History|1994]])
+* 7× [[Greek Basketball Cup|Greek Cup]] winner (2003, 2005–2009, 2012)
+* 3× [[Turkish Basketball Cup|Turkish Cup]] winner ([[2016 Turkish Basketball Cup|2016]], [[2019 Turkish Basketball Cup|2019]], [[2020 Turkish Basketball Cup|2020]])
+* [[Yugoslav Basketball Cup|Yugoslav Cup]] winner (1992)
+* 3× [[Turkish Basketball Presidential Cup|Turkish Supercup]] winner (2013, [[2016 Turkish Basketball Presidential Cup|2016]], [[2017 Turkish Basketball Presidential Cup|2017]])
+* [[Italian Basketball Supercup|Italian Supercup]] winner (1997)
+* 3× [[Triple Crown (European basketball)|European Triple Crown]] winner (1992, 2007, 2009)
+* [[FIBA EuroStar]] (2007)
+* [[Greek Basket League Hall of Fame|Greek League Hall of Fame]] (2022)
+* 2× FIBA European Coach of the Year (1994, 1995)
+* 3× [[EuroLeague Coach of the Year Award|EuroLeague Coach of the Year]] (2007, 2011, 2017)
+* 5× [[Greek Basketball League Best Coach|Greek League Coach of the Year]] ([[1999–2000 Greek Basket League|2000]], [[2004–05 Greek Basket League|2005]], [[2006–07 Greek Basket League|2007]], [[2008–09 Greek Basket League|2009]], [[2010–11 Greek Basket League|2011]])
+* 2× [[ABA League Coach of the Season|ABA League Coach of the Year]] ([[2021–22 ABA League First Division|2022]], [[2022–23 ABA League First Division|2023]])
+* 2x [[Milliyet Sports Awards#Manager of the Year|Manager of the Year in Turkey]] (2017, 2018)
+* [[PSAT Sports Awards#Best Sports Coach in Greece (2004–present)|Best Sports Coach in Greece]] (2009)
+* [[50 Greatest EuroLeague Contributors (2008)|50 Greatest EuroLeague Contributors]] (2008)
+* [[Slobodan Piva Ivković Award for Lifetime Achievement|Ivković Award for Lifetime Achievement]] (1999)
+| medal_templates = {{MedalSport|Men's [[basketball]]}}
+{{MedalCountry|{{bk|YUG}}}}
+{{MedalCompetition|[[Basketball at the Summer Olympics|Summer Olympics]]}}
+{{MedalSilver|[[Basketball at the 1988 Summer Olympics – Men's tournament|1988 Seoul]]|}}
+{{MedalCompetition|[[FIBA Basketball World Cup|FIBA World Cup]]}}
+{{MedalGold|[[1990 FIBA World Championship|1990 Argentina]]|}}
+{{MedalCompetition|[[Basketball at the Goodwill Games|Goodwill Games]]}}
+{{MedalGold|[[Basketball at the 1990 Goodwill Games – Men's tournament|1990 Seattle]]|}}
+{{MedalSport|[[Head coach]] for {{bk|FRY}}}}
+{{MedalCompetition|[[Basketball at the Summer Olympics|Summer Olympics]]}}
+{{MedalSilver|[[Basketball at the 1996 Summer Olympics – Men's tournament|1996 Atlanta]]|}}
+{{MedalCompetition|[[FIBA Basketball World Cup|FIBA World Cup]]}}
+{{MedalGold|[[1998 FIBA World Championship|1998 Greece]]|}}
+{{MedalCompetition|[[EuroBasket]]}}
+{{MedalGold|[[EuroBasket 1997|1997 Spain]]|}}
+{{MedalBronze|[[EuroBasket 1999|1999 France]]|}}
+{{MedalSport|[[Coach (basketball)|Assistant coach]] for {{bk|FRY}}}}
+{{MedalCompetition|[[EuroBasket]]}}
+{{MedalGold|[[EuroBasket 1995|1995 Greece]]|}}
+}}
+'''Želimir "Željko" Obradović''' ({{lang-sr-cyrl|Желимир "Жељко" Обрадовић}}, {{IPA|sh|ʒɛ̌limiːr ʒêːʎko obrǎːdoʋitɕ|pron}}; born 9 March 1960) is a Serbian professional [[basketball]] [[Coach (basketball)|coach]] and former player who serves as the [[head coach]] for [[Panathinaikos B.C.|Panathinaikos]] of the [[Greek Basketball League]] (GBL) and the [[EuroLeague]].
+
+Widely regarded as the greatest coach in European basketball history and outside the [[NBA]],<ref>{{cite web |last1=Kesler |first1=Max |title=The Greatest EuroLeague Coaches In Modern History |url=https://www.hoopsbeast.com/top-euroleague-coaches/ |website=hoopsbeast.com |date=10 October 2023}}</ref><ref name="basketnews">{{cite web |title=Zeljko Obradovic: why the greatest European coach never worked in NBA? |url=https://basketnews.com/news-168577-zeljko-obradovic-why-the-greatest-european-coach-never-worked-in-nba.html |website=basketnews.com |date=23 March 2022}}</ref><ref>{{cite web |title=Zeljko Obradovic is the best coach in Europe by far, says legendary Dusan Ivkovic |url=https://www.talkbasket.net/27199-zeljko-obradovic-best-coach-europe-far-says-legendary-dusan-ivkovic |website=talkbasket.net |date=10 January 2018}}</ref> Obradović has won a total of 66 club titles and honours over the course of his 30-year-long coaching career, including a record nine [[EuroLeague]] titles with five different clubs, along with 18 [[EuroLeague Final Four]] appearances. In addition to his success at club level, he has also won major trophies as head coach of the [[FR Yugoslavia men's national basketball team|Yugoslavia national team]] (modern [[Serbia men's national basketball team|Serbia]]), winning the gold medals at the [[1997 EuroBasket]] and the [[1998 FIBA World Championship]].
+
+Among his individual coaching awards, he has won two [[FIBA]] European Coach of the Year awards, three [[Alexander Gomelsky EuroLeague Coach of the Year|EuroLeague Coach of the Year]] awards, four [[Greek Basket League Best Coach]] awards, the [[ABA League Coach of the Season]] award, two [[Milliyet Sports Awards#Manager of the Year|Manager of the Year in Turkey]] awards, the [[PSAT Sports Awards#Best Sports Coach in Greece (2004–present)|Best Sports Coach in Greece]] award and the [[Slobodan Piva Ivković Award for Lifetime Achievement|Ivković Award for Lifetime Achievement]]. In 2008, he was named one of the [[50 Greatest EuroLeague Contributors]], making the list as one of the ten head coaches that were chosen.
+
+==Early life==
+Obradović was born on 9 March 1960, in [[Čačak]], [[Socialist Republic of Serbia|PR Serbia]], [[Socialist Federal Republic of Yugoslavia|FPR Yugoslavia]].<ref>{{cite web|author=D. N. |url=https://sport.blic.rs/kosarka/domaca-kosarka-i-aba/zeljko-obradovic-biografija-bio-rodjendan-klubovi-uspesi/n8c10vd |title=DAN KADA JE NA SVET DOŠAO NAJTROFEJNIJI TRENER EVROLIGE Željko Obradović napunio 60 godina, a u vitrinama NESTVARNA RIZNICA PEHARA (doktor kosarke) |work=Blic |date=9 March 2020 |access-date=11 August 2021 |language=sr}}</ref>
+
+==Playing career==
+===Borac Čačak (1978–1984)===
+Obradović started his [[sports club|club]] career as a basketball player with [[KK Borac Čačak|Borac Čačak]], in their [[youth system]].
+
+During the [[1977–78 Yugoslav First Basketball League|1977–78]] season, then eighteen-year-old Obradović, got his first taste of senior men's team basketball at Borac, as he appeared in six [[Yugoslav First Federal Basketball League|Yugoslav First Federal League]] games during the season, and contributed a total of 3 points.<ref>{{cite news|last=Stanković|first=Vladimir|url=http://www.euroleague.net/features/voices/2016-2017/the-expert-view/i/7kp8c3m7hf69e5mf/zeljko-obradovic-destined-for-istanbul|title=Zeljko Obradović, destined for Istanbul|agency=[[Euroleague]].net|date=29 January 2017|accessdate=13 February 2017}}</ref> After eventually establishing himself as the team's starting [[point guard]], he stayed with the club until 1984.
+
+===Partizan (1984–1991)===
+Obradović joined [[KK Partizan|Partizan]] in 1984.<ref>{{cite web |title=Život po Željku Obradoviću: Malo spavam, ne volim gungulu i klimače glavom |url=https://www.mozzartsport.com/kosarka/vesti/zivot-po-zeljku-obradovicu-malo-spavam-ne-volim-gungulu-i-klimace-glavom/501044 |website=mozzartsport.com |language=Serbian |date=2 January 2025}}</ref> He was brought in by Partizan's incoming [[head coach]] [[Zoran Slavnić|Moka Slavnić]] and vice president [[Dragan Kićanović]], both recent retirees who had starred on the [[Yugoslav national basketball team|Yugoslav national team]] throughout the 1970s as a legendary guard duo.
+
+In Obradović's third season with the team, Partizan won the [[1986–87 Yugoslav First Basketball League|1986–87]] season title of the Yugoslav League. In the following season, they reached the [[1987–88 FIBA European Champions Cup|1987–88]] season edition of the [[EuroLeague|European Champions Cup]]'s [[1988 EuroLeague Final Four|Final Four]]. Finally, they won the 1989 [[Yugoslav Basketball Cup|Yugoslav Cup]] and the [[Korać Cup]]'s championship of the [[1988–89 FIBA Korać Cup|1988–89]] season. During his time at Partizan, Obradović established himself as one of the best and most reliable point guards in Yugoslavia's top-level league.
+
+===National team===
+Obradović was a member of the junior national teams of Yugoslavia. With [[Yugoslavia men's national under-19 basketball team|Yugoslav under-19 national team]], he played at the [[1979 FIBA Under-19 World Championship]].
+
+He was also a member of the senior [[Yugoslavia national basketball team|Yugoslav national team]]. With Yugoslavia's senior national team, he won a silver medal at the [[Basketball at the 1988 Summer Olympics – Men's tournament|1988 Summer Olympics]], and a gold medal at the [[1990 FIBA World Championship]].<ref>{{cite web |last1=Miklovas |first1=Jonas |title=Legendary story behind Zeljko Obradovic and the start of his coaching career |url=https://basketnews.com/news-161661-legendary-story-behind-zeljko-obradovic-and-the-start-of-his-coaching-career.html |website=basketnews.com |date=12 December 2021}}</ref>
+
+==Coaching career==
+Obradović's relevancy as a professional [[sports club|club]] [[basketball coach]] is confirmed by the collection of titles he has acquired in his twenty-eight-year career as a head coach, including a record 9 European-wide premiere level [[EuroLeague]] championships (won with five different teams), a record 14 [[EuroLeague Finals]] appearances, a record 18 [[EuroLeague Final Four]] appearances, two European-wide secondary level [[Saporta Cup]] championships, and numerous national domestic league championships and national cups.
+
+===Partizan (1991–1993)===
+Obradović's coaching career began quite suddenly in the summer of 1991 while he was still an active thirty-one-year-old [[KK Partizan|Partizan]] player getting ready for [[EuroBasket 1991|EuroBasket 1990]] with the [[Yugoslavia national basketball team|Yugoslav national team]]. Selected and coached by [[Dušan Ivković]], the 1991 national squad was to be captained by Obradović—the oldest player among the assembled group.<ref name="basketnews" /> While Obradović was away at the national team's training camp in Poreč, Partizan vice-president [[Dragan Kićanović]] proposed appointing him as the club's head coach. The proposal was accepted by club president Radojica Nikčević and other members of the management.<ref>{{cite web |title=Partizan u Evroligi – košarkaške svečanosti, četiri fajnal-fora i jedna titula |url=https://www.rts.rs/lat/sport/kosarka/4853397/partizan-u-evroligi--kosarkaske-svecanosti-cetiri-fajnal-fora-i-jedna-titula.html |website=Radio Television of Serbia |date=19 June 2022 |language=sr}}</ref> Obradović accepted the offer, ending his playing career and giving up the opportunity to captain Yugoslavia at the upcoming European Championship. He informed Ivković of his decision at the airport before the national team departed for the tournament.<ref>{{cite web |title=Obradovic, The Return |url=https://mediacentre.euroleague.net/uploads/communication/print_server/5400.pdf |website=EuroLeague Basketball}}</ref>
+
+The idea was to have Obradović, a debutante head coach, work under the guidance of experienced elder statesman of Yugoslav basketball, sixty-seven-year-old professor [[Aleksandar Nikolić]], whose coaching advisory services were soon secured by Kićanović and the club management.<ref>{{cite web |title=Žoc i Partizan 30 godina ranije – vrh Evrope, tripla kruna i jedna manje uspešna sezona |url=https://www.rts.rs/lat/sport/kosarka/4422637/zeljko-obradovic-partizan-30-godina-ranije-vrh-evrope-tripla-kruna-manje-uspesna-sezona.html |website=Radio Television of Serbia |date=25 June 2021|language=sr}}</ref> Also joining the front office in the technical director capacity was another fresh retiree from playing, thirty-one-year-old [[Milenko Savović]], Obradović's longtime teammate at Partizan, who had spent the previous 1990–91 season playing for [[KK Vojvodina|Vojvodina]].<ref>{{cite web |title=Devetnaest godina od odlaska profesora Nikolića |url=https://partizan.basketball/vesti/aktuelno/2496?lang=en |website=KK Partizan |access-date=26 October 2026 |language=en}}</ref>
+
+In the 1991–92 season, Partizan had a 20–2 record in the [[1991–92 YUBA League]] regular season. In the playoffs, they progressed to the final, winning the best-of-five series 3–0 against [[KK Crvena zvezda|Crvena zvezda]]. It also won the [[Yugoslav Basketball Cup|Yugoslav Cup]] in 1992, beating [[KK Bosna|Bosna]] 105–70 in the final game. In European competition, Obradović led the young squad to become the champions of [[1991–92 FIBA European League]], on the spur of [[breakup of Yugoslavia|breakup]] of [[Socialist Federal Republic of Yugoslavia|Yugoslavia]]. Partizan played its international matches in [[Fuenlabrada]], Spain, due to international sanctions imposed on FR Yugoslavia.
+
+In 1992–93 season, Partizan was runner-up to Crvena zvezda with 3–2 record in the final series. In 1993 Yugoslav Cup, it lost with 104–91 in the final game to [[OKK Beograd]].
+
+===Joventut Badalona (1993–1994)===
+In 1993, Obradović signed a contract with the Spanish team [[Club Joventut Badalona|Joventut Badalona]], based in [[Badalona]]. With Joventut, he won the [[1993–94 FIBA European League|1993–94 FIBA European League]]. In [[Liga ACB]], Joventut finished in 3rd place with 24–14 record. In [[1994 Copa del Rey de Baloncesto]], Joventut was eliminated in the quarterfinals. However, he won the [[Lliga Catalana de Bàsquet#Lliga Catalana History|1993–94 Torneo Comunidad de Bàsquet]].
+
+===Real Madrid (1994–1997)===
+After the end of season, Obradović signed a contract with [[Real Madrid Baloncesto|Real Madrid]].<ref>{{cite web |title=ZELJKO OBRADOVIC |url=https://www.paobc.gr/en/team/zeliko-omprantovits/ |website=Panathinaikos BC}}</ref> In his first season with the club, Real Madrid failed to defend the Liga ACB title, finishing in 3rd place with 27–19 record.<ref>{{cite web |title=Zeljko Obradovic |url=https://acb.com/es/copa-del-rey/entrenadores/zelimir-obradovic-20300139?categoria=points&editionId=59&filtro=temporada |website=ACB.com |language=es}}</ref> In [[1995 Copa del Rey de Baloncesto]], Real Madrid finished in 4th place. However, he won the [[1994–95 FIBA European League]].<ref name="paobc">{{cite web |title=ZELJKO OBRADOVIC |url=https://www.paobc.gr/en/team/zeliko-omprantovits/ |website=Panathinaikos BC |access-date=26 October 2026}}</ref>
+
+In the 1994–95 season, Real Madrid did not manage to take any title. In Liga ACB, Real Madrid finished in 5th place with 28–12 record. In [[1996 Copa del Rey de Baloncesto|1995–96 Copa del Rey de Baloncesto]], Real Madrid finished in 3rd place. On the European scene, Obradović made his third consecutive Final Four appearance and second with Real Madrid, but ended losing in [[1996 FIBA European League Final Four|3rd place game]].<ref>{{cite web |title=FIBA European League Basketball 1995-1996 |url=https://www.eurobasket.com/FIBA-European-League/basketball_1995-1996.aspx |website=Eurobasket.com |access-date=26 October 2026}}</ref> In the 1996–97 season, Real Madrid finished as the runner-up in the Liga ACB and was also eliminated in the quarterfinals of the [[1997 Copa del Rey de Baloncesto]]. In European competitions, Real Madrid participated in second-tier [[FIBA Saporta Cup]] and eventually won it with a score of 78–64 in the [[1996–97 FIBA EuroCup|final game]] over [[Scaligera Basket Verona|Verona]]. At the end of the season, Obradović parted ways with the team.
+
+===Benetton Treviso (1997–1999)===
+In the summer of 1996, in-demand Obradović, who had just won [[EuroBasket 1997|EuroBasket 1996]] as FR Yugoslavia's head coach, made a high profile club move, signing with the Italian league champions [[Pallacanestro Treviso|Benetton Treviso]] thus succeeding [[Mike D'Antoni]] who had taken an offer from the NBA to join the Denver Nuggets' coaching staff as an assistant. Acquired on initiative by the club's general manager [[Maurizio Gherardini]], reportedly despite some initial apprehension on the part of the [[Benetton Group]] CEO [[Luciano Benetton]],<ref>{{cite news|last=Matkevicius|first=Benas|url=https://podcasts.apple.com/us/podcast/36-maurizio-gherardini-career-longevity-challenges/id1558492852?i=1000587125494|title=#36 Maurizio Gherardini - Career Longevity, Challenges & Communication|agency=The Benas Podcast|date=25 November 2022|access-date=25 November 2022}}</ref><ref>{{cite news|url=https://www.b92.net/sport/euroleague/vesti.php?yyyy=2022&mm=11&dd=25&nav_id=2248807|title="Željko je bio čudan i agresivan – sakrili smo se da nas ne vidi"|agency=[[B92]].net|date=25 November 2022|access-date=25 November 2022}}</ref> the three-time-Euroleague-winning coach Obradović took over the squad led by the center [[Željko Rebrača]] (whom the coach already knew well having coached him in Partizan and Yugoslavia national team to great success) and shooting guard [[Henry Williams (basketball)|Henry Williams]].
+
+In the 1996–97 season, Treviso was eliminated in the quarterfinal series of the Serie A1 playoffs with 3–2 record by [[Pallacanestro Reggiana|Reggio Emilia]]. In [[1997–98 FIBA EuroLeague|1996–97 FIBA EuroLeague]], Treviso finished in 3rd place after 96–89 win over Partizan in the [[1998 FIBA EuroLeague Final Four|Final Four]].
+
+In the 1997–98 season, Treviso finished as the runner-up in the Serie A1 playoffs, after 3–0 record in the final series against [[Pallacanestro Varese|Varese]]. Also, Treviso won the FIBA Saporta Cup, following 64–60 win in the [[1998–99 FIBA Saporta Cup|final game]] over [[Valencia Basket|Valencia]].
+
+===Panathinaikos (1999–2012)===
+In the summer of 1999, Obradović became head coach of [[Panathinaikos B.C.|Panathinaikos]].<ref name="paobc" /> In his first season with the club, he won the [[1999–2000 Greek Basket League]] with 3–0 record in the final series against [[PAOK BC|PAOK Thessaloniki]]. Also, Panathinaikos won the [[1999–2000 FIBA EuroLeague|1999–2000 FIBA Euroleague]], after a 73–67 win in the [[2000 FIBA EuroLeague Final Four|final game]] over [[Maccabi Tel Aviv B.C.|Maccabi Tel Aviv]].<ref>{{cite web |title=Rewind to the Panathinaikos vs. Maccabi Tel Aviv 2000 final |url=https://www.eurohoops.net/en/fiba/1086930/rewind-to-the-panathinaikos-vs-maccabi-tel-aviv-2000-final/ |website=Eurohoops |date=3 August 2020 |access-date=26 October 2026}}</ref> It was club's second Euroleague championship in history.<ref name="paobc" />
+
+Obradović stayed with Panathinaikos until 2012, leading the team to become the top club in European club basketball during that time, while simultaneously maintaining the club at the top position in the Greek national championship. In total, Obradović won with Panathinaikos eleven [[Greek Basket League|Greek League]] championships, seven Greek Cups and five Euroleague titles ([[1999–2000 FIBA Euroleague|2000]], [[Euroleague 2001–02|2002]], [[2006–07 Euroleague|2007]], [[2008–09 Euroleague|2009]], and [[2010–11 Euroleague|2011]]).
+
+In 2007, he achieved winning the highly coveted [[European Basketball Triple Crown|Triple Crown]] championship, for the second time as a head coach (the first was in 1992 with Partizan), and won the [[EuroLeague Coach of the Year]] award. Also in 2009, in [[Berlin]], he completed this achievement as head coach for the third time. In 2011, he won his 8th Euroleague trophy overall, and 5th with Panathinaikos.
+
+Despite winning the Greek Cup in the 2011–12 season, Panathinaikos finished 4th in the [[2011–12 Euroleague|2011–12 season]] of the Euroleague.
+
+===Fenerbahçe (2013–2020)===
+[[File:Željko Obradović talking to Tarik Biberović (Fenerbahçe 2017).jpg|thumb|Obradović talking to [[Tarik Biberović]], [[2017–18 Fenerbahçe Basketball season|2017]] [[Fenerbahçe S.K. (basketball)|Fenerbahçe]] season]]
+In early July 2013, Obradović signed a two-year contract with the Turkish club [[Fenerbahçe S.K. (basketball)|Fenerbahçe]],<ref>{{cite web|title=Fenerbahce officially name Zeljko Obradovic head coach|url=http://www.sportando.net/eng/europe/turkey/58343/fenerbahce-officially-name-zeljko-obradovic-head-coach.html|work=Sportando|accessdate=2 July 2013}}</ref> that was reportedly worth [[Euro sign|€]]3 million in net income salary, over the contract period.<ref>{{cite web|title=Obradović zvanično u Fenerbahčeu|url=http://www.b92.net/sport/kosarka/vesti.php?yyyy=2013&mm=07&dd=02&nav_id=728485|work=b92.net|accessdate=2 July 2013|language=sr}}</ref> After inheriting a roster with point guard [[Bo McCalebb]] and versatile shooting guards / [[small forward]]s [[Bojan Bogdanović]] and [[Emir Preldžić]], the famous head coach added a pair of marquee forwards, in [[Linas Kleiza]] and [[Nemanja Bjelica]]. He additionally signed [[Luka Žorić]] and [[Melih Mahmutoğlu]], as well as talented youngsters [[Ömer Yurtseven]] and [[Kenan Sipahi]].
+
+In his first season with the club, Obradović won the [[2013–14 Turkish Basketball League|Turkish League]] championship, following a 4–3 record in the [[2014 TBL Playoffs|league's finals]] series against [[Galatasaray S.K. (men's basketball)|Galatasaray]]. In the [[2013–14 Turkish Cup Basketball|2014 Turkish Cup]], Fenerbahçe were eliminated in the semifinals by [[Karşıyaka Basket|Pınar Karşıyaka]]. In the [[2013–14 EuroLeague]] season, they reached the Top 16 stage.
+
+In the 2014–15 season, Fenerbahçe finished the regular season of the [[2014–15 Turkish Basketball League|Turkish League]] in first place, with a 23–7 record. In the [[2015 TBL Playoffs|Turkish League Playoffs]], they were eliminated in the semifinals series by [[Karşıyaka Basket]], with a 3–1 record. They were also runners-up in the [[2014–15 Turkish Cup Basketball|2015 Turkish Cup]]. In the [[2014–15 EuroLeague]] season, Fenerbahçe reached the [[2015 Euroleague Final Four]], where they were eliminated in the semifinals, and later lost in the 3rd place game. The appearance in the EuroLeague Final Four was the first in the club's long history. On 25 May 2015, after the end of season, he signed a two-year extension with Fenerbahçe.<ref>{{cite news|title=Zvanično: Obradović produžio ugovor|url=http://www.b92.net/sport/kosarka/vesti.php?yyyy=2015&mm=05&dd=25&nav_id=995949|accessdate=25 May 2015|work=b92.net|date=25 May 2015|language=Serbian}}</ref>
+
+In the [[2015–16 Fenerbahçe Basketball season|2015–16]] season, Fenerbahçe finished in second place in the [[2015–16 Basketbol Süper Ligi|Turkish Super League]] regular season, with a 24–6 record. In the [[2016 BSL Playoffs|Turkish Super League Playoffs]], Fenerbahçe went on to win the league championship, with a 4–2 record in the finals series against [[Anadolu Efes S.K.|Anadolu Efes]]. The club also won the [[2016 Turkish Cup Basketball|2016 Turkish Cup]]. In the [[2015–16 EuroLeague]] season, they finished as runners-up, after losing against [[PBC CSKA Moscow|CSKA Moscow]] in the final game of the [[2016 EuroLeague Final Four|2016 Final Four]].
+
+On 18 November 2016, Ozan Balaban, a board member of Fenerbahçe SK, declared at the [[QNB Finansbank]] sponsorship ceremony of the club, that Obradović would sign a new three-year deal with the club.<ref>{{Cite web|url=https://www.fanatik.com.tr/fenerbahce/basketbol/zeljko-obradovic-3-yil-daha-fenerbahcede-1262852|title=Zeljko Obradoviç 3 yıl daha Fenerbahçe'de - Fanatik Gazetesi Basketbol Haberleri - Spor|date=May 30, 2018|website=Fanatik}}</ref> On 3 December 2016, Obradović officially extended his contract with the club, until the end of the 2019–20 season.<ref>{{Cite news|url=http://www.eurohoops.net/featured/357246/obradovic-gherardini-extended-contracts|title=Obradovic and Gherardini extended their contracts.|publisher=Eurohoops.net|date=3 December 2016}}</ref>
+
+In the 2016–17 season, Fenerbahçe finished with a 28–2 record in the [[2016–17 Basketbol Süper Ligi|Turkish Super League]] regular season, and eventually won the league championship, after a 4–0 record in the [[2017 BSL Playoffs|finals series]] over rivals [[Beşiktaş J.K. (men's basketball)|Beşiktaş]]. On 21 May 2017, Fenerbahçe won the [[2017 EuroLeague Final Four|EuroLeague championship finals]] game against Olympiacos, which was the first EuroLeague championship in the club's history, and also the first for any Turkish team.<ref name="euroleagueChamp17">{{cite news|last1=Preradović|first1=V.|title=Fenerbahče osvojio Evroligu: Srpski trio sa peharom|url=http://www.novosti.rs/vesti/sport.295.html:666463-Fenerbahce-predvodjen-Obradovicem-Bogdanovicem-i-Kalinicem-novi-je-sapion-Evrolige-VIDEO|accessdate=19 May 2018|work=novosti.rs|date=21 May 2017|language=Serbian}}</ref> In the summer of 2017, two of the team's core players, [[Bogdan Bogdanović (basketball)|Bogdan Bogdanović]] and [[Ekpe Udoh]], left the team and moved to the [[NBA]].
+
+In the [[2017–18 Fenerbahçe Basketball season|2017–18]] season, Fenerbahçe once again finished the [[2017–18 Basketbol Süper Ligi|Turkish Super League]] regular season in first place, with a dominant 27–3 record. In the [[2018 Turkish Basketball Cup|2018 Turkish Cup]], Fenerbahçe were eliminated early in the quarterfinals, by the eventual cup winners, [[Anadolu Efes S.K.|Anadolu Efes]]. In the [[2017–18 EuroLeague]] season, Fenerbahçe made it to the [[2018 EuroLeague Final Four]], their fourth consecutive Final Four appearance. Eventually, they lost to Real Madrid, by a score of 80–85, in the final game.<ref name="EuroLeague18Champ">{{cite news|title=Real Madrid is 2018 EuroLeague champion|url=http://www.euroleague.net/main/results/showgame?gamecode=260&seasoncode=E2017#!report|accessdate=20 May 2018|work=euroleague.net|date=20 May 2018}}</ref> At the end of the season, Fenerbahçe won its third consecutive Turkish Super League title, after winning the [[2018 BSL Playoffs|league's finals]] series 4–1 against [[Tofaş S.K.|Tofaş]].<ref>{{cite news |title=Fenerbahçe Doğuş wins 3rd consecutive Turkish basketball title |url=https://www.dailysabah.com/basketball/2018/06/14/fenerbahce-dogus-wins-3rd-consecutive-turkish-basketball-title |accessdate=15 June 2018 |work=dailysabah.com |publisher=Daily Sabah |date=14 June 2018}}</ref>
+
+In the [[2018–19 Fenerbahçe Basketball season|2018–19]] season, Fenerbahçe lost to Efes in the [[Turkish Basketball Presidential Cup|Turkish Presidential Cup]] final, and later beat Efes in the [[2019 Turkish Basketball Cup|2019 Turkish Cup]] final. They also lost to Efes in the [[2018–19 Basketbol Süper Ligi|Turkish Super League]] playoff's [[2019 BSL Playoffs|finals series]], 4–3. In the [[2018–19 EuroLeague]] season, the club made its fifth straight EuroLeague Final Four appearance, as they qualified to the [[2019 EuroLeague Final Four]], where they finished in fourth place.
+
+In the [[2019–20 Fenerbahçe Basketball season|2019–20]] season, Fenerbahçe had underwhelming results as they were in the bottom and the middle of [[2019–20 EuroLeague Regular Season]] standings from the beginning of the season until the season cancellation in May 2020 due to the [[COVID-19 pandemic in Europe|COVID-19 pandemic]]. After 28 rounds, they had 13–15 record and were holding 8th place which would lead them to quarterfinals. In [[2019–20 Basketbol Süper Ligi]] which was also cancelled in May for the same reason, Fenerbahçe was in fourth place with 17–5 record and one game behind the worse-record Galatasaray.
+
+On 23 June 2020, Fenerbahçe announced that Obradović would no longer be the head coach since he wants to take a break from coaching for one year.<ref>{{cite news |title=Açıklama |url=https://www.fenerbahce.org/haberler/basketbol-erkek/2020/6/aciklama |accessdate=23 June 2020 |work=fenerbahce.org |date=23 June 2020 |language=Turkish}}</ref>
+
+===Return to Partizan (2021–2025)===
+On 25 June 2021, Obradović signed a three-year contract with Partizan, returning to his former club after 28 years.<ref>{{cite news|url=http://kkpartizan.rs/sr/vest/3054/dame-i-gospodo-zeljko-obradovic |title=Dame i gospodo, Željko Obradović! |newspaper=Normacore.com |date=28 June 2021 |access-date=11 August 2021 |language=sr |last1=Normasoft. Net |first1=Normasoft }}</ref><ref>{{cite web|url=https://www.mozzartsport.com/kosarka/vesti/san-je-postao-java-zeljko-obradovic-trener-partizana/391250 |title=San je postao java: Željko Obradović trener Partizana! |website=www.mozzartsport.com |date=25 June 2021 |access-date=11 August 2021 |language=sr}}</ref><ref>{{cite web|url=https://www.aba-liga.com/news/45298/zeljko-obradovic-has-returned-to-partizan-nis/ |title=Željko Obradović has returned to Partizan NIS |website=www.aba-liga.com |date=25 June 2021 |access-date=11 August 2021}}</ref> In the [[2021–22 EuroCup Basketball|2021–22 EuroCup]], Partizan was eliminated in eighfinals by [[Bursaspor Basketbol|Bursaspor]] at home court, which was considered a failure as one of the season goals was to run deep into the competition.<ref>{{cite news |last1=N. |first1=S. |title=Šok – Partizan eliminisan |url=https://www.b92.net/sport/kosarka/vesti.php?yyyy=2022&mm=04&dd=20&nav_id=2142976 |access-date=26 April 2022 |work=b92.net |date=20 April 2022 |language=Serbian}}</ref> In the [[2021–22 ABA League First Division|2021–22 ABA League]], Partizan improved their regular season record over last season by 9 wins, having 22–4 record. In April 2022, Obradović was named the [[ABA League Coach of the Season]] for 2021–22 regular season performances.<ref>{{cite news |last1=Janošev |first1=Nemanja |title=Sezona još nije gotova, a nagrade se dele - Željko Obradović trener godine u AdmiralBet ABA ligi |url=https://sportske.net/vest/kosarka/sezona-jos-nije-gotova-a-nagrade-se-dele-zeljko-obradovic-trener-godine-u-admiralbet-aba-ligi-464824 |access-date=26 April 2022 |work=sportske.net |language=Serbian}}</ref> Partizan ended the 2022–23 season by lifting the [[2022–23 ABA League First Division|ABA League]] championship trophy, after 3–2 score against Crvena zvezda in the Finals series.<ref name="partizan-aba-2023">{{cite news |title=PARTIZAN MOZZART BET ARE 2022/23 ADMIRALBET ABA LEAGUE CHAMPIONS |url=https://www.aba-liga.com/news/49109/partizan-mozzart-bet-are-2022-23-admiralbet-aba-league-champions/ |access-date=11 June 2024 |work=aba-liga.com |date=22 June 2023}}</ref>
+
+In April 2024, Obradović signed a contract extension with Partizan.<ref>{{cite news |title=ŽOC potpisao novi ugovor – poznato koliko još ostaje u Partizanu |url=https://www.b92.net/sport/kosarka/aba/17523/zoc-potpisao-novi-ugovor-poznato-koliko-jos-ostaje-u-partizanu/vest |access-date=11 June 2024 |work=b92.net |date=27 April 2024 |language=Serbian}}</ref> The 2023–24 season was deemed to be unsuccessful for Partizan as they finished the season without lifting any trophy.<ref>{{cite news |title=Očekuje nas burno leto u Partizanu – ko ostaje, a ko odlazi? |url=https://www.b92.net/sport/kosarka/srpska-kosarka/28999/ocekuje-nas-burno-leto-u-partizanu-ko-ostaje-a-ko-odlazi/vest |access-date=11 June 2024 |date=6 June 2024 |language=Serbian}}</ref> On June 12, 2025, Partizan won its 8th ABA League title by defeating [[KK Budućnost|Budućnost]] in the final series with a score of 3–1. Partizan also managed to lift the [[2024–25 Basketball League of Serbia|Serbian League]] championship, the first one after 11 seasons. [[Bogdan Karaičić]], Obradović' assistant coach, led the team during the Playoff, due to four-game suspension for Obradović and team decision to give Karaičić the head coaching position.<ref>{{cite news |last1=Marković |first1=Dušan |title=Karaičić ostvario trenerski uspeh karijere, pa otrčao kod Željka: Ovako je Obradović reagovao na titulu |url=https://nova.rs/sport/kosarka/partizan-osvojio-superligu-zeljko-obradovic-2025/ |access-date=24 June 2025 |work=nova.rs |date=24 June 2025 |language=Serbian}}</ref>
+
+Following series of poor results, during 2025–26 campaign, winning only 3 of the last 11 games, he resigned as head coach of Partizan on 26 November 2025.<ref>{{cite web|last1=Normasoft. Net |first1=Normasoft |title=Pismo Željka Obradovića |work=normacore.com |url=https://partizan.basketball/vesti/aktuelno/4057 |date=26 November 2025 |language=Serbian}}</ref> Despite a large gathering of supporters at [[Belgrade Nikola Tesla Airport]] on 27 November 2025, estimated at more than 5,000 fans appealing for him to remain, Obradović ultimately confirmed his resignation on 2 December 2025. In a [https://www.youtube.com/watch?v=PrSSTPDbBfo subsequent address to the supporters], he outlined the reasons for his departure, criticising the club president and pointing to a series of irregularities that, he stated, had occurred in recent seasons and diverted attention from his work on the court.<ref>{{cite web |title=Obradović o ostavci: Nisam više imao snage, dao sam sve što sam imao |url=https://www.rts.rs/lat/sport/kosarka/evroliga/5839447/obradovic-o-ostavci-nisam-vise-imao-snage-dao-sam-sve-sto-sam-imao.html |website=Radio Television of Serbia |date=2 December 2025 |language=sr}}</ref><ref>{{cite web |title=Crno-bela drama: Šta otkriva odlazak Željka Obradovića |url=https://amp.dw.com/sr/crno-bela-drama-%C5%A1ta-otkriva-odlazak-%C5%BEeljka-obradovi%C4%87a/a-74996479 |website=Deutsche Welle |date=3 December 2025 |language=sr}}</ref><ref>{{cite web |title=Massive crowd greets Zeljko Obradovic upon arrival in Belgrade |url=https://www.eurohoops.net/en/euroleague/1900180/massive-crowd-greets-zeljko-obradovic-upon-arrival-in-belgrade/ |website=Eurohoops |date=27 November 2025}}</ref>
+
+===Return to Panathinaikos (2026–present)===
+
+On 21 June 2026, Obradovic returned to [[Panathinaikos B.C.|Panathinaikos]] after 14 years, signing a three-year contract.<ref>{{cite web|title=«Σαν να μην πέρασε μια μέρα» |url=https://www.paobc.gr/san-na-min-perase-mia-mera/ |date=21 June 2026 |publisher= Panathinaikos B.C. |language=el}}</ref>
+
+==National team coaching career==
+Previously an assistant coach to [[Dušan Ivković]], from 1992 to 1995, Obradović worked as head coach of the senior [[Serbia and Montenegro national basketball team|FR Yugoslavia national team]], from 1996 to 2000. With FR Yugoslavia, he won a silver medal at the [[Basketball at the 1996 Summer Olympics – Men's tournament|1996 Summer Olympics]], a gold medal at the [[EuroBasket 1997|1997 EuroBasket]], a gold medal at the [[1998 FIBA World Championship]], and a bronze medal at the [[EuroBasket 1999|1999 EuroBasket]]. He was also the [[Serbia and Montenegro national basketball team|Serbia and Montenegro national team]] head coach, from 2004 to 2005.<ref>{{Cite web|archive-url=https://web.archive.org/web/20110131175139/http://www.fiba.com/pages/eng/fc/news/lateNews/p/newsid/1809/arti.html|url=http://www.fiba.com/pages/eng/fc/news/lateNews/p/newsid/1809/arti.html|title= Obradovic returns to helm of Serbia & Montenegro|archive-date=January 31, 2011|website=fiba.com}}</ref><!--FIBA considers both FR Yugoslavia and Serbia and Montenegro to be the same team as the current Serbia.--> He stands as the most successful head coach for the Serbia national team since the break-up of SFR Yugoslavia.
+
+==Coaching style==
+Well known for his temperamental approach, Obradović also has a reputation for being adaptable, with his ability to course correct on the fly underscored by a number of his coaching collaborators and rivals.<ref>{{cite news|last=Mijušković|first=Oliver|url=https://nova.rs/sport/kosarka/zeljko-obradovic-nba-liga/|title="Željko Obradović bi uspeo u NBA, prilagodljiv je"|agency=Nova.rs|date=18 June 2022|accessdate=19 November 2022}}</ref> 
+
+He often utilized a system heavy on [[Pick and roll|pick-and-rolls]], focusing on using the corners and back passes to open up the offense and make it more difficult for the defense to commit.<ref name="edin-mondo-mart2015">{{cite news|last=Avdić|first=Edin|url=http://mondo.rs/a780748/Kolumne/Edin-Avdic/Edin-Avdic-kolumna-Zeljko-Obradovic-i-Fenerbahce.html|title=Njih 30 miliona i Željko|agency=mondo.rs|date=24 March 2015|accessdate=2015-03-25}}</ref> With [[Panathinaikos B.C.|Panathinaikos]], from 2004 onward, he made [[center (basketball)|center]] [[Mike Batiste]] and [[point guard]] [[Dimitris Diamantidis]] the focal points of this pick-and-roll setup.<ref>{{cite news|last=Mitnick|first=AJ|url=http://www.sheridanhoops.com/2014/05/08/obradovic-too-brash-to-coach-in-the-nba-ridiculous/|archiveurl=https://web.archive.org/web/20140511190351/http://www.sheridanhoops.com/2014/05/08/obradovic-too-brash-to-coach-in-the-nba-ridiculous/|title=Mitnick: Obradovic too brash to coach in the NBA? Ridiculous|agency=Sheridan Hoops|date=8 May 2014|archivedate=11 May 2014|url-status=dead|accessdate=2015-03-25}}</ref> In the process, Obradović moved both players from their traditional positions—Diamantidis from shooting guard to point guard and undersized [[combo forward]] Batiste to center—thereby implementing one of the first [[Small ball (basketball)|small ball]] setups in professional basketball to yield great results.<ref name="basketnews" />
+
+Revered [[San Antonio Spurs]] head coach [[Gregg Popovich]] has been a longtime admirer of Obradović's coaching style, frequently praising him<ref>{{cite news|last=Whittell|first=Ian|url=https://www.espn.com/nba/news/story?page=whittelloneuroleague|title=10 reasons to watch the Euroleague|agency=[[ESPN.com]]|date=12 November 2007|access-date=2015-03-25}}</ref><ref>{{cite news|author=from ''[[San Antonio Express-News]]''|url=http://basketball.realgm.com/wiretap/185913/Panathinaikos-Schemes-Intrigue-Popovich|title=Panathinaikos' Schemes Intrigue Popovich|agency=[[RealGM]]|date=15 October 2007|accessdate=2015-03-25}}</ref> and admitting to "stealing his plays". In turn, Obradović, ahead of his second season coaching Fenerbahce, talked about spending a significant portion of the summer 2014 off-season, dissecting the [[2013–14 San Antonio Spurs season|San Antonio game]], particularly positioning and ball movement, with a view of implementing it into his team.<ref name="edin-mondo-mart2015"/><ref>{{cite news|last=Laurie|first=Kenny|url=http://www.dailysabah.com/basketball/2014/10/13/obradovic-shows-his-players-san-antonio-spurs-blueprint|title=Obradovic shows his players San Antonio Spurs blueprint|agency=[[Daily Sabah]]|date=13 October 2014|accessdate=2015-03-25}}</ref>
+
+==Coaching record==
+{{Euroleague coach statistics legend}}
+
+===EuroLeague===
+{{Euroleague coach statistics start}}
+|- 
+| align="left" rowspan=2|[[KK Partizan|Partizan]]
+|- ! style="background:#FDE910;"
+| align="left"|[[1991–92 FIBA European League|1991–92]]
+| 21 || 15 || 6 || {{Winning percentage|15|6}} || align="center"|'''Won [[1992 FIBA European League Final Four|EuroLeague Championship]]'''
+|- 
+| align="left" rowspan=2|[[Joventut Badalona|Joventut]]
+|- ! style="background:#FDE910;"
+| "align="left"|[[1993–94 FIBA European League|1993–94]]
+| 20 || 15 || 5 || {{Winning percentage|15|5}} || align="center"|'''Won [[1994 FIBA European League Final Four|EuroLeague Championship]]'''
+|- 
+| align="left" rowspan=3|[[Real Madrid Baloncesto|Real Madrid]]
+|- ! style="background:#FDE910;"
+| align="left"|[[1994–95 FIBA European League|1994–95]]
+| 18 || 13 || 5 || {{Winning percentage|13|5}} || align="center"|'''Won [[1995 FIBA European League Final Four|EuroLeague Championship]]'''
+|- 
+| align="left" |[[1995–96 FIBA European League|1995–96]]
+| 19 || 11 || 8 || {{Winning percentage|11|8}} || align="center"|[[1996 FIBA European League Final Four|Lost in 3rd place game]]
+|- 
+| align="left"|[[Pallacanestro Treviso|Benetton]]
+| ! style="background:#cc9966;" align="left"|[[1997–98 FIBA EuroLeague|1997–98]]
+| style="background:#cc9966;"| 23 || style="background:#cc9966;"| 17 || style="background:#cc9966;"| 6 || style="background:#cc9966;"| {{Winning percentage|17|6}} || style="background:#cc9966;" align="center"|[[1998 FIBA EuroLeague Final Four|Won in 3rd place game]]
+|- 
+| align="left" rowspan=14|[[Panathinaikos B.C.|Panathinaikos]]
+|- ! style="background:#FDE910;"
+| align="left"|[[1999–2000 FIBA EuroLeague|1999–00]]
+| 23 || 19 || 4 || {{Winning percentage|19|4}} || align="center"|'''Won [[2000 FIBA EuroLeague Final Four|EuroLeague Championship]]'''
+|- ! style="background:Silver;"
+| align="left"|[[2000–01 FIBA SuproLeague|2000–01]]
+| 24 || 18 || 6 || {{Winning percentage|18|6}} || align="center"|[[2001 FIBA SuproLeague Final Four|Lost in the final game]]
+|- ! style="background:#FDE910;"
+| align="left"|[[2001–02 Euroleague|2001–02]]
+| 22 || 19 || 3 || {{Winning percentage|19|3}} || align="center"|'''Won [[2002 Euroleague Final Four|EuroLeague Championship]]'''
+|- 
+| align="left"|[[2002–03 Euroleague|2002–03]]
+| 20 || 14 || 6 || {{Winning percentage|14|6}} || align="center"|Eliminated in Top 16 stage
+|- 
+| align="left"|[[2003–04 Euroleague|2003–04]]
+| 20 || 9 || 11 || {{Winning percentage|9|11}} || align="center"|Eliminated in Top 16 stage
+|- ! style="background:#cc9966;"
+| align="left"|[[2004–05 Euroleague|2004–05]]
+| 25 || 15 || 10 || {{Winning percentage|15|10}} || align="center"|[[2005 Euroleague Final Four|Won in 3rd place game]]
+|- 
+| align="left"|[[2005–06 Euroleague|2005–06]]
+| 23 || 16 || 7 || {{Winning percentage|16|7}} || align="center"|Lost in Quarterfinal Playoffs
+|- ! style="background:#FDE910;"
+| align="left"|[[2006–07 Euroleague|2006–07]]
+| 24 || 20 || 4 || {{Winning percentage|20|4}} || align="center"|'''Won [[2007 Euroleague Final Four|EuroLeague Championship]]'''
+|- 
+| align="left"|[[2007–08 Euroleague|2007–08]]
+| 20 || 15 || 5 || {{Winning percentage|15|5}} || align="center"|Eliminated in Top 16 stage
+|- ! style="background:#FDE910;"
+| align="left"|[[2008–09 Euroleague|2008–09]]
+| 22 || 17 || 5 || {{Winning percentage|17|5}} || align="center"|'''Won [[2009 Euroleague Final Four|EuroLeague Championship]]'''
+|- 
+| align="left"|[[2009–10 Euroleague|2009–10]]
+| 16 || 10 || 6 || {{Winning percentage|10|6}} || align="center"|Eliminated in Top 16 stage
+|- ! style="background:#FDE910;"
+| align="left"|[[2010–11 Euroleague|2010–11]]
+| 22 || 16 || 6 || {{Winning percentage|16|6}} || align="center"|'''Won [[2011 Euroleague Final Four|EuroLeague Championship]]'''
+|- 
+| align="left"|[[2011–12 Euroleague|2011–12]]
+| 23 || 14 || 9 || {{Winning percentage|14|9}} || align="center"|[[2012 Euroleague Final Four|Lost in 3rd place game]]
+|- 
+| align="left" rowspan=7|[[Fenerbahçe S.K. (basketball)|Fenerbahçe]]
+| align="left"|[[2013–14 Euroleague|2013–14]]
+| 24 || 14 || 10 || {{Winning percentage|14|10}} || align="center"|Eliminated in Top 16 stage
+|- 
+| align="left"|[[2014–15 Euroleague|2014–15]]
+| 29 || 22 || 7 || {{Winning percentage|22|7}} || align="center"|[[2015 Euroleague Final Four|Lost in 3rd place game]]
+|- ! style="background:Silver;"
+| align="left"|[[2015–16 Euroleague|2015–16]]
+| 29 || 23 || 6 || {{Winning percentage|23|6}} || align="center"|[[2016 Euroleague Final Four|Lost in the final game]]
+|- ! style="background:#FDE910;"
+| align="left"|[[2016–17 EuroLeague|2016–17]]
+| 35 || 23 || 12 || {{Winning percentage|23|12}} || align="center"|'''Won [[2017 EuroLeague Final Four|EuroLeague Championship]]'''
+|- ! style="background:Silver;"
+| align="left"|[[2017–18 EuroLeague|2017–18]]
+| 36 || 25 || 11 || {{Winning percentage|25|11}} || align="center"|[[2018 EuroLeague Final Four|Lost in the final game]]
+|- 
+| align="left"|[[2018–19 Euroleague|2018–19]]
+| 32 || 25 || 7 || {{Winning percentage|25|7}} || align="center"|[[2019 EuroLeague Final Four|Lost in 3rd place game]]
+|- ! style="background:#FFE4E1
+| align="left"|[[2019–20 Euroleague|2019–20]]
+| 28 || 13 || 15 || {{Winning percentage|13|15}} || align="center"|''Season cancelled''
+|- 
+| align="left" rowspan=4|[[KK Partizan|Partizan]]
+| align="left"|[[2022–23 EuroLeague|2022–23]] 
+| 39 || 22 || 17 || {{Winning percentage|22|17}} || align="center"|Lost in [[2023 EuroLeague Playoffs|Quarterfinal Playoffs]]
+|- 
+| align="left"|[[2023–24 EuroLeague|2023–24]]
+| 34 || 16 || 18 || {{Winning percentage|16|18}} || align="center"|Eliminated in regular season
+|- 
+| align="left"|[[2024–25 EuroLeague|2024–25]]
+| 34 || 16 || 18 || {{Winning percentage|16|18}} || align="center"|Eliminated in regular season
+|- 
+| align="left"|[[2025–26 EuroLeague|2025–26]]
+| 13 || 4 || 9 || {{Winning percentage|4|9}} || align="center"|(Resigned)
+|-class="sortbottom"
+| align="center" colspan=2|'''Career'''||718||476||242||{{Winning percentage|476|242}}||
+{{s-end}}
+
+===Domestic leagues===
+{{Euroleague coach statistics start}}
+|- 
+| align="left" rowspan=3|[[KK Partizan|Partizan]]
+|- ! style="background:#FDE910;"
+| align="left" |[[1991–92 YUBA League|1991–92]]
+|27||25||2||.926 || align="center"| Won '''[[1991–92 YUBA League|1992 Yugoslav League Finals]]'''
+|- ! style="background:Silver;"
+| align="left" |[[YUBA League|1992–93]]
+|39||28||11||.718 || align="center"| Lost [[YUBA League|1993 Yugoslav League Finals]]
+|-
+| align="left" rowspan=2|[[Joventut Badalona|Joventut]]
+|- 
+| align="left" |[[1993–94 ACB season|1993–94]]
+|38||24||14||.632 || align="center"| Lost in Semifinals round
+|-
+| align="left" rowspan=4|[[Real Madrid Baloncesto|Real Madrid]]
+|- 
+| align="left" |[[1994–95 ACB season|1994–95]]
+|46||27||19||.587 || align="center"| Lost in Semifinals round 
+|- 
+| align="left" |[[1995–96 ACB season|1995–96]]
+|40||28||12||.700 || align="center"| Lost in Quarterfinals round
+|- ! style="background:Silver;"
+| align="left" |[[1996–97 ACB season|1996–97]]
+|45||37||8||.822 || align="center"| Lost [[1996–97 ACB season|1997 Spanish League Finals]]
+
+|-
+| align="left" rowspan=3|[[Pallacanestro Treviso|Benetton]]
+|- 
+| align="left" |[[:it:Serie A1 1997-1998 (pallacanestro maschile)|1997–98]]
+|31||19||12||.613 || align="center"| Lost in Quarterfinals round 
+|- ! style="background:Silver;"
+| align="left" |[[:it:Serie A1 1998-1999 (pallacanestro maschile)|1998–99]]
+|37||25||12||.676 || align="center"| Lost [[:it:Serie A1 1998-1999 (pallacanestro maschile)|1999 Italian Basket Seria A Finals]]
+|-
+| align="left" rowspan=14|[[Panathinaikos B.C.|Panathinaikos]]
+|- ! style="background:#FDE910;"
+| align="left" |[[1999–2000 Greek Basket League|1999–00]]
+|34||28||6||.824 || align="center"| Won '''[[1999–2000 Greek Basket League|2000 Greek Basket League Finals]]'''
+|- ! style="background:#FDE910;"
+| align="left" |[[2000–01 Greek Basket League|2000–01]]
+|33||27||6||.818 || align="center"| Won '''[[2000–01 Greek Basket League|2001 Greek Basket League Finals]]'''
+|-
+| align="left" |[[2001–02 Greek Basket League|2001–02]]
+|28||21||7||.750 || align="center"| Lost in Semifinals round
+|- ! style="background:#FDE910;"
+| align="left" |[[2002–03 Greek Basket League|2002–03]]
+|35||28||7||.800 || align="center"| Won '''[[2002–03 Greek Basket League|2003 Greek Basket League Finals]]'''
+|- ! style="background:#FDE910;"
+| align="left" |[[2003–04 Greek Basket League|2003–04]]
+|34||29||5||.853 || align="center"| Won '''[[2003–04 Greek Basket League|2004 Greek Basket League Finals]]'''
+|- ! style="background:#FDE910;"
+| align="left" |[[2004–05 Greek Basket League|2004–05]]
+|37||30||7||.811 || align="center"| Won '''[[2004–05 Greek Basket League|2005 Greek Basket League Finals]]'''
+|- ! style="background:#FDE910;"
+| align="left" |[[2005–06 Greek Basket League|2005–06]]
+|34||32||2||.941 || align="center"| Won '''[[2005–06 Greek Basket League|2006 Greek Basket League Finals]]'''
+|- ! style="background:#FDE910;"
+| align="left" |[[2006–07 Greek Basket League|2006–07]]
+|36||32||4||.889 || align="center"| Won '''[[2006–07 Greek Basket League|2007 Greek Basket League Finals]]'''
+|- ! style="background:#FDE910;"
+| align="left" |[[2007–08 Greek Basket League|2007–08]]
+|36||31||5||.861 || align="center"| Won '''[[2007–08 Greek Basket League|2008 Greek Basket League Finals]]'''
+|- ! style="background:#FDE910;"
+| align="left" |[[2008–09 Greek Basket League|2008–09]]
+|35||30||5||.857 || align="center"| Won '''[[2008–09 Greek Basket League|2009 Greek Basket League Finals]]'''
+|- ! style="background:#FDE910;"
+| align="left" |[[2009–10 Greek Basket League|2009–10]]
+|35||33||2||.943 || align="center"| Won '''[[2009–10 Greek Basket League|2010 Greek Basket League Finals]]'''
+|- ! style="background:#FDE910;"
+| align="left" |[[2010–11 Greek Basket League|2010–11]]
+|35||32||3||.914 || align="center"| Won '''[[2010–11 Greek Basket League|2011 Greek Basket League Finals]]'''
+|- ! style="background:Silver;"
+| align="left" |[[2011–12 Greek Basket League|2011–12]]
+|35||29||6||.829 || align="center"| Lost [[2011–12 Greek Basket League|2012 Greek Basket League Finals]]
+|- 
+| align="left" rowspan=8|[[Fenerbahçe S.K. (basketball)|Fenerbahçe]]
+|- ! style="background:#FDE910;"
+| align="left" |[[2013–14 Turkish Basketball League|2013–14]]
+|42||33||9||.786 || align="center"| Won '''[[2014 TBL Playoffs|2014 Turkish League Finals]]'''
+|-
+| align="left" |[[2014–15 Turkish Basketball League|2014–15]]
+|37||26||11||.703 || align="center"| Lost in Semifinals round
+|- ! style="background:#FDE910;"
+| align="left" |[[2015–16 Basketbol Süper Ligi|2015–16]]
+|42||33||9||.786 || align="center"| Won '''[[2016 BSL Playoffs|2016 Turkish League Finals]]'''
+|-
+|- ! style="background:#FDE910;"
+| align="left" |[[2016–17 Basketbol Süper Ligi|2016–17]]
+|39||37||2||.949 || align="center"| Won '''[[2017 BSL Playoffs|2017 Turkish League Finals]]'''
+|-
+|- ! style="background:#FDE910;"
+| align="left" |[[2017–18 Basketbol Süper Ligi|2017–18]]
+|40||36||4||.900 || align="center"| Won '''[[2018 BSL Playoffs|2018 Turkish League Finals]]'''
+|- ! style="background:Silver;"
+| align="left" |[[2018–19 Basketbol Süper Ligi|2018–19]]
+|41||32||9||.780 || align="center"| Lost [[2019 BSL Playoffs|2019 Turkish League Finals]]
+|- ! style="background:#FFE4E1
+| align="left" |[[2019–20 Basketbol Süper Ligi|2019–20]]
+|22||17||5||.773 || align="center"| ''Season cancelled''
+|- 
+| align="left" rowspan=3|[[KK Partizan|Partizan]]
+|- ! style="background:Silver;"
+| align="left" |[[Basketball League of Serbia|2023–24]]
+|5||2||3||.400 || align="center"| Lost [[2023-24 Basketball League of Serbia|2024 Serbian League Finals]]
+|- ! style="background:#FDE910;"
+| align="left" |[[Basketball League of Serbia|2024–25]]
+|5||4||1||.800 || align="center"| Won '''[[2024-25 Basketball League of Serbia|2025 Serbian League Finals]]'''
+|-class="sortbottom"
+| align="center" colspan=2|'''Career'''||1023|||815|||208||.797|| 
+{{s-end}}
+
+===Regional leagues===
+{{Euroleague coach statistics start}}
+|-
+| align="left" rowspan=6| [[KK Partizan|Partizan]]
+|- ! style="background:Silver;"
+| align="left" |[[2021–22 ABA League First Division|2021–22]]
+|34||26||8|| {{Winning percentage|26|8}}  || align="center"| Lost [[2022 ABA League First Division Playoffs|2022 ABA League Finals]]
+|- ! style="background:#FDE910;"
+| align="left" |[[2022–23 ABA League First Division|2022–23]]
+|37||31||6|| {{Winning percentage|31|6}}  || align="center"| Won '''[[2022-23 ABA League First Division|2023 ABA League Finals]]'''
+|- ! style="background:Silver;"
+| align="left" |[[2023–24 ABA League First Division|2023–24]]
+|34||24||10|| {{Winning percentage|24|10}}  || align="center"| Lost [[2023–24 ABA League First Division|2024 ABA League Finals]]
+|- ! style="background:#FDE910;"
+| align="left" |[[2024–25 ABA League First Division|2024–25]]
+|39||33||6|| {{Winning percentage|33|6}}  || align="center"| Won '''[[2024-25 ABA League First Division|2025 ABA League Finals]]'''
+|- 
+| align="left" |[[2024–25 ABA League First Division|2025–26]]
+|6||5||1|| {{Winning percentage|5|1}}  || align="center"|(Resigned)
+|-class="sortbottom"
+| align="center" colspan=2|'''Career'''||150|||119|||31|| {{Winning percentage|119|31}} || 
+{{s-end}}
+
+==Playing achievements==
+[[File:Željko Obradović 2022 stamp of Serbia.jpg|thumb|Obradović on a 2022 stamp of Serbia]]
+[[File:Željko Obradović and Aleksandar Đorđević.jpg|thumb|Obradović with [[Aleksandar Đorđević]] in August 2015]]
+* [[FIBA Korać Cup]] champion: '''1''' <small>(with [[KK Partizan|Partizan]]: [[1988–89 FIBA Korać Cup|1988–89]])</small>
+* [[Yugoslav First Basketball League|Yugoslav League]] champion: '''1''' <small>(with Partizan: [[1986–87 Yugoslav First Basketball League|1986–87]])</small>
+* [[Yugoslav Basketball Cup|Yugoslav Cup]] winner: '''1''' <small>(with Partizan: 1988–89)</small>
+* [[EuroLeague]] 3rd place: '''1''' <small>(with Partizan: [[1988 EuroLeague Final Four|1987–88]])</small>
+*'''[[Yugoslavia national basketball team|Yugoslavia national team]]''': 
+**[[Basketball at the 1988 Summer Olympics – Men's tournament|1988 Summer Olympic Games]]: {{silver medal}}
+**[[1990 FIBA World Championship]]: {{gold medal}}
+
+==Coaching achievements==
+===Multiple titles===
+* European Cups (11×):
+** [[EuroLeague]] champion: '''9''' <small>(with [[KK Partizan|Partizan]]: [[1992 EuroLeague Final Four|1991–92]], [[Joventut Badalona]]: [[1994 EuroLeague Final Four|1993–94]], [[Real Madrid Baloncesto|Real Madrid]]: [[1995 EuroLeague Final Four|1994–95]], [[Panathinaikos B.C.|Panathinaikos]]: [[2000 EuroLeague Final Four|1999–00]], [[2002 EuroLeague Final Four|2001–02]], [[2007 EuroLeague Final Four|2006–07]], [[2009 EuroLeague Final Four|2008–09]], [[2011 EuroLeague Final Four|2010–11]] and [[Fenerbahçe S.K. (basketball)|Fenerbahçe]]: [[2017 EuroLeague Final Four|2016–17]])</small>
+** [[FIBA Saporta Cup]] winner: '''2''' <small>(with [[Real Madrid Baloncesto|Real Madrid]]: [[1996–97 FIBA EuroCup|1996–97]] and [[Pallacanestro Treviso|Benetton Treviso]]: [[1998–99 FIBA Saporta Cup|1998–99]])</small>
+
+* Regional Championships (3×):
+**[[ABA League]] champion: '''2''' <small>(with [[KK Partizan|Partizan]]: [[2022–23 ABA League First Division|2022–23]], [[2024–25 ABA League First Division|2024–25]])</small>
+**[[Lliga Catalana de Bàsquet]] champion: '''1''' <small>(with [[Joventut Badalona]]: [[Lliga Catalana de Bàsquet#Lliga Catalana History|1994]])</small>
+
+* National Championships (17×):
+**[[Greek Basket League|Greek League]] champion: '''11''' <small>(with [[Panathinaikos B.C.|Panathinaikos]]: 1999–00, 2000–01, 2002–03, 2003–04, 2004–05, [[A1 Ethniki 2005-06|2005–06]], [[A1 Ethniki 2006-07|2006–07]], [[A1 Ethniki 2007-08|2007–08]], [[A1 Ethniki 2008-09|2008–09]], [[A1 Ethniki 2009-10|2009–10]], [[A1 Ethniki 2010-11|2010–11]])</small>
+** [[Basketbol Süper Ligi|Turkish League]] champion: '''4''' <small>(with [[Fenerbahçe S.K. (basketball)|Fenerbahçe]]: [[2013–14 Turkish Basketball League|2013–14]], [[2015–16 Basketbol Süper Ligi|2015–16]], [[2016–17 Basketbol Süper Ligi|2016–17]], [[2017–18 Basketbol Süper Ligi|2017–18]])</small>
+** [[Yugoslav Basketball League|Yugoslav League]] champion: '''1''' <small>(with [[KK Partizan|Partizan]]: [[1991–92 YUBA League|1991–92]])</small>
+
+* National Cups (11×):
+** [[Greek Basketball Cup|Greek Cup]] winner: '''7''' <small>(with [[Panathinaikos B.C.|Panathinaikos]]: 2002–03, 2004–05, 2005–06, 2006–07, 2007–08, 2008–09, 2011–12)</small>
+** [[Turkish Basketball Cup|Turkish Cup]] winner: '''3''' <small>(with [[Fenerbahçe S.K. (basketball)|Fenerbahçe]]: 2016, 2019, 2020)</small>
+** [[Yugoslav Basketball Cup|Yugoslav Cup]] winner: '''1''' <small>(with [[KK Partizan|Partizan]]: 1991–92)</small>
+* National Super Cups (4×):
+** [[Turkish Basketball Presidential Cup|Turkish Super Cup]] winner: '''3''' <small>(with [[Fenerbahçe S.K. (basketball)|Fenerbahçe]]: 2013, 2016, 2017)</small>
+** [[Italian Basketball Supercup|Italian Super Cup]] winner: '''1''' <small>(with [[Pallacanestro Treviso|Benetton Treviso]]: 1997)</small>
+* [[EuroLeague Final Four]] Participation without winning (9×):
+** 2nd place: '''3''' (<small>with [[Panathinaikos B.C.|Panathinaikos]]: [[2001 FIBA SuproLeague Final Four|2000–01]] and [[Fenerbahçe S.K. (basketball)|Fenerbahçe]]: [[2016 EuroLeague Final Four|2015–16]], [[2018 EuroLeague Final Four|2017–18]])</small>
+** 3rd place: '''2''' <small>(with [[Pallacanestro Treviso|Benetton Treviso]]: [[1998 EuroLeague Final Four|1997–98]] and [[Panathinaikos B.C.|Panathinaikos]]: [[2005 EuroLeague Final Four|2004–05]])</small>
+** 4th place: '''4''' <small>(with [[Real Madrid Baloncesto|Real Madrid]]: [[1996 EuroLeague Final Four|1995–96]], [[Panathinaikos B.C.|Panathinaikos]]: [[2012 EuroLeague Final Four|2011–12]] and [[Fenerbahçe S.K. (basketball)|Fenerbahçe]]: [[2015 EuroLeague Final Four|2014–15]], [[2019 EuroLeague Final Four|2018–19]])</small>
+
+===Titles by club===
+[[File:Željko Obradović.jpg|thumb|Obradović with [[Fenerbahçe S.K. (basketball)|Fenerbahçe]] against his former club [[Club Joventut Badalona|Joventut Badalona]] in September 2016]]
+[[File:Željko Obradović Fenerbahçe men's basketball TSL 20180304 (1).jpg|thumb|Obradović with [[Fenerbahçe S.K. (basketball)|Fenerbahçe]] in March 2018]]
+*'''[[KK Partizan|Partizan]]''' (1991–1993, 2021–2025)
+**[[EuroLeague]] champion: ([[1992 EuroLeague Final Four|1992]]) 
+**[[Yugoslav Basketball League|Yugoslav League]] champion: (1992)
+**[[Yugoslav Basketball Cup|Yugoslav Cup]] winner: (1992)
+**2× [[ABA League]] champion: ([[2022–23 ABA League First Division|2022–23]], [[2024–25 ABA League First Division|2024–25]])
+
+*'''[[Joventut Badalona]]''' (1993–1994)
+**[[EuroLeague]] champion: ([[1994 EuroLeague Final Four|1994]])
+**[[Lliga Catalana de Bàsquet]] champion: ([[Lliga Catalana de Bàsquet#Lliga Catalana History|1994]])
+
+*'''[[Real Madrid Baloncesto|Real Madrid]]''' (1994–1997)
+**[[EuroLeague]] champion: ([[1995 EuroLeague Final Four|1995]])
+**[[FIBA Saporta Cup]] champion: ([[1996–97 FIBA EuroCup|1997]])
+
+*'''[[Pallacanestro Treviso|Benetton Treviso]]''' (1997–1999)
+**[[FIBA Saporta Cup]] champion: ([[1998–99 FIBA Saporta Cup|1999]])
+**[[Italian Basketball Supercup|Italian Super Cup]] winner: (1997)
+
+*'''[[Panathinaikos B.C.|Panathinaikos]]''' (1999–2012)
+**5× [[EuroLeague]] champion: ([[2000 EuroLeague Final Four|2000]], [[2002 EuroLeague Final Four|2002]], [[2007 EuroLeague Final Four|2007]], [[2009 EuroLeague Final Four|2009]], [[2011 EuroLeague Final Four|2011]])
+**11× [[Greek Basket League|Greek League]] champion: (2000, 2001, 2003, 2004, 2005, [[A1 Ethniki 2005–06|2005–06]], [[A1 Ethniki 2006–07|2006–07]], [[A1 Ethniki 2007–08|2007–08]], [[A1 Ethniki 2008–09|2008–09]], [[A1 Ethniki 2009–10|2009–10]], [[A1 Ethniki 2010–11|2010–11]])
+**7× [[Greek Basketball Cup|Greek Cup]] winner: (2003, 2005, 2006, 2007, 2008, 2009, 2012)
+
+*'''[[Fenerbahçe S.K. (basketball)|Fenerbahçe]]''' (2013–2020)
+**[[EuroLeague]] champion: ([[2017 EuroLeague Final Four|2017]]) 
+**4× [[Basketbol Süper Ligi|Turkish League]] champion: ([[2013–14 Turkish Basketball League|2013–14]], [[2015–16 Basketbol Süper Ligi|2015–16]], [[2016–17 Basketbol Süper Ligi|2016–17]], [[2017–18 Basketbol Süper Ligi|2017–18]])
+**3× [[Turkish Basketball Cup|Turkish Cup]] winner: (2016, 2019, 2020)
+**3× [[Turkish Basketball Presidential Cup|Turkish Super Cup]] winner: (2013, 2016, 2017)
+
+*'''[[Serbia and Montenegro national basketball team|FR Yugoslavia/Serbia and Montenegro National Team]]''' (1992–2000, 2004–2005)<!--FIBA considers the FR Yugoslavia and Serbia national teams to be the same entity.-->
+**Assistant coach
+***[[1995 EuroBasket]]: {{gold medal}}
+**Head coach
+***[[Basketball at the 1996 Summer Olympics – Men's tournament|1996 Summer Olympics]]: {{silver medal}}
+***[[1997 EuroBasket]]: {{gold medal}}
+***[[1998 FIBA World Championship]]: {{gold medal}}
+***[[1999 EuroBasket]]: {{bronze medal}}
+
+===Individual===
+*2× FIBA European Coach of the Year: (1994, 1995)
+*3× [[Eurobasket News All-Europe Coach of the Year]]: (2007, 2009, 2011)
+*3× [[Alexander Gomelsky EuroLeague Coach of the Year|EuroLeague Coach of the Year]]: (2007, 2011, 2017)
+*4× [[Greek Basket League Best Coach|Greek League Coach of the Year]]: (2000, 2005, 2009, 2011)  
+*2× [[ABA League Coach of the Season|ABA League Coach of the Year]]: (2022, 2023)
+*2× [[Milliyet Sports Awards#Manager of the Year|Manager of the Year in Turkey]]: (2017, 2018)
+*[[PSAT Sports Awards#Best Sports Coach in Greece (2004–present)|Best Sports Coach in Greece]]: (2009)
+*[[Slobodan Piva Ivković Award for Lifetime Achievement|Ivković Award for Lifetime Achievement]]: (1999)
+*[[FIBA EuroStar]]: (2007)
+*[[50 Greatest EuroLeague Contributors (2008)#Coaches|50 Greatest EuroLeague Contributors]]: (2008)
+
+==See also==
+* [[List of Olympic medalists in basketball]]
+* [[List of EuroLeague-winning head coaches]]
+* [[List of FIBA EuroBasket winning head coaches]]
+* [[FIBA Basketball World Cup winning head coaches]]
+
+==References==
+{{reflist}}
+
+==External links==
+{{commons category|Željko Obradović}}
+* [https://web.archive.org/web/20201003000558/https://archive.fiba.com/pages/eng/fa/p/q/Zeljko%20OBRADOVIC/pid/7914/_//players.html Željko Obradović] at fiba.com
+* [http://www.paobc.gr/coach.php?category_id=124&period_id=0&coach_id=2 Željko Obradović] at paobc.gr
+* [http://www.euroleague.net/competition/coaches/showcoach?pcode=WBC Željko Obradović] at euroleague.net
+* [http://www.nedeljnik.rs/nedeljnik/portalnews/ekskluzivni-intervju-zeljko-obradovic-uzmem-nekad-pasos-da-vidim-jesam-li-i-dalje-nas/ Interview – Željko Obradović]; ''Nedeljnik'' 2017, (in Serbian)
+* [http://www.vreme.com/cms/view.php?id=367876 Interview – Željko Obradović]; ''Vreme'', 12 February 2004 {{in lang|sr}}
+* [http://www.esake.gr/el/FC372F9E The top of the Greek bench: Željko Obradović] at esake.gr {{in lang|el}}
+* [https://www.youtube.com/watch?v=Ml4g6dL9MFU Zeljko Obradovic – More than a coach – Euroleague Documentary Series]
+
+{{Panathinaikos B.C. current roster}}
+{{navboxes|list=
+{{Yugoslavia Men Basketball Squad 1988 Summer Olympics}}
+{{Yugoslavia squad 1990 Goodwill Games}}
+{{Yugoslavia Squad 1990 FIBA World Championship}}
+{{FR Yugoslavia Men Basketball Squad 1996 Summer Olympics}}
+{{Yugoslavia Squad EuroBasket 1997}}
+{{Yugoslavia Squad 1998 FIBA World Championship}}
+{{Yugoslavia Squad EuroBasket 1999}}
+{{Serbia and Montenegro men's national basketball team coach navbox}}
+{{KK Partizan 1988–89 FIBA Korać Cup Champions}}
+{{KK Partizan 1991-92 Euroleague champions}}
+{{KK Partizan coach navbox}}
+{{Joventut Badalona 1993-94 Euroleague champions}}
+{{Real Madrid Baloncesto 1994-95 Euroleague champions}}
+{{Real Madrid Baloncesto 1996–97 FIBA EuroCup champions}}
+{{Pallacanestro Treviso 1998–99 FIBA Saporta Cup champions}}
+{{Panathinaikos B.C. 1999–2000 Euroleague champions}}
+{{Panathinaikos B.C. 2001-02 Euroleague champions}}
+{{Panathinaikos B.C. 2006-07 Euroleague champions}}
+{{Panathinaikos B.C. 2008-09 Euroleague champions}}
+{{Panathinaikos B.C. 2010–11 Euroleague champions}}
+{{Fenerbahçe Men's Basketball 2016–17 EuroLeague champions}}
+{{Fenerbahçe Basketball}}
+{{Greek Basket League Best Coach}}
+{{PSAT Best Sports Coach in Greece}}
+{{Greek Basket League Hall of Fame}}
+{{Euroleague Coach of the Year Award}}
+{{Euroleague50}}
+{{Manager of the Year (Turkey)}}
+{{Slobodan Piva Ivković Award for Lifetime Achievement navbox}}
+}}
+
+{{DEFAULTSORT:Obradovic, Zeljko}}
+[[Category:1960 births]]
+[[Category:Living people]]
+[[Category:1990 FIBA World Championship players]]
+[[Category:20th-century Serbian people]]
+[[Category:Basketball players at the 1988 Summer Olympics]]
+[[Category:Basketball players from Čačak]]
+[[Category:Basketbol Süper Ligi head coaches]]
+[[Category:Competitors at the 1990 Goodwill Games]]
+[[Category:EuroLeague–winning coaches]]
+[[Category:Expatriate basketball coaches]]
+[[Category:Fenerbahçe basketball coaches]]
+[[Category:FIBA EuroBasket–winning coaches]]
+[[Category:FIBA World Championship–winning players]]
+[[Category:Goodwill Games gold medalists]]
+[[Category:Goodwill Games medalists in basketball]]
+[[Category:Joventut Badalona coaches]]
+[[Category:KK Borac Čačak players]]
+[[Category:KK Partizan coaches]]
+[[Category:KK Partizan players]]
+[[Category:Liga ACB head coaches]]
+[[Category:Medalists at the 1988 Summer Olympics]]
+[[Category:Medalists at the 1996 Summer Olympics]]
+[[Category:Olympic basketball players for Yugoslavia]]
+[[Category:Olympic medalists in basketball]]
+[[Category:Olympic silver medalists for Yugoslavia]]
+[[Category:Pallacanestro Treviso coaches]]
+[[Category:Panathinaikos B.C. coaches]]
+[[Category:People from Čačak]]
+[[Category:People involved in road accidents or incidents]]
+[[Category:Point guards]]
+[[Category:Real Madrid basketball coaches]]
+[[Category:Serbia and Montenegro expatriate sportspeople in Greece]]
+[[Category:Serbia and Montenegro expatriate sportspeople in Italy]]
+[[Category:Serbia and Montenegro expatriate sportspeople in Spain]]
+[[Category:Serbia and Montenegro national basketball team coaches]]
+[[Category:Serbia and Montenegro sports coaches]]
+[[Category:Serbian expatriate basketball people in Greece]]
+[[Category:Serbian expatriate basketball people in Italy]]
+[[Category:Serbian expatriate basketball people in Spain]]
+[[Category:Serbian expatriate basketball people in Turkey]]
+[[Category:Serbian men's basketball coaches]]
+[[Category:Serbian men's basketball players]]
+[[Category:Sportspeople convicted of crimes]]
+[[Category:Yugoslav basketball coaches]]
+[[Category:Yugoslav men's basketball players]]
+[[Category:ABA League–winning coaches]]

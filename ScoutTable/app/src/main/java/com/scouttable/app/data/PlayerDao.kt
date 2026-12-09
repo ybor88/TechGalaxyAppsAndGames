@@ -57,6 +57,23 @@ interface PlayerDao {
     )
     suspend fun findLogosBySecondLogoClub(sport: Sport, club: String): List<String>
 
+    @Query("SELECT * FROM players WHERE sport = :sport AND anno = :anno")
+    suspend fun findByAnno(sport: Sport, anno: Int): List<Player>
+
+    // Giocatori senza stemma o con la foto al posto dello stemma (vedi PlayerRepository.fixClubLogos).
+    @Query("UPDATE players SET logoPath = :logo WHERE id = :id")
+    suspend fun setLogo(id: String, logo: String)
+
+    // Tutte le coppie club/stemma salvate per lo sport: il confronto del nome del club si fa in
+    // Kotlin (ClubNames.key), perché le fonti scrivono la stessa squadra in modi diversi.
+    @Query(
+        "SELECT carrieraMigliore AS club, logoPath AS logo FROM players WHERE sport = :sport " +
+            "AND logoPath IS NOT NULL AND logoPath != '' AND carrieraMigliore != '' " +
+            "UNION SELECT secondLogoClub AS club, secondLogoPath AS logo FROM players WHERE sport = :sport " +
+            "AND secondLogoPath IS NOT NULL AND secondLogoPath != '' AND secondLogoClub != ''"
+    )
+    suspend fun findClubLogos(sport: Sport): List<ClubLogo>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertAll(players: List<Player>)
 
@@ -115,3 +132,6 @@ interface PlayerDao {
     @Query("UPDATE players SET needsReview = 0, lastReviewedAt = :now WHERE id = :id")
     suspend fun clearReview(id: String, now: Long)
 }
+
+/** Uno stemma salvato e il club a cui appartiene (vedi [PlayerDao.findClubLogos]). */
+data class ClubLogo(val club: String, val logo: String)

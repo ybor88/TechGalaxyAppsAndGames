@@ -91,6 +91,36 @@ decrescente — calcolato separatamente per Basket e Calcio. Non essendoci più 
 ("valore") a disposizione, la classifica riflette quanto un club è rappresentato nella tua
 lista di giocatori scoutati, non una valutazione qualitativa assoluta del club.
 
+## Allenatori (calcio e basket)
+
+Icona col fischietto in alto, nelle sezioni Calcio e Basket: si incollano i link Wikipedia degli
+allenatori (o i nomi, uno per riga) e l'app crea una scheda con partite allenate, vinte,
+pareggiate (solo calcio) e perse, con le percentuali e il dettaglio per squadra o competizione.
+
+- Calcio: it.wikipedia, sezione "Statistiche da allenatore" (righe "Totale carriera", "Totale
+  <squadra>" e panchine in Nazionale).
+- Basket: en.wikipedia, sezione "Coaching record" (NBA stagione regolare + playoff, EuroLeague,
+  campionati nazionali, leghe regionali, Nazionale, college); se manca, la tabella "Statistiche"
+  di it.wikipedia.
+
+Le schede si ordinano per % vittorie, partite, nome o prossima revisione; si aggiornano da
+Wikipedia o si eliminano. Il campo "Cerca allenatore" filtra per nome, squadra o nazione e lascia
+su ogni scheda il suo posto reale in classifica (per % vittorie, o per partite se è quello l'ordine).
+
+Revisione: ogni scheda va riletta da Wikipedia 30 giorni dopo l'ultima lettura. Sulla card c'è
+l'indicatore "Revisione tra N gg" / "Da revisionare" con la data dell'ultima lettura; in cima alla
+lista un riquadro elenca gli allenatori scaduti con il pulsante "Revisiona", e l'esito dice cosa è
+cambiato (es. "partite 690→704, vinte 400→408") o "nessuna novità". Il controllo giornaliero manda
+anche una notifica quando qualche allenatore entra in revisione.
+
+## Correggi lista (duplicati e stemmi)
+
+Il bottone "Correggi lista" della lista giocatori trova le schede doppie (stesso link, oppure
+stesso nome e anno) e, dopo la conferma, completa gli stemmi mancanti prendendoli da un compagno
+dello stesso club già in lista. I nomi dei club scritti in modo diverso dalle fonti ("Barcellona" e
+"Barcelona", "PSG" e "Paris Saint-Germain") contano come la stessa squadra, anche nella richiesta
+dello stemma durante "Genera lista".
+
 ## Come aprire/buildare il progetto
 
 1. Installa **Android Studio** (Koala o successivo) oppure usa `gradlew.bat` da riga di

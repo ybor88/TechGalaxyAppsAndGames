@@ -42,6 +42,7 @@ import com.scouttable.app.ui.review.ChangesTable
 import com.scouttable.app.ui.review.FieldChange
 import com.scouttable.app.data.Sport
 import com.scouttable.app.data.importexport.PlayerImportRow
+import com.scouttable.app.data.lookup.ClubNames
 import com.scouttable.app.data.lookup.PlayerLookupService
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.delay
@@ -510,10 +511,23 @@ fun PasteListScreen(
                     // all'utente di caricarlo prima di salvare, una volta per club (vale per tutti
                     // i giocatori della lista con lo stesso club). "Salta" salva senza stemma.
                     if (resolvedLogo != null) {
-                        val missing = found.filter { row ->
-                            resolvedLogo(row).let { it.isNullOrBlank() || looksLikePlayerPhoto(it) }
+                        progress = "Controllo degli stemmi…"
+                        fun isCrest(logo: String?) = !logo.isNullOrBlank() && !looksLikePlayerPhoto(logo)
+                        // Stemma trovato per un compagno di squadra nella stessa lista: vale anche
+                        // per gli altri (prima si guardava solo tra i giocatori già salvati).
+                        val batchCrests = found.filter { it.carrieraMigliore.isNotBlank() && isCrest(it.logoPath) }
+                            .associate { ClubNames.key(it.carrieraMigliore) to it.logoPath!! }
+                        val missing = mutableListOf<PlayerImportRow>()
+                        found.toList().forEach { row ->
+                            if (isCrest(resolvedLogo(row))) return@forEach
+                            val borrowed = batchCrests[ClubNames.key(row.carrieraMigliore)]
+                                ?.takeIf { row.carrieraMigliore.isNotBlank() }
+                            if (borrowed != null) {
+                                val i = found.indexOf(row)
+                                if (i >= 0) found[i] = row.copy(logoPath = borrowed)
+                            } else missing += row
                         }
-                        val groups = missing.groupBy { it.carrieraMigliore.trim().lowercase().ifBlank { "#" + it.nome } }
+                        val groups = missing.groupBy { ClubNames.key(it.carrieraMigliore).ifBlank { "#" + it.nome } }
                         var asked = 0
                         skipAllLogos = false
                         for ((_, rows) in groups) {
