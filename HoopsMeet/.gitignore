@@ -1,0 +1,6 @@
+# HoopsMeet — © Roberto Di Flumeri
+config/config.php
+config/config.aruba.php
+data/
+uploads/courts/*
+!uploads/courts/.gitkeep

@@ -1,0 +1,22 @@
+# HoopsMeet — Apache (Aruba). © Roberto Di Flumeri
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Cartelle e file riservati: codice, configurazione, database, chiavi push
+  RewriteRule ^(src|config|database|data|tools)(/|$) - [F,L]
+  RewriteRule \.(md|sql|bat|sqlite|json\.bak)$ - [F,L]
+  # Nessuno script eseguibile tra le foto caricate
+  RewriteRule ^uploads/.*\.(php|phtml|phar|pl|py|cgi|sh)$ - [F,L]
+  # Tutto ciò che non è un file vero passa da index.php (API comprese)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^ index.php [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+  <FilesMatch "^sw\.js$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

@@ -1,0 +1,5 @@
+# HoopsMeet - configurazione minima di OpenSSL per generare le chiavi push. (c) Roberto Di Flumeri
+[ req ]
+default_bits = 2048
+distinguished_name = dn
+[ dn ]
