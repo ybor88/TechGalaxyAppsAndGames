@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- GhostScan — © Roberto Di Flumeri -->
+  <defs>
+    <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2a17"/><stop offset="1" stop-color="#030805"/></linearGradient>
+    <linearGradient id="hood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c4a28"/><stop offset="1" stop-color="#07140b"/></linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <path d="M64 6 L114 22 V58 C114 92 92 113 64 123 C36 113 14 92 14 58 V22 Z" fill="url(#sh)" stroke="#39ff6a" stroke-width="5" stroke-linejoin="round" filter="url(#glow)"/>
+  <path d="M64 15 C57 20 40 32 35 55 C32 68 36 79 42 87 L86 87 C92 79 96 68 93 55 C88 32 71 20 64 15 Z" fill="url(#hood)" stroke="#39ff6a" stroke-width="2.5"/>
+  <path d="M64 41 C55 41 49 50 49 60 C49 71 55 79 64 79 C73 79 79 71 79 60 C79 50 73 41 64 41 Z" fill="#010402"/>
+  <ellipse cx="57.5" cy="58" rx="4" ry="2.2" fill="#7dff9e" filter="url(#glow)"/>
+  <ellipse cx="70.5" cy="58" rx="4" ry="2.2" fill="#7dff9e" filter="url(#glow)"/>
+  <g fill="none" stroke="#39ff6a" stroke-linecap="round" filter="url(#glow)">
+    <path d="M44 99 A28 28 0 0 1 84 99" stroke-width="5"/>
+    <path d="M51 106 A18 18 0 0 1 77 106" stroke-width="5"/>
+  </g>
+  <circle cx="64" cy="112" r="4.5" fill="#39ff6a" filter="url(#glow)"/>
+</svg>
