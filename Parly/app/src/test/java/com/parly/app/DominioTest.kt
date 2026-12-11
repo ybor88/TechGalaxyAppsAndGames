@@ -98,8 +98,16 @@ class CorrettoreBaseTest {
         assertEquals(3, c.size)
         assertEquals("I am 30 years old and I agree", c[0].corretta)
         assertEquals("It depends on the price", c[1].corretta)
-        assertEquals("We are here for three years", c[2].corretta)
+        assertEquals("We have been here for three years", c[2].corretta)
         assertTrue(c[0].spiegazione.contains("to be"))
+    }
+
+    @Test fun presentPerfectConFor() {
+        val c = CorrettoreBase.correggi(listOf("I work as a developer since five years in Milan", "She is in London since 2 months"))
+        assertEquals("I have been working as a developer for five years in Milan", c[0].corretta)
+        assertEquals("She has been in London for 2 months", c[1].corretta)
+        // "since" con un momento preciso è corretto
+        assertTrue(CorrettoreBase.correggi(listOf("I have lived here since 2020")).isEmpty())
     }
 
     @Test fun frasiCorretteNonGeneranoErrori() {

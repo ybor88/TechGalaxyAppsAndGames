@@ -56,7 +56,7 @@ essere lenta. Su un telefono vero la conversazione a voce è più rapida.
 
 ## Test
 
-- **20 unit test** (`app/src/test`): divisione delle frasi durante lo streaming (numeri e abbreviazioni come "Mr."),
+- **21 unit test** (`app/src/test`): divisione delle frasi durante lo streaming (numeri e abbreviazioni come "Mr."),
   riconoscimento di "non ho capito", pulizia del testo per la voce, lettura del JSON di correzione, correttore della
   modalità demo, serie di giorni e record, ripasso delle parole, prompt e scenari.
 - **Prova sull'emulatore** (schermate in `screenshots/`): primo avvio, livello, modalità demo, chiamata con risposte
