@@ -38,6 +38,11 @@ data class SessioneSalvata(
 class Archivio(context: Context) {
     private val prefs = context.getSharedPreferences("parly", Context.MODE_PRIVATE)
 
+    /** Codice casuale e anonimo di questo telefono: serve solo al limite giornaliero del servizio gratuito. */
+    fun idDispositivo(): String = prefs.getString("dispositivo", null) ?: java.util.UUID.randomUUID().toString().also {
+        prefs.edit().putString("dispositivo", it).apply()
+    }
+
     fun impostazioni() = Impostazioni(
         nome = prefs.getString("nome", "") ?: "",
         livello = Livello.da(prefs.getString("livello", null)),

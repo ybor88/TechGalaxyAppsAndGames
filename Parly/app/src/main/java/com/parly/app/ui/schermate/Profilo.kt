@@ -127,7 +127,7 @@ fun SchermataProfilo(stato: UiStato, vm: ParlyViewModel) {
 
         TitoloSezione("Intelligenza artificiale", Modifier.padding(top = 10.dp))
         Text(
-            if (imp.demo) "Ora sei in modalità demo. Inserisci la tua chiave API di Anthropic (console.anthropic.com → API Keys) per conversazioni libere e correzioni complete."
+            if (imp.demo) "Stai usando Parly gratis (circa 3–4 sessioni al giorno, poi dialoghi preparati fino al giorno dopo). Vuoi usarlo senza limiti? Inserisci la tua chiave API di Anthropic (console.anthropic.com → API Keys)."
             else "Collegato a Claude (modello ${com.parly.app.dati.MotoreClaude.MODELLO}). La chiave resta solo su questo telefono.",
             color = Colori.TestoSoft, fontSize = 13.sp, modifier = Modifier.padding(bottom = 8.dp),
         )

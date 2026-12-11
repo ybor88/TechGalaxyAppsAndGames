@@ -60,7 +60,7 @@ fun SchermataHome(stato: UiStato, vm: ParlyViewModel) {
                 Text(if (imp.nome.isBlank()) "$saluto!" else "$saluto, ${imp.nome}!", style = MaterialTheme.typography.headlineMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 6.dp)) {
                     Etichetta("Livello ${imp.livello.codice}")
-                    if (imp.demo) Etichetta("Modalità demo", Color(0xFFFFF1DC), Color(0xFFB86400))
+                    if (imp.demo) Etichetta("Gratis", Color(0xFFE3F6E8), Color(0xFF1E7B3A))
                 }
             }
             Image(painterResource(R.drawable.parly_avatar), null, Modifier.size(64.dp).clip(RoundedCornerShape(50)).background(Colori.Celeste))

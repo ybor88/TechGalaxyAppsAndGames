@@ -87,10 +87,10 @@ fun SchermataBenvenuto(iniziali: Impostazioni, fine: (Impostazioni) -> Unit) {
                 BottonePrincipale("Avanti") { passo = 2 }
             }
             else -> {
-                Text("Collega l'intelligenza artificiale", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.fillMaxWidth())
+                Text("Intelligenza artificiale", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.fillMaxWidth())
                 Text(
-                    "Parly usa Claude di Anthropic per conversare e correggerti. Incolla qui la tua chiave API " +
-                        "(la crei su console.anthropic.com, sezione API Keys). Resta solo su questo telefono.",
+                    "Parly è gratis: conversazioni e correzioni con l'IA funzionano subito, senza configurare niente " +
+                        "(fino a circa 3–4 sessioni al giorno). Hai una chiave API di Anthropic? Incollala qui per usare Parly senza limiti: resta solo su questo telefono.",
                     color = Colori.TestoSoft, modifier = Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 14.dp),
                 )
                 OutlinedTextField(
@@ -100,11 +100,11 @@ fun SchermataBenvenuto(iniziali: Impostazioni, fine: (Impostazioni) -> Unit) {
                 )
                 Spacer(Modifier.height(12.dp))
                 Text(
-                    "Non hai una chiave? Lascia vuoto: userai la modalità demo, con dialoghi preparati e correzione degli errori più comuni.",
+                    "Non hai una chiave? Lascia vuoto e inizia: è tutto gratis. Finite le conversazioni gratuite del giorno, continui con dialoghi preparati fino al giorno dopo.",
                     color = Colori.TestoSoft, fontSize = 13.sp, modifier = Modifier.fillMaxWidth(),
                 )
                 Spacer(Modifier.height(24.dp))
-                BottonePrincipale(if (chiave.isBlank()) "Prova in modalità demo" else "Inizia a parlare") {
+                BottonePrincipale("Inizia a parlare") {
                     fine(iniziali.copy(nome = nome, livello = livello, chiaveApi = chiave))
                 }
                 Text("Indietro", color = Colori.Blu, fontWeight = FontWeight.Bold,

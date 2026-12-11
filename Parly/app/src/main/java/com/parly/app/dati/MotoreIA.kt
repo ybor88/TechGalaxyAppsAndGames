@@ -1,4 +1,4 @@
-// Parly — motore di conversazione: Claude oppure demo senza chiave. © Roberto Di Flumeri
+// Parly — motore di conversazione: Claude con la tua chiave, gratis tramite il server AIForge, oppure demo. © Roberto Di Flumeri
 package com.parly.app.dati
 
 import com.anthropic.client.AnthropicClient
@@ -25,6 +25,10 @@ import com.parly.app.dominio.Turno
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
+import org.json.JSONArray
+import org.json.JSONObject
+import java.net.HttpURLConnection
+import java.net.URL
 import java.time.Duration
 
 /** Errore da mostrare all'utente, già in italiano. */
@@ -138,6 +142,99 @@ class MotoreClaude(chiave: String) : MotoreIA {
     }
 }
 
+/**
+ * Conversazione gratuita, senza chiave: il telefono parla con il server AIForge, che tiene la chiave Anthropic
+ * e applica un limite giornaliero. Finite le risposte gratuite del giorno si continua in modalità demo.
+ */
+class MotoreServer(private val dispositivo: String) : MotoreIA {
+
+    private val demo = MotoreDemo()
+    @Volatile private var limiteRaggiunto = false
+
+    override suspend fun rispondi(
+        scenario: Scenario, livello: Livello, storia: List<Turno>, suFrase: (String) -> Unit,
+    ): String {
+        if (limiteRaggiunto) return demo.rispondi(scenario, livello, storia, suFrase)
+        val testo = withContext(Dispatchers.IO) {
+            chiama("chat", Prompt.conversazione(scenario, livello), messaggi(storia))
+        }
+        val risposta = if (testo.isBlank()) "Let's talk about something else. What did you do last weekend?" else Parlato.perVoce(testo)
+        // Risposta intera in un colpo: la dividiamo in frasi per la voce come in streaming
+        DivisoreFrasi().let { d -> (d.aggiungi("$risposta ") + listOfNotNull(d.chiudi())).forEach { suFrase(Parlato.perVoce(it)) } }
+        return risposta
+    }
+
+    override suspend fun correggi(livello: Livello, storia: List<Turno>): Revisione {
+        if (storia.none { it.utente }) return Revisione.VUOTA
+        if (limiteRaggiunto) return demo.correggi(livello, storia)
+        val testo = try {
+            withContext(Dispatchers.IO) {
+                chiama("correct", Prompt.correzione(livello), listOf("user" to Prompt.trascrizione(storia)))
+            }
+        } catch (e: ErroreIA) {
+            if (limiteRaggiunto) return demo.correggi(livello, storia) else throw e
+        }
+        return Revisione.daTesto(testo) ?: throw ErroreIA("La correzione non è arrivata in un formato leggibile. Riprova.")
+    }
+
+    /** Stessa struttura di MotoreClaude: messaggi alterni che iniziano e finiscono con l'utente. */
+    private fun messaggi(storia: List<Turno>): List<Pair<String, String>> {
+        val out = mutableListOf("user" to "(The call starts. Greet me and open the conversation.)")
+        var ultimoUtente = true
+        for (t in storia) {
+            if (t.utente == ultimoUtente) out += if (t.utente) "assistant" to "Mm-hm." else "user" to "(silence)"
+            out += (if (t.utente) "user" else "assistant") to t.testo
+            ultimoUtente = t.utente
+        }
+        if (!ultimoUtente) out += "user" to "(silence)"
+        return out
+    }
+
+    private fun chiama(modo: String, sistema: String, messaggi: List<Pair<String, String>>): String {
+        val corpo = JSONObject()
+            .put("device", dispositivo)
+            .put("mode", modo)
+            .put("system", sistema)
+            .put("messages", JSONArray().apply { messaggi.forEach { (r, c) -> put(JSONObject().put("role", r).put("content", c)) } })
+        val conn = try {
+            (URL(INDIRIZZO).openConnection() as HttpURLConnection).apply {
+                requestMethod = "POST"
+                connectTimeout = 15_000
+                readTimeout = 70_000
+                doOutput = true
+                setRequestProperty("Content-Type", "application/json; charset=utf-8")
+                setRequestProperty("Accept-Language", "it")
+                outputStream.use { it.write(corpo.toString().toByteArray()) }
+            }
+        } catch (e: Exception) {
+            throw ErroreIA("Connessione non riuscita. Controlla internet e riprova.")
+        }
+        try {
+            val codice = conn.responseCode
+            val testo = (if (codice in 200..299) conn.inputStream else conn.errorStream)?.bufferedReader()?.use { it.readText() }.orEmpty()
+            val json = runCatching { JSONObject(testo) }.getOrNull()
+            if (codice == 429 && json?.optBoolean("limit") == true) {
+                limiteRaggiunto = true
+                throw ErroreIA(json.optString("error") + " Da ora continui con i dialoghi preparati.")
+            }
+            if (codice != 200 || json == null || !json.optBoolean("ok")) {
+                throw ErroreIA(json?.optString("error")?.takeIf { it.isNotBlank() } ?: "Il servizio gratuito non risponde. Riprova tra poco.")
+            }
+            return json.optString("text")
+        } catch (e: ErroreIA) {
+            throw e
+        } catch (e: Exception) {
+            throw ErroreIA("Connessione non riuscita. Controlla internet e riprova.")
+        } finally {
+            conn.disconnect()
+        }
+    }
+
+    companion object {
+        const val INDIRIZZO = "https://www.aiforge-community.it/api/parly/chat"
+    }
+}
+
 /** Modalità demo: battute preparate per scenario e correttore di base. Funziona offline. */
 class MotoreDemo : MotoreIA {
     override suspend fun rispondi(
@@ -159,7 +256,7 @@ class MotoreDemo : MotoreIA {
         delay(300)
         val errori = CorrettoreBase.correggi(storia.filter { it.utente }.map { it.testo })
         val commento = if (errori.isEmpty()) {
-            "Ottimo lavoro! Nessun errore tipico trovato. In modalità demo il controllo è semplice: con la chiave IA ricevi una correzione completa."
+            "Ottimo lavoro! Nessun errore tipico trovato. Oggi il controllo è semplice perché hai finito le conversazioni gratuite: domani torna la correzione completa con l'IA."
         } else {
             "Bravo, hai tenuto la conversazione! Ripassa le frasi corrette qui sotto: sono errori molto comuni per chi parla italiano."
         }

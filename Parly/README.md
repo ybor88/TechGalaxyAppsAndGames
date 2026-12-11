@@ -30,12 +30,15 @@ App Android (Kotlin + Jetpack Compose) per parlare inglese a voce con un robot, 
   `effort: medium`, in formato JSON.
 - I fallback lato server (`fallbacks: "default"`) sono attivi: se una richiesta viene rifiutata dai filtri di
   sicurezza, il server riprova con un modello di riserva. Se il rifiuto resta, il robot cambia argomento.
-- **Chiave API**: la inserisci tu al primo avvio o in Profilo (console.anthropic.com → API Keys). Resta salvata solo
-  sul telefono, nelle preferenze private dell'app; il backup Android è disattivato. Ogni conversazione consuma token
-  sul tuo account Anthropic.
-- **Modalità demo**: senza chiave l'app funziona offline con battute preparate per ogni scenario e un correttore che
-  riconosce gli errori più tipici di chi parla italiano ("I have 30 years", "I am agree", "depend from",
-  "since three years", "explain me", "informations"...).
+- **Gratis, senza chiave**: di default l'app chiama `https://www.aiforge-community.it/api/parly/chat`. Il server AIForge
+  tiene la chiave Anthropic e usa `claude-haiku-5-5` (conversazione senza ragionamento, effort `low`; correzione con
+  effort `medium`). Limiti giornalieri per telefono (codice anonimo casuale), per IP e totali, configurabili in
+  `config.php` → `parly`. Finite le risposte gratuite del giorno, l'app passa ai dialoghi preparati.
+- **Chiave API personale (facoltativa)**: chi la inserisce in Profilo (console.anthropic.com → API Keys) usa Parly senza
+  limiti con `claude-opus-5-5`, direttamente dal telefono. Resta salvata solo nelle preferenze private dell'app; il backup
+  Android è disattivato. Ogni conversazione consuma token sul suo account Anthropic.
+- **Dialoghi preparati (offline)**: battute pronte per ogni scenario e un correttore che riconosce gli errori più tipici di
+  chi parla italiano ("I have 30 years", "I am agree", "depend from", "since three years", "explain me", "informations"...).
 
 ## Avvio rapido (Windows)
 

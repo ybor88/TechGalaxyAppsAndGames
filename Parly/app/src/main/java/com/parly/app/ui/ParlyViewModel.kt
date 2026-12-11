@@ -9,7 +9,7 @@ import com.parly.app.dati.Ascolto
 import com.parly.app.dati.ErroreIA
 import com.parly.app.dati.Impostazioni
 import com.parly.app.dati.MotoreClaude
-import com.parly.app.dati.MotoreDemo
+import com.parly.app.dati.MotoreServer
 import com.parly.app.dati.MotoreIA
 import com.parly.app.dati.Promemoria
 import com.parly.app.dati.SessioneSalvata
@@ -120,7 +120,8 @@ class ParlyViewModel(app: Application) : AndroidViewModel(app) {
     private fun motore(): MotoreIA {
         val chiave = _stato.value.impostazioni.chiaveApi
         motoreCache?.let { (k, m) -> if (k == chiave) return m }
-        val m = if (chiave.isBlank()) MotoreDemo() else MotoreClaude(chiave)
+        // Senza chiave personale: IA gratuita tramite il server AIForge (con limite giornaliero, poi demo)
+        val m = if (chiave.isBlank()) MotoreServer(archivio.idDispositivo()) else MotoreClaude(chiave)
         motoreCache = chiave to m
         return m
     }
