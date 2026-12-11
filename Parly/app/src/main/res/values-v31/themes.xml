@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Parly — splash Android 12+. © Roberto Di Flumeri -->
+<resources>
+    <style name="Theme.Parly" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#F4F8FF</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">#F4F8FF</item>
+        <item name="android:windowSplashScreenBackground">#F4F8FF</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_fg</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">#E8F1FF</item>
+    </style>
+</resources>
