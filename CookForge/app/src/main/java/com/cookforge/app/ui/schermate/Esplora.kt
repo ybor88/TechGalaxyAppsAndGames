@@ -64,7 +64,7 @@ private val CATEGORIE = listOf("veloce", "vegetariana", "primo", "secondo", "dol
 
 @Composable
 fun SchermataEsplora(vm: CookViewModel) {
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)) {
+    LazyColumn(Modifier.fillMaxSize(), state = vm.listaEsplora, contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)) {
         item {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 6.dp)) {
                 Image(painterResource(R.drawable.ic_launcher_fg), "CookForge", Modifier.size(54.dp))
@@ -165,7 +165,7 @@ private fun CardClassifica(r: Ricetta, posizione: Int, onClick: () -> Unit) {
             )
         }
         Column(Modifier.padding(10.dp)) {
-            Text(r.titolo, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.height(40.dp), fontSize = 14.sp)
+            Text(r.titolo, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.height(40.dp), fontSize = 14.sp, lineHeight = 18.sp)
             Text("di ${r.autore.nome}", color = Colori.TestoSoft, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Spacer(Modifier.height(6.dp))
             Etichetta("🔥 ${r.cucinataSettimana ?: 0} questa settimana")

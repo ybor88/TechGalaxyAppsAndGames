@@ -117,7 +117,7 @@ fun SchermataCerca(vm: CookViewModel) {
         if (testo.isNotBlank()) { vm.aggiungiIngredienti(testo); testo = "" }
     }
 
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)) {
+    LazyColumn(Modifier.fillMaxSize(), state = vm.listaCerca, contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)) {
         item {
             Text("Cosa hai in casa?", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 8.dp))
             Text("Aggiungi gli ingredienti: cerco tra le ricette della community, sul web e, se vuoi, ne creo una con l'IA.", color = Colori.TestoSoft)

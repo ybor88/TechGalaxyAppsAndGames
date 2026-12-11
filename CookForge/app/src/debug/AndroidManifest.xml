@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CookForge — solo build di prova: permette il server finto http://10.0.2.2 sull'emulatore. © Roberto Di Flumeri -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:usesCleartextTraffic="true" />
+</manifest>

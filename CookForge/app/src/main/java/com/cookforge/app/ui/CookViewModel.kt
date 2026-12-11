@@ -2,6 +2,7 @@
 package com.cookforge.app.ui
 
 import android.app.Application
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -43,6 +44,9 @@ class CookViewModel(app: Application) : AndroidViewModel(app) {
     var scheda by mutableStateOf(Scheda.ESPLORA)
     val pagina get() = pila.last()
     var avviso by mutableStateOf<String?>(null); private set
+    // posizione delle liste: tornando da una ricetta si riparte da dove eri
+    val listaEsplora = LazyListState()
+    val listaCerca = LazyListState()
 
     var utente by mutableStateOf(archivio.utente()); private set
 

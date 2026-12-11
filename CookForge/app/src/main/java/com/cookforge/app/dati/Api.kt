@@ -16,8 +16,8 @@ class ErroreApi(messaggio: String, val codice: Int = 0, val serveAccesso: Boolea
 
 class Api(private val archivio: Archivio) {
     companion object {
-        const val SERVER = "https://www.aiforge-community.it"
-        private const val BASE = "$SERVER/api"
+        val SERVER: String = com.cookforge.app.BuildConfig.SERVER
+        private val BASE = "$SERVER/api"
     }
 
     private fun q(s: String) = URLEncoder.encode(s, "UTF-8")

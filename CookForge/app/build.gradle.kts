@@ -14,6 +14,8 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0.0"
+        // Server AIForge. Solo per le prove sull'emulatore: ./gradlew assembleDebug -PcookforgeServer=http://10.0.2.2:8765
+        buildConfigField("String", "SERVER", "\"" + (project.findProperty("cookforgeServer") ?: "https://www.aiforge-community.it") + "\"")
     }
 
     buildTypes {

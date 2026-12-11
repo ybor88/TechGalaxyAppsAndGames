@@ -6,6 +6,20 @@ CookForge is the free cooking app of the AIForge community, for Android. You ent
 
 <p align="center"><img src="assets/logo.png" width="260" alt="CookForge"></p>
 
+## Screenshots
+
+| Explore and ranking | What I have at home | Results |
+|---|---|---|
+| <img src="screenshots/01-esplora.png" width="240"> | <img src="screenshots/02-ho-in-casa.png" width="240"> | <img src="screenshots/03-risultati.png" width="240"> |
+| **From the web** | **Web preview** | **AI recipe** |
+| <img src="screenshots/04-dal-web.png" width="240"> | <img src="screenshots/05-anteprima-web.png" width="240"> | <img src="screenshots/06-ricetta-ia.png" width="240"> |
+| **Community recipe** | **Steps and comments** | **Profile** |
+| <img src="screenshots/07-ricetta.png" width="240"> | <img src="screenshots/08-commenti.png" width="240"> | <img src="screenshots/09-profilo.png" width="240"> |
+| **Publish** | | |
+| <img src="screenshots/10-pubblica.png" width="240"> | | |
+
+The screenshots were taken on the emulator with sample data. The web recipes are real TheMealDB results. The community recipes and comments are examples.
+
 ## What it does
 
 - **What I have at home.** Type "zucchine, uova" (zucchini, eggs) and the app searches three sources at once:
@@ -45,5 +59,9 @@ cd CookForge
 $env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'
 .\gradlew.bat testDebugUnitTest assembleDebug
 ```
+
+You can also run `.\start.bat`, which runs the tests, builds the APK, starts the emulator and opens the app.
+
+To try the app on the emulator against a local test server, build with `-PcookforgeServer=http://10.0.2.2:8765`. Only debug builds allow plain `http`.
 
 The APK is created at `app/build/outputs/apk/debug/app-debug.apk`. The copy ready to download is in `release/CookForge.apk`.
