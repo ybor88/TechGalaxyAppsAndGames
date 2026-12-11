@@ -8,7 +8,6 @@ import com.parly.app.dati.Archivio
 import com.parly.app.dati.Ascolto
 import com.parly.app.dati.ErroreIA
 import com.parly.app.dati.Impostazioni
-import com.parly.app.dati.MotoreClaude
 import com.parly.app.dati.MotoreServer
 import com.parly.app.dati.MotoreIA
 import com.parly.app.dati.Promemoria
@@ -113,18 +112,10 @@ class ParlyViewModel(app: Application) : AndroidViewModel(app) {
         )
     }
 
-    private var motoreCache: Pair<String, MotoreIA>? = null
+    /** IA gratuita tramite il server AIForge (con limite giornaliero, poi dialoghi preparati). */
+    private val motoreServer by lazy { MotoreServer(archivio.idDispositivo()) }
 
-    /** Il client IA viene creato una volta sola per chiave (la prima creazione è la più lenta). */
-    @Synchronized
-    private fun motore(): MotoreIA {
-        val chiave = _stato.value.impostazioni.chiaveApi
-        motoreCache?.let { (k, m) -> if (k == chiave) return m }
-        // Senza chiave personale: IA gratuita tramite il server AIForge (con limite giornaliero, poi demo)
-        val m = if (chiave.isBlank()) MotoreServer(archivio.idDispositivo()) else MotoreClaude(chiave)
-        motoreCache = chiave to m
-        return m
-    }
+    private fun motore(): MotoreIA = motoreServer
 
     fun vai(s: Schermata) = _stato.update { it.copy(schermata = s) }
 

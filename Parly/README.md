@@ -7,8 +7,8 @@ App Android (Kotlin + Jetpack Compose) per parlare inglese a voce con un robot, 
 ## Come funziona
 
 - **Parli a voce**: premi il microfono e parli in inglese. Il riconoscimento vocale di Android trascrive la tua voce.
-- **Il robot risponde a voce**: Claude (Anthropic) genera la risposta in streaming e la sintesi vocale inizia a leggere
-  appena la prima frase è pronta, così sembra una telefonata vera. Con **Mani libere** il microfono si riapre da solo
+- **Il robot risponde a voce**: l'IA gratuita del server AIForge genera la risposta e la sintesi vocale la legge frase
+  per frase, così sembra una telefonata vera. Con **Mani libere** il microfono si riapre da solo
   quando il robot ha finito di parlare. Puoi interromperlo toccando il microfono.
 - **Scenari pratici**: colloquio di lavoro, meeting, call con un cliente, aeroporto, ristorante, chiacchiere libere.
   Il robot interpreta il ruolo e apre lui la conversazione.
@@ -25,18 +25,12 @@ App Android (Kotlin + Jetpack Compose) per parlare inglese a voce con un robot, 
 
 ## Intelligenza artificiale
 
-- Modello: `claude-opus-5-5`, tramite l'SDK ufficiale `com.anthropic:anthropic-java`.
-- Conversazione in streaming con `effort: low` (risposte brevi e rapide); correzione di fine sessione con
-  `effort: medium`, in formato JSON.
-- I fallback lato server (`fallbacks: "default"`) sono attivi: se una richiesta viene rifiutata dai filtri di
-  sicurezza, il server riprova con un modello di riserva. Se il rifiuto resta, il robot cambia argomento.
-- **Gratis, senza chiave**: di default l'app chiama `https://www.aiforge-community.it/api/parly/chat`. Il server AIForge
-  tiene la chiave Anthropic e usa `claude-haiku-5-5` (conversazione senza ragionamento, effort `low`; correzione con
-  effort `medium`). Limiti giornalieri per telefono (codice anonimo casuale), per IP e totali, configurabili in
-  `config.php` → `parly`. Finite le risposte gratuite del giorno, l'app passa ai dialoghi preparati.
-- **Chiave API personale (facoltativa)**: chi la inserisce in Profilo (console.anthropic.com → API Keys) usa Parly senza
-  limiti con `claude-opus-5-5`, direttamente dal telefono. Resta salvata solo nelle preferenze private dell'app; il backup
-  Android è disattivato. Ogni conversazione consuma token sul suo account Anthropic.
+- **Gratis per tutti, senza chiavi**: l'app parla solo con il server AIForge (`https://www.aiforge-community.it/api/parly/chat`).
+  Il server usa il piano gratuito di Google Gemini (`gemini-3.5-flash-lite`, poi `gemini-3.1-flash-lite` e
+  `gemini-3.8-flash` quando un modello finisce la quota del giorno). La chiave Gemini resta solo sul server, in
+  `config.php` → `parly`.
+- **Limiti giornalieri** per telefono (codice anonimo casuale), per IP e totali, configurabili sul server. Finite le
+  risposte gratuite del giorno, l'app continua con i dialoghi preparati.
 - **Dialoghi preparati (offline)**: battute pronte per ogni scenario e un correttore che riconosce gli errori più tipici di
   chi parla italiano ("I have 30 years", "I am agree", "depend from", "since three years", "explain me", "informations"...).
 
@@ -63,8 +57,8 @@ essere lenta. Su un telefono vero la conversazione a voce è più rapida.
   riconoscimento di "non ho capito", pulizia del testo per la voce, lettura del JSON di correzione, correttore della
   modalità demo, serie di giorni e record, ripasso delle parole, prompt e scenari.
 - **Prova sull'emulatore** (schermate in `screenshots/`): primo avvio, livello, modalità demo, chiamata con risposte
-  e voce, "Non ho capito", riepilogo con correzioni, ripasso parole, profilo, e una chiamata vera verso Claude con una
-  chiave non valida, per verificare che SDK e rete funzionino su Android e che l'errore arrivi in italiano.
+  e voce, "Non ho capito", riepilogo con correzioni, ripasso parole, profilo (schermate della versione 1.0, che usava ancora una chiave
+  Claude personale).
 
 ## Struttura
 
@@ -78,7 +72,7 @@ app/src/main/java/com/parly/app/
 │   ├── Correzioni.kt   revisione di fine sessione e correttore demo
 │   └── Abitudine.kt    minuti, serie, record, ripasso a scatole
 ├── dati/
-│   ├── MotoreIA.kt     Claude (streaming) e motore demo
+│   ├── MotoreIA.kt     IA gratuita via server AIForge e dialoghi preparati
 │   ├── Voce.kt         sintesi vocale e riconoscimento vocale
 │   ├── Archivio.kt     impostazioni, minuti, parole, sessioni (sul telefono)
 │   └── Promemoria.kt   notifica giornaliera

@@ -30,8 +30,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.parly.app.dati.Accento
@@ -51,7 +49,6 @@ import java.util.Locale
 fun SchermataProfilo(stato: UiStato, vm: ParlyViewModel) {
     val imp = stato.impostazioni
     var nome by remember(imp.nome) { mutableStateOf(imp.nome) }
-    var chiave by remember(imp.chiaveApi) { mutableStateOf(imp.chiaveApi) }
     var conferma by remember { mutableStateOf(false) }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp)) {
@@ -127,17 +124,8 @@ fun SchermataProfilo(stato: UiStato, vm: ParlyViewModel) {
 
         TitoloSezione("Intelligenza artificiale", Modifier.padding(top = 10.dp))
         Text(
-            if (imp.demo) "Stai usando Parly gratis (circa 3–4 sessioni al giorno, poi dialoghi preparati fino al giorno dopo). Vuoi usarlo senza limiti? Inserisci la tua chiave API di Anthropic (console.anthropic.com → API Keys)."
-            else "Collegato a Claude (modello ${com.parly.app.dati.MotoreClaude.MODELLO}). La chiave resta solo su questo telefono.",
+            "Parly è gratis: l'IA funziona tramite il server AIForge, senza account né chiavi. Ogni giorno hai circa 3–4 sessioni con l'IA; dopo continui con dialoghi preparati fino al giorno dopo.",
             color = Colori.TestoSoft, fontSize = 13.sp, modifier = Modifier.padding(bottom = 8.dp),
-        )
-        OutlinedTextField(
-            chiave, { chiave = it.trim() }, Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(16.dp),
-            placeholder = { Text("sk-ant-...") }, visualTransformation = PasswordVisualTransformation(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false),
-            trailingIcon = {
-                if (chiave != imp.chiaveApi) TextButton(onClick = { vm.salvaImpostazioni(imp.copy(chiaveApi = chiave)) }) { Text("Salva") }
-            },
         )
 
         TextButton(onClick = { conferma = true }, modifier = Modifier.padding(top = 18.dp)) {
@@ -150,7 +138,7 @@ fun SchermataProfilo(stato: UiStato, vm: ParlyViewModel) {
         AlertDialog(
             onDismissRequest = { conferma = false },
             title = { Text("Cancellare tutto?") },
-            text = { Text("Minuti, serie, parole, sessioni e chiave API verranno eliminati da questo telefono.") },
+            text = { Text("Minuti, serie, parole e sessioni verranno eliminati da questo telefono.") },
             confirmButton = { TextButton(onClick = { conferma = false; vm.cancellaTutto() }) { Text("Cancella", color = Colori.Rosso) } },
             dismissButton = { TextButton(onClick = { conferma = false }) { Text("Annulla") } },
         )

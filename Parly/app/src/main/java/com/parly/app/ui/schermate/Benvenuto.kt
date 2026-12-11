@@ -36,8 +36,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -52,7 +50,6 @@ fun SchermataBenvenuto(iniziali: Impostazioni, fine: (Impostazioni) -> Unit) {
     var passo by remember { mutableIntStateOf(0) }
     var nome by remember { mutableStateOf(iniziali.nome) }
     var livello by remember { mutableStateOf(iniziali.livello) }
-    var chiave by remember { mutableStateOf(iniziali.chiaveApi) }
 
     Column(
         Modifier.fillMaxSize().background(Colori.Sfondo).safeDrawingPadding().verticalScroll(rememberScrollState()).padding(22.dp),
@@ -89,23 +86,13 @@ fun SchermataBenvenuto(iniziali: Impostazioni, fine: (Impostazioni) -> Unit) {
             else -> {
                 Text("Intelligenza artificiale", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.fillMaxWidth())
                 Text(
-                    "Parly è gratis: conversazioni e correzioni con l'IA funzionano subito, senza configurare niente " +
-                        "(fino a circa 3–4 sessioni al giorno). Hai una chiave API di Anthropic? Incollala qui per usare Parly senza limiti: resta solo su questo telefono.",
+                    "Parly è gratis: conversazioni e correzioni con l'IA funzionano subito, senza account e senza configurare niente. " +
+                        "Puoi fare circa 3–4 sessioni al giorno; dopo continui con dialoghi preparati fino al giorno dopo.",
                     color = Colori.TestoSoft, modifier = Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 14.dp),
-                )
-                OutlinedTextField(
-                    chiave, { chiave = it.trim() }, Modifier.fillMaxWidth(), placeholder = { Text("sk-ant-...") }, singleLine = true,
-                    visualTransformation = PasswordVisualTransformation(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false), shape = RoundedCornerShape(16.dp),
-                )
-                Spacer(Modifier.height(12.dp))
-                Text(
-                    "Non hai una chiave? Lascia vuoto e inizia: è tutto gratis. Finite le conversazioni gratuite del giorno, continui con dialoghi preparati fino al giorno dopo.",
-                    color = Colori.TestoSoft, fontSize = 13.sp, modifier = Modifier.fillMaxWidth(),
                 )
                 Spacer(Modifier.height(24.dp))
                 BottonePrincipale("Inizia a parlare") {
-                    fine(iniziali.copy(nome = nome, livello = livello, chiaveApi = chiave))
+                    fine(iniziali.copy(nome = nome, livello = livello))
                 }
                 Text("Indietro", color = Colori.Blu, fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(16.dp).clickable { passo = 1 })

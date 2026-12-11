@@ -19,13 +19,10 @@ data class Impostazioni(
     val livello: Livello = Livello.B1,
     val accento: Accento = Accento.UK,
     val obiettivoMinuti: Int = 10,
-    val chiaveApi: String = "",
     val configurato: Boolean = false,
     val promemoria: Boolean = true,
     val oraPromemoria: Int = 19,
-) {
-    val demo get() = chiaveApi.isBlank()
-}
+)
 
 data class SessioneSalvata(
     val data: LocalDate,
@@ -48,7 +45,6 @@ class Archivio(context: Context) {
         livello = Livello.da(prefs.getString("livello", null)),
         accento = Accento.entries.firstOrNull { it.name == prefs.getString("accento", null) } ?: Accento.UK,
         obiettivoMinuti = prefs.getInt("obiettivo", 10),
-        chiaveApi = prefs.getString("chiave", "") ?: "",
         configurato = prefs.getBoolean("configurato", false),
         promemoria = prefs.getBoolean("promemoria", true),
         oraPromemoria = prefs.getInt("oraPromemoria", 19),
@@ -59,7 +55,7 @@ class Archivio(context: Context) {
         .putString("livello", i.livello.codice)
         .putString("accento", i.accento.name)
         .putInt("obiettivo", i.obiettivoMinuti)
-        .putString("chiave", i.chiaveApi.trim())
+        .remove("chiave") // chiave API delle versioni precedenti: non serve più
         .putBoolean("configurato", i.configurato)
         .putBoolean("promemoria", i.promemoria)
         .putInt("oraPromemoria", i.oraPromemoria)

@@ -12,8 +12,8 @@ android {
         applicationId = "com.parly.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.2.0"
     }
 
     buildTypes {
@@ -55,8 +55,6 @@ dependencies {
     implementation(libs.material.icons.extended)
     implementation(libs.lifecycle.runtime.ktx)
     implementation(libs.lifecycle.viewmodel.compose)
-    // Modello IA (Claude) per la conversazione e la correzione di fine sessione
-    implementation(libs.anthropic.java)
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     testImplementation("junit:junit:4.13.2")

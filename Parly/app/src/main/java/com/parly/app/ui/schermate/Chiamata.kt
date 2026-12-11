@@ -128,7 +128,7 @@ fun SchermataChiamata(stato: UiStato, vm: ParlyViewModel) {
             Column(Modifier.weight(1f)) {
                 Text("${c.scenario.emoji}  ${c.scenario.titolo}", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 17.sp)
                 Text(
-                    "Livello ${stato.impostazioni.livello.codice}" + (if (c.lento) " · voce lenta" else "") + (if (stato.impostazioni.demo) " · gratis" else ""),
+                    "Livello ${stato.impostazioni.livello.codice}" + (if (c.lento) " · voce lenta" else ""),
                     color = Color(0xAAFFFFFF), fontSize = 13.sp,
                 )
             }
