@@ -8,6 +8,7 @@ import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
@@ -65,6 +66,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
@@ -138,9 +140,10 @@ fun SchermataChiamata(stato: UiStato, vm: ParlyViewModel) {
             )
         }
 
-        // robot
-        Box(Modifier.fillMaxWidth().padding(top = 4.dp), contentAlignment = Alignment.Center) {
-            Robot(c.stato)
+        // robot: grande all'inizio, poi si rimpicciolisce per lasciare spazio alla conversazione
+        val dimensioneRobot by animateDpAsState(if (c.turni.isEmpty()) 200.dp else 96.dp, tween(450), label = "robot")
+        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            Robot(c.stato, dimensioneRobot)
         }
         Text(
             when (c.stato) {
@@ -150,7 +153,7 @@ fun SchermataChiamata(stato: UiStato, vm: ParlyViewModel) {
                 StatoChiamata.INATTIVO -> if (vm.riconoscimentoDisponibile) "Tocca il microfono per rispondere" else "Scrivi la tua risposta qui sotto"
             },
             color = if (c.stato == StatoChiamata.ASCOLTA) Colori.Arancio else Color(0xCCFFFFFF),
-            fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+            fontWeight = FontWeight.Bold, fontSize = 14.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
         )
 
         // trascrizione
@@ -161,7 +164,7 @@ fun SchermataChiamata(stato: UiStato, vm: ParlyViewModel) {
         )
         LaunchedEffect(righe.size, c.rispostaInCorso, c.parziale) { if (righe.isNotEmpty()) lista.animateScrollToItem(righe.lastIndex) }
         LazyColumn(
-            Modifier.weight(1f).fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp),
+            Modifier.weight(1f).fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp),
             state = lista, verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             items(righe) { t -> Fumetto(t) { vm.riascolta(t.testo) } }
@@ -172,9 +175,9 @@ fun SchermataChiamata(stato: UiStato, vm: ParlyViewModel) {
 
         c.errore?.let {
             Text(
-                it, color = Color.White, fontSize = 14.sp, textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp).clip(RoundedCornerShape(14.dp))
-                    .background(Color(0x66E5484D)).padding(10.dp),
+                it, color = Color.White, fontSize = 13.sp, textAlign = TextAlign.Center, maxLines = 2,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp).clip(RoundedCornerShape(12.dp))
+                    .background(Color(0x66E5484D)).padding(horizontal = 10.dp, vertical = 6.dp),
             )
         }
         if (permessoNegato) {
@@ -235,7 +238,7 @@ fun SchermataChiamata(stato: UiStato, vm: ParlyViewModel) {
 }
 
 @Composable
-private fun Robot(stato: StatoChiamata) {
+private fun Robot(stato: StatoChiamata, dimensione: Dp = 200.dp) {
     val animazione = rememberInfiniteTransition(label = "robot")
     val pulsazione by animazione.animateFloat(
         1f, 1.12f, infiniteRepeatable(tween(520), RepeatMode.Reverse), label = "pulsazione",
@@ -244,15 +247,16 @@ private fun Robot(stato: StatoChiamata) {
         -4f, 4f, infiniteRepeatable(tween(1400), RepeatMode.Reverse), label = "dondolio",
     )
     val parla = stato == StatoChiamata.PARLA
-    Box(contentAlignment = Alignment.Center, modifier = Modifier.size(200.dp)) {
+    val f = dimensione / 200.dp // proporzione rispetto alla misura piena
+    Box(contentAlignment = Alignment.Center, modifier = Modifier.size(dimensione)) {
         Box(
-            Modifier.size(178.dp).scale(if (parla) pulsazione else 1f).clip(CircleShape)
+            Modifier.size(178.dp * f).scale(if (parla) pulsazione else 1f).clip(CircleShape)
                 .background(Brush.radialGradient(listOf(Color(0x664DA3FF), Color(0x0D4DA3FF)))),
         )
         Image(
             painterResource(R.drawable.parly_avatar), "Parly",
-            Modifier.padding(top = (if (parla || stato == StatoChiamata.PENSA) dondolio + 4f else 4f).dp)
-                .size(150.dp).clip(CircleShape).background(Color(0xFFE8F1FF)),
+            Modifier.padding(top = ((if (parla || stato == StatoChiamata.PENSA) dondolio + 4f else 4f) * f).dp)
+                .size(150.dp * f).clip(CircleShape).background(Color(0xFFE8F1FF)),
         )
     }
 }
@@ -261,10 +265,10 @@ private fun Robot(stato: StatoChiamata) {
 private fun Fumetto(t: Turno, riascolta: () -> Unit) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = if (t.utente) Arrangement.End else Arrangement.Start) {
         Row(
-            Modifier.larghezzaMassima(0.86f)
+            Modifier.larghezzaMassima(0.95f)
                 .clip(RoundedCornerShape(18.dp, 18.dp, if (t.utente) 4.dp else 18.dp, if (t.utente) 18.dp else 4.dp))
                 .background(if (t.utente) Colori.Arancio else Color(0x26FFFFFF))
-                .padding(start = 14.dp, end = 6.dp, top = 10.dp, bottom = 10.dp),
+                .padding(start = 12.dp, end = 6.dp, top = 10.dp, bottom = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(t.testo, color = Color.White, fontSize = 16.sp, lineHeight = 22.sp, modifier = Modifier.weight(1f, fill = false))

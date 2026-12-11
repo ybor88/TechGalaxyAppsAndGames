@@ -1,0 +1,10 @@
+# CookForge — © Roberto Di Flumeri
+*.iml
+.gradle/
+build/
+app/build/
+local.properties
+keystore.properties
+keystore/
+.idea/
+captures/
