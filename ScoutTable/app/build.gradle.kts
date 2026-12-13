@@ -77,6 +77,11 @@ dependencies {
     // Parsing HTML per le statistiche di carriera (Proballers)
     implementation("org.jsoup:jsoup:1.17.2")
 
+    // OCR sul dispositivo: statistiche lette da un'immagine caricata dall'utente (vedi data/ocr/StatsOcr.kt).
+    // Variante Google Play Services: il modello lo scarica Play (vedi AndroidManifest), invece di
+    // aggiungere ~40 MB di librerie native all'APK come la variante con il modello incluso.
+    implementation("com.google.android.gms:play-services-mlkit-text-recognition:19.0.1")
+
     debugImplementation("androidx.compose.ui:ui-tooling")
     // Test JVM dei parser (pagine reali salvate in src/test/resources/fixtures) e del motore di simulazione
     testImplementation("junit:junit:4.13.2")

@@ -62,12 +62,21 @@ private fun statFields(sport: Sport): List<StatField> =
         StatField("Persi", { it.assist }) { p, v -> p.copy(assist = v) },
         StatField("di cui per KO subito", { it.tackle }) { p, v -> p.copy(tackle = v) },
         StatField("Pareggi", { it.golEvitati }) { p, v -> p.copy(golEvitati = v) },
+    ) + if (sport == Sport.WRESTLING) emptyList() else listOf(
+        // Wrestling: niente titoli nella card.
         StatField(com.scouttable.app.data.athlete.AthleteScoring.titlesLabel(sport), { it.palleRecuperate }) { p, v -> p.copy(palleRecuperate = v) },
     )
 
 /** Aggiunta ([player] null) o modifica a mano di un atleta, con elimina. */
 @Composable
-fun AthleteEditDialog(sport: Sport, player: Player?, onDismiss: () -> Unit, onDeleted: () -> Unit = {}) {
+fun AthleteEditDialog(
+    sport: Sport,
+    player: Player?,
+    onDismiss: () -> Unit,
+    onDeleted: () -> Unit = {},
+    /** Apre subito il selettore dell'immagine da cui leggere le statistiche ("Genera da immagine"). */
+    scanImageOnOpen: Boolean = false,
+) {
     val repository = rememberPlayerRepository()
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
@@ -85,7 +94,7 @@ fun AthleteEditDialog(sport: Sport, player: Player?, onDismiss: () -> Unit, onDe
                 Sport.FOOTBALL -> "Football americano"
                 Sport.RUGBY -> "Rugby a 15"
                 Sport.HOCKEY -> "Hockey su ghiaccio"
-                else -> ""
+                else -> if (sport.isTeamSport) com.scouttable.app.data.athlete.TeamSportStats.competitionLabel(sport) else ""
             },
         )
     }
@@ -147,8 +156,16 @@ fun AthleteEditDialog(sport: Sport, player: Player?, onDismiss: () -> Unit, onDe
                 Field(if (sport.isMotor) "Campionato" else "Disciplina", competizione) { competizione = it }
                 if (sport.isTeamSport) Field("Ruolo", ruolo) { ruolo = it }
                 GenderSelector(female, { female = it }, modifier = Modifier.padding(top = 8.dp))
+                // Statistiche lette da un'immagine (OCR sul dispositivo): riempiono i campi qui sotto.
+                com.scouttable.app.ui.ocr.StatsImageButton(
+                    sport = sport,
+                    labels = fields.map { it.label },
+                    onValues = { found -> found.forEach { (i, v) -> values[i].value = v.toString() } },
+                    autoLaunch = scanImageOnOpen,
+                    modifier = Modifier.padding(top = 12.dp),
+                )
                 fields.forEachIndexed { i, f -> Field(f.label, values[i].value, numeric = true) { values[i].value = it } }
-                Field("Link Wikipedia", url) { url = it }
+                Field(if (sport == Sport.HOCKEY) "Link Wikipedia (italiano | inglese)" else "Link Wikipedia", url) { url = it }
                 CheckRow("Visionato", visionato) { visionato = it }
                 CheckRow("Preferito ⭐", star) { star = it }
                 CheckRow("Scouting 🔎", scouting) { scouting = it }

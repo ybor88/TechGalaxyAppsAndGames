@@ -316,6 +316,9 @@ private fun DrawScope.drawMoto(color: Color) {
 // ---------------------------------------------------------------- ring
 
 private val RedCorner = Color(0xFFD32F2F)
+
+/** Lottatori mostrati in tutto nella schermata del ring: i due sul ring più due sfidanti. */
+private const val RING_TOTAL = 4
 private val BlueCorner = Color(0xFF1565C0)
 
 @Composable
@@ -331,11 +334,11 @@ private fun RingScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (Stri
         Text(
             when (sport) {
                 Sport.SUMO -> "Sul dohyō i due migliori per % di vittorie: il 1° a est, il 2° a ovest, dietro le linee di partenza " +
-                    "(shikiri-sen). Attorno al dohyō gli sfidanti in ordine di classifica."
+                    "(shikiri-sen). Attorno al dohyō il 3° e il 4°."
                 Sport.MMA -> "Nella gabbia ottagonale i due migliori per % di vittorie: il 1° all'angolo rosso, il 2° all'angolo blu. " +
-                    "Fuori dalla gabbia gli sfidanti in ordine di classifica."
+                    "Fuori dalla gabbia il 3° e il 4°."
                 else -> "Sul ring i due migliori per % di vittorie: il 1° all'angolo rosso, il 2° all'angolo blu. " +
-                    "A bordo ring gli sfidanti in ordine di classifica."
+                    "A bordo ring il 3° e il 4°."
             },
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -353,7 +356,8 @@ private fun RingScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (Stri
                     Ring(sport = sport, red = ranked[0], blue = ranked.getOrNull(1), onOpenPlayer = onOpenPlayer)
                     com.scouttable.app.ui.common.LeagueBadges(sport, Modifier.align(Alignment.TopEnd).padding(8.dp))
                 }
-                val challengers = ranked.drop(2)
+                // Solo 4 in totale: i due sul ring e i due sfidanti successivi.
+                val challengers = ranked.drop(2).take(RING_TOTAL - 2)
                 if (challengers.isNotEmpty()) {
                     Text("A bordo ring", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 16.dp, bottom = 8.dp))
                     challengers.chunked(4).forEachIndexed { rowIndex, row ->

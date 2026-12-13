@@ -6,7 +6,7 @@ import com.scouttable.app.data.Sport
 import kotlin.math.roundToInt
 
 /**
- * Gruppi di ruolo di Football americano, Rugby e Hockey, ognuno con la sua formula di punteggio
+ * Gruppi di ruolo di Football americano, Rugby, Hockey e degli altri sport di squadra, ognuno con la sua formula di punteggio
  * (come le classifiche per ruolo del calcio): ogni giocatore ha un punteggio anche se il suo ruolo
  * non segna (un defensive tackle non ha touchdown né intercetti, un pilone quasi mai punti).
  * Colonne usate: vedi la tabella in AthleteStats.kt.
@@ -33,6 +33,19 @@ enum class TeamRole(val sport: Sport, val label: String, val formula: String) {
     HO_ATTACCANTI(Sport.HOCKEY, "Attaccanti", "centri e ali: (gol + assist) per partita × 100"),
     HO_DIFENSORI(Sport.HOCKEY, "Difensori", "partite totali / 10 + (gol + assist) per partita × 100"),
     HO_PORTIERI(Sport.HOCKEY, "Portieri", "partite totali / 10 + titoli × 10"),
+    BB_BATTITORI(Sport.BASEBALL, "Battitori", "ricevitore, interni, esterni: (fuoricampo + RBI / 3) per stagione × 10 + All-Star × 5"),
+    BB_LANCIATORI(Sport.BASEBALL, "Lanciatori", "(vittorie + strikeout / 10) per stagione × 10 + All-Star × 5"),
+    C5_MOVIMENTO(Sport.CALCIO_A_5, "Giocatori di movimento", "gol per partita × 100 + partite totali / 10"),
+    C5_PORTIERI(Sport.CALCIO_A_5, "Portieri", "partite totali / 10 + titoli × 10"),
+    BS_MOVIMENTO(Sport.BEACH_SOCCER, "Giocatori di movimento", "gol per partita × 100 + partite totali / 10"),
+    BS_PORTIERI(Sport.BEACH_SOCCER, "Portieri", "partite totali / 10 + titoli × 10"),
+    B3_GIOCATORI(Sport.BASKET_3X3, "Giocatori", "punti per partita × 10 + partite totali / 10"),
+    PV_ATTACCANTI(Sport.PALLAVOLO, "Attaccanti", "schiacciatori, opposti, centrali: titoli × 10 + punti per stagione / 10 + presenze in Nazionale / 10"),
+    PV_REGIA(Sport.PALLAVOLO, "Palleggiatori e liberi", "titoli × 10 + stagioni + presenze in Nazionale / 10"),
+    CI_CORRIDORI(
+        Sport.CICLISMO, "Corridori",
+        "(vittorie + tappe nei Grandi Giri × 2 + monumento × 10 + Grandi Giri × 20 + mondiali × 20) per stagione × 10",
+    ),
     ;
 
     companion object {
@@ -71,6 +84,17 @@ object TeamRoles {
                 "difensore" in r || "defense" in r || "defence" in r -> TeamRole.HO_DIFENSORI
                 else -> TeamRole.HO_ATTACCANTI
             }
+            Sport.BASEBALL -> when {
+                "lanciatore" in r || "pitcher" in r || "closer" in r -> TeamRole.BB_LANCIATORI
+                "ricevitore" in r || "base" in r || "interbase" in r || "esterno" in r || "catcher" in r -> TeamRole.BB_BATTITORI
+                p.golEvitati + p.tackle > 0 && p.punteggio == 0 -> TeamRole.BB_LANCIATORI
+                else -> TeamRole.BB_BATTITORI
+            }
+            Sport.CALCIO_A_5 -> if ("portiere" in r || "goalkeeper" in r) TeamRole.C5_PORTIERI else TeamRole.C5_MOVIMENTO
+            Sport.BEACH_SOCCER -> if ("portiere" in r || "goalkeeper" in r) TeamRole.BS_PORTIERI else TeamRole.BS_MOVIMENTO
+            Sport.BASKET_3X3 -> TeamRole.B3_GIOCATORI
+            Sport.PALLAVOLO -> if ("palleggiat" in r || "libero" in r || "setter" in r) TeamRole.PV_REGIA else TeamRole.PV_ATTACCANTI
+            Sport.CICLISMO -> TeamRole.CI_CORRIDORI
             else -> null
         }
     }
@@ -89,7 +113,19 @@ object TeamRoles {
                 if (stagioni > 0) (p.presenzeNazionale + p.punteggioNazionale) * 100.0 / stagioni else 0.0
             TeamRole.RU_AVANTI, TeamRole.HO_DIFENSORI -> partite / 10.0 + perPartita * 100
             TeamRole.RU_MEDIANI, TeamRole.RU_TREQUARTI, TeamRole.HO_ATTACCANTI -> perPartita * 100
-            TeamRole.HO_PORTIERI -> partite / 10.0 + p.palleRecuperate * 10.0
+            TeamRole.HO_PORTIERI, TeamRole.C5_PORTIERI, TeamRole.BS_PORTIERI -> partite / 10.0 + p.palleRecuperate * 10.0
+            TeamRole.BB_BATTITORI ->
+                (if (stagioni > 0) (p.punteggio + p.assist / 3.0) * 10.0 / stagioni else 0.0) + p.presenzeNazionale * 5.0
+            TeamRole.BB_LANCIATORI ->
+                (if (stagioni > 0) (p.golEvitati + p.tackle / 10.0) * 10.0 / stagioni else 0.0) + p.presenzeNazionale * 5.0
+            TeamRole.C5_MOVIMENTO, TeamRole.BS_MOVIMENTO -> perPartita * 100 + partite / 10.0
+            TeamRole.B3_GIOCATORI -> perPartita * 10 + partite / 10.0
+            TeamRole.PV_ATTACCANTI ->
+                p.palleRecuperate * 10.0 + (if (stagioni > 0) p.punteggio / 10.0 / stagioni else 0.0) + p.presenzeNazionale / 10.0
+            TeamRole.PV_REGIA -> p.palleRecuperate * 10.0 + stagioni + p.presenzeNazionale / 10.0
+            TeamRole.CI_CORRIDORI -> if (stagioni > 0) {
+                (p.punteggio + p.assist * 2.0 + p.tackle * 10.0 + p.rimbalzi * 20.0 + p.palleRecuperate * 20.0) * 10.0 / stagioni
+            } else 0.0
         }
         return value.roundToInt()
     }
@@ -101,7 +137,14 @@ object TeamRoles {
             TeamRole.FB_ATTACCO -> "${p.punteggio} TD in ${p.presenze} stagioni"
             TeamRole.FB_DIFESA -> "${p.golEvitati} INT, ${p.tackle} sack, ${p.rimbalzi} tackle in ${p.presenze} stagioni"
             TeamRole.FB_LINEA -> "${p.presenzeNazionale} Pro Bowl, ${p.punteggioNazionale} All-Pro in ${p.presenze} stagioni"
-            TeamRole.HO_PORTIERI -> "${AthleteScoring.partiteTotali(p)} partite, ${p.palleRecuperate} titoli"
+            TeamRole.HO_PORTIERI, TeamRole.C5_PORTIERI, TeamRole.BS_PORTIERI ->
+                "${AthleteScoring.partiteTotali(p)} partite, ${p.palleRecuperate} titoli"
+            TeamRole.BB_BATTITORI -> "${p.punteggio} HR, ${p.assist} RBI in ${p.presenze} stagioni"
+            TeamRole.BB_LANCIATORI -> "${p.golEvitati} vittorie, ${p.tackle} strikeout in ${p.presenze} stagioni"
+            TeamRole.C5_MOVIMENTO, TeamRole.BS_MOVIMENTO -> "${AthleteScoring.puntiTotali(p)} gol in ${AthleteScoring.partiteTotali(p)} partite"
+            TeamRole.PV_ATTACCANTI, TeamRole.PV_REGIA ->
+                "${p.palleRecuperate} titoli, ${p.presenzeNazionale} in Nazionale in ${p.presenze} stagioni"
+            TeamRole.CI_CORRIDORI -> "${p.punteggio} vittorie, ${p.rimbalzi} Grandi Giri in ${p.presenze} stagioni"
             else -> "${AthleteScoring.puntiTotali(p)} punti in ${AthleteScoring.partiteTotali(p)} partite"
         }
         return "${role.label} · $numbers"

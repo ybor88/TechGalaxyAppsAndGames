@@ -26,7 +26,15 @@ enum class Sport {
     // "Lotta"): statistiche di carriera del giocatore, classifiche di efficienza, campo.
     FOOTBALL,
     RUGBY,
-    HOCKEY;
+    HOCKEY,
+    // Altri sport con le stesse schermate degli sport di squadra (card proprie): statistiche da
+    // it.wikipedia (e dall'infobox inglese per il baseball), completabili a mano o da un'immagine.
+    BASEBALL,
+    CALCIO_A_5,
+    BASKET_3X3,
+    BEACH_SOCCER,
+    PALLAVOLO,
+    CICLISMO;
 
     val label: String get() = when (this) {
         BASKET -> "Basket"
@@ -42,6 +50,12 @@ enum class Sport {
         FOOTBALL -> "Football americano"
         RUGBY -> "Rugby"
         HOCKEY -> "Hockey"
+        BASEBALL -> "Baseball"
+        CALCIO_A_5 -> "Calcio a 5"
+        BASKET_3X3 -> "Basket 3vs3"
+        BEACH_SOCCER -> "Beach soccer"
+        PALLAVOLO -> "Pallavolo"
+        CICLISMO -> "Ciclismo"
     }
 
     /** true per entrambe le sezioni basket: stesse statistiche, classifiche e schermate. */
@@ -64,7 +78,7 @@ enum class Sport {
         val COMBAT = listOf(PUGILATO, MMA, KICKBOXING, SUMO, WRESTLING)
 
         /** Gli sport di squadra letti da Wikipedia, nell'ordine delle card. */
-        val TEAM_SPORTS = listOf(FOOTBALL, RUGBY, HOCKEY)
+        val TEAM_SPORTS = listOf(FOOTBALL, RUGBY, HOCKEY, BASEBALL, CALCIO_A_5, BASKET_3X3, BEACH_SOCCER, PALLAVOLO, CICLISMO)
     }
 
     /** true per MotoGP e Formula 1: gare, punti, podi, pole e giri veloci. */

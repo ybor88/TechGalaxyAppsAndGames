@@ -59,7 +59,7 @@ private data class ParsedLine(val name: String, val sourceUrl: String?)
  * mano. Una riga che non è un URL viene ancora trattata come "Nome Cognome [Anno]".
  */
 private fun parseLine(line: String): ParsedLine {
-    val wiki = Regex("""wikipedia\.org/wiki/([^?#\s]+)""", RegexOption.IGNORE_CASE).find(line)
+    val wiki = Regex("""wikipedia\.org/wiki/([^?#\s|]+)""", RegexOption.IGNORE_CASE).find(line)
     if (wiki != null) {
         // es. "Francesco_Totti" o "Marco_Rossi_(calciatore_1987)" -> "Marco Rossi 1987"
         val title = URLDecoder.decode(wiki.groupValues[1], "UTF-8").replace('_', ' ')
@@ -240,10 +240,50 @@ private enum class LinkSource(
         "Ruolo, presenze e punti per ogni club, presenze e punti in Nazionale, squadra principale, nazione e anni di carriera.",
         "Un link Wikipedia per riga", "https://it.wikipedia.org/wiki/Sergio_Parisse",
     ),
+    WIKIPEDIA_HOCKEY_IT_EN(
+        Sport.HOCKEY, "Wikipedia italiano + inglese",
+        "Incolla sulla stessa riga il link italiano e quello inglese, separati da \" | \" (anche uno solo: l'altro lo trova l'app). " +
+            "Entrambi i link vengono memorizzati sul giocatore; dalla voce inglese stagione migliore e, se manca la voce italiana, " +
+            "squadre, partite, gol e assist.",
+        "Link it.wikipedia | en.wikipedia, uno per riga",
+        "https://it.wikipedia.org/wiki/Wayne_Gretzky | https://en.wikipedia.org/wiki/Wayne_Gretzky",
+    ),
     WIKIPEDIA_HOCKEY(
         Sport.HOCKEY, "Wikipedia italiano",
         "Ruolo, partite, gol e assist per ogni squadra e in Nazionale maggiore, titoli (Stanley Cup, ori olimpici e mondiali).",
         "Un link Wikipedia per riga", "https://it.wikipedia.org/wiki/Wayne_Gretzky",
+    ),
+    WIKIPEDIA_BASEBALL(
+        Sport.BASEBALL, "Wikipedia (italiano + inglese)",
+        "Ruolo, squadre e stagioni da it.wikipedia; fuoricampo, RBI, valide, vittorie, strikeout, All-Star e World Series " +
+            "dall'infobox della voce inglese (anche il solo link inglese).",
+        "Un link Wikipedia per riga", "https://en.wikipedia.org/wiki/Derek_Jeter",
+    ),
+    WIKIPEDIA_CALCIO_A_5(
+        Sport.CALCIO_A_5, "Wikipedia italiano",
+        "Ruolo, presenze e gol per ogni club e in Nazionale maggiore, titoli, squadra principale e periodo migliore.",
+        "Un link Wikipedia per riga", "https://it.wikipedia.org/wiki/Adriano_Foglia",
+    ),
+    WIKIPEDIA_BASKET_3X3(
+        Sport.BASKET_3X3, "Wikipedia italiano",
+        "Ruolo, presenze e punti per ogni squadra e in Nazionale, titoli, squadra principale e periodo migliore.",
+        "Un link Wikipedia per riga", "https://it.wikipedia.org/wiki/Marco_Ceron",
+    ),
+    WIKIPEDIA_BEACH_SOCCER(
+        Sport.BEACH_SOCCER, "Wikipedia italiano",
+        "Ruolo, presenze e gol per ogni club e in Nazionale maggiore, titoli, squadra principale e periodo migliore.",
+        "Un link Wikipedia per riga", "https://it.wikipedia.org/wiki/Jo%C3%A3o_V%C3%ADctor_Saraiva",
+    ),
+    WIKIPEDIA_PALLAVOLO(
+        Sport.PALLAVOLO, "Wikipedia italiano",
+        "Ruolo, squadre e stagioni, Nazionale, titoli di club (scudetti, coppe) e medaglie d'oro. I punti non sono su " +
+            "Wikipedia: aggiungili a mano o da un'immagine.",
+        "Un link Wikipedia per riga", "https://it.wikipedia.org/wiki/Ivan_Zaytsev",
+    ),
+    WIKIPEDIA_CICLISMO(
+        Sport.CICLISMO, "Wikipedia italiano",
+        "Squadre e stagioni da professionista, vittorie (Palmarès), tappe e Grandi Giri vinti, classiche monumento e mondiali.",
+        "Un link Wikipedia per riga", "https://it.wikipedia.org/wiki/Vincenzo_Nibali",
     ),
     ;
 
@@ -275,6 +315,8 @@ fun PasteListScreen(
      *  null se nessuno: in quel caso, prima di salvare, si chiede all'utente di caricarlo. Se
      *  non indicato, nessuna richiesta. */
     resolvedLogo: (suspend (PlayerImportRow) -> String?)? = null,
+    /** Contenuto aggiuntivo in fondo alla schermata (es. "Genera da immagine"). */
+    footer: @Composable () -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
@@ -584,6 +626,7 @@ fun PasteListScreen(
         statusMessage?.let {
             Text(it, modifier = Modifier.padding(top = 24.dp), color = MaterialTheme.colorScheme.onSurface)
         }
+        footer()
     }
 }
 

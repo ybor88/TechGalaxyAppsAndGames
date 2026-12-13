@@ -56,7 +56,13 @@ import kotlinx.coroutines.withContext
  * i dati trovati su internet, o per inserirne uno da zero senza passare dalla ricerca.
  */
 @Composable
-fun EditPlayerDialog(sport: Sport, player: Player?, onDismiss: () -> Unit) {
+fun EditPlayerDialog(
+    sport: Sport,
+    player: Player?,
+    onDismiss: () -> Unit,
+    /** Apre subito il selettore dell'immagine da cui leggere le statistiche ("Genera da immagine"). */
+    scanImageOnOpen: Boolean = false,
+) {
     val repository = rememberPlayerRepository()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -249,6 +255,28 @@ fun EditPlayerDialog(sport: Sport, player: Player?, onDismiss: () -> Unit) {
                         }
                     }
                 }
+                // Statistiche lette da un'immagine (OCR sul dispositivo): riempiono i campi qui sotto.
+                val ocrTargets: List<Pair<String, (String) -> Unit>> = buildList {
+                    add("Presenze totali" to { v: String -> presenze = v })
+                    add(puntiLabel to { v: String -> punteggio = v })
+                    add("Assist totali" to { v: String -> assist = v })
+                    if (sport.isBasket) {
+                        add("Rimbalzi totali" to { v: String -> rimbalzi = v })
+                        add("Palle recuperate totali" to { v: String -> palleRecuperate = v })
+                    } else {
+                        add("Gol subiti (portieri)" to { v: String -> golSubiti = v })
+                        add("Tackle (difensori)" to { v: String -> tackle = v })
+                    }
+                    add("Presenze in Nazionale" to { v: String -> presenzeNazionale = v })
+                    add((if (sport.isBasket) "Punti in Nazionale" else "Gol in Nazionale") to { v: String -> punteggioNazionale = v })
+                }
+                com.scouttable.app.ui.ocr.StatsImageButton(
+                    sport = sport,
+                    labels = ocrTargets.map { it.first },
+                    onValues = { found -> found.forEach { (i, v) -> ocrTargets[i].second(v.toString()) } },
+                    autoLaunch = scanImageOnOpen,
+                    modifier = Modifier.padding(top = 12.dp),
+                )
                 OutlinedTextField(
                     value = presenze,
                     onValueChange = { presenze = it.filter(Char::isDigit) },

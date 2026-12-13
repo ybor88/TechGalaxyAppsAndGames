@@ -52,7 +52,9 @@ internal object TeamSportStats {
     )
 
     fun parse(sport: Sport, text: String, s: Map<String, String>, common: AthleteData): WikipediaAthleteStats.Result {
-        val ruolo = WikipediaItCareerStats.playingRole(s["ruolo"].orEmpty()).split(',').first().trim()
+        // Ciclismo: niente ruolo, la specialità (es. "Strada", "Pista").
+        val ruoloRaw = if (sport == Sport.CICLISMO) s["specialità"] ?: s["ruolo"] else s["ruolo"]
+        val ruolo = WikipediaItCareerStats.playingRole(ruoloRaw.orEmpty()).split(',').first().trim()
         // Hockey: tabella stagione per stagione della voce italiana (se c'è), per la stagione migliore
         // e per le partite quando l'infobox non le riporta.
         val itSeasons = if (sport == Sport.HOCKEY) italianHockeySeasons(text) else emptyList()
@@ -68,12 +70,9 @@ internal object TeamSportStats {
         val years = spells.map { it.anni }
         val stagioni = careerRange(years)
         val retired = common.retired || closedBefore(years)
-        val competizione = when (sport) {
-            Sport.FOOTBALL -> "Football americano"
-            Sport.RUGBY -> "Rugby a 15"
-            else -> "Hockey su ghiaccio"
-        }
-        val main = mainTeam(spells, bySeasons = sport == Sport.FOOTBALL)
+        val competizione = competitionLabel(sport)
+        // Senza partite nella carriera (football, baseball, pallavolo, ciclismo): squadra con più stagioni.
+        val main = mainTeam(spells, bySeasons = sport in SEASON_SPORTS)
         val base = common.copy(
             ruolo = ruolo,
             retired = retired,
@@ -102,6 +101,39 @@ internal object TeamSportStats {
                     partiteNaz = caps,
                     segnatiNaz = puntiNaz,
                     titoli = trophies(text),
+                )
+            }
+            Sport.BASEBALL -> base.copy(partite = distinctSeasons(years), titoli = genericTitles(text, s))
+            Sport.CALCIO_A_5, Sport.BEACH_SOCCER, Sport.BASKET_3X3 -> {
+                val naz = nationalSpells(s["squadrenazionali"])
+                base.copy(
+                    best = bestRugbySpell(spells),
+                    partite = spells.sumOf { it.partite },
+                    segnati = spells.sumOf { it.punti },
+                    partiteNaz = naz.sumOf { it.partite },
+                    segnatiNaz = naz.sumOf { it.punti },
+                    titoli = genericTitles(text, s),
+                )
+            }
+            Sport.PALLAVOLO -> {
+                val naz = nationalSpells(s["squadrenazionali"])
+                base.copy(
+                    partite = splitSeasons(years),
+                    segnati = spells.sumOf { it.punti },
+                    partiteNaz = naz.sumOf { it.partite },
+                    segnatiNaz = naz.sumOf { it.punti },
+                    titoli = genericTitles(text, s),
+                )
+            }
+            Sport.CICLISMO -> {
+                val palm = cyclingPalmares(text)
+                base.copy(
+                    partite = distinctSeasons(years),
+                    segnati = palm.vittorie,
+                    assistTeam = palm.tappeGrandiGiri,
+                    tackleFb = palm.grandiGiri,
+                    sack = palm.monumenti,
+                    titoli = palm.mondiali,
                 )
             }
             else -> {
@@ -183,6 +215,12 @@ internal object TeamSportStats {
     private val hockeyTeamTemplate = Regex("""\{\{\s*Hockey su ghiaccio\s+([^|}]+)""", RegexOption.IGNORE_CASE)
     private val rugbyTeamTemplate = Regex("""\{\{\s*Rugby\s+([^|}]+)""", RegexOption.IGNORE_CASE)
     private val footballTeamTemplate = Regex("""\{\{\s*Football\s+([^|}]+)""", RegexOption.IGNORE_CASE)
+    // Stemmini degli altri sport: "{{Baseball Seattle Mariners|G}}", "{{Ciclismo Liquigas 05-12}}", "{{Volley Ordu}}".
+    private val otherTeamTemplate = Regex(
+        """\{\{\s*(?:Baseball|Ciclismo|Volley|Pallavolo|Calcio a 5|Futsal|Beach soccer|Basket|Pallacanestro)\s+([^|}]+)""",
+        RegexOption.IGNORE_CASE,
+    )
+    private val trailingSeasons = Regex("""\s+\d{2}(?:-\d{2})?$""")
     // Stemmini e simboli davanti al nome ("{{simbolo|600px ... .svg}} [[Los Angeles Rams|St. Louis/L.A. Rams]]").
     private val symbolTemplate = Regex("""\{\{\s*(?:simbolo|bandiera|band|flagicon)\s*\|[^{}]*\}\}""", RegexOption.IGNORE_CASE)
     private val bareTemplate = Regex("""^\{\{\s*([^|{}]+?)\s*\}\}$""")
@@ -194,6 +232,7 @@ internal object TeamSportStats {
         hockeyTeamTemplate.find(raw)?.let { return it.groupValues[1].trim() }
         footballTeamTemplate.find(raw)?.let { return it.groupValues[1].trim() }
         rugbyTeamTemplate.find(raw)?.let { return it.groupValues[1].trim() }
+        otherTeamTemplate.find(raw)?.let { return it.groupValues[1].trim().replace(trailingSeasons, "") }
         bareTemplate.find(raw.trim())?.let { return it.groupValues[1].trim() }
         return WikiTemplates.clean(raw)
     }
@@ -208,8 +247,40 @@ internal object TeamSportStats {
         Sport.HOCKEY -> "Hockey su ghiaccio"
         Sport.RUGBY -> "Rugby"
         Sport.FOOTBALL -> "Football"
+        Sport.BASEBALL -> "Baseball"
+        Sport.CICLISMO -> "Ciclismo"
+        Sport.PALLAVOLO -> "Volley"
         else -> null
     }
+
+    /** Sport senza partite nella carriera di it.wikipedia: la squadra principale è quella con più stagioni. */
+    private val SEASON_SPORTS = setOf(Sport.FOOTBALL, Sport.BASEBALL, Sport.PALLAVOLO, Sport.CICLISMO)
+
+    /** Valore della colonna "competizione" per lo sport. */
+    fun competitionLabel(sport: Sport): String = when (sport) {
+        Sport.FOOTBALL -> "Football americano"
+        Sport.RUGBY -> "Rugby a 15"
+        Sport.BASEBALL -> "Baseball"
+        Sport.CALCIO_A_5 -> "Calcio a 5"
+        Sport.BEACH_SOCCER -> "Beach soccer"
+        Sport.BASKET_3X3 -> "Basket 3x3"
+        Sport.PALLAVOLO -> "Pallavolo"
+        Sport.CICLISMO -> "Ciclismo su strada"
+        else -> "Hockey su ghiaccio"
+    }
+
+    /** Stagioni a cavallo di due anni (pallavolo, "2004-2006" = 2 stagioni): dal primo all'ultimo anno, senza doppioni. */
+    fun splitSeasons(anni: List<String>): Int {
+        val spans = anni.mapNotNull(::span)
+        if (spans.isEmpty()) return 0
+        val first = spans.minOf { it.first }
+        val last = spans.maxOf { it.second ?: thisYear() }
+        return (last - first).coerceAtLeast(1)
+    }
+
+    /** Stagioni di un anno solare (baseball, ciclismo): anni distinti coperti dai periodi. */
+    fun distinctSeasons(anni: List<String>): Int =
+        anni.mapNotNull(::span).flatMap { (from, to) -> (from..(to ?: thisYear())).toList() }.toSet().size
 
     /** Squadra principale: quella con più partite (a pari, più stagioni); nel football più stagioni. */
     fun mainTeam(spells: List<Spell>, bySeasons: Boolean): String =
@@ -290,6 +361,97 @@ internal object TeamSportStats {
             partite = senior.sumOf { WikiTemplates.firstNumber(p["nazionale_giocate_$it"]) },
             punti = senior.sumOf { WikiTemplates.firstNumber(p["nazionale_gol_$it"]) },
             assist = senior.sumOf { WikiTemplates.firstNumber(p["nazionale_assist_$it"]) },
+        )
+    }
+
+    /**
+     * Nazionale maggiore da "SquadreNazionali" ({{Carriera sportivo}} con righe "|2008-|{{Naz|PV|ITA|M}}|120 (35)"):
+     * solo le righe della Nazionale maggiore, non le giovanili ({{NazU}} o un'etichetta come "U21").
+     */
+    fun nationalSpells(raw: String?): List<Spell> {
+        val inner = raw?.let { WikiTemplates.find(it, "Carriera sportivo").firstOrNull() } ?: return emptyList()
+        return inner.lines().mapNotNull { line ->
+            val t = unwrap(line.trim())
+            if (!t.startsWith("|")) return@mapNotNull null
+            val parts = WikiTemplates.split(t).drop(1).map { it.trim() }
+            if (parts.size < 2 || parts[0].contains('=')) return@mapNotNull null
+            val anni = WikiTemplates.clean(parts[0])
+            if (!yearRegex.containsMatchIn(anni) || !seniorNaz.containsMatchIn(parts[1])) return@mapNotNull null
+            val stats = WikiTemplates.clean(parts.getOrNull(2).orEmpty())
+            val m = presenzePuntiRegex.find(stats)
+            Spell(
+                anni = anni,
+                team = "Nazionale",
+                partite = m?.groupValues?.get(1)?.let(::digits) ?: WikiTemplates.firstNumber(stats),
+                punti = m?.groupValues?.get(2)?.let(::digits) ?: 0,
+            )
+        }
+    }
+
+    private val palmTemplate = Regex("""\{\{\s*\w+palm\s*\|[^|{}]*\|\s*(\d+)""", RegexOption.IGNORE_CASE)
+    private val goldMedal = Regex("""\{\{\s*MedaglieOro\b""", RegexOption.IGNORE_CASE)
+
+    /**
+     * Titoli degli altri sport: il {{Palmarès}} (vedi [trophies]), i trofei di club elencati con
+     * "{{Pallavolopalm|Campionato italiano maschile|3}}" e gli ori ({{MedaglieOro}}) del campo "Vittorie".
+     */
+    fun genericTitles(text: String, s: Map<String, String>): Int =
+        trophies(text) + palmTemplate.findAll(text).sumOf { it.groupValues[1].toIntOrNull() ?: 0 } +
+            goldMedal.findAll(s["vittorie"].orEmpty()).count()
+
+    data class CyclingPalmares(
+        val vittorie: Int = 0,
+        val tappeGrandiGiri: Int = 0,
+        val grandiGiri: Int = 0,
+        val monumenti: Int = 0,
+        val mondiali: Int = 0,
+    )
+
+    private val grandTour = Regex("""Giro d'Italia|Tour de France|Vuelta a Espa""", RegexOption.IGNORE_CASE)
+    private val stage = Regex("""\btappa\b""", RegexOption.IGNORE_CASE)
+    private val worlds = Regex("""Campionat[oi] (?:del mondo|mondial)|Mondiali""", RegexOption.IGNORE_CASE)
+    private val amateur = Regex("""junior|juniores|under|U23|dilettant|allievi|esordient""", RegexOption.IGNORE_CASE)
+
+    /** Testo della sezione "== [title] ==" (livello 2) fino alla sezione successiva dello stesso livello. */
+    private fun section(text: String, title: Regex): String? {
+        val m = Regex("""(?m)^==\s*""" + title.pattern + """\s*==\s*$""", RegexOption.IGNORE_CASE).find(text) ?: return null
+        val rest = text.substring(m.range.last + 1)
+        val end = Regex("""(?m)^==[^=]""").find(rest)?.range?.first ?: rest.length
+        return rest.substring(0, end)
+    }
+
+    /** Sottosezione "=== [title] ===" di [text] fino alla sottosezione successiva. */
+    private fun subsection(text: String, title: Regex): String? {
+        val m = Regex("""(?m)^===\s*""" + title.pattern + """\s*===\s*$""", RegexOption.IGNORE_CASE).find(text) ?: return null
+        val rest = text.substring(m.range.last + 1)
+        val end = Regex("""(?m)^===?[^=]""").find(rest)?.range?.first ?: rest.length
+        return rest.substring(0, end)
+    }
+
+    /**
+     * Ciclismo: dalla sezione "Palmarès" di it.wikipedia le vittorie (una riga ":" per successo, senza
+     * le annate giovanili e gli "Altri successi"), le tappe nei Grandi Giri e i titoli mondiali; dai
+     * "Piazzamenti" i Grandi Giri e le classiche monumento vinti (righe "vincitore").
+     */
+    fun cyclingPalmares(text: String): CyclingPalmares {
+        val palm = section(text, Regex("""Palmar[eè]s"""))?.split(Regex("""(?m)^===\s*Altri successi""", RegexOption.IGNORE_CASE))?.first().orEmpty()
+        val wins = mutableListOf<String>()
+        var skip = false
+        for (raw in palm.lines()) {
+            val line = raw.trim()
+            when {
+                line.startsWith("*") -> skip = amateur.containsMatchIn(line)
+                line.startsWith(":") && !line.startsWith("::") && !skip -> wins += WikiTemplates.clean(line.removePrefix(":"))
+            }
+        }
+        val piazzamenti = section(text, Regex("""Piazzamenti""")).orEmpty()
+        fun winnerLines(title: Regex) = subsection(piazzamenti, title).orEmpty().lines().count { it.contains("vincitore", ignoreCase = true) }
+        return CyclingPalmares(
+            vittorie = wins.size,
+            tappeGrandiGiri = wins.count { stage.containsMatchIn(it) && grandTour.containsMatchIn(it) },
+            grandiGiri = winnerLines(Regex("""Grandi Giri""")),
+            monumenti = winnerLines(Regex("""Classiche monumento""")),
+            mondiali = wins.count { worlds.containsMatchIn(it) && !amateur.containsMatchIn(it) },
         )
     }
 
@@ -549,10 +711,13 @@ internal object TeamSportStats {
      * campionato principale del giocatore (quello con più partite, di solito la NHL). Portieri: la
      * stagione con più vittorie ([BestSeason.gol] = vittorie, [BestSeason.extra] = shutout).
      */
-    fun englishHockeyBestSeason(text: String): BestSeason? {
+    /** Una stagione regolare della tabella della voce inglese (portieri: [g] = vittorie, [a] = shutout). */
+    class EnHockeyRow(val season: String, val team: String, val link: String?, val league: String, val gp: Int, val g: Int, val a: Int, val pts: Int)
+
+    /** Righe della tabella "Regular season and playoffs" della voce inglese e se è la tabella di un portiere. */
+    private fun englishHockeyRows(text: String): Pair<List<EnHockeyRow>, Boolean>? {
         val table = tableAfter(text, Regex("""=+\s*(?:Regular season and playoffs|Career statistics)\s*=+""", RegexOption.IGNORE_CASE))
             ?: return null
-        class Row(val season: String, val team: String, val link: String?, val league: String, val gp: Int, val g: Int, val a: Int, val pts: Int)
         val all = tableRows(table)
         // Portieri: colonne GP, W, L, (T), (OTL), MIN, GA, SO, GAA... -> vittorie e shutout al posto
         // di gol e assist; "pts" = vittorie, a pari più shutout.
@@ -568,15 +733,92 @@ internal object TeamSportStats {
             if (goalie) {
                 val w = n.getOrElse(winCol) { 0 }
                 val so = if (soCol >= 0) n.getOrElse(soCol) { 0 } else 0
-                Row(season, cell(r[1]), teamLink(r[1]), cell(r[2]), n[3], w, so, w * 100 + so)
+                EnHockeyRow(season, cell(r[1]), teamLink(r[1]), cell(r[2]), n[3], w, so, w * 100 + so)
             } else {
-                Row(season, cell(r[1]), teamLink(r[1]), cell(r[2]), n[3], n[4], n[5], n[6])
+                EnHockeyRow(season, cell(r[1]), teamLink(r[1]), cell(r[2]), n[3], n[4], n[5], n[6])
             }
         }
-        val league = rows.groupBy { it.league }.maxByOrNull { (_, l) -> l.sumOf { it.gp } }?.key ?: return null
+        return rows to goalie
+    }
+
+    /** Campionato principale (quello con più partite, di solito la NHL) tra le righe della tabella. */
+    private fun mainLeague(rows: List<EnHockeyRow>): String? =
+        rows.groupBy { it.league }.maxByOrNull { (_, l) -> l.sumOf { it.gp } }?.key
+
+    /**
+     * Hockey: stagione con più punti (gol + assist) nella tabella "Regular season and playoffs" della
+     * voce inglese (colonne Season, Team, League, GP, G, A, Pts, PIM della stagione regolare), solo nel
+     * campionato principale del giocatore (quello con più partite, di solito la NHL). Portieri: la
+     * stagione con più vittorie ([BestSeason.gol] = vittorie, [BestSeason.extra] = shutout).
+     */
+    fun englishHockeyBestSeason(text: String): BestSeason? {
+        val (rows, _) = englishHockeyRows(text) ?: return null
+        val league = mainLeague(rows) ?: return null
         val best = rows.filter { it.league == league && it.gp > 0 }
-            .maxWithOrNull(compareBy<Row> { it.pts }.thenBy { -it.gp }) ?: return null
+            .maxWithOrNull(compareBy<EnHockeyRow> { it.pts }.thenBy { -it.gp }) ?: return null
         return BestSeason(best.season, best.team, best.link, best.gp, best.g, best.a)
+    }
+
+    /** Hockey dalla voce inglese: periodi per squadra del campionato principale (portieri senza gol né assist). */
+    fun englishHockeySpells(text: String): List<Spell> {
+        val (rows, goalie) = englishHockeyRows(text) ?: return emptyList()
+        val league = mainLeague(rows) ?: return emptyList()
+        return hockeySpellsFromSeasons(
+            rows.filter { it.league == league }.map {
+                HockeySeason(it.season, it.team, it.link, it.league, it.gp, it.g, it.a, it.pts, goalie)
+            },
+        )
+    }
+
+    data class BaseballStats(
+        val homeRun: Int = 0,
+        val rbi: Int = 0,
+        val valide: Int = 0,
+        val vittorie: Int = 0,
+        val strikeout: Int = 0,
+        val allStar: Int = 0,
+        val worldSeries: Int = 0,
+        val stagioni: Int = 0,
+        val ruolo: String = "",
+    )
+
+    private val allStarRegex = Regex("""(\d+)\s*[×x]\s*(?:MLB\s+)?All-Star""", RegexOption.IGNORE_CASE)
+    private val worldSeriesRegex = Regex("""(\d+)\s*[×x]\s*World Series champion""", RegexOption.IGNORE_CASE)
+
+    /**
+     * Baseball: dall'infobox della voce inglese ({{Infobox baseball biography}}) le statistiche
+     * "stat_labelN / stat_valueN" (fuoricampo, RBI, valide; per i lanciatori vittorie dal record
+     * "Win–loss" e strikeout), All-Star e World Series dagli "awards", stagioni da debutto e ultima partita.
+     */
+    fun englishBaseball(text: String): BaseballStats? {
+        val box = WikiTemplates.findPrefixed(text, "Infobox baseball").firstOrNull()?.let(WikiTemplates::params) ?: return null
+        var result = BaseballStats(ruolo = WikiTemplates.clean(box["position"].orEmpty()).split(',', '/').first().trim())
+        for (i in 1..10) {
+            val label = WikiTemplates.clean(box["stat_label$i"] ?: box["statlabel$i"] ?: continue).lowercase()
+            val value = enInt(WikiTemplates.clean(box["stat_value$i"] ?: box["statvalue$i"] ?: continue))
+            result = when {
+                "home run" in label -> result.copy(homeRun = value)
+                "batted in" in label || label == "rbi" -> result.copy(rbi = value)
+                label.startsWith("hit") -> result.copy(valide = value)
+                "win" in label && "loss" in label -> result.copy(vittorie = value)
+                "strikeout" in label -> result.copy(strikeout = value)
+                else -> result
+            }
+        }
+        // Riconoscimenti: "awards" nelle voci attuali, "highlights" in quelle più vecchie.
+        val highlights = WikiTemplates.clean(box["awards"].orEmpty() + "\n" + box["highlights"].orEmpty())
+        val allStar = allStarRegex.find(highlights)?.groupValues?.get(1)?.toIntOrNull()
+            ?: if (highlights.contains("All-Star", ignoreCase = true)) 1 else 0
+        val ws = worldSeriesRegex.find(highlights)?.groupValues?.get(1)?.toIntOrNull()
+            ?: if (highlights.contains("World Series champion", ignoreCase = true)) 1 else 0
+        fun year(vararg keys: String) = keys.firstNotNullOfOrNull { k -> box[k]?.let { seasonYear.find(it)?.value?.toIntOrNull() } }
+        val debut = year("debut_year", "debutyear", "debut_date", "debutdate")
+        val last = year("final_year", "finalyear", "final_date", "finaldate")
+        return result.copy(
+            allStar = allStar,
+            worldSeries = ws,
+            stagioni = if (debut != null) ((last ?: thisYear()) - debut + 1).coerceAtLeast(1) else 0,
+        )
     }
 
     // ---------------------------------------------------------------- hockey: tabella di it.wikipedia

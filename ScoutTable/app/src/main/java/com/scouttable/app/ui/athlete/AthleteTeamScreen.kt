@@ -113,6 +113,7 @@ fun AthleteTeamScreen(sport: Sport, padding: PaddingValues) {
                     },
                     style = MaterialTheme.typography.titleMedium,
                 )
+                com.scouttable.app.ui.common.LeagueBadges(sport, Modifier.padding(vertical = 6.dp))
                 Text(
                     if (sport.isTeamSport) {
                         "I giocatori in lista raggruppati per squadra principale (quella con più partite). " +

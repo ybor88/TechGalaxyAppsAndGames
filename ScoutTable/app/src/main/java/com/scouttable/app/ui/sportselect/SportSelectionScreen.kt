@@ -28,6 +28,10 @@ import androidx.compose.material.icons.filled.SportsMma
 import androidx.compose.material.icons.filled.SportsMotorsports
 import androidx.compose.material.icons.filled.SportsSoccer
 import androidx.compose.material.icons.filled.TwoWheeler
+import androidx.compose.material.icons.filled.SportsBaseball
+import androidx.compose.material.icons.filled.SportsVolleyball
+import androidx.compose.material.icons.filled.DirectionsBike
+import androidx.compose.material.icons.filled.BeachAccess
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -158,6 +162,17 @@ fun SportSelectionScreen(onSportSelected: (Sport) -> Unit) {
                         icon = Icons.Default.SportsHockey,
                         onClick = { onSportSelected(Sport.HOCKEY) },
                     )
+                    // Altri sport: stesse funzioni degli sport di squadra (lista, genera, classifiche, campo).
+                    listOf(
+                        Sport.BASEBALL to Icons.Default.SportsBaseball,
+                        Sport.CALCIO_A_5 to Icons.Default.SportsSoccer,
+                        Sport.BASKET_3X3 to Icons.Default.SportsBasketball,
+                        Sport.BEACH_SOCCER to Icons.Default.BeachAccess,
+                        Sport.PALLAVOLO to Icons.Default.SportsVolleyball,
+                        Sport.CICLISMO to Icons.Default.DirectionsBike,
+                    ).forEach { (sport, icon) ->
+                        SportCard(title = sport.label, icon = icon, onClick = { onSportSelected(sport) })
+                    }
 
                     Text(
                         text = "Stato fonti dati",

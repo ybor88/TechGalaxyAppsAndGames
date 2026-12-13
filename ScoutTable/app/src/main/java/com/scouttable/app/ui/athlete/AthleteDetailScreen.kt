@@ -48,6 +48,7 @@ import com.scouttable.app.data.athlete.gareVinte
 import com.scouttable.app.data.athlete.giriVeloci
 import com.scouttable.app.data.athlete.incontri
 import com.scouttable.app.data.athlete.labelFor
+import com.scouttable.app.data.athlete.scoresGoals
 import com.scouttable.app.data.athlete.bestSeasonDetail
 import com.scouttable.app.data.athlete.bestSeasonTitle
 import com.scouttable.app.data.athlete.mondiali
@@ -87,9 +88,14 @@ fun AthleteDetailScreen(sport: Sport, playerId: String, onBack: () -> Unit) {
                     IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Indietro") }
                 },
                 actions = {
-                    current?.proballersUrl?.takeIf { it.isNotBlank() }?.let { url ->
+                    // Più link salvati (hockey: voce italiana e inglese, separate da " | "): un'icona per link.
+                    current?.proballersUrl?.split(" | ")?.map { it.trim() }?.filter { it.isNotBlank() }?.forEach { url ->
+                        val lang = Regex("""//(\w+)(?:\.m)?\.wikipedia""").find(url)?.groupValues?.get(1)?.uppercase()
                         IconButton(onClick = { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } }) {
-                            Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = "Apri Wikipedia")
+                            Box(contentAlignment = Alignment.BottomEnd) {
+                                Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = "Apri Wikipedia ${lang.orEmpty()}".trim())
+                                if (lang != null) Text(lang, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                            }
                         }
                     }
                     IconButton(onClick = { editing = true }, enabled = current != null) {
@@ -239,6 +245,8 @@ private fun statTiles(p: Player): List<Pair<String, String>> =
         "Pareggi" to "${p.pareggi}",
         "% vittorie" to AthleteScoring.format(com.scouttable.app.data.athlete.AthleteMetric.PERCENTUALE, AthleteScoring.percentualeVittorie(p)),
         "% KO" to if (p.vinti > 0) "${p.vintiKo * 100 / p.vinti}%" else "—",
+    ) + if (p.sport == Sport.WRESTLING) emptyList() else listOf(
+        // Wrestling: i titoli non si mostrano nella card.
         AthleteScoring.titlesLabel(p.sport) to "${p.titoli}",
     )
 
@@ -246,15 +254,16 @@ private fun statTiles(p: Player): List<Pair<String, String>> =
 private fun teamStatTiles(p: Player): List<Pair<String, String>> {
     val general = AthleteScoring.generalMetric(p.sport)
     val derived = when (p.sport) {
-        Sport.FOOTBALL -> listOf(general.label to AthleteScoring.formatValue(p, general))
+        Sport.FOOTBALL, Sport.BASEBALL, Sport.PALLAVOLO, Sport.CICLISMO ->
+            listOf(general.labelFor(p.sport) to AthleteScoring.formatValue(p, general))
         Sport.HOCKEY -> listOf(
             general.labelFor(p.sport) to AthleteScoring.formatValue(p, general),
             "Punti (gol + assist)" to "${AthleteScoring.puntiTotali(p)}",
             "Partite totali" to "${AthleteScoring.partiteTotali(p)}",
         )
         else -> listOf(
-            general.label to AthleteScoring.formatValue(p, general),
-            "Punti totali" to "${AthleteScoring.puntiTotali(p)}",
+            general.labelFor(p.sport) to AthleteScoring.formatValue(p, general),
+            (if (p.sport.scoresGoals) "Gol totali" else "Punti totali") to "${AthleteScoring.puntiTotali(p)}",
             "Presenze totali" to "${AthleteScoring.partiteTotali(p)}",
         )
     }

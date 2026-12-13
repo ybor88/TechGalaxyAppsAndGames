@@ -14,6 +14,11 @@ import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.filled.MilitaryTech
 import androidx.compose.material.icons.filled.SportsFootball
 import androidx.compose.material.icons.filled.SportsHockey
+import androidx.compose.material.icons.filled.SportsBaseball
+import androidx.compose.material.icons.filled.SportsBasketball
+import androidx.compose.material.icons.filled.SportsSoccer
+import androidx.compose.material.icons.filled.SportsVolleyball
+import androidx.compose.material.icons.filled.DirectionsBike
 import androidx.compose.material.icons.filled.SportsMma
 import androidx.compose.material.icons.filled.SportsRugby
 import androidx.compose.material.icons.filled.UploadFile
@@ -57,6 +62,7 @@ private fun AthleteTab.label(sport: Sport): String = when (this) {
     AthleteTab.GRIGLIA -> when (sport) {
         Sport.SUMO -> "Dohyō"
         Sport.MMA -> "Gabbia"
+        Sport.CICLISMO -> "Squadra"
         else -> when {
             sport.isCombat -> "Ring"
             sport.isTeamSport -> "Campo"
@@ -121,6 +127,11 @@ fun AthleteHomeScreen(sport: Sport, onSwitchSport: () -> Unit, onOpenPlayer: (St
                         Sport.FOOTBALL -> Icons.Default.SportsFootball
                         Sport.RUGBY -> Icons.Default.SportsRugby
                         Sport.HOCKEY -> Icons.Default.SportsHockey
+                        Sport.BASEBALL -> Icons.Default.SportsBaseball
+                        Sport.CALCIO_A_5, Sport.BEACH_SOCCER -> Icons.Default.SportsSoccer
+                        Sport.BASKET_3X3 -> Icons.Default.SportsBasketball
+                        Sport.PALLAVOLO -> Icons.Default.SportsVolleyball
+                        Sport.CICLISMO -> Icons.Default.DirectionsBike
                         else -> if (sport.isCombat) Icons.Default.SportsMma else Icons.Default.Flag
                     },
                 ).forEach { (t, icon) ->

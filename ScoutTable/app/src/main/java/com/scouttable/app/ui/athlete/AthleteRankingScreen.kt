@@ -116,6 +116,11 @@ private fun subtitleFor(sport: Sport, metric: AthleteMetric): String = when (met
     AthleteMetric.PUNTI_PARTITA -> if (sport == Sport.HOCKEY) {
         "Gol + assist diviso partite giocate, club e Nazionale (Wikipedia). " +
             "Sotto, punti e partite e il distacco dalla media (↑ sopra, ↓ sotto)."
+    } else if (sport == Sport.CALCIO_A_5 || sport == Sport.BEACH_SOCCER) {
+        "Gol segnati diviso presenze, club e Nazionale (Wikipedia o inseriti a mano / da immagine). " +
+            "Sotto, gol e presenze e il distacco dalla media."
+    } else if (sport == Sport.BASKET_3X3) {
+        "Punti segnati diviso partite, club e Nazionale. Sotto, punti e partite e il distacco dalla media."
     } else {
         "Punti segnati diviso presenze, club e Nazionale (Wikipedia). " +
             "Favorisce chi calcia (mediani d'apertura); sotto, punti e presenze e il distacco dalla media."
@@ -124,5 +129,10 @@ private fun subtitleFor(sport: Sport, metric: AthleteMetric): String = when (met
         "(touchdown e intercetti dall'infobox di en.wikipedia). Sotto, TD, intercetti e stagioni e il distacco dalla media (↑ sopra, ↓ sotto)."
     AthleteMetric.TOUCHDOWN, AthleteMetric.YARD, AthleteMetric.TACKLE_FB, AthleteMetric.SACK, AthleteMetric.INTERCETTI ->
         "Totali di carriera NFL dall'infobox di en.wikipedia; in classifica solo chi ha questa statistica (dipende dal ruolo)."
+    AthleteMetric.HOME_RUN, AthleteMetric.RBI, AthleteMetric.VALIDE, AthleteMetric.VITTORIE_LANCIATORE, AthleteMetric.STRIKEOUT ->
+        "Totali di carriera MLB dall'infobox di en.wikipedia; in classifica solo chi ha questa statistica " +
+            "(i battitori non hanno vittorie né strikeout, i lanciatori non hanno fuoricampo)."
+    AthleteMetric.VITTORIE_STAGIONE -> "Vittorie da professionista diviso stagioni (Palmarès di it.wikipedia). " +
+        "Sotto, vittorie e Grandi Giri e il distacco dalla media."
     else -> "Ordinati per ${metric.labelFor(sport).lowercase()}; a parità vale la classifica generale."
 }

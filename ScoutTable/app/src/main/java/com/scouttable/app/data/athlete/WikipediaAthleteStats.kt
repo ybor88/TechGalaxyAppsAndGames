@@ -78,6 +78,8 @@ data class AthleteData(
     val mvp: Int = 0,
     /** Lingua della voce letta: "it" di norma, "en" per gli sport da combattimento senza voce italiana. */
     val lang: String = "it",
+    /** Sport di squadra: voce en.wikipedia dello stesso giocatore (indicata nel link o trovata dai langlinks). */
+    val enTitle: String? = null,
 )
 
 /**
@@ -105,7 +107,7 @@ object WikipediaAthleteStats {
     /** Titolo della voce it.wikipedia da un link (anche en.wikipedia, tradotto con i langlinks). */
     fun titleFromUrl(url: String?): String? {
         if (url.isNullOrBlank()) return null
-        val m = Regex("""(\w+)(?:\.m)?\.wikipedia\.org/wiki/([^?#\s]+)""", RegexOption.IGNORE_CASE).find(url) ?: return null
+        val m = Regex("""(\w+)(?:\.m)?\.wikipedia\.org/wiki/([^?#\s|]+)""", RegexOption.IGNORE_CASE).find(url) ?: return null
         val lang = m.groupValues[1].lowercase()
         val title = URLDecoder.decode(m.groupValues[2], "UTF-8").replace('_', ' ').trim()
         return if (lang == "it") title else WikipediaItCareerStats.linkedTitle(lang, title, "it")
@@ -114,7 +116,7 @@ object WikipediaAthleteStats {
     /** Titolo della voce en.wikipedia se [url] è un link inglese, altrimenti null. */
     private fun englishTitleFromUrl(url: String?): String? {
         if (url.isNullOrBlank()) return null
-        val m = Regex("""\ben(?:\.m)?\.wikipedia\.org/wiki/([^?#\s]+)""", RegexOption.IGNORE_CASE).find(url) ?: return null
+        val m = Regex("""\ben(?:\.m)?\.wikipedia\.org/wiki/([^?#\s|]+)""", RegexOption.IGNORE_CASE).find(url) ?: return null
         return URLDecoder.decode(m.groupValues[1], "UTF-8").replace('_', ' ').trim()
     }
 
@@ -126,19 +128,28 @@ object WikipediaAthleteStats {
         if (sport.isCombat && enUrlTitle != null && itTitle == null) {
             return@withContext fetchEnglishFighter(sport, enUrlTitle)
         }
+        // Sport di squadra con il solo link inglese (nessuna voce italiana collegata): voce inglese.
+        if (sport.isTeamSport && enUrlTitle != null && itTitle == null) {
+            return@withContext fetchEnglishTeamPlayer(sport, enUrlTitle)
+        }
         val title = itTitle ?: name.trim()
         val text = rawWikitext(title) ?: run {
             delay(800)
             rawWikitext(title)
-        } ?: return@withContext if (sport.isCombat) fetchEnglishFighter(sport, enUrlTitle ?: name.trim())
-        else Result.Missing("voce \"$title\" non trovata su it.wikipedia.org")
+        } ?: return@withContext when {
+            sport.isCombat -> fetchEnglishFighter(sport, enUrlTitle ?: name.trim())
+            // Baseball e hockey: molti giocatori hanno solo la voce inglese.
+            sport.isTeamSport && (enUrlTitle != null || sport == Sport.BASEBALL || sport == Sport.HOCKEY) ->
+                fetchEnglishTeamPlayer(sport, enUrlTitle ?: name.trim())
+            else -> Result.Missing("voce \"$title\" non trovata su it.wikipedia.org")
+        }
         val parsed = parse(sport, text.second, text.first)
         // MotoGP: la voce italiana spesso non indica la squadra (es. Valentino Rossi); quella inglese
         // ha "MotoGP Manufacturers" con gli anni: si prende la casa con più stagioni e il suo logo.
         if (sport == Sport.MOTOGP && parsed is Result.Found && parsed.data.team.isBlank()) {
             return@withContext Result.Found(motoGpTeamFromEnglish(parsed.data))
         }
-        if (sport.isTeamSport && parsed is Result.Found) return@withContext completeTeamSport(sport, parsed.data)
+        if (sport.isTeamSport && parsed is Result.Found) return@withContext completeTeamSport(sport, parsed.data, enUrlTitle)
         if (!sport.isCombat || sport == Sport.WRESTLING || parsed !is Result.Found) return@withContext parsed
         // Sport da combattimento: record e titoli mancanti su it.wikipedia si completano dalla voce
         // inglese dello stesso atleta (infobox con il record, sezione dei titoli, yūshō del sumo).
@@ -202,30 +213,116 @@ object WikipediaAthleteStats {
         }
     }
 
+    /** Sport di squadra scartati se la voce non ha né partite né stagioni (negli altri si completano a mano o da immagine). */
+    private val STRICT_TEAM_SPORTS = setOf(Sport.FOOTBALL, Sport.RUGBY, Sport.HOCKEY)
+
     /**
-     * Football: yard, touchdown, tackle, sack e intercetti dall'infobox della voce inglese (quella
-     * italiana non li riporta). Scartato solo chi resta senza nessuna statistica.
+     * Completa gli sport di squadra con la voce inglese ([explicitEn] se l'utente l'ha incollata,
+     * altrimenti quella collegata dai langlinks):
+     * - Football: yard, touchdown, tackle, sack e intercetti dall'infobox e la stagione migliore;
+     * - Hockey: la stagione migliore e, se la voce italiana non ha le partite, i totali della tabella
+     *   inglese; il titolo inglese si salva sempre, per memorizzare entrambi i link;
+     * - Baseball: fuoricampo, RBI, valide, vittorie, strikeout, All-Star e World Series dall'infobox.
      */
-    private fun completeTeamSport(sport: Sport, parsed: AthleteData): Result {
-        // Football e hockey: la voce inglese ha la tabella stagione per stagione (stagione migliore);
-        // il rugby no, il periodo migliore viene già dai club di it.wikipedia.
-        // Hockey: se la voce italiana ha la tabella delle stagioni, la stagione migliore viene già da lì.
-        val enText = if (sport == Sport.RUGBY || (sport == Sport.HOCKEY && parsed.best != null)) null else {
-            val enTitle = runCatching { WikipediaItCareerStats.linkedTitle("it", parsed.title, "en") }.getOrNull()
-            enTitle?.let { rawWikitext(it, lang = "en")?.second }
+    private fun completeTeamSport(sport: Sport, parsed: AthleteData, explicitEn: String? = null): Result {
+        val needsEn = when (sport) {
+            Sport.FOOTBALL, Sport.BASEBALL -> true
+            Sport.HOCKEY -> parsed.best == null || parsed.partite == 0 || explicitEn != null
+            else -> false
         }
+        val enTitle = explicitEn ?: if (needsEn || sport == Sport.HOCKEY) {
+            runCatching { WikipediaItCareerStats.linkedTitle("it", parsed.title, "en") }.getOrNull()
+        } else null
+        val enText = if (needsEn) enTitle?.let { rawWikitext(it, lang = "en")?.second } else null
         val data = when (sport) {
             Sport.FOOTBALL -> {
                 val en = enText?.let(TeamSportStats::englishFootball)
                 val enriched = if (en != null) TeamSportStats.enrichFootball(parsed, en) else parsed
                 enriched.copy(best = enText?.let(TeamSportStats::englishFootballBestSeason))
             }
-            Sport.HOCKEY -> if (parsed.best != null) parsed else parsed.copy(best = enText?.let(TeamSportStats::englishHockeyBestSeason))
+            Sport.HOCKEY -> {
+                var d = if (parsed.best != null) parsed else parsed.copy(best = enText?.let(TeamSportStats::englishHockeyBestSeason))
+                if (d.partite == 0 && enText != null) {
+                    val spells = TeamSportStats.englishHockeySpells(enText)
+                    d = d.copy(partite = spells.sumOf { it.partite }, segnati = spells.sumOf { it.punti }, assistTeam = spells.sumOf { it.assist })
+                }
+                d
+            }
+            Sport.BASEBALL -> enText?.let(TeamSportStats::englishBaseball)?.let { applyBaseball(parsed, it) } ?: parsed
             else -> parsed
-        }
-        return if (data.partite == 0 && data.partiteNaz == 0) {
+        }.copy(enTitle = enTitle)
+        return if (sport in STRICT_TEAM_SPORTS && data.partite == 0 && data.partiteNaz == 0) {
             Result.Missing("la voce \"${data.title}\" non riporta partite né stagioni giocate")
         } else Result.Found(data)
+    }
+
+    /** Statistiche del baseball dall'infobox inglese nelle colonne dei dati (vedi la tabella in AthleteStats.kt). */
+    private fun applyBaseball(d: AthleteData, b: TeamSportStats.BaseballStats): AthleteData = d.copy(
+        segnati = b.homeRun,
+        assistTeam = b.rbi,
+        tackleFb = b.valide,
+        sack = b.strikeout,
+        intercetti = b.vittorie,
+        partiteNaz = b.allStar,
+        titoli = maxOf(d.titoli, b.worldSeries),
+        partite = if (d.partite > 0) d.partite else b.stagioni,
+        ruolo = d.ruolo.ifBlank { b.ruolo },
+    )
+
+    /**
+     * Sport di squadra letti dalla sola voce en.wikipedia (giocatore senza voce italiana, o link
+     * inglese incollato da solo): anagrafica e ruolo dall'infobox; hockey: squadre, partite, gol,
+     * assist e stagione migliore dalla tabella delle statistiche; baseball: le statistiche dell'infobox.
+     */
+    private fun fetchEnglishTeamPlayer(sport: Sport, enTitle: String): Result {
+        val (title, raw) = rawWikitext(enTitle, lang = "en")
+            ?: return Result.Missing("voce \"$enTitle\" non trovata né su it.wikipedia.org né su en.wikipedia.org")
+        val text = raw.replace(Regex("""<!--.*?-->""", RegexOption.DOT_MATCHES_ALL), "")
+        val infobox = WikiTemplates.findPrefixed(text, "Infobox").firstOrNull()?.let(WikiTemplates::params).orEmpty()
+        fun field(vararg keys: String): String =
+            keys.firstNotNullOfOrNull { k -> infobox[k]?.let(WikiTemplates::clean)?.ifBlank { null } }.orEmpty()
+        val nome = field("name").split(Regex("""<br\s*/?>""", RegexOption.IGNORE_CASE)).first().trim()
+            .ifBlank { title.replace(Regex("""\s*\([^)]*\)"""), "") }
+        val anno = Regex("""\b(1[89]\d{2}|20\d{2})\b""").find(infobox["birth_date"].orEmpty())?.value?.toIntOrNull() ?: 0
+        val nazione = field("nationality", "national_team", "country").let { raw ->
+            raw.takeIf { it.isNotBlank() }?.let { com.scouttable.app.data.lookup.countryFromDemonym(it) ?: englishCountry(it.split(',', '/').first()) }
+        } ?: field("birth_place").split(',').lastOrNull()?.let(::englishCountry).orEmpty()
+        val female = Regex("""\[\[Category:[^\]]*\b(?:female|women's|sportswomen)\b""", RegexOption.IGNORE_CASE).containsMatchIn(text)
+        val spells = if (sport == Sport.HOCKEY) TeamSportStats.englishHockeySpells(text) else emptyList()
+        var data = AthleteData(
+            title = title,
+            nome = nome,
+            anno = anno,
+            nazione = nazione,
+            female = female,
+            retired = field("death_date").isNotBlank() || field("final_year", "finalyear", "career_end").isNotBlank(),
+            team = TeamSportStats.mainTeam(spells, bySeasons = false).ifBlank { field("team", "final_team", "debut_team") },
+            competizione = TeamSportStats.competitionLabel(sport),
+            stagioni = TeamSportStats.careerRange(spells.map { it.anni }),
+            imageFile = infobox["image"]?.let(WikiTemplates::clean)?.removePrefix("File:")?.removePrefix("file:")?.trim()?.ifBlank { null },
+            ruolo = field("position").split(',', '/').first().trim(),
+            lang = "en",
+            enTitle = title,
+        )
+        if (sport == Sport.HOCKEY) {
+            data = data.copy(
+                partite = spells.sumOf { it.partite },
+                segnati = spells.sumOf { it.punti },
+                assistTeam = spells.sumOf { it.assist },
+                best = TeamSportStats.englishHockeyBestSeason(text),
+            )
+        }
+        if (sport == Sport.BASEBALL) TeamSportStats.englishBaseball(text)?.let { data = applyBaseball(data, it) }
+        return if (sport in STRICT_TEAM_SPORTS && data.partite == 0) {
+            Result.Missing("la voce inglese \"$title\" non riporta le statistiche di carriera")
+        } else Result.Found(data)
+    }
+
+    /** Link salvati di un giocatore di hockey: voce italiana e voce inglese, separate da " | ". */
+    private fun hockeyLinks(data: AthleteData, sourceUrl: String?): String? {
+        val it = if (data.lang == "it") "https://it.wikipedia.org/wiki/" + data.title.replace(' ', '_') else null
+        val en = data.enTitle?.let { "https://en.wikipedia.org/wiki/" + it.replace(' ', '_') }
+        return listOfNotNull(it, en).joinToString(" | ").ifBlank { sourceUrl?.trim()?.ifBlank { null } }
     }
 
     private fun motoGpTeamFromEnglish(data: AthleteData): AthleteData {
@@ -300,7 +397,8 @@ object WikipediaAthleteStats {
             nazione = data.nazione,
             logoPath = photo,
             competizione = data.competizione,
-            proballersUrl = sourceUrl?.trim()?.ifBlank { null }
+            proballersUrl = (if (sport == Sport.HOCKEY) hockeyLinks(data, sourceUrl) else null)
+                ?: sourceUrl?.trim()?.ifBlank { null }
                 ?: ("https://${data.lang}.wikipedia.org/wiki/" + data.title.replace(' ', '_')),
             secondLogoPeriodo = data.stagioni,
             // Lotte: sempre dalla voce (anche nel ruolo); altri sport: solo se la voce dice "F",

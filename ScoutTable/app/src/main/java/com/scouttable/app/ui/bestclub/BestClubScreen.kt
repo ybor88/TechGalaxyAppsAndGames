@@ -85,6 +85,7 @@ fun BestClubScreen(sport: Sport, padding: PaddingValues) {
             )
             TotalCountBadge(players.size)
         }
+        com.scouttable.app.ui.common.LeagueBadges(sport, Modifier.padding(bottom = 6.dp))
         GenderTabs(female, { female = it }, modifier = Modifier.padding(bottom = 4.dp))
         // Le descrizioni scorrono con la lista: in orizzontale lo spazio sotto il titolo è poco.
         LazyColumn(modifier = Modifier.weight(1f)) {

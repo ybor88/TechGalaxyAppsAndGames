@@ -53,6 +53,23 @@ Basket/Calcio:
   dei club per titoli, maschile e femminile. Se l'app contiene competizioni nuove mai scaricate,
   all'apertura i dati si aggiornano da soli.
 
+- **Altri sport** (card proprie, stesse schermate di Football/Rugby/Hockey): Baseball (statistiche
+  dall'infobox della voce inglese), Calcio a 5, Basket 3vs3, Beach soccer, Pallavolo e Ciclismo
+  (vittorie, tappe e Grandi Giri, monumento e mondiali dal Palmarès di it.wikipedia).
+- **Campo**: solo i titolari di ogni sport (hockey 6, rugby 15, baseball 9, pallavolo 6, calcio a 5 e
+  beach soccer 5, 3vs3 3, ciclismo 8); il football ha anche la panchina fino al roster NFL di 53. Nel
+  ring solo 4 lottatori. Campi disegnati in proporzione (pista da hockey non più schiacciata).
+- **Loghi delle leghe** (NBA, FIBA, FIFA, NFL, NHL, UFC, WWE, WBC/WBA/IBF/WBO, F1, MotoGP, MLB, FIVB,
+  UCI…) sui campi e nelle schermate "Miglior squadra/club": letti dall'infobox della voce inglese di
+  Wikipedia e scaricati al momento, con la sigla come riserva (`ui/common/LeagueBadges.kt`).
+- **Hockey, link IT + EN**: in Genera si possono incollare sulla stessa riga la voce italiana e quella
+  inglese (`link_it | link_en`); entrambe vengono memorizzate sul giocatore (se ne manca una la
+  trova l'app) e la scheda ha un pulsante per ciascuna.
+- **Statistiche da immagine** (tutti gli sport): "Statistiche da immagine" nei dialoghi di modifica e
+  "Nuovo giocatore da immagine" in Genera. L'OCR di ML Kit (Google Play Services) legge l'immagine sul
+  dispositivo e `data/ocr/StatsOcr.kt` abbina i numeri alle statistiche dello sport: tabelle con
+  sigle (GP, G, A, PTS, HR, TD…, riga del totale) o righe "etichetta valore".
+
 ## Recupero automatico dei dati da internet
 
 Non serve preparare nessun file: "Genera nuova lista" e "Aggiorna nuova lista" mostrano solo
