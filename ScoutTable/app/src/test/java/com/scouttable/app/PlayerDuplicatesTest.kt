@@ -70,4 +70,29 @@ class PlayerDuplicatesTest {
         ))
         assertTrue(g.none { gr -> gr.players.map { it.id }.containsAll(listOf("2", "3")) })
     }
+
+    @Test fun nomiSimiliConDatiUgualiSonoPossibiliDuplicati() {
+        val r = PlayerDuplicates.report(listOf(
+            p("1", "Luka Doncic", 1999, "Slovenia"), p("2", "L. Doncic", 1999, "Slovenia"),
+            p("3", "Doncic Luka", 0, "Slovenia", presenze = 0),
+            p("4", "Lebron Jmaes", 1984, "USA"), p("5", "LeBron James", 1984, "USA"),
+        ))
+        assertTrue(r.sure.isEmpty())
+        assertEquals(2, r.possible.size)
+        assertTrue(r.possible.all { it.possible })
+    }
+
+    @Test fun nomiSimiliConDatiDiversiNonSonoDuplicati() {
+        val r = PlayerDuplicates.report(listOf(p("1", "Marco Rossi", 1990), p("2", "Mario Rossi", 1995)))
+        assertTrue(r.groups.isEmpty())
+    }
+
+    @Test fun stessoNomeSenzaAnnoEPossibileEOmonimiElencati() {
+        val r = PlayerDuplicates.report(listOf(
+            p("1", "Rossi", 0), p("2", "Rossi", 1990),
+            p("3", "Paolo Maldini", 1968), p("4", "Paolo Maldini", 2001),
+        ))
+        assertTrue(r.possible.single().players.map { it.id }.toSet() == setOf("1", "2"))
+        assertEquals(listOf("3", "4"), r.homonyms.single().map { it.id })
+    }
 }

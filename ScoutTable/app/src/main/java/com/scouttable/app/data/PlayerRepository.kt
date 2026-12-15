@@ -179,18 +179,28 @@ class PlayerRepository(
 
     suspend fun deletePlayer(id: String) = dao.deleteById(id)
 
-    /** Gruppi di giocatori duplicati di [sport] (vedi [PlayerDuplicates]); niente viene eliminato. */
-    suspend fun findDuplicates(sport: Sport): List<DuplicateGroup> {
+    /** Duplicati certi, possibili duplicati e omonimi di [sport] (vedi [PlayerDuplicates]); niente viene eliminato. */
+    suspend fun findDuplicates(sport: Sport): DuplicateReport {
         val players = dao.getAllBySport(sport)
-        return kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { PlayerDuplicates.find(players) }
+        return kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { PlayerDuplicates.report(players) }
     }
 
     /** Elimina i duplicati dei gruppi confermati dall'utente: in ogni gruppo resta solo la scheda
      *  scelta, che eredita stella/scouting/visionato delle altre. Restituisce quante schede ha eliminato. */
     suspend fun removeDuplicates(groups: List<DuplicateGroup>): Int {
         if (groups.isEmpty()) return 0
-        dao.upsertAll(groups.map { PlayerDuplicates.merged(it) })
-        val ids = groups.flatMap { g -> g.remove.map { it.id } }
+        // Un giocatore può stare in un gruppo certo e in uno possibile: se la scheda da tenere di
+        // un gruppo è già stata eliminata da un altro gruppo, quel gruppo si salta.
+        val deleted = mutableSetOf<String>()
+        val kept = mutableListOf<Player>()
+        groups.forEach { g ->
+            if (g.keepId in deleted) return@forEach
+            kept.removeAll { k -> g.remove.any { it.id == k.id } }
+            kept += PlayerDuplicates.merged(g)
+            deleted += g.remove.map { it.id }
+        }
+        dao.upsertAll(kept)
+        val ids = deleted.toList()
         ids.chunked(500).forEach { dao.deleteByIds(it) }
         return ids.size
     }

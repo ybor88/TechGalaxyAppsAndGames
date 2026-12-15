@@ -34,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.scouttable.app.data.DuplicateGroup
+import com.scouttable.app.data.DuplicateReport
 import com.scouttable.app.data.Player
 import com.scouttable.app.data.Sport
 import com.scouttable.app.data.rememberPlayerRepository
@@ -44,14 +45,16 @@ import kotlinx.coroutines.launch
  * mancanti con quelli dei compagni dello stesso club ([com.scouttable.app.data.PlayerRepository.fixClubLogos]).
  * Duplicati: cerca le schede doppie di [sport], le mostra divise per
  * gruppo e chiede conferma. Niente viene eliminato senza conferma; per ogni gruppo si può scegliere
- * quale scheda tenere o escludere il gruppo. [onResult] riceve il messaggio dell'esito.
+ * quale scheda tenere o escludere il gruppo. I possibili duplicati (nomi simili ma dati uguali)
+ * partono non spuntati: si eliminano solo se l'utente li approva. Gli omonimi (stesso nome,
+ * persone diverse) sono solo elencati. [onResult] riceve il messaggio dell'esito.
  */
 @Composable
 fun DuplicatePlayersButton(sport: Sport, onResult: (String) -> Unit) {
     val repository = rememberPlayerRepository()
     val scope = rememberCoroutineScope()
     var searching by remember { mutableStateOf(false) }
-    var groups by remember { mutableStateOf<List<DuplicateGroup>?>(null) }
+    var report by remember { mutableStateOf<DuplicateReport?>(null) }
 
     if (searching) {
         CircularProgressIndicator(modifier = Modifier.size(24.dp).padding(2.dp), strokeWidth = 2.dp)
@@ -60,13 +63,13 @@ fun DuplicatePlayersButton(sport: Sport, onResult: (String) -> Unit) {
             searching = true
             scope.launch {
                 val found = repository.findDuplicates(sport)
-                if (found.isEmpty()) {
+                if (found.groups.isEmpty()) {
                     val fixed = repository.fixClubLogos(sport)
                     searching = false
-                    onResult("Nessun duplicato trovato in ${sport.label}." + logosMessage(fixed))
+                    onResult("Nessun duplicato trovato in ${sport.label}." + homonymsMessage(found.homonyms.size) + logosMessage(fixed))
                 } else {
                     searching = false
-                    groups = found
+                    report = found
                 }
             }
         }) {
@@ -74,12 +77,12 @@ fun DuplicatePlayersButton(sport: Sport, onResult: (String) -> Unit) {
         }
     }
 
-    groups?.let { found ->
+    report?.let { found ->
         DuplicatePlayersDialog(
             sport = sport,
-            groups = found,
+            report = found,
             onConfirm = { confirmed ->
-                groups = null
+                report = null
                 scope.launch {
                     val removed = repository.removeDuplicates(confirmed)
                     val fixed = repository.fixClubLogos(sport)
@@ -91,7 +94,7 @@ fun DuplicatePlayersButton(sport: Sport, onResult: (String) -> Unit) {
                 }
             },
             onDismiss = {
-                groups = null
+                report = null
                 onResult("Eliminazione duplicati annullata, lista invariata.")
             },
         )
@@ -101,12 +104,16 @@ fun DuplicatePlayersButton(sport: Sport, onResult: (String) -> Unit) {
 @Composable
 private fun DuplicatePlayersDialog(
     sport: Sport,
-    groups: List<DuplicateGroup>,
+    report: DuplicateReport,
     onConfirm: (List<DuplicateGroup>) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val groups = report.groups
     // Per ogni gruppo: incluso o no, e quale scheda tenere (di base la più completa).
-    val excluded = remember(groups) { mutableStateListOf<Int>() }
+    // I possibili duplicati partono esclusi: vanno approvati a mano.
+    val excluded = remember(groups) {
+        mutableStateListOf<Int>().apply { groups.forEachIndexed { i, g -> if (g.possible) add(i) } }
+    }
     val keepIds = remember(groups) { mutableStateMapOf<Int, String>().apply { groups.forEachIndexed { i, g -> put(i, g.keepId) } } }
     val chosen = groups.indices.filter { it !in excluded }.map { groups[it].copy(keepId = keepIds.getValue(it)) }
     val toDelete = chosen.sumOf { it.remove.size }
@@ -117,20 +124,30 @@ private fun DuplicatePlayersDialog(
         text = {
             Column {
                 Text(
-                    "Trovati ${groups.size} giocatori con schede doppie. Per ognuno resta la scheda selezionata " +
-                        "(tocca un'altra riga per cambiarla), le altre vengono eliminate. Stella, scouting e visionato " +
-                        "passano alla scheda tenuta. Togli la spunta per non toccare un gruppo.",
+                    "Duplicati certi: ${report.sure.size} (già spuntati). Possibili duplicati: ${report.possible.size} " +
+                        "(nomi simili ma dati uguali: non spuntati, spunta tu quelli da eliminare). " +
+                        "Per ogni gruppo resta la scheda selezionata (tocca un'altra riga per cambiarla), le altre " +
+                        "vengono eliminate. Stella, scouting e visionato passano alla scheda tenuta." +
+                        if (report.homonyms.isNotEmpty()) " Gli omonimi in fondo sono persone diverse e non vengono toccati." else "",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 LazyColumn(modifier = Modifier.heightIn(max = 420.dp).padding(top = 8.dp)) {
                     groups.forEachIndexed { i, g ->
+                        if (i == report.sure.size && g.possible) item(key = "hp") {
+                            SectionTitle("Possibili duplicati: da approvare")
+                        }
                         item(key = "g$i") {
                             val included = i !in excluded
                             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                                 Checkbox(checked = included, onCheckedChange = { if (it) excluded.remove(i) else excluded.add(i) })
                                 Column(Modifier.weight(1f)) {
                                     Text(g.keep.nome, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                                    if (g.possible) Text(
+                                        if (included) "possibile duplicato: approvato" else "possibile duplicato: spunta per approvare",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.tertiary,
+                                    )
                                     Text(g.reasons.joinToString(" · "), style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
@@ -159,6 +176,20 @@ private fun DuplicatePlayersDialog(
                             HorizontalDivider(modifier = Modifier.padding(vertical = 6.dp))
                         }
                     }
+                    if (report.homonyms.isNotEmpty()) {
+                        item(key = "hh") { SectionTitle("Omonimi: persone diverse, non vengono toccati") }
+                        report.homonyms.forEachIndexed { h, list ->
+                            item(key = "h$h") {
+                                Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                                    Text(list.first().nome, style = MaterialTheme.typography.titleSmall)
+                                    list.forEach { p ->
+                                        Text("• " + describe(p), style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
         },
@@ -169,6 +200,23 @@ private fun DuplicatePlayersDialog(
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Annulla") } },
     )
+}
+
+@Composable
+private fun SectionTitle(text: String) {
+    Text(
+        text,
+        style = MaterialTheme.typography.labelLarge,
+        fontWeight = FontWeight.Bold,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.padding(top = 8.dp, bottom = 4.dp),
+    )
+}
+
+private fun homonymsMessage(n: Int): String = when (n) {
+    0 -> ""
+    1 -> " 1 omonimo riconosciuto e lasciato separato."
+    else -> " $n omonimi riconosciuti e lasciati separati."
 }
 
 private fun logosMessage(fixed: Int): String = when (fixed) {

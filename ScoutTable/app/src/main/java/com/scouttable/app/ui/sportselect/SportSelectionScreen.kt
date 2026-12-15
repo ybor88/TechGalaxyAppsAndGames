@@ -6,7 +6,6 @@ import android.net.Uri
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -21,17 +20,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.SportsBasketball
-import androidx.compose.material.icons.filled.SportsFootball
-import androidx.compose.material.icons.filled.SportsHockey
-import androidx.compose.material.icons.filled.SportsRugby
-import androidx.compose.material.icons.filled.SportsMma
-import androidx.compose.material.icons.filled.SportsMotorsports
 import androidx.compose.material.icons.filled.SportsSoccer
-import androidx.compose.material.icons.filled.TwoWheeler
-import androidx.compose.material.icons.filled.SportsBaseball
-import androidx.compose.material.icons.filled.SportsVolleyball
-import androidx.compose.material.icons.filled.DirectionsBike
-import androidx.compose.material.icons.filled.BeachAccess
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -65,7 +54,6 @@ import com.scouttable.app.ui.theme.ScoutGreen
 
 @Composable
 fun SportSelectionScreen(onSportSelected: (Sport) -> Unit) {
-    var showCombat by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     Scaffold { padding ->
         LazyColumn(
             modifier = Modifier
@@ -118,61 +106,8 @@ fun SportSelectionScreen(onSportSelected: (Sport) -> Unit) {
                         icon = Icons.Default.SportsBasketball,
                         onClick = { onSportSelected(Sport.BASKET_REGIONALE) },
                     )
-                    // Sport individuali: atleti letti dalla voce it.wikipedia.org. "Lotta" raccoglie
-                    // tutti gli sport da combattimento: toccandola si aprono le sotto-card, ognuna
-                    // con la sua lista e tutte le funzioni (come le card di calcio e basket).
-                    SportCard(
-                        title = if (showCombat) "Lotta ▲" else "Lotta ▼",
-                        icon = Icons.Default.SportsMma,
-                        onClick = { showCombat = !showCombat },
-                    )
-                    if (showCombat) {
-                        Sport.COMBAT.chunked(2).forEach { pair ->
-                            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                pair.forEach { sport ->
-                                    SubSportCard(sport.label, modifier = Modifier.weight(1f)) { onSportSelected(sport) }
-                                }
-                                if (pair.size == 1) Box(modifier = Modifier.weight(1f))
-                            }
-                        }
-                    }
-                    SportCard(
-                        title = "MotoGP",
-                        icon = Icons.Default.TwoWheeler,
-                        onClick = { onSportSelected(Sport.MOTOGP) },
-                    )
-                    SportCard(
-                        title = "Formula 1",
-                        icon = Icons.Default.SportsMotorsports,
-                        onClick = { onSportSelected(Sport.FORMULA1) },
-                    )
-                    // Sport di squadra con le statistiche dei giocatori da Wikipedia (fuori da "Lotta").
-                    SportCard(
-                        title = Sport.FOOTBALL.label,
-                        icon = Icons.Default.SportsFootball,
-                        onClick = { onSportSelected(Sport.FOOTBALL) },
-                    )
-                    SportCard(
-                        title = Sport.RUGBY.label,
-                        icon = Icons.Default.SportsRugby,
-                        onClick = { onSportSelected(Sport.RUGBY) },
-                    )
-                    SportCard(
-                        title = Sport.HOCKEY.label,
-                        icon = Icons.Default.SportsHockey,
-                        onClick = { onSportSelected(Sport.HOCKEY) },
-                    )
-                    // Altri sport: stesse funzioni degli sport di squadra (lista, genera, classifiche, campo).
-                    listOf(
-                        Sport.BASEBALL to Icons.Default.SportsBaseball,
-                        Sport.CALCIO_A_5 to Icons.Default.SportsSoccer,
-                        Sport.BASKET_3X3 to Icons.Default.SportsBasketball,
-                        Sport.BEACH_SOCCER to Icons.Default.BeachAccess,
-                        Sport.PALLAVOLO to Icons.Default.SportsVolleyball,
-                        Sport.CICLISMO to Icons.Default.DirectionsBike,
-                    ).forEach { (sport, icon) ->
-                        SportCard(title = sport.label, icon = icon, onClick = { onSportSelected(sport) })
-                    }
+                    // Solo Basket, Calcio e Basket regionale: le card degli altri sport (lotta,
+                    // motori, football, rugby, hockey...) sono nascoste ma il loro codice resta.
 
                     Text(
                         text = "Stato fonti dati",
@@ -210,21 +145,6 @@ private fun SportCard(title: String, icon: androidx.compose.ui.graphics.vector.I
                 Icon(icon, contentDescription = title, tint = Color.White, modifier = Modifier.size(32.dp))
                 Text(text = title, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 18.sp)
             }
-        }
-    }
-}
-
-/** Sotto-card della card "Lotta" (pugilato, MMA, kickboxing...): più piccola, due per riga. */
-@Composable
-private fun SubSportCard(title: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    Card(
-        onClick = onClick,
-        modifier = modifier.padding(vertical = 6.dp).height(64.dp),
-        shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-    ) {
-        Box(modifier = Modifier.fillMaxSize().background(ScoutGradient).padding(horizontal = 8.dp), contentAlignment = Alignment.Center) {
-            Text(title, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp, maxLines = 1)
         }
     }
 }

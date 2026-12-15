@@ -9,6 +9,10 @@ arrotondate, accenti in gradiente blu → verde.
 
 ## Stato del progetto
 
+> **Schermata iniziale:** per ora mostra solo 3 card: **Basket**, **Calcio** e **Basket regionale**.
+> Le card degli altri sport (lotta, MotoGP, Formula 1, football, rugby, hockey, baseball, ecc.)
+> sono nascoste in `SportSelectionScreen.kt`, ma il loro codice e i dati salvati restano.
+
 Scaffold completo e funzionante offline (Room + WorkManager), per entrambe le sezioni
 Basket/Calcio:
 
@@ -132,8 +136,17 @@ anche una notifica quando qualche allenatore entra in revisione.
 
 ## Correggi lista (duplicati e stemmi)
 
-Il bottone "Correggi lista" della lista giocatori trova le schede doppie (stesso link, oppure
-stesso nome e anno) e, dopo la conferma, completa gli stemmi mancanti prendendoli da un compagno
+Il bottone "Correggi lista" della lista giocatori divide le schede in tre gruppi:
+
+- **duplicati certi** (stesso link, oppure stesso nome e anno): già spuntati nel dialogo;
+- **possibili duplicati** (nomi simili, come "L. Doncic", "Doncic Luka", un errore di battitura o un
+  nome incompleto, ma dati uguali: stesso anno, oppure stesse presenze e punti/gol, oppure stessa
+  nazione e stesso club; oppure stesso nome con l'anno mancante): **non spuntati**, si eliminano
+  solo quelli che approvi tu;
+- **omonimi** (stesso nome ma anni o nazioni diversi, es. padre e figlio): solo elencati, non
+  vengono mai toccati.
+
+Dopo la conferma, completa gli stemmi mancanti prendendoli da un compagno
 dello stesso club già in lista. I nomi dei club scritti in modo diverso dalle fonti ("Barcellona" e
 "Barcelona", "PSG" e "Paris Saint-Germain") contano come la stessa squadra, anche nella richiesta
 dello stemma durante "Genera lista".
