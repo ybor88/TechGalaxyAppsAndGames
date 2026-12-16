@@ -1,5 +1,6 @@
 package com.example.turbobrothers.ui.screens
 
+import com.example.turbobrothers.i18n.tr
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -56,7 +57,7 @@ fun CharacterSelectScreen(
                 .padding(12.dp)
                 .align(Alignment.TopStart)
         ) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Indietro", tint = Color.White)
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Back", "Indietro"), tint = Color.White)
         }
 
         Column(
@@ -65,7 +66,7 @@ fun CharacterSelectScreen(
                 .padding(horizontal = 20.dp, vertical = 64.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            OutlinedText(text = "Scegli il tuo Turbo Brother!", fontSize = 22.sp, color = Color.White)
+            OutlinedText(text = tr("Choose your Turbo Brother!", "Scegli il tuo Turbo Brother!"), fontSize = 22.sp, color = Color.White)
             Spacer(modifier = Modifier.height(24.dp))
             TurboCharacters.forEach { character ->
                 CharacterCard(character = character, onClick = { onCharacterChosen(character) })

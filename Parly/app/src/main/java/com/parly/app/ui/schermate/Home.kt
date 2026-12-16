@@ -1,6 +1,7 @@
 // Parly — Home: obiettivo del giorno, serie, scenari. © Roberto Di Flumeri
 package com.parly.app.ui.schermate
 
+import com.parly.app.i18n.tr
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -59,8 +60,8 @@ fun SchermataHome(stato: UiStato, vm: ParlyViewModel) {
             Column(Modifier.weight(1f)) {
                 Text(if (imp.nome.isBlank()) "$saluto!" else "$saluto, ${imp.nome}!", style = MaterialTheme.typography.headlineMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 6.dp)) {
-                    Etichetta("Livello ${imp.livello.codice}")
-                    Etichetta("Gratis", Color(0xFFE3F6E8), Color(0xFF1E7B3A))
+                    Etichetta(tr("Level ${imp.livello.codice}", "Livello ${imp.livello.codice}"))
+                    Etichetta(tr("Free", "Gratis"), Color(0xFFE3F6E8), Color(0xFF1E7B3A))
                 }
             }
             Image(painterResource(R.drawable.parly_avatar), null, Modifier.size(64.dp).clip(RoundedCornerShape(50)).background(Colori.Celeste))
@@ -73,18 +74,18 @@ fun SchermataHome(stato: UiStato, vm: ParlyViewModel) {
                 Anello(avanzamento, 104.dp, 11.dp, if (avanzamento >= 1f) Colori.Arancio else Color(0xFF5B9BFF), Color(0x33FFFFFF)) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text("${stato.secondiOggi / 60}", color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold)
-                        Text("di ${imp.obiettivoMinuti} min", color = Color(0xCCFFFFFF), fontSize = 12.sp)
+                        Text(tr("of ${imp.obiettivoMinuti} min", "di ${imp.obiettivoMinuti} min"), color = Color(0xCCFFFFFF), fontSize = 12.sp)
                     }
                 }
                 Spacer(Modifier.width(18.dp))
                 Column(Modifier.weight(1f)) {
                     Text(
-                        if (avanzamento >= 1f) "Obiettivo raggiunto! 🎉" else "Il tuo obiettivo di oggi",
+                        if (avanzamento >= 1f) tr("Goal reached! 🎉", "Obiettivo raggiunto! 🎉") else tr("Your goal for today", "Il tuo obiettivo di oggi"),
                         color = Color.White, fontWeight = FontWeight.Bold, fontSize = 17.sp,
                     )
                     Spacer(Modifier.height(6.dp))
-                    Text("🔥 ${stato.serie} ${if (stato.serie == 1) "giorno" else "giorni"} di fila", color = Colori.Arancio, fontWeight = FontWeight.Bold)
-                    Text("📚 ${stato.daRipassare.size} parole da ripassare", color = Color(0xCCFFFFFF), fontSize = 14.sp,
+                    Text(tr("🔥 ${stato.serie}-day streak", "🔥 ${stato.serie} ${if (stato.serie == 1) "giorno" else "giorni"} di fila"), color = Colori.Arancio, fontWeight = FontWeight.Bold)
+                    Text(tr("📚 ${stato.daRipassare.size} words to review", "📚 ${stato.daRipassare.size} parole da ripassare"), color = Color(0xCCFFFFFF), fontSize = 14.sp,
                         modifier = Modifier.padding(top = 2.dp).clickable { vm.vai(Schermata.PAROLE) })
                 }
             }
@@ -100,8 +101,8 @@ fun SchermataHome(stato: UiStato, vm: ParlyViewModel) {
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("Chiama Parly", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
-                    Text("Chiacchiere libere, subito", color = Color(0xDDFFFFFF))
+                    Text(tr("Call Parly", "Chiama Parly"), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
+                    Text(tr("Free chat, right now", "Chiacchiere libere, subito"), color = Color(0xDDFFFFFF))
                 }
                 Box(Modifier.size(52.dp).clip(RoundedCornerShape(50)).background(Colori.Arancio), contentAlignment = Alignment.Center) {
                     Text("📞", fontSize = 24.sp)
@@ -109,7 +110,7 @@ fun SchermataHome(stato: UiStato, vm: ParlyViewModel) {
             }
         }
 
-        TitoloSezione("Scegli uno scenario", Modifier.padding(top = 10.dp))
+        TitoloSezione(tr("Choose a scenario", "Scegli uno scenario"), Modifier.padding(top = 10.dp))
         Scenari.tutti.filter { it.id != "libera" }.chunked(2).forEach { riga ->
             Row(Modifier.fillMaxWidth().padding(bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 riga.forEach { s -> SchedaScenario(s, Modifier.weight(1f)) { vm.avviaChiamata(s) } }
@@ -118,7 +119,7 @@ fun SchermataHome(stato: UiStato, vm: ParlyViewModel) {
         }
 
         if (stato.sessioni.isNotEmpty()) {
-            TitoloSezione("Ultime sessioni")
+            TitoloSezione(tr("Recent sessions", "Ultime sessioni"))
             stato.sessioni.take(3).forEach { s ->
                 val sc = Scenari.perId(s.scenarioId)
                 Scheda(Modifier.fillMaxWidth().padding(bottom = 8.dp), padding = 14.dp) {
@@ -127,7 +128,7 @@ fun SchermataHome(stato: UiStato, vm: ParlyViewModel) {
                         Column(Modifier.weight(1f)) {
                             Text(sc.titolo, style = MaterialTheme.typography.titleMedium)
                             Text(
-                                "${Abitudine.formatoMinuti(s.secondi)} min · ${s.battute} battute · ${s.revisione.errori.size} correzioni",
+                                tr("${Abitudine.formatoMinuti(s.secondi)} min · ${s.battute} lines · ${s.revisione.errori.size} corrections", "${Abitudine.formatoMinuti(s.secondi)} min · ${s.battute} battute · ${s.revisione.errori.size} correzioni"),
                                 color = Colori.TestoSoft, fontSize = 13.sp,
                             )
                         }

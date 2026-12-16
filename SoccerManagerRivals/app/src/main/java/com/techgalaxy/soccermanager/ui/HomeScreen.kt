@@ -1,6 +1,7 @@
 // Copyright © Roberto Di Flumeri
 package com.techgalaxy.soccermanager.ui
 
+import com.techgalaxy.soccermanager.i18n.tr
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -66,7 +67,7 @@ fun TopHeader(c: Career, ctl: Controller) {
         Column(Modifier.weight(1f)) {
             Text(club.name, color = Color.White, fontWeight = FontWeight.Black, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Liv. ${c.level}", color = Pal.gold, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                Text(tr("Lv. ${c.level}", "Liv. ${c.level}"), color = Pal.gold, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                 Spacer(Modifier.width(5.dp))
                 Bar(c.levelProgress, Pal.gold, Modifier.width(52.dp), 5.dp)
             }
@@ -83,12 +84,12 @@ fun TopHeader(c: Career, ctl: Controller) {
                 Spacer(Modifier.width(4.dp))
                 Box(Modifier.size(18.dp).clip(CircleShape).background(Pal.green).clickable {
                     val got = ctl.act { Game.claimGemBonus(it, ctl.today()) } == true
-                    bonus = if (got) "Bonus giornaliero riscattato: +20 gemme 💎" else "Hai già riscattato il bonus di oggi. Torna domani!"
+                    bonus = if (got) tr("Daily bonus claimed: +20 gems 💎", "Bonus giornaliero riscattato: +20 gemme 💎") else tr("You've already claimed today's bonus. Come back tomorrow!", "Hai già riscattato il bonus di oggi. Torna domani!")
                 }, contentAlignment = Alignment.Center) { Text("+", color = Color.White, fontWeight = FontWeight.Black, fontSize = 13.sp) }
             }
         }
     }
-    bonus?.let { InfoDialog("Gemme", it) { bonus = null } }
+    bonus?.let { InfoDialog(tr("Gems", "Gemme"), it) { bonus = null } }
 }
 
 @Composable
@@ -159,31 +160,31 @@ fun HomeTab(c: Career, ctl: Controller) {
             if (next != null) {
                 val opp = c.club(Game.opponentOf(c, next))
                 val home = when (next) { is NextMatch.League -> next.fixture.home == c.userClubId; is NextMatch.Cup -> next.tie.home == c.userClubId }
-                Tile("⚽", "Partita Successiva", "${if (home) "vs" else "@"} ${opp.short}", Modifier.weight(1f), Pal.green, badge = null) {
+                Tile("⚽", tr("Next Match", "Partita Successiva"), "${if (home) "vs" else "@"} ${opp.short}", Modifier.weight(1f), Pal.green, badge = null) {
                     ctl.page = Page.MATCH; ctl.outcome = null
                 }
             } else if (c.seasonOver) {
-                Tile("🎉", "Nuova Stagione", "Stagione ${c.season + 1}", Modifier.weight(1f), Color(0xFFE0A800)) { confirmSeason = true }
+                Tile("🎉", tr("New Season", "Nuova Stagione"), tr("Season ${c.season + 1}", "Stagione ${c.season + 1}"), Modifier.weight(1f), Color(0xFFE0A800)) { confirmSeason = true }
             }
-            Tile("🛒", "Mercato", "${Game.market(c).size} giocatori", Modifier.weight(1f)) { ctl.page = Page.MARKET }
-            Tile("🏋", "Allenamento", "${c.trainingLeft} sessioni", Modifier.weight(1f)) { ctl.page = Page.TRAINING }
+            Tile("🛒", tr("Market", "Mercato"), tr("${Game.market(c).size} players", "${Game.market(c).size} giocatori"), Modifier.weight(1f)) { ctl.page = Page.MARKET }
+            Tile("🏋", tr("Training", "Allenamento"), tr("${c.trainingLeft} sessions", "${c.trainingLeft} sessioni"), Modifier.weight(1f)) { ctl.page = Page.TRAINING }
         }
         Spacer(Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Tile("🏆", "Campionato", "$pos° posto", Modifier.weight(1f)) { ctl.tab = Tab.TABLES }
-            Tile("🥇", "Coppa", Game.cupLabel(c), Modifier.weight(1f)) { ctl.tab = Tab.TABLES }
-            Tile("⭐", "Eventi", if (Game.eventActive(c)) "Attivo" else "Completato", Modifier.weight(1f),
+            Tile("🏆", tr("League", "Campionato"), tr("Position $pos", "$pos° posto"), Modifier.weight(1f)) { ctl.tab = Tab.TABLES }
+            Tile("🥇", tr("Cup", "Coppa"), Game.cupLabel(c), Modifier.weight(1f)) { ctl.tab = Tab.TABLES }
+            Tile("⭐", tr("Events", "Eventi"), if (Game.eventActive(c)) tr("Active", "Attivo") else tr("Completed", "Completato"), Modifier.weight(1f),
                 badge = if (Game.eventActive(c)) "!" else null) { ctl.page = Page.EVENTS }
         }
         Spacer(Modifier.height(10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             val missions = c.missions.count { it.done && !it.claimed }
-            Tile("🎯", "Missioni", "${c.missions.count { it.claimed }}/${c.missions.size} completate", Modifier.weight(1f),
+            Tile("🎯", tr("Missions", "Missioni"), tr("${c.missions.count { it.claimed }}/${c.missions.size} completed", "${c.missions.count { it.claimed }}/${c.missions.size} completate"), Modifier.weight(1f),
                 badge = if (missions > 0) "$missions" else null) { ctl.page = Page.MISSIONS }
-            Tile("⚔", "Rivals", "${c.rivalsPoints} punti", Modifier.weight(1f)) { ctl.page = Page.RIVALS }
+            Tile("⚔", "Rivals", tr("${c.rivalsPoints} points", "${c.rivalsPoints} punti"), Modifier.weight(1f)) { ctl.page = Page.RIVALS }
         }
         if (c.news.isNotEmpty()) {
-            SectionTitle("Ultime notizie")
+            SectionTitle(tr("Latest news", "Ultime notizie"))
             Panel(Modifier.fillMaxWidth()) {
                 c.news.take(4).forEach { Text("• ${it.text}", color = Pal.sub, fontSize = 13.sp, modifier = Modifier.padding(vertical = 2.dp)) }
             }
@@ -194,13 +195,13 @@ fun HomeTab(c: Career, ctl: Controller) {
         val pos = Game.position(c)
         AlertDialog(
             onDismissRequest = { confirmSeason = false }, containerColor = Pal.panel,
-            title = { Text("Stagione ${c.season} conclusa", color = Color.White, fontWeight = FontWeight.Black) },
+            title = { Text(tr("Season ${c.season} over", "Stagione ${c.season} conclusa"), color = Color.White, fontWeight = FontWeight.Black) },
             text = {
-                Text("Hai chiuso al $pos° posto (${c.wins}V ${c.draws}N ${c.losses}P).\nCoppa: ${Game.cupLabel(c)}.\n\n" +
-                    "Nella nuova stagione i giovani crescono, i veterani calano e riparte il calendario.", color = Pal.sub)
+                Text(tr("You finished in position $pos (${c.wins}W ${c.draws}D ${c.losses}L).\nCup: ${Game.cupLabel(c)}.\n\n", "Hai chiuso al $pos° posto (${c.wins}V ${c.draws}N ${c.losses}P).\nCoppa: ${Game.cupLabel(c)}.\n\n") +
+                    tr("In the new season young players grow, veterans decline and the fixtures restart.", "Nella nuova stagione i giovani crescono, i veterani calano e riparte il calendario."), color = Pal.sub)
             },
-            confirmButton = { TextButton(onClick = { confirmSeason = false; ctl.act { Game.newSeason(it) } }) { Text("Inizia stagione ${c.season + 1}", color = Pal.gold, fontWeight = FontWeight.Bold) } },
-            dismissButton = { TextButton(onClick = { confirmSeason = false }) { Text("Più tardi", color = Pal.sub) } },
+            confirmButton = { TextButton(onClick = { confirmSeason = false; ctl.act { Game.newSeason(it) } }) { Text(tr("Start season ${c.season + 1}", "Inizia stagione ${c.season + 1}"), color = Pal.gold, fontWeight = FontWeight.Bold) } },
+            dismissButton = { TextButton(onClick = { confirmSeason = false }) { Text(tr("Later", "Più tardi"), color = Pal.sub) } },
         )
     }
 }

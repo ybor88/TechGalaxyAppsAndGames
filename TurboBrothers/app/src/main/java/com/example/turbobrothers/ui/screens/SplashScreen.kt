@@ -1,5 +1,6 @@
 package com.example.turbobrothers.ui.screens
 
+import com.example.turbobrothers.i18n.tr
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
@@ -50,7 +51,7 @@ fun SplashScreen(onFinished: () -> Unit) {
     ) {
         Image(
             painter = painterResource(R.drawable.img_logo_title),
-            contentDescription = "I Tre Turbo Brothers",
+            contentDescription = tr("The Three Turbo Brothers", "I Tre Turbo Brothers"),
             contentScale = ContentScale.Fit,
             modifier = Modifier
                 .fillMaxWidth()

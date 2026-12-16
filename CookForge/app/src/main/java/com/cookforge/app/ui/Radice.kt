@@ -1,6 +1,7 @@
 // CookForge — struttura dell'app: schede in basso, pagine sopra, avvisi. © Roberto Di Flumeri
 package com.cookforge.app.ui
 
+import com.cookforge.app.i18n.tr
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -74,9 +75,9 @@ private fun BarraSchede(vm: CookViewModel) {
         unselectedIconColor = Colori.TestoSoft, unselectedTextColor = Colori.TestoSoft,
     )
     NavigationBar(containerColor = Color.White) {
-        NavigationBarItem(vm.scheda == Scheda.ESPLORA, { vm.vaiAScheda(Scheda.ESPLORA) }, { Icon(Icons.Rounded.Explore, null) }, label = { Text("Esplora") }, colors = colori)
-        NavigationBarItem(vm.scheda == Scheda.CERCA, { vm.vaiAScheda(Scheda.CERCA) }, { Icon(Icons.Rounded.Kitchen, null) }, label = { Text("Ho in casa") }, colors = colori)
-        NavigationBarItem(false, { vm.nuovaRicetta() }, { Icon(Icons.Rounded.AddCircle, null) }, label = { Text("Pubblica") }, colors = colori)
-        NavigationBarItem(vm.scheda == Scheda.PROFILO, { vm.vaiAScheda(Scheda.PROFILO) }, { Icon(Icons.Rounded.Person, null) }, label = { Text("Profilo") }, colors = colori)
+        NavigationBarItem(vm.scheda == Scheda.ESPLORA, { vm.vaiAScheda(Scheda.ESPLORA) }, { Icon(Icons.Rounded.Explore, null) }, label = { Text(tr("Explore", "Esplora")) }, colors = colori)
+        NavigationBarItem(vm.scheda == Scheda.CERCA, { vm.vaiAScheda(Scheda.CERCA) }, { Icon(Icons.Rounded.Kitchen, null) }, label = { Text(tr("I have", "Ho in casa")) }, colors = colori)
+        NavigationBarItem(false, { vm.nuovaRicetta() }, { Icon(Icons.Rounded.AddCircle, null) }, label = { Text(tr("Publish", "Pubblica")) }, colors = colori)
+        NavigationBarItem(vm.scheda == Scheda.PROFILO, { vm.vaiAScheda(Scheda.PROFILO) }, { Icon(Icons.Rounded.Person, null) }, label = { Text(tr("Profile", "Profilo")) }, colors = colori)
     }
 }

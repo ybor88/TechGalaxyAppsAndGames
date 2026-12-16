@@ -1,6 +1,7 @@
 // CookForge — stato dell'app e azioni (ricerca, IA, community, account). © Roberto Di Flumeri
 package com.cookforge.app.ui
 
+import com.cookforge.app.i18n.tr
 import android.app.Application
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.getValue
@@ -132,7 +133,7 @@ class CookViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private fun gestisci(e: Throwable, mostraAvviso: Boolean = true): String {
-        val msg = e.message ?: "Qualcosa non ha funzionato."
+        val msg = e.message ?: tr("Something went wrong.", "Qualcosa non ha funzionato.")
         if (e is ErroreApi && e.serveAccesso) {
             utente = null
         }
@@ -187,7 +188,7 @@ class CookViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun cercaPerIngredienti() {
-        if (ingredienti.isEmpty()) { avviso = "Aggiungi almeno un ingrediente."; return }
+        if (ingredienti.isEmpty()) { avviso = tr("Add at least one ingredient.", "Aggiungi almeno un ingrediente."); return }
         cercando = true; erroreRicerca = null
         viewModelScope.launch {
             val c = async { runCatching { api.cerca(ingredienti = ingredienti) } }
@@ -199,7 +200,7 @@ class CookViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun creaConIa() {
-        if (ingredienti.isEmpty()) { avviso = "Aggiungi almeno un ingrediente."; return }
+        if (ingredienti.isEmpty()) { avviso = tr("Add at least one ingredient.", "Aggiungi almeno un ingrediente."); return }
         iaInCorso = true
         viewModelScope.launch {
             runCatching { api.ricettaIa(ingredienti, preferenze, "") }
@@ -214,8 +215,8 @@ class CookViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             runCatching { api.ingredientiDaFoto(jpeg) }
                 .onSuccess {
-                    if (it.isEmpty()) avviso = "Non ho riconosciuto ingredienti: prova con più luce o più da vicino."
-                    else { aggiorna(ListaIngredienti.aggiungi(ingredienti, it)); avviso = "Trovati: ${it.joinToString(", ")}. Correggi la lista se serve." }
+                    if (it.isEmpty()) avviso = tr("I did not recognise any ingredients: try with more light or closer.", "Non ho riconosciuto ingredienti: prova con più luce o più da vicino.")
+                    else { aggiorna(ListaIngredienti.aggiungi(ingredienti, it)); avviso = tr("Found: ${it.joinToString(", ")}. Fix the list if needed.", "Trovati: ${it.joinToString(", ")}. Correggi la lista se serve.") }
                 }
                 .onFailure { gestisci(it) }
             fotoInCorso = false
@@ -262,7 +263,7 @@ class CookViewModel(app: Application) : AndroidViewModel(app) {
             runCatching { api.interruttore(r.id, "favorite") }
                 .onSuccess { (on, _) ->
                     ricetta = r.copy(preferita = on)
-                    avviso = if (on) "Salvata nei preferiti." else "Tolta dai preferiti."
+                    avviso = if (on) tr("Saved to favourites.", "Salvata nei preferiti.") else tr("Removed from favourites.", "Tolta dai preferiti.")
                     preferite = null
                 }
                 .onFailure { gestisci(it) }
@@ -300,7 +301,7 @@ class CookViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             runCatching { api.elimina(r.id) }
                 .onSuccess {
-                    avviso = "Ricetta eliminata."
+                    avviso = tr("Recipe deleted.", "Ricetta eliminata.")
                     mie = mie?.filter { it.id != r.id }
                     settimana = settimana.filter { it.id != r.id }; recenti = recenti.filter { it.id != r.id }
                     indietro()
@@ -347,15 +348,15 @@ class CookViewModel(app: Application) : AndroidViewModel(app) {
     fun pubblica() {
         val b = bozza
         when {
-            b.titolo.trim().length < 3 -> { avviso = "Dai un titolo alla ricetta."; return }
-            b.ingredienti.none { it.nome.isNotBlank() } -> { avviso = "Aggiungi almeno un ingrediente."; return }
-            b.passaggi.none { it.isNotBlank() } -> { avviso = "Scrivi almeno un passaggio."; return }
+            b.titolo.trim().length < 3 -> { avviso = tr("Give the recipe a title.", "Dai un titolo alla ricetta."); return }
+            b.ingredienti.none { it.nome.isNotBlank() } -> { avviso = tr("Add at least one ingredient.", "Aggiungi almeno un ingrediente."); return }
+            b.passaggi.none { it.isNotBlank() } -> { avviso = tr("Write at least one step.", "Scrivi almeno un passaggio."); return }
         }
         pubblicando = true
         viewModelScope.launch {
             runCatching { api.pubblica(b, fotoNuova) }
                 .onSuccess { r ->
-                    avviso = if (b.id == null) "Ricetta pubblicata! Ora la vede tutta la community." else "Ricetta aggiornata."
+                    avviso = if (b.id == null) tr("Recipe published! Now the whole community can see it.", "Ricetta pubblicata! Ora la vede tutta la community.") else tr("Recipe updated.", "Ricetta aggiornata.")
                     mie = null
                     caricaHome()
                     // al posto dell'editor (e dell'anteprima IA) si apre la ricetta pubblicata
@@ -379,7 +380,7 @@ class CookViewModel(app: Application) : AndroidViewModel(app) {
             runCatching { azione() }
                 .onSuccess {
                     utente = it
-                    avviso = "Ciao ${it.nome}!"
+                    avviso = tr("Hi ${it.nome}!", "Ciao ${it.nome}!")
                     if (pagina == Pagina.Accesso) pila = pila.dropLast(1)
                     caricaHome()
                     (pagina as? Pagina.Dettaglio)?.let { p -> caricaRicetta(p.id) }

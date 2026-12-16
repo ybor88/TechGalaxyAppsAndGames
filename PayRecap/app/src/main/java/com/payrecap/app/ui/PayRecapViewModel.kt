@@ -1,6 +1,7 @@
 // PayRecap — © Roberto Di Flumeri
 package com.payrecap.app.ui
 
+import com.payrecap.app.i18n.tr
 import android.app.Application
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
@@ -70,7 +71,7 @@ class PayRecapViewModel(app: Application) : AndroidViewModel(app) {
     // ------------------------------------------------------------ caricamento documento
 
     fun caricaDocumento(uri: Uri, password: String? = null) {
-        _caricamento.value = StatoCaricamento.Elaborazione("Lettura del cedolino in corso…")
+        _caricamento.value = StatoCaricamento.Elaborazione(tr("Reading the payslip…", "Lettura del cedolino in corso…"))
         viewModelScope.launch {
             when (val esito = estrattore.estrai(uri, password)) {
                 is EsitoEstrazione.PasswordRichiesta -> _caricamento.value = StatoCaricamento.Password(uri, false)
@@ -79,7 +80,7 @@ class PayRecapViewModel(app: Application) : AndroidViewModel(app) {
                 is EsitoEstrazione.Testo -> {
                     if (esito.testo.isBlank()) {
                         _caricamento.value = StatoCaricamento.Errore(
-                            "Nel documento non è stato trovato testo leggibile. Prova con un PDF originale o una foto più nitida.",
+                            tr("No readable text was found in the document. Try an original PDF or a sharper photo.", "Nel documento non è stato trovato testo leggibile. Prova con un PDF originale o una foto più nitida."),
                         )
                     } else {
                         apriRevisione(esito.testo, esito.nomeFile, esito.metodo)
@@ -96,7 +97,7 @@ class PayRecapViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Apre la revisione sul cedolino di esempio di novembre (demo e screenshot). */
-    fun apriRevisioneEsempio() = apriRevisione(Esempi.NOVEMBRE_2026, "esempio_novembre_2026.pdf", "Testo PDF")
+    fun apriRevisioneEsempio() = apriRevisione(Esempi.NOVEMBRE_2026, "esempio_novembre_2026.pdf", tr("PDF text", "Testo PDF"))
 
     fun modifica(c: Cedolino) {
         _caricamento.value = StatoCaricamento.Revisione(c, null, null, emptyList(), null, nuovo = false)

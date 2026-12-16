@@ -1,6 +1,7 @@
 // Parly — voce del robot (sintesi vocale) e ascolto (riconoscimento vocale). © Roberto Di Flumeri
 package com.parly.app.dati
 
+import com.parly.app.i18n.tr
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -95,16 +96,16 @@ class Ascolto(
             override fun onEndOfSpeech() {}
             override fun onError(error: Int) {
                 val msg = when (error) {
-                    SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> "Non ho sentito nulla. Riprova parlando vicino al telefono."
-                    SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT -> "Il riconoscimento vocale richiede internet."
-                    SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> "Serve il permesso del microfono."
-                    else -> "Riconoscimento vocale non riuscito. Riprova."
+                    SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> tr("I didn't hear anything. Try again, speaking close to the phone.", "Non ho sentito nulla. Riprova parlando vicino al telefono.")
+                    SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT -> tr("Speech recognition needs an internet connection.", "Il riconoscimento vocale richiede internet.")
+                    SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> tr("Microphone permission is required.", "Serve il permesso del microfono.")
+                    else -> tr("Speech recognition failed. Try again.", "Riconoscimento vocale non riuscito. Riprova.")
                 }
                 suFinito(null, msg)
             }
             override fun onResults(results: Bundle?) {
                 val testo = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
-                suFinito(testo?.trim()?.ifEmpty { null }, if (testo.isNullOrBlank()) "Non ho capito, riprova." else null)
+                suFinito(testo?.trim()?.ifEmpty { null }, if (testo.isNullOrBlank()) tr("I didn't catch that, try again.", "Non ho capito, riprova.") else null)
             }
             override fun onPartialResults(partialResults: Bundle?) {
                 partialResults?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()?.let(suParziale)

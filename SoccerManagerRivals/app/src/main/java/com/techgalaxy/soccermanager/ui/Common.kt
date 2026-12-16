@@ -1,6 +1,7 @@
 // Copyright © Roberto Di Flumeri
 package com.techgalaxy.soccermanager.ui
 
+import com.techgalaxy.soccermanager.i18n.tr
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -208,7 +209,7 @@ fun RoleTag(role: Role) {
 @Composable
 fun Footer() {
     Text(
-        "Un gioco esclusivo AIForge · © Roberto Di Flumeri", color = Pal.sub.copy(alpha = 0.7f), fontSize = 11.sp,
+        tr("An AIForge exclusive game · © Roberto Di Flumeri", "Un gioco esclusivo AIForge · © Roberto Di Flumeri"), color = Pal.sub.copy(alpha = 0.7f), fontSize = 11.sp,
         textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp),
     )
 }

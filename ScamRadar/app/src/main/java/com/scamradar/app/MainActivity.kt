@@ -1,6 +1,8 @@
 // Copyright © Roberto Di Flumeri
 package com.scamradar.app
 
+import com.scamradar.app.i18n.L10n
+import com.scamradar.app.i18n.tr
 import android.content.ClipboardManager
 import android.content.Intent
 import android.net.Uri
@@ -54,6 +56,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        L10n.init(applicationContext)
         val bars = SystemBarStyle.dark(android.graphics.Color.parseColor("#050B24"))
         enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
         settings = Settings(this)
@@ -127,26 +130,26 @@ class MainActivity : ComponentActivity() {
     private fun paste() {
         val cm = getSystemService(ClipboardManager::class.java)
         val text = cm?.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(this)?.toString()
-        if (text.isNullOrBlank()) error = "Gli appunti sono vuoti: copia prima il messaggio." else {
+        if (text.isNullOrBlank()) error = tr("The clipboard is empty: copy the message first.", "Gli appunti sono vuoti: copia prima il messaggio.") else {
             input = text
             error = null
         }
     }
 
     private fun readScreenshot(uri: Uri) {
-        busy = "Leggo il testo dello screenshot…"
+        busy = tr("Reading the screenshot text…", "Leggo il testo dello screenshot…")
         error = null
         lifecycleScope.launch {
             val text = runCatching { ScreenshotReader.read(this@MainActivity, uri) }
             busy = null
             text.onSuccess {
-                if (it.isBlank()) error = "Non ho trovato testo nell'immagine. Prova con uno screenshot più nitido."
+                if (it.isBlank()) error = tr("I couldn't find any text in the image. Try a sharper screenshot.", "Non ho trovato testo nell'immagine. Prova con uno screenshot più nitido.")
                 else {
                     input = it
                     analyze()
                 }
             }.onFailure {
-                error = "Non riesco a leggere l'immagine. Controlla che Google Play Services sia aggiornato e riprova."
+                error = tr("I can't read the image. Make sure Google Play Services is up to date and try again.", "Non riesco a leggere l'immagine. Controlla che Google Play Services sia aggiornato e riprova.")
             }
         }
     }
@@ -154,7 +157,7 @@ class MainActivity : ComponentActivity() {
     private fun analyze() {
         val text = input.trim()
         if (text.isEmpty()) {
-            error = "Incolla un messaggio o un link, oppure scegli uno screenshot."
+            error = tr("Paste a message or a link, or choose a screenshot.", "Incolla un messaggio o un link, oppure scegli uno screenshot.")
             return
         }
         error = null
@@ -178,7 +181,7 @@ class MainActivity : ComponentActivity() {
 
     private fun share(a: Analysis) {
         val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, Advice.shareText(a))
-        startActivity(Intent.createChooser(send, "Condividi il risultato"))
+        startActivity(Intent.createChooser(send, tr("Share the result", "Condividi il risultato")))
     }
 
     private fun openUrl(url: String) {

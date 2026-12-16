@@ -1,6 +1,7 @@
 // Copyright © Roberto Di Flumeri
 package com.techgalaxy.soccermanager.ui
 
+import com.techgalaxy.soccermanager.i18n.tr
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -55,14 +56,14 @@ fun MatchPage(c: Career, ctl: Controller) {
 private fun PreMatch(c: Career, ctl: Controller) {
     val next = Game.nextMatch(c)
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        SubHeader("Partita Successiva", onBack = { ctl.page = Page.MAIN })
+        SubHeader(tr("Next Match", "Partita Successiva"), onBack = { ctl.page = Page.MAIN })
         if (next == null) {
-            Text("Nessuna partita in programma: la stagione è finita.", color = Pal.sub, modifier = Modifier.padding(16.dp)); return@Column
+            Text(tr("No matches scheduled: the season is over.", "Nessuna partita in programma: la stagione è finita."), color = Pal.sub, modifier = Modifier.padding(16.dp)); return@Column
         }
         val oppId = Game.opponentOf(c, next)
         val (home, comp) = when (next) {
-            is NextMatch.League -> (next.fixture.home == c.userClubId) to "Campionato · Giornata ${next.fixture.round}/${c.totalRounds}"
-            is NextMatch.Cup -> (next.tie.home == c.userClubId) to "Coppa · ${com.techgalaxy.soccermanager.game.CUP_STAGES[next.tie.stage]}"
+            is NextMatch.League -> (next.fixture.home == c.userClubId) to tr("League · Matchday ${next.fixture.round}/${c.totalRounds}", "Campionato · Giornata ${next.fixture.round}/${c.totalRounds}")
+            is NextMatch.Cup -> (next.tie.home == c.userClubId) to tr("Cup · ${com.techgalaxy.soccermanager.game.CUP_STAGES[next.tie.stage]}", "Coppa · ${com.techgalaxy.soccermanager.game.CUP_STAGES[next.tie.stage]}")
         }
         val me = Game.side(c, c.userClubId); val opp = Game.side(c, oppId)
         Column(Modifier.padding(horizontal = 14.dp)) {
@@ -76,15 +77,15 @@ private fun PreMatch(c: Career, ctl: Controller) {
                     TeamBlock(r, Modifier.weight(1f))
                 }
                 Spacer(Modifier.height(10.dp))
-                Text(if (home) "Giochi in casa: piccolo vantaggio" else "Giochi in trasferta", color = Pal.sub, fontSize = 12.sp,
+                Text(if (home) tr("Home match: small advantage", "Giochi in casa: piccolo vantaggio") else tr("Away match", "Giochi in trasferta"), color = Pal.sub, fontSize = 12.sp,
                     modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
             }
-            SectionTitle("Confronto")
+            SectionTitle(tr("Comparison", "Confronto"))
             Panel(Modifier.fillMaxWidth()) {
-                Compare("Attacco", me.attack, opp.attack)
-                Compare("Difesa", me.defense, opp.defense)
+                Compare(tr("Attack", "Attacco"), me.attack, opp.attack)
+                Compare(tr("Defence", "Difesa"), me.defense, opp.defense)
             }
-            SectionTitle("Mentalità")
+            SectionTitle(tr("Mentality", "Mentalità"))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Mentality.entries.forEach { m ->
                     Pill(m.label, if (c.mentality == m) Pal.gold else Pal.panelHi, if (c.mentality == m) Color.Black else Color.White, Modifier.weight(1f)) {
@@ -93,16 +94,16 @@ private fun PreMatch(c: Career, ctl: Controller) {
                 }
             }
             Spacer(Modifier.height(6.dp))
-            Text("Modulo ${c.formation.label} · cambia formazione e modulo in Tattiche", color = Pal.sub, fontSize = 12.sp)
+            Text(tr("Formation ${c.formation.label} · change line-up and formation in Tactics", "Modulo ${c.formation.label} · cambia formazione e modulo in Tattiche"), color = Pal.sub, fontSize = 12.sp)
             val tired = c.squad().filter { it.id in c.lineup && it.fitness < 60 }
-            if (tired.isNotEmpty()) Text("⚠ Titolari stanchi: ${tired.joinToString { it.name.substringAfter(' ') }}", color = Color(0xFFFFB74D), fontSize = 12.sp,
+            if (tired.isNotEmpty()) Text(tr("⚠ Tired starters: ${tired.joinToString { it.name.substringAfter(' ') }}", "⚠ Titolari stanchi: ${tired.joinToString { it.name.substringAfter(' ') }}"), color = Color(0xFFFFB74D), fontSize = 12.sp,
                 modifier = Modifier.padding(top = 6.dp))
             Spacer(Modifier.height(16.dp))
-            BigButton("⚽  Gioca la partita", Modifier.fillMaxWidth()) {
+            BigButton(tr("⚽  Play the match", "⚽  Gioca la partita"), Modifier.fillMaxWidth()) {
                 ctl.outcome = ctl.act { Game.playNext(it) }
             }
             Spacer(Modifier.height(8.dp))
-            BigButton("Modifica tattica", Modifier.fillMaxWidth(), color = Pal.panelHi) { ctl.page = Page.MAIN; ctl.tab = Tab.TACTICS }
+            BigButton(tr("Edit tactics", "Modifica tattica"), Modifier.fillMaxWidth(), color = Pal.panelHi) { ctl.page = Page.MAIN; ctl.tab = Tab.TACTICS }
         }
         Footer()
     }
@@ -156,8 +157,8 @@ private fun LiveMatch(o: Outcome, ctl: Controller) {
                 }
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text("$gh - $ga", color = Color.White, fontSize = 38.sp, fontWeight = FontWeight.Black)
-                    if (finished && r.pensHome >= 0) Text("rigori ${r.pensHome}-${r.pensAway}", color = Pal.gold, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                    Text(if (finished) "FINALE" else "$minute'", color = if (finished) Pal.gold else Pal.green, fontWeight = FontWeight.Black)
+                    if (finished && r.pensHome >= 0) Text(tr("penalties ${r.pensHome}-${r.pensAway}", "rigori ${r.pensHome}-${r.pensAway}"), color = Pal.gold, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Text(if (finished) tr("FULL TIME", "FINALE") else "$minute'", color = if (finished) Pal.gold else Pal.green, fontWeight = FontWeight.Black)
                 }
                 Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                     Badge(r.away.primary, r.away.secondary, r.away.badge, r.away.short, 52.dp)
@@ -176,20 +177,20 @@ private fun LiveMatch(o: Outcome, ctl: Controller) {
         val cardsH = shown.count { it.home && it.type == EventType.YELLOW }
         val cardsA = shown.count { !it.home && it.type == EventType.YELLOW }
         Panel(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
-            StatLine("Possesso palla", "${r.possessionHome}%", "${100 - r.possessionHome}%", r.possessionHome / 100f)
-            StatLine("Tiri", "$shotsH", "$shotsA", ratio(shotsH, shotsA))
-            StatLine("Tiri in porta", "$onH", "$onA", ratio(onH, onA))
-            StatLine("Gol attesi (xG)", fmt(r.xgHome * f), fmt(r.xgAway * f), ratio2(r.xgHome, r.xgAway))
-            StatLine("Ammonizioni", "$cardsH", "$cardsA", ratio(cardsH, cardsA))
+            StatLine(tr("Possession", "Possesso palla"), "${r.possessionHome}%", "${100 - r.possessionHome}%", r.possessionHome / 100f)
+            StatLine(tr("Shots", "Tiri"), "$shotsH", "$shotsA", ratio(shotsH, shotsA))
+            StatLine(tr("Shots on target", "Tiri in porta"), "$onH", "$onA", ratio(onH, onA))
+            StatLine(tr("Expected goals (xG)", "Gol attesi (xG)"), fmt(r.xgHome * f), fmt(r.xgAway * f), ratio2(r.xgHome, r.xgAway))
+            StatLine(tr("Yellow cards", "Ammonizioni"), "$cardsH", "$cardsA", ratio(cardsH, cardsA))
         }
         LazyColumn(Modifier.weight(1f).padding(horizontal = 12.dp), state = listState) {
             items(shown.reversed()) { e ->
                 val name = if (e.home) r.home.short else r.away.short
                 val (icon, text) = when (e.type) {
-                    EventType.GOAL -> "⚽" to "GOL! ${e.player}" + (if (e.assist.isNotEmpty()) " (assist ${e.assist})" else "")
-                    EventType.SAVE -> "🧤" to "Parata su tiro di ${e.player}"
-                    EventType.MISS -> "💨" to "${e.player} tira fuori"
-                    EventType.YELLOW -> "🟨" to "Ammonito ${e.player}"
+                    EventType.GOAL -> "⚽" to tr("GOAL! ${e.player}", "GOL! ${e.player}") + (if (e.assist.isNotEmpty()) tr(" (assist ${e.assist})", " (assist ${e.assist})") else "")
+                    EventType.SAVE -> "🧤" to tr("Save from ${e.player}'s shot", "Parata su tiro di ${e.player}")
+                    EventType.MISS -> "💨" to tr("${e.player} shoots wide", "${e.player} tira fuori")
+                    EventType.YELLOW -> "🟨" to tr("Booked: ${e.player}", "Ammonito ${e.player}")
                 }
                 Row(
                     Modifier.fillMaxWidth().padding(vertical = 2.dp).clip(RoundedCornerShape(8.dp))
@@ -204,9 +205,9 @@ private fun LiveMatch(o: Outcome, ctl: Controller) {
         }
         Column(Modifier.padding(12.dp)) {
             if (!finished) {
-                BigButton("Salta alla fine ▶▶", Modifier.fillMaxWidth(), color = Pal.panelHi) { fast = true }
+                BigButton(tr("Skip to the end ▶▶", "Salta alla fine ▶▶"), Modifier.fillMaxWidth(), color = Pal.panelHi) { fast = true }
             } else {
-                val title = when { o.won -> "VITTORIA!"; o.lost -> "Sconfitta"; else -> "Pareggio" }
+                val title = when { o.won -> tr("VICTORY!", "VITTORIA!"); o.lost -> tr("Defeat", "Sconfitta"); else -> tr("Draw", "Pareggio") }
                 Text(title, color = when { o.won -> Pal.green; o.lost -> Pal.red; else -> Pal.gold }, fontSize = 22.sp, fontWeight = FontWeight.Black,
                     modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
                 val rewards = buildList {
@@ -217,10 +218,11 @@ private fun LiveMatch(o: Outcome, ctl: Controller) {
                 Text(rewards, color = Color.White, fontWeight = FontWeight.Bold, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
                 if (o.note.isNotEmpty()) Text(o.note, color = Pal.sub, fontSize = 13.sp, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
                 Spacer(Modifier.height(8.dp))
-                BigButton("Continua", Modifier.fillMaxWidth()) {
+                BigButton(tr("Continue", "Continua"), Modifier.fillMaxWidth()) {
                     val back = when {
                         o.competition.startsWith("Rivals") -> Page.RIVALS
-                        o.competition.contains("Turno ") && !o.competition.startsWith("Coppa") -> Page.EVENTS
+                        (o.competition.contains("Turno ") || o.competition.contains("Round ")) &&
+                            !o.competition.startsWith("Coppa") && !o.competition.startsWith("Cup") -> Page.EVENTS
                         else -> Page.MAIN
                     }
                     ctl.outcome = null; ctl.page = back

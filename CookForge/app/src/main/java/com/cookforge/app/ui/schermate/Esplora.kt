@@ -1,6 +1,9 @@
 // CookForge — Esplora: classifica della settimana, ultime ricette, ricerca per nome o categoria. © Roberto Di Flumeri
 package com.cookforge.app.ui.schermate
 
+import com.cookforge.app.i18n.LanguageSwitch
+import com.cookforge.app.i18n.etichettaTag
+import com.cookforge.app.i18n.tr
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -72,13 +75,17 @@ fun SchermataEsplora(vm: CookViewModel) {
                     Text("CookForge", style = MaterialTheme.typography.headlineMedium, color = Colori.Blu)
                     Text("Scan. Cook. Share.", color = Colori.Arancio, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                 }
+                Spacer(Modifier.weight(1f))
+                LanguageSwitch(
+                    accent = Colori.Arancio, onAccent = Color.White, textColor = Colori.Blu, background = Colori.BluChiaro,
+                )
             }
             OutlinedTextField(
                 vm.testoRicerca, { vm.testoRicerca = it },
                 Modifier.fillMaxWidth().padding(top = 12.dp),
-                placeholder = { Text("Cerca una ricetta o un ingrediente") },
+                placeholder = { Text(tr("Search for a recipe or an ingredient", "Cerca una ricetta o un ingrediente")) },
                 leadingIcon = { Icon(Icons.Rounded.Search, null) },
-                trailingIcon = { if (vm.testoRicerca.isNotEmpty()) IconButton(onClick = { vm.chiudiRicercaTesto() }) { Icon(Icons.Rounded.Close, "Cancella") } },
+                trailingIcon = { if (vm.testoRicerca.isNotEmpty()) IconButton(onClick = { vm.chiudiRicercaTesto() }) { Icon(Icons.Rounded.Close, tr("Clear", "Cancella")) } },
                 singleLine = true, shape = RoundedCornerShape(18.dp),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = { vm.cercaTesto() }),
@@ -87,7 +94,7 @@ fun SchermataEsplora(vm: CookViewModel) {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 10.dp)) {
                 items(CATEGORIE) { c ->
                     Text(
-                        c, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Colori.Blu,
+                        etichettaTag(c), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Colori.Blu,
                         modifier = Modifier.clip(RoundedCornerShape(50)).background(Colori.BluChiaro).clickable { vm.cercaTag(c) }
                             .padding(horizontal = 14.dp, vertical = 7.dp),
                     )
@@ -97,8 +104,8 @@ fun SchermataEsplora(vm: CookViewModel) {
 
         val risultati = vm.risultatiTesto
         if (risultati != null) {
-            item { Titoletto("Risultati per \"${vm.testoRicerca}\"") }
-            if (risultati.isEmpty()) item { Vuoto("Nessuna ricetta trovata. Prova con gli ingredienti che hai in casa.", "Cerca per ingredienti") { vm.vaiAScheda(Scheda.CERCA) } }
+            item { Titoletto(tr("Results for \"${vm.testoRicerca}\"", "Risultati per \"${vm.testoRicerca}\"")) }
+            if (risultati.isEmpty()) item { Vuoto(tr("No recipe found. Try with the ingredients you have at home.", "Nessuna ricetta trovata. Prova con gli ingredienti che hai in casa."), tr("Search by ingredients", "Cerca per ingredienti")) { vm.vaiAScheda(Scheda.CERCA) } }
             items(risultati, key = { "t" + it.id }) { r ->
                 CardRicetta(r) { vm.apri(Pagina.Dettaglio(r.id)) }
                 Spacer(Modifier.height(10.dp))
@@ -110,21 +117,21 @@ fun SchermataEsplora(vm: CookViewModel) {
         item { BannerIngredienti { vm.vaiAScheda(Scheda.CERCA) } }
 
         if (vm.caricaHome && vm.settimana.isEmpty() && vm.recenti.isEmpty()) {
-            item { Caricamento("Carico le ricette della community…") }
+            item { Caricamento(tr("Loading community recipes…", "Carico le ricette della community…")) }
         } else if (vm.erroreHome != null && vm.recenti.isEmpty()) {
-            item { Vuoto(vm.erroreHome!!, "Riprova") { vm.caricaHome() } }
+            item { Vuoto(vm.erroreHome!!, tr("Try again", "Riprova")) { vm.caricaHome() } }
         } else if (vm.recenti.isEmpty()) {
-            item { Vuoto("Ancora nessuna ricetta: pubblica la prima e finisci in cima alla classifica!", "Pubblica una ricetta") { vm.nuovaRicetta() } }
+            item { Vuoto(tr("No recipes yet: publish the first one and top the leaderboard!", "Ancora nessuna ricetta: pubblica la prima e finisci in cima alla classifica!"), tr("Publish a recipe", "Pubblica una ricetta")) { vm.nuovaRicetta() } }
         } else {
             item {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Rounded.LocalFireDepartment, null, tint = Colori.Arancio)
-                    Titoletto("Le più cucinate della settimana", Modifier.padding(start = 6.dp))
+                    Titoletto(tr("Most cooked this week", "Le più cucinate della settimana"), Modifier.padding(start = 6.dp))
                 }
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     itemsIndexed(vm.settimana, key = { _, r -> "s" + r.id }) { i, r -> CardClassifica(r, i + 1) { vm.apri(Pagina.Dettaglio(r.id)) } }
                 }
-                Titoletto("Ultime ricette")
+                Titoletto(tr("Latest recipes", "Ultime ricette"))
             }
             items(vm.recenti, key = { "r" + it.id }) { r ->
                 CardRicetta(r) { vm.apri(Pagina.Dettaglio(r.id)) }
@@ -142,12 +149,12 @@ private fun BannerIngredienti(onClick: () -> Unit) {
             .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(Colori.Arancio, Color(0xFFFB923C))))
             .clickable(onClick = onClick).padding(18.dp),
     ) {
-        Text("Cosa hai in frigo?", color = Color.White, style = MaterialTheme.typography.titleLarge)
-        Text("Scrivi gli ingredienti, fotografa il frigo o scansiona un codice a barre: ti trovo la ricetta.", color = Color.White, modifier = Modifier.padding(top = 4.dp))
+        Text(tr("What's in your fridge?", "Cosa hai in frigo?"), color = Color.White, style = MaterialTheme.typography.titleLarge)
+        Text(tr("Type your ingredients, take a photo of the fridge or scan a barcode: I'll find you a recipe.", "Scrivi gli ingredienti, fotografa il frigo o scansiona un codice a barre: ti trovo la ricetta."), color = Color.White, modifier = Modifier.padding(top = 4.dp))
         Button(
             onClick = onClick, modifier = Modifier.padding(top = 12.dp),
             colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Colori.Arancio),
-        ) { Text("Inizia") }
+        ) { Text(tr("Start", "Inizia")) }
     }
 }
 
@@ -166,9 +173,9 @@ private fun CardClassifica(r: Ricetta, posizione: Int, onClick: () -> Unit) {
         }
         Column(Modifier.padding(10.dp)) {
             Text(r.titolo, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.height(40.dp), fontSize = 14.sp, lineHeight = 18.sp)
-            Text("di ${r.autore.nome}", color = Colori.TestoSoft, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(tr("by ${r.autore.nome}", "di ${r.autore.nome}"), color = Colori.TestoSoft, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Spacer(Modifier.height(6.dp))
-            Etichetta("🔥 ${r.cucinataSettimana ?: 0} questa settimana")
+            Etichetta(tr("🔥 ${r.cucinataSettimana ?: 0} this week", "🔥 ${r.cucinataSettimana ?: 0} questa settimana"))
         }
     }
 }

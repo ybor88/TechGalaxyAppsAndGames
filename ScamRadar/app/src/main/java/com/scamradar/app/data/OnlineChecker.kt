@@ -1,6 +1,7 @@
 // Copyright © Roberto Di Flumeri
 package com.scamradar.app.data
 
+import com.scamradar.app.i18n.tr
 import com.scamradar.app.engine.Brands
 import com.scamradar.app.engine.Finding
 import com.scamradar.app.engine.LinkReport
@@ -68,22 +69,22 @@ class OnlineChecker(private val dir: File) {
                 finalUrl = parsed.url
                 val (more, brand) = LinkRules.check(parsed)
                 official = brand?.name
-                findings += Finding(Severity.INFO, "Il link accorciato porta a ${parsed.host}",
-                    "Abbiamo chiesto a ${link.host} dove porta il link, senza aprire il sito: la destinazione è ${parsed.host}.")
+                findings += Finding(Severity.INFO, tr("The shortened link leads to ${parsed.host}", "Il link accorciato porta a ${parsed.host}"),
+                    tr("We asked ${link.host} where the link leads, without opening the site: the destination is ${parsed.host}.", "Abbiamo chiesto a ${link.host} dove porta il link, senza aprire il sito: la destinazione è ${parsed.host}."))
                 findings += more
             }
         }
 
         var listed = false
         if (lists == null) {
-            findings += Finding(Severity.INFO, "Liste dei siti pericolosi non raggiungibili",
-                "Senza internet non possiamo controllare le liste dei siti di phishing: il verdetto si basa sugli altri segnali.")
+            findings += Finding(Severity.INFO, tr("Dangerous-site lists unreachable", "Liste dei siti pericolosi non raggiungibili"),
+                tr("Without internet we can't check the phishing-site lists: the verdict is based on the other signals.", "Senza internet non possiamo controllare le liste dei siti di phishing: il verdetto si basa sugli altri segnali."))
         } else {
             val hosts = (Links.hostChain(link.host) + Links.hostChain(target.host)).toSet()
             if (hosts.any { it in lists }) {
                 listed = true
-                findings += Finding(Severity.CRITICAL, "Il sito è nella lista dei siti pericolosi",
-                    "${target.host} è segnalato come sito di phishing nelle liste pubbliche (Phishing Army, OpenPhish).")
+                findings += Finding(Severity.CRITICAL, tr("The site is on the dangerous-sites list", "Il sito è nella lista dei siti pericolosi"),
+                    tr("${target.host} is reported as a phishing site in public lists (Phishing Army, OpenPhish).", "${target.host} è segnalato come sito di phishing nelle liste pubbliche (Phishing Army, OpenPhish)."))
             }
         }
 
@@ -158,7 +159,7 @@ class OnlineChecker(private val dir: File) {
             dir.mkdirs()
             val army = refresh(File(dir, "phishing_army.txt"), PHISHING_ARMY)
             val open = refresh(File(dir, "openphish.txt"), OPENPHISH)
-            if (army == null && open == null) error("liste non disponibili")
+            if (army == null && open == null) error(tr("lists unavailable", "liste non disponibili"))
             val set = HashSet<String>(200_000)
             army?.forEachLine { line ->
                 val l = line.trim().lowercase()
@@ -216,14 +217,17 @@ class OnlineChecker(private val dir: File) {
         }
 
         fun ageFinding(domain: String, days: Long): Finding = when {
-            days < 14 -> Finding(Severity.CRITICAL, "Sito creato da pochi giorni",
-                "$domain esiste solo da ${plural(days, "giorno", "giorni")}. I siti truffa vivono pochi giorni: vengono creati, usati e abbandonati.")
-            days < 90 -> Finding(Severity.HIGH, "Sito creato da poco",
-                "$domain esiste da ${plural(days, "giorno", "giorni")}. Le aziende vere hanno siti attivi da anni.")
-            days < 365 -> Finding(Severity.LOW, "Sito recente",
-                "$domain esiste da meno di un anno (${plural(days, "giorno", "giorni")}).")
-            else -> Finding(Severity.INFO, "Sito attivo da ${plural(days / 365, "anno", "anni")}",
-                "$domain è registrato da tempo. Da solo non basta a dire che è affidabile.")
+            days < 14 -> Finding(Severity.CRITICAL, tr("Site created a few days ago", "Sito creato da pochi giorni"),
+                tr("$domain has existed for only ${plural(days, "day", "days")}. Scam sites live only a few days: they're created, used and abandoned.",
+                    "$domain esiste solo da ${plural(days, "giorno", "giorni")}. I siti truffa vivono pochi giorni: vengono creati, usati e abbandonati."))
+            days < 90 -> Finding(Severity.HIGH, tr("Recently created site", "Sito creato da poco"),
+                tr("$domain has existed for ${plural(days, "day", "days")}. Real companies have had sites online for years.",
+                    "$domain esiste da ${plural(days, "giorno", "giorni")}. Le aziende vere hanno siti attivi da anni."))
+            days < 365 -> Finding(Severity.LOW, tr("Recent site", "Sito recente"),
+                tr("$domain has existed for less than a year (${plural(days, "day", "days")}).",
+                    "$domain esiste da meno di un anno (${plural(days, "giorno", "giorni")})."))
+            else -> Finding(Severity.INFO, tr("Site online for ${plural(days / 365, "year", "years")}", "Sito attivo da ${plural(days / 365, "anno", "anni")}"),
+                tr("$domain has been registered for a long time. On its own that doesn't mean it's trustworthy.", "$domain è registrato da tempo. Da solo non basta a dire che è affidabile."))
         }
 
         private fun plural(n: Long, one: String, many: String) = if (n == 1L) "1 $one" else "$n $many"

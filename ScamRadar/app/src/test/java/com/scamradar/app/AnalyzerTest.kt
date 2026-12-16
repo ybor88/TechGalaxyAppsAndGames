@@ -12,10 +12,15 @@ import com.scamradar.app.engine.Verdict
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
+import com.scamradar.app.i18n.L10n
 import java.time.LocalDate
 
 class AnalyzerTest {
+    /** I testi attesi sono in italiano: la lingua dell'app è fissata a IT, qualunque sia la lingua del PC. */
+    @Before fun lingua() { L10n.lang = "it" }
+
 
     private fun verdict(text: String) = Analyzer.analyze(text).verdict
 

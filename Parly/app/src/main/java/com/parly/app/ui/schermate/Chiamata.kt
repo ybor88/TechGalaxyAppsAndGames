@@ -1,6 +1,7 @@
 // Parly — la chiamata a voce con il robot. © Roberto Di Flumeri
 package com.parly.app.ui.schermate
 
+import com.parly.app.i18n.tr
 import android.Manifest
 import android.app.Activity
 import android.content.pm.PackageManager
@@ -130,7 +131,7 @@ fun SchermataChiamata(stato: UiStato, vm: ParlyViewModel) {
             Column(Modifier.weight(1f)) {
                 Text("${c.scenario.emoji}  ${c.scenario.titolo}", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 17.sp)
                 Text(
-                    "Livello ${stato.impostazioni.livello.codice}" + (if (c.lento) " · voce lenta" else ""),
+                    tr("Level ${stato.impostazioni.livello.codice}", "Livello ${stato.impostazioni.livello.codice}") + (if (c.lento) tr(" · slow voice", " · voce lenta") else ""),
                     color = Color(0xAAFFFFFF), fontSize = 13.sp,
                 )
             }
@@ -147,10 +148,10 @@ fun SchermataChiamata(stato: UiStato, vm: ParlyViewModel) {
         }
         Text(
             when (c.stato) {
-                StatoChiamata.PARLA -> "Parly sta parlando…"
-                StatoChiamata.ASCOLTA -> "Ti ascolto… parla in inglese"
-                StatoChiamata.PENSA -> "Parly sta pensando…"
-                StatoChiamata.INATTIVO -> if (vm.riconoscimentoDisponibile) "Tocca il microfono per rispondere" else "Scrivi la tua risposta qui sotto"
+                StatoChiamata.PARLA -> tr("Parly is speaking…", "Parly sta parlando…")
+                StatoChiamata.ASCOLTA -> tr("I'm listening… speak English", "Ti ascolto… parla in inglese")
+                StatoChiamata.PENSA -> tr("Parly is thinking…", "Parly sta pensando…")
+                StatoChiamata.INATTIVO -> if (vm.riconoscimentoDisponibile) tr("Tap the microphone to answer", "Tocca il microfono per rispondere") else tr("Type your answer below", "Scrivi la tua risposta qui sotto")
             },
             color = if (c.stato == StatoChiamata.ASCOLTA) Colori.Arancio else Color(0xCCFFFFFF),
             fontWeight = FontWeight.Bold, fontSize = 14.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
@@ -181,14 +182,14 @@ fun SchermataChiamata(stato: UiStato, vm: ParlyViewModel) {
             )
         }
         if (permessoNegato) {
-            Text("Senza microfono puoi scrivere le risposte con la tastiera.", color = Color(0xCCFFFFFF), fontSize = 13.sp,
+            Text(tr("Without a microphone you can type your answers with the keyboard.", "Senza microfono puoi scrivere le risposte con la tastiera."), color = Color(0xCCFFFFFF), fontSize = 13.sp,
                 textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(4.dp))
         }
 
         if (tastiera) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 OutlinedTextField(
-                    testo, { testo = it }, Modifier.weight(1f), placeholder = { Text("Scrivi in inglese…", color = Color(0x99FFFFFF)) },
+                    testo, { testo = it }, Modifier.weight(1f), placeholder = { Text(tr("Write in English…", "Scrivi in inglese…"), color = Color(0x99FFFFFF)) },
                     shape = RoundedCornerShape(18.dp), maxLines = 3,
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedTextColor = Color.White, unfocusedTextColor = Color.White,
@@ -197,7 +198,7 @@ fun SchermataChiamata(stato: UiStato, vm: ParlyViewModel) {
                 )
                 IconButton(
                     onClick = { vm.invia(testo); testo = "" }, enabled = testo.isNotBlank() && c.stato != StatoChiamata.PENSA,
-                ) { Icon(Icons.AutoMirrored.Rounded.Send, "Invia", tint = Colori.Arancio) }
+                ) { Icon(Icons.AutoMirrored.Rounded.Send, tr("Send", "Invia"), tint = Colori.Arancio) }
             }
         }
 
@@ -206,14 +207,14 @@ fun SchermataChiamata(stato: UiStato, vm: ParlyViewModel) {
             Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically,
         ) {
-            ComandoPiccolo("🐢", "Non ho capito", abilitato = c.stato != StatoChiamata.PENSA) { vm.nonHoCapito() }
+            ComandoPiccolo("🐢", tr("I didn't get it", "Non ho capito"), abilitato = c.stato != StatoChiamata.PENSA) { vm.nonHoCapito() }
             BottoneMicrofono(c.stato, c.volume) { premiMicrofono() }
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Box(
                     Modifier.size(58.dp).clip(CircleShape).background(Colori.Rosso).clickable { vm.termina() },
                     contentAlignment = Alignment.Center,
-                ) { Icon(Icons.Rounded.CallEnd, "Riaggancia", tint = Color.White, modifier = Modifier.size(30.dp)) }
-                Text("Fine", color = Color(0xCCFFFFFF), fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
+                ) { Icon(Icons.Rounded.CallEnd, tr("Hang up", "Riaggancia"), tint = Color.White, modifier = Modifier.size(30.dp)) }
+                Text(tr("End", "Fine"), color = Color(0xCCFFFFFF), fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
             }
         }
         Row(
@@ -225,13 +226,13 @@ fun SchermataChiamata(stato: UiStato, vm: ParlyViewModel) {
                 colors = SwitchDefaults.colors(checkedTrackColor = Colori.Arancio, checkedThumbColor = Color.White),
                 modifier = Modifier.scale(0.8f),
             )
-            Text("Mani libere", color = Color(0xCCFFFFFF), fontSize = 13.sp, modifier = Modifier.weight(1f))
+            Text(tr("Hands-free", "Mani libere"), color = Color(0xCCFFFFFF), fontSize = 13.sp, modifier = Modifier.weight(1f))
             if (c.lento) {
-                Text("Velocità normale", color = Colori.Arancio, fontSize = 13.sp, fontWeight = FontWeight.Bold,
+                Text(tr("Normal speed", "Velocità normale"), color = Colori.Arancio, fontSize = 13.sp, fontWeight = FontWeight.Bold,
                     modifier = Modifier.clickable { vm.velocitaNormale() }.padding(8.dp))
             }
             IconButton(onClick = { tastiera = !tastiera }) {
-                Icon(Icons.Rounded.Keyboard, "Tastiera", tint = if (tastiera) Colori.Arancio else Color(0xCCFFFFFF))
+                Icon(Icons.Rounded.Keyboard, tr("Keyboard", "Tastiera"), tint = if (tastiera) Colori.Arancio else Color(0xCCFFFFFF))
             }
         }
     }
@@ -274,7 +275,7 @@ private fun Fumetto(t: Turno, riascolta: () -> Unit) {
             Text(t.testo, color = Color.White, fontSize = 16.sp, lineHeight = 22.sp, modifier = Modifier.weight(1f, fill = false))
             if (!t.utente) {
                 Icon(
-                    Icons.Rounded.VolumeUp, "Riascolta", tint = Color(0xAAFFFFFF),
+                    Icons.Rounded.VolumeUp, tr("Replay", "Riascolta"), tint = Color(0xAAFFFFFF),
                     modifier = Modifier.padding(start = 6.dp).size(20.dp).clickable(onClick = riascolta),
                 )
             }
@@ -301,13 +302,13 @@ private fun BottoneMicrofono(stato: StatoChiamata, volume: Float, onClick: () ->
             ) {
                 when (stato) {
                     StatoChiamata.PENSA -> CircularProgressIndicator(color = Color.White, strokeWidth = 3.dp, modifier = Modifier.size(34.dp))
-                    StatoChiamata.ASCOLTA -> Icon(Icons.Rounded.Stop, "Ho finito", tint = Color.White, modifier = Modifier.size(38.dp))
-                    else -> Icon(Icons.Rounded.Mic, "Parla", tint = Color.White, modifier = Modifier.size(38.dp))
+                    StatoChiamata.ASCOLTA -> Icon(Icons.Rounded.Stop, tr("I'm done", "Ho finito"), tint = Color.White, modifier = Modifier.size(38.dp))
+                    else -> Icon(Icons.Rounded.Mic, tr("Talk", "Parla"), tint = Color.White, modifier = Modifier.size(38.dp))
                 }
             }
         }
         Text(
-            when (stato) { StatoChiamata.ASCOLTA -> "Ho finito"; StatoChiamata.PARLA -> "Interrompi e parla"; else -> "Parla" },
+            when (stato) { StatoChiamata.ASCOLTA -> tr("I'm done", "Ho finito"); StatoChiamata.PARLA -> tr("Interrupt and talk", "Interrompi e parla"); else -> tr("Talk", "Parla") },
             color = Color(0xCCFFFFFF), fontSize = 12.sp,
         )
     }

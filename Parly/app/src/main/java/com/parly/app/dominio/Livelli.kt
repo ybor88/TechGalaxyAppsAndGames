@@ -1,36 +1,43 @@
 // Parly — livelli e scenari di conversazione. © Roberto Di Flumeri
 package com.parly.app.dominio
 
+import com.parly.app.i18n.tr
+
 /** Livello del quadro europeo: guida vocabolario del robot e velocità della voce. */
 enum class Livello(
     val codice: String,
-    val nome: String,
-    val descrizione: String,
+    private val nomeIt: String,
+    private val nomeEn: String,
+    private val descrizioneIt: String,
+    private val descrizioneEn: String,
     /** Velocità della sintesi vocale (1.0 = normale). */
     val velocitaVoce: Float,
     /** Istruzioni per il modello, in inglese. */
     val guida: String,
 ) {
     A2(
-        "A2", "Elementare", "Frasi brevi, parole di tutti i giorni",
+        "A2", "Elementare", "Elementary", "Frasi brevi, parole di tutti i giorni", "Short sentences, everyday words",
         0.80f,
         "The learner is A2 (elementary). Use very common words, short simple sentences (max 12 words), present and past simple only, no idioms. Speak clearly.",
     ),
     B1(
-        "B1", "Intermedio", "Conversazioni quotidiane e di lavoro semplici",
+        "B1", "Intermedio", "Intermediate", "Conversazioni quotidiane e di lavoro semplici", "Everyday and simple work conversations",
         0.90f,
         "The learner is B1 (intermediate). Use everyday vocabulary, clear sentences, few phrasal verbs, explain any uncommon word in simple English.",
     ),
     B2(
-        "B2", "Intermedio alto", "Discussioni fluide, qualche espressione idiomatica",
+        "B2", "Intermedio alto", "Upper intermediate", "Discussioni fluide, qualche espressione idiomatica", "Fluent discussions, some idioms",
         1.0f,
         "The learner is B2 (upper intermediate). Use natural spoken English with some common idioms and phrasal verbs, at a normal pace.",
     ),
     C1(
-        "C1", "Avanzato", "Inglese naturale e veloce, come con un madrelingua",
+        "C1", "Avanzato", "Advanced", "Inglese naturale e veloce, come con un madrelingua", "Natural, fast English, like with a native speaker",
         1.05f,
         "The learner is C1 (advanced). Speak like a native professional: rich vocabulary, idioms, natural rhythm. Challenge them with follow-up questions.",
     );
+
+    val nome: String get() = tr(nomeEn, nomeIt)
+    val descrizione: String get() = tr(descrizioneEn, descrizioneIt)
 
     companion object {
         fun da(codice: String?): Livello = entries.firstOrNull { it.codice == codice } ?: B1
@@ -52,9 +59,10 @@ data class Scenario(
 )
 
 object Scenari {
-    val tutti: List<Scenario> = listOf(
+    /** Ricreato a ogni lettura, così titoli e sottotitoli seguono la lingua scelta. */
+    val tutti: List<Scenario> get() = listOf(
         Scenario(
-            "colloquio", "Colloquio di lavoro", "Presentati e parla delle tue esperienze", "💼",
+            "colloquio", tr("Job interview", "Colloquio di lavoro"), tr("Introduce yourself and talk about your experience", "Presentati e parla delle tue esperienze"), "💼",
             "You are a friendly HR manager interviewing the learner for a job they want. Ask typical interview questions one at a time: background, strengths, a difficult situation, why this company, salary expectations.",
             "Hi, thanks for coming in today! Let's start easy: could you tell me a little about yourself?",
             listOf(
@@ -65,7 +73,7 @@ object Scenari {
             ),
         ),
         Scenario(
-            "meeting", "Meeting", "Aggiornamenti, opinioni e decisioni", "📊",
+            "meeting", "Meeting", tr("Updates, opinions and decisions", "Aggiornamenti, opinioni e decisioni"), "📊",
             "You are a colleague leading a weekly team meeting in English. Ask the learner for a project update, their opinion on a decision, and next steps. Keep it realistic and collaborative.",
             "Morning everyone! Let's get started. Could you give us a quick update on your project?",
             listOf(
@@ -76,7 +84,7 @@ object Scenari {
             ),
         ),
         Scenario(
-            "cliente", "Call con un cliente", "Gestisci richieste e problemi", "📞",
+            "cliente", tr("Client call", "Call con un cliente"), tr("Handle requests and problems", "Gestisci richieste e problemi"), "📞",
             "You are a client calling the learner's company. You have a problem with a delayed order and some questions about price and delivery. Be polite but a bit demanding, so the learner practises handling a customer.",
             "Hello, this is Mark from Brightline. I'm calling about our order, it hasn't arrived yet. Can you help me?",
             listOf(
@@ -87,7 +95,7 @@ object Scenari {
             ),
         ),
         Scenario(
-            "aeroporto", "Aeroporto", "Check-in, bagagli, gate e imprevisti", "✈️",
+            "aeroporto", tr("Airport", "Aeroporto"), tr("Check-in, luggage, gates and surprises", "Check-in, bagagli, gate e imprevisti"), "✈️",
             "You are an airline check-in agent at London Heathrow. Help the learner check in: passport, luggage, seat preference, then mention a gate change or a small delay.",
             "Good afternoon! Where are you flying to today?",
             listOf(
@@ -98,7 +106,7 @@ object Scenari {
             ),
         ),
         Scenario(
-            "ristorante", "Ristorante", "Ordinare, chiedere, pagare", "🍽️",
+            "ristorante", tr("Restaurant", "Ristorante"), tr("Ordering, asking, paying", "Ordinare, chiedere, pagare"), "🍽️",
             "You are a friendly waiter in a restaurant in London. Greet the learner, take the order, suggest dishes, handle a small issue and the bill.",
             "Good evening and welcome! Have you got a reservation?",
             listOf(
@@ -109,7 +117,7 @@ object Scenari {
             ),
         ),
         Scenario(
-            "libera", "Chiacchiere libere", "Parla di quello che vuoi", "💬",
+            "libera", tr("Free chat", "Chiacchiere libere"), tr("Talk about whatever you like", "Parla di quello che vuoi"), "💬",
             "You are a friendly English-speaking friend having a relaxed chat. Talk about everyday topics (weekend, hobbies, travel, food, films, work) and follow the learner's interests.",
             "Hey! It's nice to talk to you. How's your day going so far?",
             listOf(

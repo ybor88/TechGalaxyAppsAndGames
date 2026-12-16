@@ -9,9 +9,14 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
+import com.payrecap.app.i18n.L10n
 
 class ParserCedolinoTest {
+    /** I testi attesi sono in italiano: la lingua dell'app è fissata a IT, qualunque sia la lingua del PC. */
+    @Before fun lingua() { L10n.lang = "it" }
+
 
     private fun analizza(t: String) = ParserCedolino.analizza(t.trimIndent(), 2026, 1).cedolino
 

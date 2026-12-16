@@ -205,7 +205,7 @@ fun TopBack(title: String, onBack: () -> Unit) {
 @Composable
 fun Footer(modifier: Modifier = Modifier) {
     Text(
-        "Un gioco esclusivo AIForge · © Roberto Di Flumeri",
+        tr("An AIForge exclusive game · © Roberto Di Flumeri", "Un gioco esclusivo AIForge · © Roberto Di Flumeri"),
         color = Palette.textDim, fontSize = 12.sp, textAlign = TextAlign.Center,
         modifier = modifier.fillMaxWidth(),
     )

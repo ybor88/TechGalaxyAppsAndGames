@@ -2,6 +2,8 @@
 // Account, ricette e community sono sul server AIForge; l'IA è gratuita e passa sempre dal server.
 package com.cookforge.app.dati
 
+import com.cookforge.app.i18n.tr
+import com.cookforge.app.i18n.L10n
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -125,7 +127,7 @@ class Api(private val archivio: Archivio) {
                 connectTimeout = 15_000
                 readTimeout = timeout
                 setRequestProperty("Accept", "application/json")
-                setRequestProperty("Accept-Language", "it")
+                setRequestProperty("Accept-Language", L10n.lang)
                 archivio.token()?.let { setRequestProperty("Authorization", "Bearer $it") }
                 if (corpo != null) {
                     doOutput = true
@@ -138,7 +140,7 @@ class Api(private val archivio: Archivio) {
             } catch (e: ErroreApi) {
                 throw e
             } catch (e: Exception) {
-                throw ErroreApi("Connessione assente o lenta. Controlla internet e riprova.")
+                throw ErroreApi(tr("No connection or slow connection. Check the internet and try again.", "Connessione assente o lenta. Controlla internet e riprova."))
             } finally {
                 c.disconnect()
             }
@@ -164,7 +166,7 @@ class Api(private val archivio: Archivio) {
                 readTimeout = 60_000
                 doOutput = true
                 setRequestProperty("Accept", "application/json")
-                setRequestProperty("Accept-Language", "it")
+                setRequestProperty("Accept-Language", L10n.lang)
                 setRequestProperty("Content-Type", "multipart/form-data; boundary=$confine")
                 archivio.token()?.let { setRequestProperty("Authorization", "Bearer $it") }
             }
@@ -174,7 +176,7 @@ class Api(private val archivio: Archivio) {
             } catch (e: ErroreApi) {
                 throw e
             } catch (e: Exception) {
-                throw ErroreApi("Connessione assente o lenta. Controlla internet e riprova.")
+                throw ErroreApi(tr("No connection or slow connection. Check the internet and try again.", "Connessione assente o lenta. Controlla internet e riprova."))
             } finally {
                 c.disconnect()
             }
@@ -187,10 +189,10 @@ class Api(private val archivio: Archivio) {
         if (codice !in 200..299 || json == null || !json.optBoolean("ok", false)) {
             if (codice == 401) archivio.esci()
             val msg = json?.optString("error")?.takeIf { it.isNotBlank() } ?: when (codice) {
-                404 -> "Non trovato."
-                429 -> "Troppe richieste: riprova più tardi."
-                in 500..599 -> "Il server non risponde. Riprova tra poco."
-                else -> "Qualcosa non ha funzionato (errore $codice)."
+                404 -> tr("Not found.", "Non trovato.")
+                429 -> tr("Too many requests: try again later.", "Troppe richieste: riprova più tardi.")
+                in 500..599 -> tr("The server is not responding. Try again shortly.", "Il server non risponde. Riprova tra poco.")
+                else -> tr("Something went wrong (error $codice).", "Qualcosa non ha funzionato (errore $codice).")
             }
             throw ErroreApi(msg, codice, codice == 401 || json?.optBoolean("login") == true)
         }

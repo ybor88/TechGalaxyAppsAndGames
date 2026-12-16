@@ -1,6 +1,8 @@
 // PayRecap — © Roberto Di Flumeri
 package com.payrecap.app.ui
 
+import com.payrecap.app.dominio.etichettaUnita
+import com.payrecap.app.i18n.tr
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -91,8 +93,8 @@ fun SchermataRevisione(stato: StatoCaricamento.Revisione, onAnnulla: () -> Unit,
 
     Column(Modifier.fillMaxSize().background(Colori.Sfondo).statusBarsPadding().navigationBarsPadding().imePadding()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onAnnulla) { Icon(Icons.Filled.Close, "Annulla") }
-            Text(if (stato.nuovo) "Controlla i dati letti" else "Correggi il cedolino", fontWeight = FontWeight.Bold, fontSize = 18.sp, modifier = Modifier.weight(1f))
+            IconButton(onClick = onAnnulla) { Icon(Icons.Filled.Close, tr("Cancel", "Annulla")) }
+            Text(if (stato.nuovo) tr("Check the data read", "Controlla i dati letti") else tr("Correct the payslip", "Correggi il cedolino"), fontWeight = FontWeight.Bold, fontSize = 18.sp, modifier = Modifier.weight(1f))
         }
         LazyColumn(
             Modifier.weight(1f),
@@ -105,13 +107,13 @@ fun SchermataRevisione(stato: StatoCaricamento.Revisione, onAnnulla: () -> Unit,
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Filled.AutoAwesome, null, tint = Colori.Blu, modifier = Modifier.size(20.dp))
                             Spacer(Modifier.width(8.dp))
-                            Text("Riconosciuti ${stato.riconosciuti} campi su ${stato.totali}", fontWeight = FontWeight.SemiBold, color = Colori.Navy)
+                            Text(tr("Recognised ${stato.riconosciuti} of ${stato.totali} fields", "Riconosciuti ${stato.riconosciuti} campi su ${stato.totali}"), fontWeight = FontWeight.SemiBold, color = Colori.Navy)
                         }
                         BarraProgresso(stato.riconosciuti / stato.totali.toFloat(), Colori.Blu, Modifier.fillMaxWidth().padding(vertical = 8.dp))
                         Text(
-                            (stato.metodo?.let { "Lettura: $it. " } ?: "") +
-                                if (stato.mancanti.isEmpty()) "Controlla comunque i valori prima di salvare."
-                                else "Non trovati: ${stato.mancanti.joinToString(", ")}. Puoi completarli a mano se presenti nel cedolino.",
+                            (stato.metodo?.let { tr("Reading: $it. ", "Lettura: $it. ") } ?: "") +
+                                if (stato.mancanti.isEmpty()) tr("Check the values before saving anyway.", "Controlla comunque i valori prima di salvare.")
+                                else tr("Not found: ${stato.mancanti.joinToString(", ")}. You can fill them in by hand if they're in the payslip.", "Non trovati: ${stato.mancanti.joinToString(", ")}. Puoi completarli a mano se presenti nel cedolino."),
                             fontSize = 12.sp, color = Colori.TestoSecondario, lineHeight = 16.sp,
                         )
                     }
@@ -119,68 +121,68 @@ fun SchermataRevisione(stato: StatoCaricamento.Revisione, onAnnulla: () -> Unit,
             }
 
             item {
-                Scheda(titolo = "Periodo: ${nomeMese(m.mese.value)} ${m.anno.value}") {
+                Scheda(titolo = tr("Period: ${nomeMese(m.mese.value)} ${m.anno.value}", "Periodo: ${nomeMese(m.mese.value)} ${m.anno.value}")) {
                     Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         (1..12).forEach { i ->
                             FilterChip(selected = m.mese.value == i, onClick = { m.mese.value = i }, label = { Text(nomeMese(i).take(3)) })
                         }
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Campo("Anno", m.anno, Modifier.width(120.dp), numerico = true)
+                        Campo(tr("Year", "Anno"), m.anno, Modifier.width(120.dp), numerico = true)
                         Spacer(Modifier.width(12.dp))
                         Checkbox(checked = m.aggiuntiva.value, onCheckedChange = { m.aggiuntiva.value = it })
-                        Text("Mensilità aggiuntiva (13ª/14ª)", fontSize = 13.sp)
+                        Text(tr("Extra month's pay (13th/14th)", "Mensilità aggiuntiva (13ª/14ª)"), fontSize = 13.sp)
                     }
-                    Campo("Azienda", m.azienda)
+                    Campo(tr("Company", "Azienda"), m.azienda)
                 }
             }
             item {
-                Scheda(titolo = "Importi (€)") {
-                    Coppia({ Campo("Lordo", m.lordo, it, true) }, { Campo("Netto", m.netto, it, true) })
-                    Campo("Imponibile fiscale", m.imponibile, numerico = true)
+                Scheda(titolo = tr("Amounts (€)", "Importi (€)")) {
+                    Coppia({ Campo(tr("Gross", "Lordo"), m.lordo, it, true) }, { Campo(tr("Net", "Netto"), m.netto, it, true) })
+                    Campo(tr("Taxable income", "Imponibile fiscale"), m.imponibile, numerico = true)
                 }
             }
             item {
-                Scheda(titolo = "Tasse e contributi (€)") {
-                    Coppia({ Campo("IRPEF", m.irpef, it, true) }, { Campo("Contributi", m.contributi, it, true) })
-                    Coppia({ Campo("Add. regionale", m.addReg, it, true) }, { Campo("Add. comunale", m.addCom, it, true) })
+                Scheda(titolo = tr("Taxes and contributions (€)", "Tasse e contributi (€)")) {
+                    Coppia({ Campo("IRPEF", m.irpef, it, true) }, { Campo(tr("Contributions", "Contributi"), m.contributi, it, true) })
+                    Coppia({ Campo(tr("Regional surcharge", "Add. regionale"), m.addReg, it, true) }, { Campo(tr("Municipal surcharge", "Add. comunale"), m.addCom, it, true) })
                 }
             }
             item {
-                Scheda(titolo = "Contratto") {
-                    Campo("Tipo contratto", m.tipo)
+                Scheda(titolo = tr("Contract", "Contratto")) {
+                    Campo(tr("Contract type", "Tipo contratto"), m.tipo)
                     Campo("CCNL", m.ccnl)
-                    Coppia({ Campo("Livello", m.livello, it) }, { Campo("Scadenza gg/mm/aaaa", m.scadenza, it) })
+                    Coppia({ Campo(tr("Level", "Livello"), m.livello, it) }, { Campo(tr("End date dd/mm/yyyy", "Scadenza gg/mm/aaaa"), m.scadenza, it) })
                 }
             }
             item {
-                Scheda(titolo = "Ferie") {
+                Scheda(titolo = tr("Holidays", "Ferie")) {
                     Unita(m.unitaFerie)
                     Tripla(m.ferieMat, m.ferieGod, m.ferieRes)
                 }
             }
             item {
-                Scheda(titolo = "ROL / Permessi") {
+                Scheda(titolo = tr("ROL / Leave", "ROL / Permessi")) {
                     Unita(m.unitaRol)
                     Tripla(m.rolMat, m.rolGod, m.rolRes)
                 }
             }
             item {
-                Scheda(titolo = "Straordinario (ore)") {
-                    Coppia({ Campo("Effettuate", m.strEff, it, true) }, { Campo("Pagate", m.strPag, it, true) })
-                    Coppia({ Campo("Accantonate", m.strAcc, it, true) }, { Campo("Banca ore residua", m.banca, it, true) })
+                Scheda(titolo = tr("Overtime (hours)", "Straordinario (ore)")) {
+                    Coppia({ Campo(tr("Worked", "Effettuate"), m.strEff, it, true) }, { Campo(tr("Paid", "Pagate"), m.strPag, it, true) })
+                    Coppia({ Campo(tr("Banked", "Accantonate"), m.strAcc, it, true) }, { Campo(tr("Remaining hour bank", "Banca ore residua"), m.banca, it, true) })
                 }
             }
             if (!stato.bozza.testoEstratto.isNullOrBlank()) {
                 item {
-                    Scheda(titolo = "Testo letto dal documento", azione = {
-                        TextButton(onClick = { mostraTesto = !mostraTesto }) { Text(if (mostraTesto) "Nascondi" else "Mostra") }
+                    Scheda(titolo = tr("Text read from the document", "Testo letto dal documento"), azione = {
+                        TextButton(onClick = { mostraTesto = !mostraTesto }) { Text(if (mostraTesto) tr("Hide", "Nascondi") else tr("Show", "Mostra")) }
                     }) {
                         if (mostraTesto) {
                             Text(stato.bozza.testoEstratto!!.take(6000), fontFamily = FontFamily.Monospace, fontSize = 10.sp, lineHeight = 13.sp,
                                 modifier = Modifier.horizontalScroll(rememberScrollState()))
                         } else {
-                            Text("Utile per verificare cosa è stato riconosciuto.", fontSize = 12.sp, color = Colori.TestoSecondario)
+                            Text(tr("Useful to check what was recognised.", "Utile per verificare cosa è stato riconosciuto."), fontSize = 12.sp, color = Colori.TestoSecondario)
                         }
                     }
                 }
@@ -192,7 +194,7 @@ fun SchermataRevisione(stato: StatoCaricamento.Revisione, onAnnulla: () -> Unit,
             modifier = Modifier.fillMaxWidth().padding(16.dp).height(52.dp),
             shape = RoundedCornerShape(14.dp),
         ) {
-            Icon(Icons.Filled.Check, null); Spacer(Modifier.width(8.dp)); Text("Salva riepilogo", fontWeight = FontWeight.Bold)
+            Icon(Icons.Filled.Check, null); Spacer(Modifier.width(8.dp)); Text(tr("Save summary", "Salva riepilogo"), fontWeight = FontWeight.Bold)
         }
     }
 }
@@ -220,18 +222,18 @@ private fun Coppia(a: @Composable (Modifier) -> Unit, b: @Composable (Modifier) 
 @Composable
 private fun Tripla(mat: MutableState<String>, god: MutableState<String>, res: MutableState<String>) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Campo("Maturati", mat, Modifier.weight(1f), true)
-        Campo("Goduti", god, Modifier.weight(1f), true)
-        Campo("Residui", res, Modifier.weight(1f), true)
+        Campo(tr("Accrued", "Maturati"), mat, Modifier.weight(1f), true)
+        Campo(tr("Taken", "Goduti"), god, Modifier.weight(1f), true)
+        Campo(tr("Remaining", "Residui"), res, Modifier.weight(1f), true)
     }
 }
 
 @Composable
 private fun Unita(stato: MutableState<String>) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text("Unità:", fontSize = 13.sp, color = Colori.TestoSecondario)
+        Text(tr("Unit:", "Unità:"), fontSize = 13.sp, color = Colori.TestoSecondario)
         listOf(Cedolino.UNITA_GIORNI, Cedolino.UNITA_ORE).forEach { u ->
-            FilterChip(selected = stato.value == u, onClick = { stato.value = u }, label = { Text(u) })
+            FilterChip(selected = stato.value == u, onClick = { stato.value = u }, label = { Text(etichettaUnita(u)) })
         }
     }
     Spacer(Modifier.height(4.dp))

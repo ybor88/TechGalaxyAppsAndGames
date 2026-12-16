@@ -1,6 +1,9 @@
 // Parly — profilo: statistiche, livello, voce, obiettivo, chiave IA. © Roberto Di Flumeri
 package com.parly.app.ui.schermate
 
+import com.parly.app.i18n.L10n
+import com.parly.app.i18n.LanguageSwitch
+import com.parly.app.i18n.tr
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -52,63 +55,66 @@ fun SchermataProfilo(stato: UiStato, vm: ParlyViewModel) {
     var conferma by remember { mutableStateOf(false) }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp)) {
-        Text("Profilo", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 14.dp, bottom = 12.dp))
+        Row(Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(tr("Profile", "Profilo"), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))
+            LanguageSwitch(accent = Colori.Blu, onAccent = Color.White, textColor = Colori.Testo, background = Colori.Celeste)
+        }
 
         // statistiche
         val totale = stato.diario.values.sum()
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Statistica("🔥 ${stato.serie}", "serie attuale", Modifier.weight(1f))
-            Statistica("🏆 ${Abitudine.record(stato.diario)}", "record giorni", Modifier.weight(1f))
-            Statistica("⏱ ${totale / 60}", "minuti totali", Modifier.weight(1f))
+            Statistica("🔥 ${stato.serie}", tr("current streak", "serie attuale"), Modifier.weight(1f))
+            Statistica("🏆 ${Abitudine.record(stato.diario)}", tr("best streak", "record giorni"), Modifier.weight(1f))
+            Statistica("⏱ ${totale / 60}", tr("total minutes", "minuti totali"), Modifier.weight(1f))
         }
         Spacer(Modifier.height(10.dp))
         Scheda(Modifier.fillMaxWidth()) {
             Column {
-                Text("Ultimi 7 giorni (minuti)", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(bottom = 10.dp))
+                Text(tr("Last 7 days (minutes)", "Ultimi 7 giorni (minuti)"), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(bottom = 10.dp))
                 GraficoSettimana(
                     Abitudine.settimana(stato.diario, stato.oggi).map { (g, m) ->
-                        g.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.ITALIAN).take(3) to m
+                        g.dayOfWeek.getDisplayName(TextStyle.SHORT, if (L10n.isIt) Locale.ITALIAN else Locale.ENGLISH).take(3) to m
                     },
                     imp.obiettivoMinuti,
                 )
             }
         }
 
-        TitoloSezione("Il tuo nome", Modifier.padding(top = 10.dp))
+        TitoloSezione(tr("Your name", "Il tuo nome"), Modifier.padding(top = 10.dp))
         OutlinedTextField(
             nome, { nome = it }, Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(16.dp),
             trailingIcon = {
-                if (nome != imp.nome) TextButton(onClick = { vm.salvaImpostazioni(imp.copy(nome = nome)) }) { Text("Salva") }
+                if (nome != imp.nome) TextButton(onClick = { vm.salvaImpostazioni(imp.copy(nome = nome)) }) { Text(tr("Save", "Salva")) }
             },
         )
 
-        TitoloSezione("Livello", Modifier.padding(top = 10.dp))
+        TitoloSezione(tr("Level", "Livello"), Modifier.padding(top = 10.dp))
         Livello.entries.forEach { l ->
             SceltaLivello(l, l == imp.livello) { vm.salvaImpostazioni(imp.copy(livello = l)) }
             Spacer(Modifier.height(8.dp))
         }
 
-        TitoloSezione("Voce del robot", Modifier.padding(top = 6.dp))
+        TitoloSezione(tr("Robot voice", "Voce del robot"), Modifier.padding(top = 6.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Accento.entries.forEach { a ->
                 Chip(a.etichetta, a == imp.accento) { vm.salvaImpostazioni(imp.copy(accento = a)) }
             }
         }
 
-        TitoloSezione("Obiettivo giornaliero", Modifier.padding(top = 10.dp))
+        TitoloSezione(tr("Daily goal", "Obiettivo giornaliero"), Modifier.padding(top = 10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(5, 10, 15, 20).forEach { m ->
                 Chip("$m min", m == imp.obiettivoMinuti) { vm.salvaImpostazioni(imp.copy(obiettivoMinuti = m)) }
             }
         }
 
-        TitoloSezione("Promemoria", Modifier.padding(top = 10.dp))
+        TitoloSezione(tr("Reminder", "Promemoria"), Modifier.padding(top = 10.dp))
         Scheda(Modifier.fillMaxWidth(), padding = 14.dp) {
             Column {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text("Ricordami di parlare", style = MaterialTheme.typography.titleMedium)
-                        Text("Solo se non hai ancora raggiunto l'obiettivo", color = Colori.TestoSoft, fontSize = 13.sp)
+                        Text(tr("Remind me to talk", "Ricordami di parlare"), style = MaterialTheme.typography.titleMedium)
+                        Text(tr("Only if you haven't reached your goal yet", "Solo se non hai ancora raggiunto l'obiettivo"), color = Colori.TestoSoft, fontSize = 13.sp)
                     }
                     Switch(imp.promemoria, { vm.salvaImpostazioni(imp.copy(promemoria = it)) })
                 }
@@ -122,14 +128,14 @@ fun SchermataProfilo(stato: UiStato, vm: ParlyViewModel) {
             }
         }
 
-        TitoloSezione("Intelligenza artificiale", Modifier.padding(top = 10.dp))
+        TitoloSezione(tr("Artificial intelligence", "Intelligenza artificiale"), Modifier.padding(top = 10.dp))
         Text(
-            "Parly è gratis: l'IA funziona tramite il server AIForge, senza account né chiavi. Ogni giorno hai circa 3–4 sessioni con l'IA; dopo continui con dialoghi preparati fino al giorno dopo.",
+            tr("Parly is free: the AI runs through the AIForge server, with no account or keys. Every day you get about 3–4 AI sessions; after that you continue with prepared dialogues until the next day.", "Parly è gratis: l'IA funziona tramite il server AIForge, senza account né chiavi. Ogni giorno hai circa 3–4 sessioni con l'IA; dopo continui con dialoghi preparati fino al giorno dopo."),
             color = Colori.TestoSoft, fontSize = 13.sp, modifier = Modifier.padding(bottom = 8.dp),
         )
 
         TextButton(onClick = { conferma = true }, modifier = Modifier.padding(top = 18.dp)) {
-            Text("Cancella tutti i dati", color = Colori.Rosso, fontWeight = FontWeight.Bold)
+            Text(tr("Delete all data", "Cancella tutti i dati"), color = Colori.Rosso, fontWeight = FontWeight.Bold)
         }
         Copyright()
     }
@@ -137,10 +143,10 @@ fun SchermataProfilo(stato: UiStato, vm: ParlyViewModel) {
     if (conferma) {
         AlertDialog(
             onDismissRequest = { conferma = false },
-            title = { Text("Cancellare tutto?") },
-            text = { Text("Minuti, serie, parole e sessioni verranno eliminati da questo telefono.") },
-            confirmButton = { TextButton(onClick = { conferma = false; vm.cancellaTutto() }) { Text("Cancella", color = Colori.Rosso) } },
-            dismissButton = { TextButton(onClick = { conferma = false }) { Text("Annulla") } },
+            title = { Text(tr("Delete everything?", "Cancellare tutto?")) },
+            text = { Text(tr("Minutes, streaks, words and sessions will be deleted from this phone.", "Minuti, serie, parole e sessioni verranno eliminati da questo telefono.")) },
+            confirmButton = { TextButton(onClick = { conferma = false; vm.cancellaTutto() }) { Text(tr("Delete", "Cancella"), color = Colori.Rosso) } },
+            dismissButton = { TextButton(onClick = { conferma = false }) { Text(tr("Cancel", "Annulla")) } },
         )
     }
 }

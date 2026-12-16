@@ -12,6 +12,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.turbobrothers.audio.Sfx
 import com.example.turbobrothers.audio.SoundManager
 import com.example.turbobrothers.data.HighScoreStore
+import com.example.turbobrothers.i18n.L10n
 import com.example.turbobrothers.navigation.Screen
 import com.example.turbobrothers.ui.screens.CharacterSelectScreen
 import com.example.turbobrothers.ui.screens.GameOverScreen
@@ -24,6 +25,7 @@ import com.example.turbobrothers.viewmodel.GameViewModel
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        L10n.init(applicationContext)
         HighScoreStore.init(applicationContext)
         SoundManager.init(applicationContext)
         enableEdgeToEdge()

@@ -1,6 +1,7 @@
 // Copyright © Roberto Di Flumeri
 package com.techgalaxy.soccermanager
 
+import com.techgalaxy.soccermanager.i18n.L10n
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -60,6 +61,7 @@ class MainActivity : ComponentActivity() {
             statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
         )
+        L10n.init(applicationContext)
         ctl = Controller(Store(applicationContext))
         setContent {
             MaterialTheme(colorScheme = darkColorScheme()) {

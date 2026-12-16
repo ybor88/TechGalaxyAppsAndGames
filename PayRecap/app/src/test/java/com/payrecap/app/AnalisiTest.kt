@@ -14,10 +14,15 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
+import com.payrecap.app.i18n.L10n
 import java.time.LocalDate
 
 class AnalisiTest {
+    /** I testi attesi sono in italiano: la lingua dell'app è fissata a IT, qualunque sia la lingua del PC. */
+    @Before fun lingua() { L10n.lang = "it" }
+
 
     private val oggi = LocalDate.of(2026, 11, 28)
     private fun base(id: Long = 1, mese: Int = 11, anno: Int = 2026) = Cedolino(

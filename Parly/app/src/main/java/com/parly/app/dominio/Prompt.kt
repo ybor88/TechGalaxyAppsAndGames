@@ -1,6 +1,8 @@
 // Parly — istruzioni per il modello IA. © Roberto Di Flumeri
 package com.parly.app.dominio
 
+import com.parly.app.i18n.L10n
+
 object Prompt {
 
     /** Istruzioni di sistema per la conversazione a voce. */
@@ -34,7 +36,8 @@ object Prompt {
          "commento":"due frasi di incoraggiamento in italiano con il punto da migliorare"}
 
         If there are no mistakes, return an empty "errori" list.
-    """.trimIndent()
+    """.trimIndent() + if (L10n.isIt) "" else
+        "\n\nIMPORTANT: the learner uses the app in English. Write \"spiegazione\", \"significato\" and \"commento\" in clear, simple English, not in Italian."
 
     /** Trascrizione leggibile per la correzione. */
     fun trascrizione(turni: List<Turno>): String = turni.joinToString("\n") {

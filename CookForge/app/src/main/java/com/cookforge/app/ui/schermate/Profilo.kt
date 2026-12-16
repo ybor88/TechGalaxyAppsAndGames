@@ -1,6 +1,7 @@
 // CookForge — profilo: accesso con l'account AIForge, le mie ricette, i preferiti, la pagina di un autore. © Roberto Di Flumeri
 package com.cookforge.app.ui.schermate
 
+import com.cookforge.app.i18n.tr
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -74,15 +75,15 @@ fun SchermataProfilo(vm: CookViewModel) {
                 Avatar(u.avatar, u.nome, 58.dp)
                 Column(Modifier.weight(1f).padding(start = 12.dp)) {
                     Text(u.nome, style = MaterialTheme.typography.headlineMedium)
-                    Text("Account AIForge · ${u.email}", color = Colori.TestoSoft, fontSize = 13.sp)
+                    Text(tr("AIForge account · ${u.email}", "Account AIForge · ${u.email}"), color = Colori.TestoSoft, fontSize = 13.sp)
                 }
             }
             Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = { vm.apri(Pagina.Autore(u.id)) }) { Text("Il mio profilo pubblico") }
-                TextButton(onClick = { vm.esci() }) { Text("Esci", color = Colori.Rosso) }
+                OutlinedButton(onClick = { vm.apri(Pagina.Autore(u.id)) }) { Text(tr("My public profile", "Il mio profilo pubblico")) }
+                TextButton(onClick = { vm.esci() }) { Text(tr("Log out", "Esci"), color = Colori.Rosso) }
             }
             SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(top = 14.dp)) {
-                listOf("Le mie ricette", "Preferiti").forEachIndexed { i, t ->
+                listOf(tr("My recipes", "Le mie ricette"), tr("Favourites", "Preferiti")).forEachIndexed { i, t ->
                     SegmentedButton(scheda == i, { scheda = i }, SegmentedButtonDefaults.itemShape(i, 2)) { Text(t) }
                 }
             }
@@ -90,10 +91,10 @@ fun SchermataProfilo(vm: CookViewModel) {
         }
         val lista = if (scheda == 0) vm.mie else vm.preferite
         when {
-            lista == null && vm.erroreMie != null -> item { Vuoto(vm.erroreMie!!, "Riprova") { vm.caricaMie() } }
+            lista == null && vm.erroreMie != null -> item { Vuoto(vm.erroreMie!!, tr("Try again", "Riprova")) { vm.caricaMie() } }
             lista == null -> item { Caricamento() }
-            lista.isEmpty() && scheda == 0 -> item { Vuoto("Non hai ancora pubblicato ricette.", "Pubblica la prima") { vm.nuovaRicetta() } }
-            lista.isEmpty() -> item { Vuoto("Salva le ricette che ti piacciono: le ritrovi qui.") }
+            lista.isEmpty() && scheda == 0 -> item { Vuoto(tr("You haven't published any recipes yet.", "Non hai ancora pubblicato ricette."), tr("Publish your first", "Pubblica la prima")) { vm.nuovaRicetta() } }
+            lista.isEmpty() -> item { Vuoto(tr("Save the recipes you like: you'll find them here.", "Salva le ricette che ti piacciono: le ritrovi qui.")) }
             else -> items(lista, key = { "p$scheda-" + it.id }) { r ->
                 CardRicetta(r) { vm.apri(Pagina.Dettaglio(r.id)) }
                 Spacer(Modifier.height(10.dp))
@@ -101,7 +102,7 @@ fun SchermataProfilo(vm: CookViewModel) {
         }
         item {
             TextButton(onClick = { runCatching { uri.openUri(Api.SERVER + "/cookforge") } }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
-                Text("La classifica sul sito AIForge")
+                Text(tr("The leaderboard on the AIForge website", "La classifica sul sito AIForge"))
             }
             Firma()
         }
@@ -112,7 +113,7 @@ fun SchermataProfilo(vm: CookViewModel) {
 @Composable
 fun SchermataAccesso(vm: CookViewModel) {
     Column(Modifier.fillMaxSize()) {
-        BarraIndietro("Accedi a CookForge", { vm.indietro() })
+        BarraIndietro(tr("Log in to CookForge", "Accedi a CookForge"), { vm.indietro() })
         ModuloAccesso(vm)
     }
 }
@@ -130,15 +131,15 @@ private fun ModuloAccesso(vm: CookViewModel) {
     ) {
         Image(painterResource(R.drawable.cookforge_logo), "CookForge", Modifier.size(170.dp))
         Text(
-            if (registrazione) "Crea il tuo account gratuito" else "Accedi con il tuo account AIForge",
+            if (registrazione) tr("Create your free account", "Crea il tuo account gratuito") else tr("Log in with your AIForge account", "Accedi con il tuo account AIForge"),
             style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center,
         )
         Text(
-            "Con un account pubblichi ricette, metti like, salvi i preferiti e commenti. È lo stesso account del sito aiforge-community.it.",
+            tr("With an account you publish recipes, like, save favourites and comment. It is the same account as the aiforge-community.it website.", "Con un account pubblichi ricette, metti like, salvi i preferiti e commenti. È lo stesso account del sito aiforge-community.it."),
             color = Colori.TestoSoft, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp),
         )
         if (registrazione) {
-            OutlinedTextField(nome, { nome = it }, Modifier.fillMaxWidth().padding(top = 14.dp), label = { Text("Nome") }, singleLine = true)
+            OutlinedTextField(nome, { nome = it }, Modifier.fillMaxWidth().padding(top = 14.dp), label = { Text(tr("Name", "Nome")) }, singleLine = true)
         }
         OutlinedTextField(
             email, { email = it.trim() }, Modifier.fillMaxWidth().padding(top = 10.dp), label = { Text("Email") }, singleLine = true,
@@ -155,22 +156,22 @@ private fun ModuloAccesso(vm: CookViewModel) {
             modifier = Modifier.fillMaxWidth().padding(top = 14.dp).height(52.dp), shape = RoundedCornerShape(16.dp),
         ) {
             if (vm.accessoInCorso) CircularProgressIndicator(Modifier.size(20.dp), color = Color.White, strokeWidth = 2.dp)
-            else Text(if (registrazione) "Crea account" else "Accedi")
+            else Text(if (registrazione) tr("Create account", "Crea account") else tr("Log in", "Accedi"))
         }
         if (registrazione) {
             Text(
-                "Creando l'account accetti i termini e la privacy di AIForge.", color = Colori.TestoSoft, fontSize = 12.sp, textAlign = TextAlign.Center,
+                tr("By creating an account you accept the AIForge terms and privacy policy.", "Creando l'account accetti i termini e la privacy di AIForge."), color = Colori.TestoSoft, fontSize = 12.sp, textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = 8.dp),
             )
             Row {
-                TextButton(onClick = { runCatching { uri.openUri(Api.SERVER + "/terms") } }) { Text("Termini") }
+                TextButton(onClick = { runCatching { uri.openUri(Api.SERVER + "/terms") } }) { Text(tr("Terms", "Termini")) }
                 TextButton(onClick = { runCatching { uri.openUri(Api.SERVER + "/privacy") } }) { Text("Privacy") }
             }
         } else {
-            TextButton(onClick = { runCatching { uri.openUri(Api.SERVER + "/forgot-password") } }) { Text("Password dimenticata?") }
+            TextButton(onClick = { runCatching { uri.openUri(Api.SERVER + "/forgot-password") } }) { Text(tr("Forgot your password?", "Password dimenticata?")) }
         }
         TextButton(onClick = { registrazione = !registrazione; vm.erroreAccesso = null }) {
-            Text(if (registrazione) "Hai già un account? Accedi" else "Non hai un account? Registrati gratis")
+            Text(if (registrazione) tr("Already have an account? Log in", "Hai già un account? Accedi") else tr("No account? Sign up for free", "Non hai un account? Registrati gratis"))
         }
         Firma()
     }
@@ -180,7 +181,7 @@ private fun ModuloAccesso(vm: CookViewModel) {
 fun SchermataAutore(vm: CookViewModel) {
     val a = vm.autore
     Column(Modifier.fillMaxSize()) {
-        BarraIndietro(a?.autore?.nome ?: "Autore", { vm.indietro() })
+        BarraIndietro(a?.autore?.nome ?: tr("Author", "Autore"), { vm.indietro() })
         if (a == null) { Caricamento(); return@Column }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp)) {
             item {
@@ -190,12 +191,12 @@ fun SchermataAutore(vm: CookViewModel) {
                     if (a.bio.isNotBlank()) Text(a.bio, color = Colori.TestoSoft, textAlign = TextAlign.Center)
                     Row(Modifier.padding(vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                         Numero("${a.ricette.size}", "ricette")
-                        Numero("${a.like}", "mi piace")
-                        Numero("${a.cucinate}", "volte cucinate")
+                        Numero("${a.like}", tr("likes", "mi piace"))
+                        Numero("${a.cucinate}", tr("times cooked", "volte cucinate"))
                     }
                 }
             }
-            if (a.ricette.isEmpty()) item { Vuoto("Nessuna ricetta pubblicata.") }
+            if (a.ricette.isEmpty()) item { Vuoto(tr("No recipes published.", "Nessuna ricetta pubblicata.")) }
             items(a.ricette, key = { "a" + it.id }) { r ->
                 CardRicetta(r) { vm.apri(Pagina.Dettaglio(r.id)) }
                 Spacer(Modifier.height(10.dp))

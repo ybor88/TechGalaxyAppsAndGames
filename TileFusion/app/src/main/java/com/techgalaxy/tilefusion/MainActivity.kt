@@ -17,6 +17,8 @@ import com.techgalaxy.tilefusion.ui.GameBackground
 import com.techgalaxy.tilefusion.ui.GameController
 import com.techgalaxy.tilefusion.ui.GameScreen
 import com.techgalaxy.tilefusion.ui.HowToScreen
+import com.techgalaxy.tilefusion.ui.L10n
+import com.techgalaxy.tilefusion.ui.tr
 import com.techgalaxy.tilefusion.ui.LeaderboardScreen
 import com.techgalaxy.tilefusion.ui.MenuScreen
 
@@ -27,6 +29,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        L10n.init(applicationContext)
         val store = Store(applicationContext)
         controller = GameController(store)
         setContent {
@@ -65,6 +68,6 @@ class MainActivity : ComponentActivity() {
 
     private fun share(text: String) {
         val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
-        startActivity(Intent.createChooser(send, "Sfida un amico"))
+        startActivity(Intent.createChooser(send, tr("Challenge a friend", "Sfida un amico")))
     }
 }

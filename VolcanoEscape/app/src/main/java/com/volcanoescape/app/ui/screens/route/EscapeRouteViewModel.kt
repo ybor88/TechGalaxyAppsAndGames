@@ -1,6 +1,7 @@
 // Copyright (c) Roberto Di Flumeri
 package com.volcanoescape.app.ui.screens.route
 
+import com.volcanoescape.app.i18n.tr
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.volcanoescape.app.data.location.LocationProvider
@@ -44,7 +45,7 @@ class EscapeRouteViewModel(
 
             if (!locationProvider.hasLocationPermission()) {
                 _uiState.update {
-                    it.copy(isLoading = false, errorMessage = "Permesso di localizzazione non concesso")
+                    it.copy(isLoading = false, errorMessage = tr("Location permission not granted", "Permesso di localizzazione non concesso"))
                 }
                 return@launch
             }
@@ -52,7 +53,7 @@ class EscapeRouteViewModel(
             val location = runCatching { locationProvider.currentLocation() }.getOrNull()
             if (location == null) {
                 _uiState.update {
-                    it.copy(isLoading = false, errorMessage = "Impossibile ottenere la posizione attuale")
+                    it.copy(isLoading = false, errorMessage = tr("Unable to get the current position", "Impossibile ottenere la posizione attuale"))
                 }
                 return@launch
             }
@@ -74,7 +75,7 @@ class EscapeRouteViewModel(
                         it.copy(
                             isLoading = false,
                             userLocation = location,
-                            errorMessage = error.message ?: "Errore nel calcolo del percorso",
+                            errorMessage = error.message ?: tr("Error calculating the route", "Errore nel calcolo del percorso"),
                         )
                     }
                 }

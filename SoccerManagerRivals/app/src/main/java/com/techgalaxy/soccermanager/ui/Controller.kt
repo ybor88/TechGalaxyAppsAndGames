@@ -1,6 +1,7 @@
 // Copyright © Roberto Di Flumeri
 package com.techgalaxy.soccermanager.ui
 
+import com.techgalaxy.soccermanager.i18n.tr
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -12,8 +13,10 @@ import com.techgalaxy.soccermanager.game.Outcome
 import java.time.LocalDate
 import java.time.temporal.IsoFields
 
-enum class Tab(val label: String, val icon: String) {
-    HOME("Home", "🏠"), SQUAD("Squadra", "👕"), TACTICS("Tattiche", "📋"), TABLES("Classifiche", "🏆"), MORE("Altro", "☰")
+enum class Tab(private val labelEn: String, private val labelIt: String, val icon: String) {
+    HOME("Home", "Home", "🏠"), SQUAD("Team", "Squadra", "👕"), TACTICS("Tactics", "Tattiche", "📋"), TABLES("Tables", "Classifiche", "🏆"), MORE("More", "Altro", "☰");
+
+    val label: String get() = tr(labelEn, labelIt)
 }
 
 enum class Page { MAIN, MARKET, TRAINING, MATCH, RIVALS, EVENTS, MISSIONS, HOWTO, PLAYER }

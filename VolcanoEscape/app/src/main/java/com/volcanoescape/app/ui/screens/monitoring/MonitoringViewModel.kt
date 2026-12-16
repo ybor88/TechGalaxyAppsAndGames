@@ -1,6 +1,7 @@
 // Copyright (c) Roberto Di Flumeri
 package com.volcanoescape.app.ui.screens.monitoring
 
+import com.volcanoescape.app.i18n.tr
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.volcanoescape.app.data.model.SeismicEvent
@@ -56,7 +57,7 @@ class MonitoringViewModel(
                 }
                 .onFailure { error ->
                     _uiState.update {
-                        it.copy(isLoading = false, errorMessage = error.message ?: "Errore di rete")
+                        it.copy(isLoading = false, errorMessage = error.message ?: tr("Network error", "Errore di rete"))
                     }
                 }
         }

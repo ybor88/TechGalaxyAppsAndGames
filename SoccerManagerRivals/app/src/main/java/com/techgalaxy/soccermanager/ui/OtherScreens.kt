@@ -1,6 +1,8 @@
 // Copyright © Roberto Di Flumeri
 package com.techgalaxy.soccermanager.ui
 
+import com.techgalaxy.soccermanager.i18n.LanguageSwitch
+import com.techgalaxy.soccermanager.i18n.tr
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -62,7 +64,7 @@ fun TablesTab(c: Career) {
     var sub by remember { mutableIntStateOf(0) }
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            listOf("Campionato", "Coppa", "Marcatori", "Statistiche").forEachIndexed { i, t ->
+            listOf(tr("League", "Campionato"), tr("Cup", "Coppa"), tr("Top scorers", "Marcatori"), tr("Stats", "Statistiche")).forEachIndexed { i, t ->
                 Pill(t, if (sub == i) Pal.gold else Pal.panelHi, if (sub == i) Color.Black else Color.White, Modifier.weight(1f), fontSize = 12) { sub = i }
             }
         }
@@ -80,12 +82,12 @@ fun TablesTab(c: Career) {
 
 @Composable
 private fun LeagueTable(c: Career) {
-    Text("Stagione ${c.season} · Giornata ${(c.round - 1).coerceAtMost(c.totalRounds)}/${c.totalRounds}", color = Pal.sub, fontSize = 12.sp)
+    Text(tr("Season ${c.season} · Matchday ${(c.round - 1).coerceAtMost(c.totalRounds)}/${c.totalRounds}", "Stagione ${c.season} · Giornata ${(c.round - 1).coerceAtMost(c.totalRounds)}/${c.totalRounds}"), color = Pal.sub, fontSize = 12.sp)
     Spacer(Modifier.height(6.dp))
     Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp)) {
         Text("#", color = Pal.sub, fontSize = 12.sp, modifier = Modifier.width(22.dp))
-        Text("Squadra", color = Pal.sub, fontSize = 12.sp, modifier = Modifier.weight(1f))
-        listOf("G", "V", "N", "P", "DR", "PT").forEach { Text(it, color = Pal.sub, fontSize = 12.sp, modifier = Modifier.width(if (it == "DR" || it == "PT") 32.dp else 24.dp), textAlign = TextAlign.Center) }
+        Text(tr("Team", "Squadra"), color = Pal.sub, fontSize = 12.sp, modifier = Modifier.weight(1f))
+        listOf(tr("P", "G"), tr("W", "V"), tr("D", "N"), tr("L", "P"), tr("GD", "DR"), tr("PTS", "PT")).forEachIndexed { i, h -> Text(h, color = Pal.sub, fontSize = 12.sp, modifier = Modifier.width(if (i >= 4) 32.dp else 24.dp), textAlign = TextAlign.Center) }
     }
     Game.standings(c).forEachIndexed { i, r ->
         val club = c.club(r.clubId)
@@ -105,22 +107,22 @@ private fun LeagueTable(c: Career) {
             Text("${r.pts}", color = Pal.gold, fontWeight = FontWeight.Black, fontSize = 14.sp, modifier = Modifier.width(32.dp), textAlign = TextAlign.Center)
         }
     }
-    SectionTitle("Ultimi risultati")
+    SectionTitle(tr("Latest results", "Ultimi risultati"))
     val last = c.fixtures.filter { it.played }.maxOfOrNull { it.round }
-    if (last == null) Text("Il campionato non è ancora iniziato.", color = Pal.sub, fontSize = 13.sp)
+    if (last == null) Text(tr("The league hasn't started yet.", "Il campionato non è ancora iniziato."), color = Pal.sub, fontSize = 13.sp)
     else c.fixtures.filter { it.round == last }.forEach { f ->
-        Text("G$last · ${c.club(f.home).name} ${f.homeGoals}-${f.awayGoals} ${c.club(f.away).name}",
+        Text(tr("MD", "G") + "$last · ${c.club(f.home).name} ${f.homeGoals}-${f.awayGoals} ${c.club(f.away).name}",
             color = if (f.home == c.userClubId || f.away == c.userClubId) Pal.gold else Pal.sub, fontSize = 13.sp, modifier = Modifier.padding(vertical = 1.dp))
     }
 }
 
 @Composable
 private fun CupView(c: Career) {
-    Text("Coppa a eliminazione diretta tra 16 squadre, in gara secca (in caso di pareggio si va ai rigori).", color = Pal.sub, fontSize = 12.sp)
+    Text(tr("16-team knockout cup, single legs (a draw goes to penalties).", "Coppa a eliminazione diretta tra 16 squadre, in gara secca (in caso di pareggio si va ai rigori)."), color = Pal.sub, fontSize = 12.sp)
     for (stage in 0..3) {
         val ties = c.cup.filter { it.stage == stage }
-        SectionTitle("${CUP_STAGES[stage]} · dopo la giornata ${CUP_AFTER_ROUND[stage]}")
-        if (ties.isEmpty()) { Text("Da definire", color = Pal.sub, fontSize = 13.sp); continue }
+        SectionTitle(tr("${CUP_STAGES[stage]} · after matchday ${CUP_AFTER_ROUND[stage]}", "${CUP_STAGES[stage]} · dopo la giornata ${CUP_AFTER_ROUND[stage]}"))
+        if (ties.isEmpty()) { Text(tr("To be decided", "Da definire"), color = Pal.sub, fontSize = 13.sp); continue }
         ties.forEach { t ->
             val mine = t.home == c.userClubId || t.away == c.userClubId
             Row(
@@ -135,13 +137,13 @@ private fun CupView(c: Career) {
             }
         }
     }
-    Text("* = deciso ai rigori", color = Pal.sub, fontSize = 11.sp, modifier = Modifier.padding(top = 6.dp))
+    Text(tr("* = decided on penalties", "* = deciso ai rigori"), color = Pal.sub, fontSize = 11.sp, modifier = Modifier.padding(top = 6.dp))
 }
 
 @Composable
 private fun Scorers(c: Career) {
     val list = Game.topScorers(c)
-    if (list.isEmpty()) { Text("Ancora nessun gol in questa stagione.", color = Pal.sub); return }
+    if (list.isEmpty()) { Text(tr("No goals yet this season.", "Ancora nessun gol in questa stagione."), color = Pal.sub); return }
     list.forEachIndexed { i, p ->
         val club = c.club(p.clubId)
         Row(
@@ -167,29 +169,29 @@ private fun Scorers(c: Career) {
 private fun Stats(c: Career) {
     val m = c.matches.coerceAtLeast(1)
     Panel(Modifier.fillMaxWidth()) {
-        Text("Statistiche avanzate · ${c.userClub.name}", color = Color.White, fontWeight = FontWeight.Black)
-        Text("Campionato e coppa, stagione ${c.season}", color = Pal.sub, fontSize = 12.sp)
+        Text(tr("Advanced stats · ${c.userClub.name}", "Statistiche avanzate · ${c.userClub.name}"), color = Color.White, fontWeight = FontWeight.Black)
+        Text(tr("League and cup, season ${c.season}", "Campionato e coppa, stagione ${c.season}"), color = Pal.sub, fontSize = 12.sp)
         Spacer(Modifier.height(8.dp))
-        StatRow("Partite giocate", "${c.matches}")
-        StatRow("Vittorie / Pareggi / Sconfitte", "${c.wins} / ${c.draws} / ${c.losses}")
-        StatRow("Percentuale vittorie", "${c.wins * 100 / m}%")
-        StatRow("Gol fatti / subiti", "${c.goalsFor} / ${c.goalsAgainst}")
-        StatRow("Media gol fatti", String.format(java.util.Locale.ITALY, "%.2f", c.goalsFor.toDouble() / m))
-        StatRow("Media gol subiti", String.format(java.util.Locale.ITALY, "%.2f", c.goalsAgainst.toDouble() / m))
-        StatRow("Tiri fatti / subiti", "${c.shotsFor} / ${c.shotsAgainst}")
-        StatRow("Precisione realizzativa", if (c.shotsFor > 0) "${c.goalsFor * 100 / c.shotsFor}%" else "-")
-        StatRow("Possesso medio", if (c.matches > 0) "${c.possessionSum / m}%" else "-")
-        StatRow("Porta inviolata", "${c.cleanSheets}")
-        StatRow("Forza squadra", "★${Game.overall(c, c.userClubId)}")
+        StatRow(tr("Matches played", "Partite giocate"), "${c.matches}")
+        StatRow(tr("Wins / Draws / Losses", "Vittorie / Pareggi / Sconfitte"), "${c.wins} / ${c.draws} / ${c.losses}")
+        StatRow(tr("Win percentage", "Percentuale vittorie"), "${c.wins * 100 / m}%")
+        StatRow(tr("Goals scored / conceded", "Gol fatti / subiti"), "${c.goalsFor} / ${c.goalsAgainst}")
+        StatRow(tr("Avg goals scored", "Media gol fatti"), String.format(java.util.Locale.ITALY, "%.2f", c.goalsFor.toDouble() / m))
+        StatRow(tr("Avg goals conceded", "Media gol subiti"), String.format(java.util.Locale.ITALY, "%.2f", c.goalsAgainst.toDouble() / m))
+        StatRow(tr("Shots taken / faced", "Tiri fatti / subiti"), "${c.shotsFor} / ${c.shotsAgainst}")
+        StatRow(tr("Finishing accuracy", "Precisione realizzativa"), if (c.shotsFor > 0) "${c.goalsFor * 100 / c.shotsFor}%" else "-")
+        StatRow(tr("Average possession", "Possesso medio"), if (c.matches > 0) "${c.possessionSum / m}%" else "-")
+        StatRow(tr("Clean sheets", "Porta inviolata"), "${c.cleanSheets}")
+        StatRow(tr("Team strength", "Forza squadra"), "★${Game.overall(c, c.userClubId)}")
     }
-    SectionTitle("Migliori della rosa")
+    SectionTitle(tr("Squad standouts", "Migliori della rosa"))
     val squad = c.squad()
-    squad.maxByOrNull { it.goals }?.takeIf { it.goals > 0 }?.let { StatRow("Capocannoniere", "${it.name} (${it.goals})") }
-    squad.maxByOrNull { it.assists }?.takeIf { it.assists > 0 }?.let { StatRow("Assist-man", "${it.name} (${it.assists})") }
-    squad.maxByOrNull { it.rating }?.let { StatRow("Giocatore più forte", "${it.name} ★${it.rating}") }
-    squad.filter { it.age <= 21 }.maxByOrNull { it.potential }?.let { StatRow("Miglior talento", "${it.name} (pot. ${it.potential})") }
+    squad.maxByOrNull { it.goals }?.takeIf { it.goals > 0 }?.let { StatRow(tr("Top scorer", "Capocannoniere"), "${it.name} (${it.goals})") }
+    squad.maxByOrNull { it.assists }?.takeIf { it.assists > 0 }?.let { StatRow(tr("Top assister", "Assist-man"), "${it.name} (${it.assists})") }
+    squad.maxByOrNull { it.rating }?.let { StatRow(tr("Strongest player", "Giocatore più forte"), "${it.name} ★${it.rating}") }
+    squad.filter { it.age <= 21 }.maxByOrNull { it.potential }?.let { StatRow(tr("Best prospect", "Miglior talento"), tr("${it.name} (pot. ${it.potential})", "${it.name} (pot. ${it.potential})")) }
     if (c.trophies.isNotEmpty()) {
-        SectionTitle("Bacheca")
+        SectionTitle(tr("Trophy cabinet", "Bacheca"))
         c.trophies.forEach { Text("🏆 $it", color = Pal.gold, fontWeight = FontWeight.Bold) }
     }
 }
@@ -209,32 +211,36 @@ fun MoreTab(c: Career, ctl: Controller) {
     var confirmReset by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 12.dp)) {
         Spacer(Modifier.height(8.dp))
-        MenuEntry("🎯", "Missioni giornaliere", "${c.missions.count { it.done && !it.claimed }} premi da riscattare") { ctl.page = Page.MISSIONS }
-        MenuEntry("⚔", "Sfide Rivals", "Sfida altri manager · ${c.rivalsLeft}/$RIVALS_PER_DAY oggi") { ctl.page = Page.RIVALS }
-        MenuEntry("⭐", "Eventi speciali", "${Game.eventName(c)} · ${if (Game.eventActive(c)) "Turno ${c.eventStage + 1}/3" else "Completato"}") { ctl.page = Page.EVENTS }
-        MenuEntry("🛒", "Mercato", "Compra nuovi giocatori") { ctl.page = Page.MARKET }
-        MenuEntry("🏋", "Allenamento", "Fai crescere la tua rosa") { ctl.page = Page.TRAINING }
-        MenuEntry("❓", "Come si gioca", "Guida rapida") { ctl.page = Page.HOWTO }
-        SectionTitle("Bacheca trofei")
-        Panel(Modifier.fillMaxWidth()) {
-            if (c.trophies.isEmpty()) Text("Nessun trofeo... ancora! Vinci campionato o coppa.", color = Pal.sub, fontSize = 13.sp)
-            c.trophies.forEach { Text("🏆 $it", color = Pal.gold, fontWeight = FontWeight.Bold) }
-            Text("Vittorie Rivals: ${c.rivalsWins}", color = Pal.sub, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+            LanguageSwitch(accent = Pal.gold, onAccent = Color.Black, background = Pal.panel)
         }
-        SectionTitle("Notizie")
+        Spacer(Modifier.height(4.dp))
+        MenuEntry("🎯", tr("Daily missions", "Missioni giornaliere"), tr("${c.missions.count { it.done && !it.claimed }} rewards to claim", "${c.missions.count { it.done && !it.claimed }} premi da riscattare")) { ctl.page = Page.MISSIONS }
+        MenuEntry("⚔", tr("Rivals challenges", "Sfide Rivals"), tr("Challenge other managers · ${c.rivalsLeft}/$RIVALS_PER_DAY today", "Sfida altri manager · ${c.rivalsLeft}/$RIVALS_PER_DAY oggi")) { ctl.page = Page.RIVALS }
+        MenuEntry("⭐", tr("Special events", "Eventi speciali"), "${Game.eventName(c)} · ${if (Game.eventActive(c)) tr("Round", "Turno") + " ${c.eventStage + 1}/3" else tr("Completed", "Completato")}") { ctl.page = Page.EVENTS }
+        MenuEntry("🛒", tr("Market", "Mercato"), tr("Buy new players", "Compra nuovi giocatori")) { ctl.page = Page.MARKET }
+        MenuEntry("🏋", tr("Training", "Allenamento"), tr("Develop your squad", "Fai crescere la tua rosa")) { ctl.page = Page.TRAINING }
+        MenuEntry("❓", tr("How to play", "Come si gioca"), tr("Quick guide", "Guida rapida")) { ctl.page = Page.HOWTO }
+        SectionTitle(tr("Trophy cabinet", "Bacheca trofei"))
+        Panel(Modifier.fillMaxWidth()) {
+            if (c.trophies.isEmpty()) Text(tr("No trophies... yet! Win the league or the cup.", "Nessun trofeo... ancora! Vinci campionato o coppa."), color = Pal.sub, fontSize = 13.sp)
+            c.trophies.forEach { Text("🏆 $it", color = Pal.gold, fontWeight = FontWeight.Bold) }
+            Text(tr("Rivals wins: ${c.rivalsWins}", "Vittorie Rivals: ${c.rivalsWins}"), color = Pal.sub, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
+        }
+        SectionTitle(tr("News", "Notizie"))
         Panel(Modifier.fillMaxWidth()) {
             c.news.take(12).forEach { Text("• ${it.text}", color = Pal.sub, fontSize = 12.sp, modifier = Modifier.padding(vertical = 2.dp)) }
         }
         Spacer(Modifier.height(12.dp))
-        BigButton("Nuova carriera", Modifier.fillMaxWidth(), color = Color(0xFF8E2424)) { confirmReset = true }
+        BigButton(tr("New career", "Nuova carriera"), Modifier.fillMaxWidth(), color = Color(0xFF8E2424)) { confirmReset = true }
         Footer()
     }
     if (confirmReset) AlertDialog(
         onDismissRequest = { confirmReset = false }, containerColor = Pal.panel,
-        title = { Text("Ricominciare?", color = Color.White, fontWeight = FontWeight.Black) },
-        text = { Text("Cancelli la carriera di ${c.userClub.name} e crei una nuova squadra. L'operazione non si può annullare.", color = Pal.sub) },
-        confirmButton = { TextButton(onClick = { confirmReset = false; ctl.reset() }) { Text("Sì, ricomincia", color = Pal.red, fontWeight = FontWeight.Bold) } },
-        dismissButton = { TextButton(onClick = { confirmReset = false }) { Text("Annulla", color = Pal.sub) } },
+        title = { Text(tr("Start over?", "Ricominciare?"), color = Color.White, fontWeight = FontWeight.Black) },
+        text = { Text(tr("You'll delete the ${c.userClub.name} career and create a new team. This can't be undone.", "Cancelli la carriera di ${c.userClub.name} e crei una nuova squadra. L'operazione non si può annullare."), color = Pal.sub) },
+        confirmButton = { TextButton(onClick = { confirmReset = false; ctl.reset() }) { Text(tr("Yes, start over", "Sì, ricomincia"), color = Pal.red, fontWeight = FontWeight.Bold) } },
+        dismissButton = { TextButton(onClick = { confirmReset = false }) { Text(tr("Cancel", "Annulla"), color = Pal.sub) } },
     )
 }
 
@@ -257,15 +263,15 @@ private fun MenuEntry(icon: String, title: String, sub: String, onClick: () -> U
 @Composable
 fun MissionsPage(c: Career, ctl: Controller) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        SubHeader("Missioni giornaliere", onBack = { ctl.page = Page.MAIN })
+        SubHeader(tr("Daily missions", "Missioni giornaliere"), onBack = { ctl.page = Page.MAIN })
         Column(Modifier.padding(horizontal = 12.dp)) {
-            Text("Nuove missioni ogni giorno. Completale e riscatta monete, gemme e XP.", color = Pal.sub, fontSize = 12.sp)
+            Text(tr("New missions every day. Complete them and claim coins, gems and XP.", "Nuove missioni ogni giorno. Completale e riscatta monete, gemme e XP."), color = Pal.sub, fontSize = 12.sp)
             c.missions.forEachIndexed { i, m ->
                 Panel(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Text(m.text, color = Color.White, fontWeight = FontWeight.Bold)
-                            Text("Premio: ${com.techgalaxy.soccermanager.game.formatCoins(m.coins)} 🪙 + ${m.gems} 💎 + 50 XP", color = Pal.sub, fontSize = 12.sp)
+                            Text(m.label, color = Color.White, fontWeight = FontWeight.Bold)
+                            Text(tr("Reward: ${com.techgalaxy.soccermanager.game.formatCoins(m.coins)} 🪙 + ${m.gems} 💎 + 50 XP", "Premio: ${com.techgalaxy.soccermanager.game.formatCoins(m.coins)} 🪙 + ${m.gems} 💎 + 50 XP"), color = Pal.sub, fontSize = 12.sp)
                             Spacer(Modifier.height(4.dp))
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Bar(m.progress / m.target.toFloat(), Pal.green, Modifier.weight(1f), 6.dp)
@@ -274,9 +280,9 @@ fun MissionsPage(c: Career, ctl: Controller) {
                         }
                         Spacer(Modifier.width(8.dp))
                         when {
-                            m.claimed -> Pill("✓ Fatto", Color(0xFF555F7A))
-                            m.done -> Pill("Riscatta", Pal.green) { ctl.message(ctl.act { Game.claim(it, i) } ?: "Premio riscattato!") }
-                            else -> Pill("In corso", Pal.panelHi)
+                            m.claimed -> Pill(tr("✓ Done", "✓ Fatto"), Color(0xFF555F7A))
+                            m.done -> Pill(tr("Claim", "Riscatta"), Pal.green) { ctl.message(ctl.act { Game.claim(it, i) } ?: tr("Reward claimed!", "Premio riscattato!")) }
+                            else -> Pill(tr("In progress", "In corso"), Pal.panelHi)
                         }
                     }
                 }
@@ -292,11 +298,11 @@ fun RivalsPage(c: Career, ctl: Controller) {
         SubHeader("Rivals", onBack = { ctl.page = Page.MAIN }) { Pill("⚔ ${c.rivalsLeft}/$RIVALS_PER_DAY") }
         Column(Modifier.padding(horizontal = 12.dp)) {
             Panel(Modifier.fillMaxWidth()) {
-                Text("I tuoi punti Rivals: ${c.rivalsPoints}", color = Pal.gold, fontWeight = FontWeight.Black, fontSize = 18.sp)
-                Text("Sfida le squadre degli altri manager: vittoria +25 punti, pareggio +5, sconfitta -15. Hai $RIVALS_PER_DAY sfide al giorno.",
+                Text(tr("Your Rivals points: ${c.rivalsPoints}", "I tuoi punti Rivals: ${c.rivalsPoints}"), color = Pal.gold, fontWeight = FontWeight.Black, fontSize = 18.sp)
+                Text(tr("Challenge other managers' teams: win +25 points, draw +5, loss -15. You get $RIVALS_PER_DAY challenges a day.", "Sfida le squadre degli altri manager: vittoria +25 punti, pareggio +5, sconfitta -15. Hai $RIVALS_PER_DAY sfide al giorno."),
                     color = Pal.sub, fontSize = 12.sp)
             }
-            SectionTitle("Sfidanti")
+            SectionTitle(tr("Challengers", "Sfidanti"))
             c.rivals.sortedBy { it.strength }.forEach { r ->
                 Row(
                     Modifier.fillMaxWidth().padding(vertical = 3.dp).clip(RoundedCornerShape(10.dp)).background(Pal.panel).padding(8.dp),
@@ -308,15 +314,15 @@ fun RivalsPage(c: Career, ctl: Controller) {
                         Text(r.manager, color = Color.White, fontWeight = FontWeight.Bold)
                         Text("${r.club} · ★${r.strength}", color = Pal.sub, fontSize = 12.sp)
                     }
-                    Pill("Sfida", if (c.rivalsLeft > 0) Pal.red else Color(0xFF555F7A)) {
+                    Pill(tr("Challenge", "Sfida"), if (c.rivalsLeft > 0) Pal.red else Color(0xFF555F7A)) {
                         if (c.rivalsLeft > 0) ctl.showMatch(ctl.act { Game.playRival(it, r.id) })
-                        else ctl.message("Sfide finite per oggi: torna domani!")
+                        else ctl.message(tr("No challenges left today: come back tomorrow!", "Sfide finite per oggi: torna domani!"))
                     }
                 }
             }
-            SectionTitle("Classifica Rivals")
+            SectionTitle(tr("Rivals ranking", "Classifica Rivals"))
             Game.rivalsRanking(c).forEachIndexed { i, (name, pts) ->
-                val me = name.startsWith("Tu ·")
+                val me = name.startsWith(tr("You ·", "Tu ·"))
                 Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(if (me) Color(0x66FFC83D) else Color.Transparent).padding(6.dp)) {
                     Text("${i + 1}. $name", color = Color.White, fontWeight = if (me) FontWeight.Black else FontWeight.Normal, fontSize = 13.sp, modifier = Modifier.weight(1f))
                     Text("$pts", color = Pal.gold, fontWeight = FontWeight.Bold)
@@ -330,11 +336,11 @@ fun RivalsPage(c: Career, ctl: Controller) {
 @Composable
 fun EventsPage(c: Career, ctl: Controller) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        SubHeader("Eventi speciali", onBack = { ctl.page = Page.MAIN })
+        SubHeader(tr("Special events", "Eventi speciali"), onBack = { ctl.page = Page.MAIN })
         Column(Modifier.padding(horizontal = 12.dp)) {
             Panel(Modifier.fillMaxWidth(), color = Color(0xFF3A1D6E)) {
                 Text("⭐ ${Game.eventName(c)}", color = Pal.gold, fontWeight = FontWeight.Black, fontSize = 20.sp)
-                Text("Evento della settimana: supera 3 turni contro le All Stars e vinci gemme. Si rinnova ogni lunedì.", color = Pal.sub, fontSize = 13.sp)
+                Text(tr("Event of the week: clear 3 rounds against the All Stars and win gems. Resets every Monday.", "Evento della settimana: supera 3 turni contro le All Stars e vinci gemme. Si rinnova ogni lunedì."), color = Pal.sub, fontSize = 13.sp)
             }
             for (i in EVENT_STRENGTH.indices) {
                 val done = c.eventStage > i
@@ -343,14 +349,14 @@ fun EventsPage(c: Career, ctl: Controller) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(if (done) "✅" else if (current) "▶" else "🔒", fontSize = 22.sp, color = Pal.green, modifier = Modifier.width(36.dp))
                         Column(Modifier.weight(1f)) {
-                            Text("Turno ${i + 1} · ${listOf("All Stars Bronzo", "All Stars Argento", "All Stars Oro")[i]}", color = Color.White, fontWeight = FontWeight.Bold)
-                            Text("Forza ★${EVENT_STRENGTH[i].toInt()} · Premio ${EVENT_GEMS[i]} 💎", color = Pal.sub, fontSize = 12.sp)
+                            Text(tr("Round", "Turno") + " ${i + 1} · ${listOf(tr("All Stars Bronze", "All Stars Bronzo"), tr("All Stars Silver", "All Stars Argento"), tr("All Stars Gold", "All Stars Oro"))[i]}", color = Color.White, fontWeight = FontWeight.Bold)
+                            Text(tr("Strength ★${EVENT_STRENGTH[i].toInt()} · Reward ${EVENT_GEMS[i]} 💎", "Forza ★${EVENT_STRENGTH[i].toInt()} · Premio ${EVENT_GEMS[i]} 💎"), color = Pal.sub, fontSize = 12.sp)
                         }
-                        if (current) Pill("Gioca", Pal.green) { ctl.showMatch(ctl.act { Game.playEvent(it) }) }
+                        if (current) Pill(tr("Play", "Gioca"), Pal.green) { ctl.showMatch(ctl.act { Game.playEvent(it) }) }
                     }
                 }
             }
-            if (!Game.eventActive(c)) Text("Evento completato! 🎉 Torna la prossima settimana per un nuovo evento.", color = Pal.green, fontWeight = FontWeight.Bold,
+            if (!Game.eventActive(c)) Text(tr("Event completed! 🎉 Come back next week for a new event.", "Evento completato! 🎉 Torna la prossima settimana per un nuovo evento."), color = Pal.green, fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(top = 8.dp))
         }
         Footer()
@@ -360,18 +366,18 @@ fun EventsPage(c: Career, ctl: Controller) {
 @Composable
 fun HowToPage(ctl: Controller) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        SubHeader("Come si gioca", onBack = { ctl.page = Page.MAIN })
+        SubHeader(tr("How to play", "Come si gioca"), onBack = { ctl.page = Page.MAIN })
         Column(Modifier.padding(horizontal = 12.dp)) {
             listOf(
-                "1 · Crea la tua squadra" to "Scegli nome, sigla, stemma e colori della divisa. Parti con una rosa di 18 giocatori.",
-                "2 · Costruisci la rosa" to "Al Mercato compri nuovi giocatori; dalla Squadra puoi vendere. Il valore dipende da valutazione, età e potenziale.",
-                "3 · Definisci la strategia" to "In Tattiche scegli modulo (4-3-3, 4-4-2, 3-5-2, 4-2-3-1), mentalità e chi gioca in ogni posizione. Un giocatore fuori ruolo rende meno.",
-                "4 · Gioca le partite" to "Partita Successiva simula l'incontro minuto per minuto con gol, parate, possesso, tiri e xG. I titolari si stancano: fai turnover!",
-                "5 · Scala le classifiche" to "Campionato a 10 squadre con andata e ritorno, Coppa a eliminazione diretta, sfide Rivals ed eventi settimanali.",
-                "Allenamento" to "3 sessioni al giorno: un giocatore lontano dal suo potenziale migliora più facilmente.",
-                "Missioni" to "Ogni giorno nuove missioni con premi in monete e gemme. Il + accanto alle gemme dà un bonus giornaliero.",
-                "Fine stagione" to "Premi in base alla posizione. Poi i giovani crescono, i veterani calano e si riparte.",
-                "Offline" to "Tutto si gioca sul tuo telefono, senza connessione. Rivals ed eventi sono avversari simulati; squadre e giocatori sono di fantasia.",
+                tr("1 · Create your team", "1 · Crea la tua squadra") to tr("Choose name, short name, crest and kit colours. You start with an 18-player squad.", "Scegli nome, sigla, stemma e colori della divisa. Parti con una rosa di 18 giocatori."),
+                tr("2 · Build the squad", "2 · Costruisci la rosa") to tr("Buy new players in the Market; sell from the Team screen. Value depends on rating, age and potential.", "Al Mercato compri nuovi giocatori; dalla Squadra puoi vendere. Il valore dipende da valutazione, età e potenziale."),
+                tr("3 · Set your strategy", "3 · Definisci la strategia") to tr("In Tactics choose the formation (4-3-3, 4-4-2, 3-5-2, 4-2-3-1), mentality and who plays in each position. A player out of position performs worse.", "In Tattiche scegli modulo (4-3-3, 4-4-2, 3-5-2, 4-2-3-1), mentalità e chi gioca in ogni posizione. Un giocatore fuori ruolo rende meno."),
+                tr("4 · Play the matches", "4 · Gioca le partite") to tr("Next Match simulates the game minute by minute with goals, saves, possession, shots and xG. Starters get tired: rotate your squad!", "Partita Successiva simula l'incontro minuto per minuto con gol, parate, possesso, tiri e xG. I titolari si stancano: fai turnover!"),
+                tr("5 · Climb the tables", "5 · Scala le classifiche") to tr("10-team home-and-away league, knockout Cup, Rivals challenges and weekly events.", "Campionato a 10 squadre con andata e ritorno, Coppa a eliminazione diretta, sfide Rivals ed eventi settimanali."),
+                tr("Training", "Allenamento") to tr("3 sessions a day: a player far from his potential improves more easily.", "3 sessioni al giorno: un giocatore lontano dal suo potenziale migliora più facilmente."),
+                tr("Missions", "Missioni") to tr("New missions every day with coin and gem rewards. The + next to the gems gives a daily bonus.", "Ogni giorno nuove missioni con premi in monete e gemme. Il + accanto alle gemme dà un bonus giornaliero."),
+                tr("End of season", "Fine stagione") to tr("Prizes based on final position. Then young players grow, veterans decline and it starts again.", "Premi in base alla posizione. Poi i giovani crescono, i veterani calano e si riparte."),
+                "Offline" to tr("Everything is played on your phone, offline. Rivals and events are simulated opponents; teams and players are fictional.", "Tutto si gioca sul tuo telefono, senza connessione. Rivals ed eventi sono avversari simulati; squadre e giocatori sono di fantasia."),
             ).forEach { (t, d) ->
                 Panel(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                     Text(t, color = Pal.gold, fontWeight = FontWeight.Black)
@@ -394,8 +400,11 @@ fun CreateScreen(ctl: Controller) {
     var secondary by remember { mutableLongStateOf(0xFFFFFFFF) }
     var badge by remember { mutableIntStateOf(1) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+            LanguageSwitch(accent = Pal.gold, onAccent = Color.Black, background = Pal.panel)
+        }
         Image(painterResource(R.drawable.img_title), "Soccer Manager Rivals", Modifier.fillMaxWidth(0.85f).aspectRatio(270f / 126f))
-        Text("Gestisci la tua squadra, domina il campionato e sfida manager da tutto il mondo!", color = Pal.sub, fontSize = 13.sp, textAlign = TextAlign.Center)
+        Text(tr("Manage your team, dominate the league and challenge managers from around the world!", "Gestisci la tua squadra, domina il campionato e sfida manager da tutto il mondo!"), color = Pal.sub, fontSize = 13.sp, textAlign = TextAlign.Center)
         Spacer(Modifier.height(14.dp))
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
             Badge(primary, secondary, badge, short, 96.dp, crown = true)
@@ -410,15 +419,15 @@ fun CreateScreen(ctl: Controller) {
             name, { v ->
                 name = v.take(22)
                 if (!shortEdited) short = autoShort(name)
-            }, label = { Text("Nome della squadra") }, singleLine = true, colors = fieldColors, modifier = Modifier.fillMaxWidth(),
+            }, label = { Text(tr("Team name", "Nome della squadra")) }, singleLine = true, colors = fieldColors, modifier = Modifier.fillMaxWidth(),
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
         )
         OutlinedTextField(
             short, { v -> short = v.uppercase().filter { it.isLetterOrDigit() }.take(3); shortEdited = true },
-            label = { Text("Sigla (3 lettere)") }, singleLine = true, colors = fieldColors, modifier = Modifier.fillMaxWidth(),
+            label = { Text(tr("Short name (3 letters)", "Sigla (3 lettere)")) }, singleLine = true, colors = fieldColors, modifier = Modifier.fillMaxWidth(),
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Characters),
         )
-        SectionTitle("Stemma")
+        SectionTitle(tr("Crest", "Stemma"))
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             for (b in 0 until 6) Box(
                 Modifier.size(48.dp).clip(RoundedCornerShape(10.dp)).background(if (badge == b) Pal.panelHi else Pal.panel)
@@ -426,12 +435,12 @@ fun CreateScreen(ctl: Controller) {
                 contentAlignment = Alignment.Center,
             ) { Badge(primary, secondary, b, "", 38.dp) }
         }
-        SectionTitle("Colore principale della divisa")
+        SectionTitle(tr("Main kit colour", "Colore principale della divisa"))
         ColorRow(primary) { primary = it }
-        SectionTitle("Colore secondario")
+        SectionTitle(tr("Secondary colour", "Colore secondario"))
         ColorRow(secondary) { secondary = it }
         Spacer(Modifier.height(18.dp))
-        BigButton("Crea la squadra e inizia", Modifier.fillMaxWidth(), enabled = name.isNotBlank() && short.length >= 2) {
+        BigButton(tr("Create the team and start", "Crea la squadra e inizia"), Modifier.fillMaxWidth(), enabled = name.isNotBlank() && short.length >= 2) {
             ctl.create(name.trim(), short, primary, secondary, badge)
         }
         Footer()

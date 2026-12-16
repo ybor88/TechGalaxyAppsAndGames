@@ -1,6 +1,7 @@
 // CookForge — componenti grafici condivisi dalle schermate. © Roberto Di Flumeri
 package com.cookforge.app.ui.componenti
 
+import com.cookforge.app.i18n.tr
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -110,17 +111,17 @@ fun CardRicetta(r: Ricetta, posizione: Int? = null, onClick: () -> Unit) {
         }
         Column(Modifier.weight(1f).padding(start = 12.dp)) {
             Text(r.titolo, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            Text("di ${r.autore.nome}", color = Colori.TestoSoft, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(tr("by ${r.autore.nome}", "di ${r.autore.nome}"), color = Colori.TestoSoft, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Spacer(Modifier.height(6.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (r.minuti > 0) Dato(Icons.Rounded.Schedule, "${r.minuti}′")
                 Dato(Icons.Rounded.Favorite, "${r.like}", if (r.piace) Colori.Rosso else Colori.TestoSoft)
                 Dato(Icons.Rounded.LocalFireDepartment, "${r.cucinataSettimana ?: r.cucinata}", Colori.Arancio)
-                if (r.conIa) Icon(Icons.Rounded.AutoAwesome, "Nata con l'IA", tint = Colori.Viola, modifier = Modifier.size(16.dp))
+                if (r.conIa) Icon(Icons.Rounded.AutoAwesome, tr("Made with AI", "Nata con l'IA"), tint = Colori.Viola, modifier = Modifier.size(16.dp))
             }
             r.corrispondenze?.takeIf { it > 0 }?.let {
                 Spacer(Modifier.height(4.dp))
-                Etichetta(if (it == 1) "1 tuo ingrediente" else "$it tuoi ingredienti", Colori.VerdeChiaro, Color(0xFF166534))
+                Etichetta(if (it == 1) tr("1 of your ingredients", "1 tuo ingrediente") else tr("$it of your ingredients", "$it tuoi ingredienti"), Colori.VerdeChiaro, Color(0xFF166534))
             }
         }
     }
@@ -161,7 +162,7 @@ fun Vuoto(testo: String, azione: String? = null, onAzione: () -> Unit = {}) {
 fun BarraIndietro(titolo: String, indietro: () -> Unit, azioni: @Composable () -> Unit = {}) {
     TopAppBar(
         title = { Text(titolo, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleMedium) },
-        navigationIcon = { IconButton(onClick = indietro) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Indietro") } },
+        navigationIcon = { IconButton(onClick = indietro) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, tr("Back", "Indietro")) } },
         actions = { azioni() },
         colors = TopAppBarDefaults.topAppBarColors(containerColor = Colori.Sfondo),
         windowInsets = WindowInsets(0), // gli spazi di sistema li gestisce già lo Scaffold

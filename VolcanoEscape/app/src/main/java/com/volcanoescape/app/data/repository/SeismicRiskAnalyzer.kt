@@ -1,21 +1,34 @@
 package com.volcanoescape.app.data.repository
 
+import com.volcanoescape.app.i18n.tr
 import com.volcanoescape.app.data.model.SeismicEvent
 import java.time.OffsetDateTime
 import kotlin.math.ln
 import kotlin.math.pow
 
-enum class SeismicAlertLevel(val label: String) {
-    VERDE("Base"),
-    GIALLO("Attenzione"),
-    ARANCIONE("Preallarme"),
-    ROSSO("Allarme"),
+enum class SeismicAlertLevel(private val labelEn: String, private val labelIt: String) {
+    VERDE("Baseline", "Base"),
+    GIALLO("Attention", "Attenzione"),
+    ARANCIONE("Pre-alarm", "Preallarme"),
+    ROSSO("Alarm", "Allarme");
+
+    val label: String get() = tr(labelEn, labelIt)
+
+    /** Nome del colore mostrato nel badge (VERDE / GREEN, ...). */
+    val colorName: String get() = when (this) {
+        VERDE -> tr("GREEN", "VERDE")
+        GIALLO -> tr("YELLOW", "GIALLO")
+        ARANCIONE -> tr("ORANGE", "ARANCIONE")
+        ROSSO -> tr("RED", "ROSSO")
+    }
 }
 
-enum class SeismicTrend(val label: String) {
-    IN_CALO("In calo"),
-    STABILE("Stabile"),
-    IN_CRESCITA("In crescita"),
+enum class SeismicTrend(private val labelEn: String, private val labelIt: String) {
+    IN_CALO("Decreasing", "In calo"),
+    STABILE("Stable", "Stabile"),
+    IN_CRESCITA("Increasing", "In crescita");
+
+    val label: String get() = tr(labelEn, labelIt)
 }
 
 /**

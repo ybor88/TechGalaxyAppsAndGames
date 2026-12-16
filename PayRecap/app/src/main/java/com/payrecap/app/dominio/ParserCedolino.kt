@@ -1,6 +1,7 @@
 // PayRecap — © Roberto Di Flumeri
 package com.payrecap.app.dominio
 
+import com.payrecap.app.i18n.tr
 import kotlin.math.abs
 
 /**
@@ -129,10 +130,11 @@ object ParserCedolino {
         )
 
         val controlli = listOf(
-            "Lordo" to c.lordo, "Netto" to c.netto, "IRPEF" to c.irpef,
-            "Addizionale regionale" to c.addizionaleRegionale, "Addizionale comunale" to c.addizionaleComunale,
-            "Contributi" to c.contributiPrevidenziali, "Tipo di contratto" to c.tipoContratto, "CCNL" to c.ccnl,
-            "Livello" to c.livello, "Ferie" to (c.ferieResidue ?: c.ferieMaturate), "ROL" to (c.rolResidui ?: c.rolMaturati),
+            // nomi mostrati all'utente tra i campi non trovati
+            tr("Gross", "Lordo") to c.lordo, tr("Net", "Netto") to c.netto, "IRPEF" to c.irpef,
+            tr("Regional surcharge", "Addizionale regionale") to c.addizionaleRegionale, tr("Municipal surcharge", "Addizionale comunale") to c.addizionaleComunale,
+            tr("Contributions", "Contributi") to c.contributiPrevidenziali, tr("Contract type", "Tipo di contratto") to c.tipoContratto, "CCNL" to c.ccnl,
+            tr("Level", "Livello") to c.livello, tr("Holidays", "Ferie") to (c.ferieResidue ?: c.ferieMaturate), "ROL" to (c.rolResidui ?: c.rolMaturati),
         )
         val mancanti = controlli.filter { it.second == null }.map { it.first }
         return Risultato(c, controlli.size - mancanti.size, controlli.size, mancanti, periodo != null)

@@ -1,6 +1,7 @@
 // Parly — correzioni di fine sessione e parole nuove. © Roberto Di Flumeri
 package com.parly.app.dominio
 
+import com.parly.app.i18n.tr
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -78,44 +79,44 @@ object CorrettoreBase {
         "they are" to "they have", "they're" to "they have", "you are" to "you have", "you're" to "you have",
     )
 
-    private val regole = listOf(
+    private val regole get() = listOf(
         Regola(Regex("""\bi have (\d+) years\b""", RegexOption.IGNORE_CASE), { "I am ${it.groupValues[1]} years old" },
-            "L'età si dice con il verbo \"to be\": I am 30 years old, non \"I have\"."),
+            tr("Age is expressed with the verb \"to be\": I am 30 years old, not \"I have\".", "L'età si dice con il verbo \"to be\": I am 30 years old, non \"I have\".")),
         Regola(Regex("""\bi am agree\b""", RegexOption.IGNORE_CASE), { "I agree" },
-            "\"Agree\" è già un verbo: si dice \"I agree\", senza \"am\"."),
+            tr("\"Agree\" is already a verb: say \"I agree\", without \"am\".", "\"Agree\" è già un verbo: si dice \"I agree\", senza \"am\".")),
         Regola(Regex("""\b(he|she|it) don't\b""", RegexOption.IGNORE_CASE), { "${it.groupValues[1]} doesn't" },
-            "Alla terza persona singolare si usa \"doesn't\"."),
+            tr("The third person singular takes \"doesn't\".", "Alla terza persona singolare si usa \"doesn't\".")),
         Regola(Regex("""\bpeople is\b""", RegexOption.IGNORE_CASE), { "people are" },
-            "\"People\" è plurale: people are."),
+            tr("\"People\" is plural: people are.", "\"People\" è plurale: people are.")),
         Regola(Regex("""\bexplain me\b""", RegexOption.IGNORE_CASE), { "explain to me" },
-            "Con \"explain\" serve \"to\": explain to me / explain it to me."),
+            tr("\"Explain\" needs \"to\": explain to me / explain it to me.", "Con \"explain\" serve \"to\": explain to me / explain it to me.")),
         Regola(Regex("""\binformations\b""", RegexOption.IGNORE_CASE), { "information" },
-            "\"Information\" non ha il plurale: some information."),
+            tr("\"Information\" has no plural: some information.", "\"Information\" non ha il plurale: some information.")),
         Regola(Regex("""\badvices\b""", RegexOption.IGNORE_CASE), { "advice" },
-            "\"Advice\" non ha il plurale: some advice, a piece of advice."),
+            tr("\"Advice\" has no plural: some advice, a piece of advice.", "\"Advice\" non ha il plurale: some advice, a piece of advice.")),
         Regola(Regex("""\bdepends? from\b""", RegexOption.IGNORE_CASE), { it.value.replace(Regex("from", RegexOption.IGNORE_CASE), "on") },
-            "Si dice \"depend on\", non \"depend from\"."),
+            tr("Say \"depend on\", not \"depend from\".", "Si dice \"depend on\", non \"depend from\".")),
         Regola(Regex("""\bmake a question\b""", RegexOption.IGNORE_CASE), { "ask a question" },
-            "Le domande si \"ask\", non si \"make\": ask a question."),
+            tr("You \"ask\" a question, you don't \"make\" it: ask a question.", "Le domande si \"ask\", non si \"make\": ask a question.")),
         Regola(Regex("""\bI (work|live|study|teach|play)\b(.*?)\bsince ($DURATA)""", RegexOption.IGNORE_CASE),
             { "I have been ${ING.getValue(it.groupValues[1].lowercase())}${it.groupValues[2]}for ${it.groupValues[3]}" },
-            "Per qualcosa iniziato nel passato e che continua si usa il present perfect continuous (I have been working) e, per la durata, \"for\" (for 5 years); \"since\" va con un momento preciso (since 2020)."),
+            tr("For something that started in the past and is still going on, use the present perfect continuous (I have been working) and, for the duration, \"for\" (for 5 years); \"since\" goes with a specific point in time (since 2020).", "Per qualcosa iniziato nel passato e che continua si usa il present perfect continuous (I have been working) e, per la durata, \"for\" (for 5 years); \"since\" va con un momento preciso (since 2020).")),
         Regola(Regex("""\b(I am|I'm|we are|we're|they are|they're|you are|you're)\b(.*?)\bsince ($DURATA)""", RegexOption.IGNORE_CASE),
             { "${PERFETTO.getValue(it.groupValues[1].lowercase())} been${it.groupValues[2]}for ${it.groupValues[3]}" },
-            "Per una situazione iniziata nel passato e ancora vera si usa il present perfect (I have been) e, per la durata, \"for\" (for 3 years); \"since\" va con un momento preciso (since 2020)."),
+            tr("For a situation that started in the past and is still true, use the present perfect (I have been) and, for the duration, \"for\" (for 3 years); \"since\" goes with a specific point in time (since 2020).", "Per una situazione iniziata nel passato e ancora vera si usa il present perfect (I have been) e, per la durata, \"for\" (for 3 years); \"since\" va con un momento preciso (since 2020).")),
         Regola(Regex("""\b(he|she) is\b(.*?)\bsince ($DURATA)""", RegexOption.IGNORE_CASE),
             { "${it.groupValues[1]} has been${it.groupValues[2]}for ${it.groupValues[3]}" },
-            "Per una situazione iniziata nel passato e ancora vera si usa il present perfect (she has been) e, per la durata, \"for\"; \"since\" va con un momento preciso."),
+            tr("For a situation that started in the past and is still true, use the present perfect (she has been) and, for the duration, \"for\"; \"since\" goes with a specific point in time.", "Per una situazione iniziata nel passato e ancora vera si usa il present perfect (she has been) e, per la durata, \"for\"; \"since\" va con un momento preciso.")),
         Regola(Regex("""\bi'?m used to (go|work|play|live|eat)\b""", RegexOption.IGNORE_CASE), { "I usually ${it.groupValues[1]}" },
-            "Per un'abitudine al presente si usa \"I usually\"; \"I'm used to\" significa \"sono abituato a\" e vuole -ing."),
+            tr("For a present habit use \"I usually\"; \"I'm used to\" means \"being accustomed to\" and takes -ing.", "Per un'abitudine al presente si usa \"I usually\"; \"I'm used to\" significa \"sono abituato a\" e vuole -ing.")),
         Regola(Regex("""\bthe (life|nature|people) is\b""", RegexOption.IGNORE_CASE), { "${it.groupValues[1]} is" },
-            "Con i concetti generali in inglese non si mette \"the\": life is, nature is."),
+            tr("With general concepts English doesn't use \"the\": life is, nature is.", "Con i concetti generali in inglese non si mette \"the\": life is, nature is.")),
         Regola(Regex("""\bi will go there tomorrow morning at (\d+)\b""", RegexOption.IGNORE_CASE), { "I'm going there tomorrow morning at ${it.groupValues[1]}" },
-            "Per piani già decisi è più naturale il present continuous: I'm going..."),
+            tr("For plans already decided, the present continuous is more natural: I'm going...", "Per piani già decisi è più naturale il present continuous: I'm going...")),
         Regola(Regex("""\bhow is called\b""", RegexOption.IGNORE_CASE), { "what is it called" },
-            "Si dice \"What is it called?\", non \"How is called\"."),
+            tr("Say \"What is it called?\", not \"How is called\".", "Si dice \"What is it called?\", non \"How is called\".")),
         Regola(Regex("""\bi'm boring\b""", RegexOption.IGNORE_CASE), { "I'm bored" },
-            "\"I'm bored\" = mi annoio; \"I'm boring\" = sono noioso."),
+            tr("\"I'm bored\" = you feel bored; \"I'm boring\" = you are a boring person.", "\"I'm bored\" = mi annoio; \"I'm boring\" = sono noioso.")),
     )
 
     fun correggi(frasiUtente: List<String>): List<Correzione> {

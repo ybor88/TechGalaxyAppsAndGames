@@ -1,11 +1,16 @@
 // Copyright © Roberto Di Flumeri
 package com.scamradar.app.engine
 
+import com.scamradar.app.i18n.tr
+
 /** Il semaforo finale. */
-enum class Verdict(val title: String, val subtitle: String) {
-    SAFE("Sicuro", "Nessun segnale sospetto trovato"),
-    CAUTION("Attenzione", "Alcuni elementi non sono chiari"),
-    SCAM("Truffa probabile", "Non cliccare e non rispondere"),
+enum class Verdict(private val titleEn: String, private val titleIt: String, private val subtitleEn: String, private val subtitleIt: String) {
+    SAFE("Safe", "Sicuro", "No suspicious signs found", "Nessun segnale sospetto trovato"),
+    CAUTION("Caution", "Attenzione", "Some things aren't clear", "Alcuni elementi non sono chiari"),
+    SCAM("Likely scam", "Truffa probabile", "Don't click and don't reply", "Non cliccare e non rispondere");
+
+    val title: String get() = tr(titleEn, titleIt)
+    val subtitle: String get() = tr(subtitleEn, subtitleIt)
 }
 
 /** Gravità di un segnale: decide il colore con cui viene mostrato. GOOD è un segnale rassicurante. */
@@ -34,18 +39,20 @@ data class Finding(
 }
 
 /** I tipi di truffa riconosciuti: servono a dare consigli mirati. */
-enum class ScamType(val label: String) {
-    PACCO("Finto pacco o corriere"),
-    BANCA("Finta banca o Poste"),
-    FAMILIARE("Finto parente"),
-    INVESTIMENTO("Finto investimento"),
-    LAVORO("Finta offerta di lavoro"),
-    PREMIO("Finto premio o regalo"),
-    ENTE("Finto ente pubblico o multa"),
-    BOLLETTA("Finta bolletta o fornitore"),
-    ACCOUNT("Finto blocco dell'account"),
-    ANNUNCI("Truffa su siti di annunci"),
-    ASSISTENZA("Finta assistenza tecnica"),
+enum class ScamType(private val labelEn: String, private val labelIt: String) {
+    PACCO("Fake parcel or courier", "Finto pacco o corriere"),
+    BANCA("Fake bank or Poste", "Finta banca o Poste"),
+    FAMILIARE("Fake relative", "Finto parente"),
+    INVESTIMENTO("Fake investment", "Finto investimento"),
+    LAVORO("Fake job offer", "Finta offerta di lavoro"),
+    PREMIO("Fake prize or gift", "Finto premio o regalo"),
+    ENTE("Fake public body or fine", "Finto ente pubblico o multa"),
+    BOLLETTA("Fake bill or supplier", "Finta bolletta o fornitore"),
+    ACCOUNT("Fake account lock", "Finto blocco dell'account"),
+    ANNUNCI("Classified-ads scam", "Truffa su siti di annunci"),
+    ASSISTENZA("Fake tech support", "Finta assistenza tecnica");
+
+    val label: String get() = tr(labelEn, labelIt)
 }
 
 /** Il risultato del controllo di un link. */

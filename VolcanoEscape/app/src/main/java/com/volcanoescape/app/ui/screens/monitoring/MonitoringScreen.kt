@@ -1,6 +1,7 @@
 // Copyright (c) Roberto Di Flumeri
 package com.volcanoescape.app.ui.screens.monitoring
 
+import com.volcanoescape.app.i18n.tr
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -72,7 +73,7 @@ fun MonitoringScreen(
                 title = { Text(volcano.displayName, fontWeight = FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Indietro", tint = Color.White)
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Back", "Indietro"), tint = Color.White)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -91,7 +92,7 @@ fun MonitoringScreen(
                     .navigationBarsPadding()
                     .padding(16.dp),
             ) {
-                Text("Trova la via di fuga meno trafficata", fontWeight = FontWeight.Bold)
+                Text(tr("Find the least congested escape route", "Trova la via di fuga meno trafficata"), fontWeight = FontWeight.Bold)
             }
         },
     ) { padding ->
@@ -105,11 +106,11 @@ fun MonitoringScreen(
                 when {
                     uiState.isLoading -> CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
                     uiState.errorMessage != null -> Text(
-                        text = "Impossibile scaricare i dati INGV: ${uiState.errorMessage}",
+                        text = tr("Unable to download INGV data: ${uiState.errorMessage}", "Impossibile scaricare i dati INGV: ${uiState.errorMessage}"),
                         modifier = Modifier.align(Alignment.Center).padding(24.dp),
                     )
                     uiState.events.isEmpty() -> Text(
-                        text = "Nessuna scossa registrata nell'area ${periodLabel(uiState.selectedDays)}.",
+                        text = tr("No earthquakes recorded in the area ${periodLabel(uiState.selectedDays)}.", "Nessuna scossa registrata nell'area ${periodLabel(uiState.selectedDays)}."),
                         modifier = Modifier.align(Alignment.Center).padding(24.dp),
                     )
                     else -> LazyColumn(modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
@@ -119,7 +120,7 @@ fun MonitoringScreen(
                         }
                         item {
                             Text(
-                                text = "Ultime scosse registrate (dati INGV) ${periodLabel(uiState.selectedDays)}",
+                                text = tr("Latest earthquakes recorded (INGV data) ${periodLabel(uiState.selectedDays)}", "Ultime scosse registrate (dati INGV) ${periodLabel(uiState.selectedDays)}"),
                                 style = MaterialTheme.typography.titleMedium,
                                 modifier = Modifier.padding(vertical = 12.dp),
                             )
@@ -132,11 +133,11 @@ fun MonitoringScreen(
     }
 }
 
-private val seismicDaysFilterOptions = listOf(7L to "7 giorni", 30L to "30 giorni", 90L to "90 giorni", 365L to "1 anno")
+private val seismicDaysFilterOptions get() = listOf(7L to tr("7 days", "7 giorni"), 30L to tr("30 days", "30 giorni"), 90L to tr("90 days", "90 giorni"), 365L to tr("1 year", "1 anno"))
 
 private fun periodLabel(days: Long): String = when (days) {
-    365L -> "nell'ultimo anno"
-    else -> "negli ultimi $days giorni"
+    365L -> tr("in the last year", "nell'ultimo anno")
+    else -> tr("in the last $days days", "negli ultimi $days giorni")
 }
 
 @Composable
@@ -180,7 +181,7 @@ private fun RiskAssessmentCard(assessment: SeismicRiskAssessment) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Surface(shape = RoundedCornerShape(50), color = color) {
                     Text(
-                        text = assessment.level.name,
+                        text = assessment.level.colorName,
                         color = Color.White,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
@@ -200,7 +201,7 @@ private fun RiskAssessmentCard(assessment: SeismicRiskAssessment) {
             }
 
             Text(
-                text = "Indice di attività sismica stimato: ${assessment.score}/100",
+                text = tr("Estimated seismic activity index: ${assessment.score}/100", "Indice di attività sismica stimato: ${assessment.score}/100"),
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(top = 12.dp),
             )
@@ -212,10 +213,14 @@ private fun RiskAssessmentCard(assessment: SeismicRiskAssessment) {
             )
 
             Text(
-                text = "${assessment.eventsLast7Days} scosse negli ultimi 7 giorni " +
-                    "(${assessment.eventsLast30Days} negli ultimi 30) · " +
-                    "magnitudo massima recente ${"%.1f".format(assessment.maxMagnitudeLast7Days)}" +
-                    if (assessment.isShallowing) " · ipocentri in risalita" else "",
+                text = tr(
+                    "${assessment.eventsLast7Days} earthquakes in the last 7 days " +
+                        "(${assessment.eventsLast30Days} in the last 30) · " +
+                        "highest recent magnitude ${"%.1f".format(assessment.maxMagnitudeLast7Days)}",
+                    "${assessment.eventsLast7Days} scosse negli ultimi 7 giorni " +
+                        "(${assessment.eventsLast30Days} negli ultimi 30) · " +
+                        "magnitudo massima recente ${"%.1f".format(assessment.maxMagnitudeLast7Days)}",
+                ) + if (assessment.isShallowing) tr(" · hypocentres rising", " · ipocentri in risalita") else "",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                 modifier = Modifier.padding(top = 10.dp),
@@ -229,9 +234,14 @@ private fun RiskAssessmentCard(assessment: SeismicRiskAssessment) {
                     modifier = Modifier.padding(end = 6.dp),
                 )
                 Text(
-                    text = "Stima non ufficiale calcolata solo dalla sismicità (frequenza, energia, " +
-                        "magnitudo e profondità delle scosse). Non è il livello di allerta INGV/Protezione " +
-                        "Civile: fai sempre riferimento al bollettino ufficiale del vulcano.",
+                    text = tr(
+                        "Unofficial estimate calculated only from seismicity (frequency, energy, " +
+                            "magnitude and depth of the earthquakes). It is not the INGV/Civil Protection " +
+                            "alert level: always refer to the official bulletin of the volcano.",
+                        "Stima non ufficiale calcolata solo dalla sismicità (frequenza, energia, " +
+                            "magnitudo e profondità delle scosse). Non è il livello di allerta INGV/Protezione " +
+                            "Civile: fai sempre riferimento al bollettino ufficiale del vulcano.",
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
                 )
@@ -250,7 +260,7 @@ private fun ActivityChartCard(dailyActivity: List<DailyActivityPoint>) {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Andamento scosse — ultimi 30 giorni",
+                text = tr("Earthquake trend — last 30 days", "Andamento scosse — ultimi 30 giorni"),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -316,7 +326,7 @@ private fun SeismicEventRow(event: SeismicEvent) {
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
                 )
                 Text(
-                    text = "Profondità ${"%.1f".format(event.depthKm)} km",
+                    text = tr("Depth ${"%.1f".format(event.depthKm)} km", "Profondità ${"%.1f".format(event.depthKm)} km"),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
                 )

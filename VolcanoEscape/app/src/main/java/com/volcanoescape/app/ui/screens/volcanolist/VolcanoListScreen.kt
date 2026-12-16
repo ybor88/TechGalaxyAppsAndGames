@@ -1,5 +1,8 @@
 package com.volcanoescape.app.ui.screens.volcanolist
 
+import com.volcanoescape.app.i18n.tr
+import com.volcanoescape.app.i18n.LanguageSwitch
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -55,7 +58,7 @@ fun VolcanoListScreen(
 
             item {
                 Text(
-                    text = "Seleziona un vulcano monitorato",
+                    text = tr("Select a monitored volcano", "Seleziona un vulcano monitorato"),
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp),
                 )
@@ -84,7 +87,11 @@ private fun HeroHeader() {
             .padding(horizontal = 24.dp, vertical = 32.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        LanguageSwitch(
+            Modifier.align(Alignment.TopEnd).offset(y = (-16).dp),
+            accent = Color.White, onAccent = EruptionRed, background = Color(0x40000000),
+        )
+        Column(Modifier.padding(top = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Image(
                 painter = painterResource(id = R.drawable.logo_volcanoescape),
                 contentDescription = "VolcanoEscape",
@@ -98,7 +105,7 @@ private fun HeroHeader() {
                 modifier = Modifier.padding(top = 8.dp),
             )
             Text(
-                text = "Monitoraggio sismico e vie di fuga",
+                text = tr("Seismic monitoring and escape routes", "Monitoraggio sismico e vie di fuga"),
                 color = Color.White.copy(alpha = 0.9f),
                 style = MaterialTheme.typography.bodyMedium,
             )
@@ -139,7 +146,7 @@ private fun VolcanoRow(volcano: Volcano, accentColor: Color, onClick: () -> Unit
             Column(modifier = Modifier.padding(start = 14.dp)) {
                 Text(text = volcano.displayName, style = MaterialTheme.typography.titleMedium)
                 Text(
-                    text = volcano.region,
+                    text = regionLabel(volcano.region),
                     style = MaterialTheme.typography.bodyMedium,
                     color = accentColor,
                     fontWeight = FontWeight.Medium,
@@ -148,3 +155,9 @@ private fun VolcanoRow(volcano: Volcano, accentColor: Color, onClick: () -> Unit
         }
     }
 }
+
+/** Le regioni sono salvate in italiano: in inglese si mostrano tradotte. */
+private fun regionLabel(region: String): String = tr(
+    region.replace("Isole Eolie", "Aeolian Islands").replace("Sicilia", "Sicily").replace("Lazio", "Latium"),
+    region,
+)

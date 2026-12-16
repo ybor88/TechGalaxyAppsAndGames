@@ -1,6 +1,7 @@
 // Copyright © Roberto Di Flumeri
 package com.techgalaxy.soccermanager.game
 
+import com.techgalaxy.soccermanager.i18n.tr
 import com.techgalaxy.soccermanager.data.Career
 import com.techgalaxy.soccermanager.data.Club
 import com.techgalaxy.soccermanager.data.CupTie
@@ -18,7 +19,7 @@ import kotlin.math.roundToInt
 import kotlin.math.roundToLong
 import kotlin.random.Random
 
-val CUP_STAGES = listOf("Ottavi", "Quarti", "Semifinale", "Finale")
+val CUP_STAGES: List<String> get() = listOf(tr("Round of 16", "Ottavi"), tr("Quarter-final", "Quarti"), tr("Semi-final", "Semifinale"), tr("Final", "Finale"))
 /** Dopo quale giornata di campionato si gioca ogni turno di coppa. */
 val CUP_AFTER_ROUND = listOf(3, 7, 11, 15)
 const val SQUAD_MIN = 16
@@ -75,7 +76,7 @@ object Game {
         }.toMutableList()
         startSeason(c, rnd)
         autoLineup(c)
-        news(c, "Benvenuto mister! ${c.userClub.name} è pronta per la stagione 1.")
+        news(c, tr("Welcome, coach! ${c.userClub.name} is ready for season 1.", "Benvenuto mister! ${c.userClub.name} è pronta per la stagione 1."))
         return c
     }
 
@@ -215,8 +216,8 @@ object Game {
     fun cupLabel(c: Career): String {
         val w = cupWinner(c)
         return when {
-            w == c.userClubId -> "Vinta! 🏆"
-            w >= 0 || !userInCup(c) -> "Eliminato"
+            w == c.userClubId -> tr("Won! 🏆", "Vinta! 🏆")
+            w >= 0 || !userInCup(c) -> tr("Knocked out", "Eliminato")
             else -> CUP_STAGES[cupStage(c)]
         }
     }
@@ -295,7 +296,7 @@ object Game {
             if (f.home == c.userClubId || f.away == c.userClubId) {
                 val home = f.home == c.userClubId
                 recordUser(c, r, home)
-                val o0 = Outcome(r, home, "Campionato · Giornata ${c.round}", 0, 0, 0)
+                val o0 = Outcome(r, home, tr("League · Matchday ${c.round}", "Campionato · Giornata ${c.round}"), 0, 0, 0)
                 val (coins, xp) = when { o0.won -> 60_000L to 80; o0.lost -> 10_000L to 20; else -> 25_000L to 40 }
                 c.coins += coins
                 addXp(c, xp)
@@ -325,28 +326,28 @@ object Game {
             if (userId != null && (t.home == userId || t.away == userId)) {
                 val home = t.home == userId
                 recordUser(c, r, home)
-                val o0 = Outcome(r, home, "Coppa · ${CUP_STAGES[stage]}", 0, 0, 0)
+                val o0 = Outcome(r, home, tr("Cup · ${CUP_STAGES[stage]}", "Coppa · ${CUP_STAGES[stage]}"), 0, 0, 0)
                 var coins = if (o0.won) 100_000L else 15_000L
                 var gems = if (o0.won) 15 else 0
-                var note = if (o0.won) (if (stage < 3) "Passi il turno: ${CUP_STAGES[stage + 1]}!" else "") else "Eliminato dalla coppa."
+                var note = if (o0.won) (if (stage < 3) tr("Through to the next round: ${CUP_STAGES[stage + 1]}!", "Passi il turno: ${CUP_STAGES[stage + 1]}!") else "") else tr("Knocked out of the cup.", "Eliminato dalla coppa.")
                 if (o0.won && stage == 3) {
                     coins += 500_000; gems += 100
-                    c.trophies += "Coppa · Stagione ${c.season}"
-                    note = "Hai vinto la Coppa! +500.000 monete e +100 gemme"
+                    c.trophies += tr("Cup · Season ${c.season}", "Coppa · Stagione ${c.season}")
+                    note = tr("You won the Cup! +500,000 coins and +100 gems", "Hai vinto la Coppa! +500.000 monete e +100 gemme")
                 }
                 c.coins += coins; c.gems += gems
                 val xp = if (o0.won) 100 else 30
                 addXp(c, xp)
                 out = o0.copy(coins = coins, gems = gems, xp = xp, note = note)
-                news(c, "Coppa ${CUP_STAGES[stage]}: ${r.home.name} ${r.homeGoals}-${r.awayGoals} ${r.away.name}" +
-                    if (t.penalties) " (rig. ${r.pensHome}-${r.pensAway})" else "")
+                news(c, tr("Cup ${CUP_STAGES[stage]}: ${r.home.name} ${r.homeGoals}-${r.awayGoals} ${r.away.name}", "Coppa ${CUP_STAGES[stage]}: ${r.home.name} ${r.homeGoals}-${r.awayGoals} ${r.away.name}") +
+                    if (t.penalties) tr(" (pens ${r.pensHome}-${r.pensAway})", " (rig. ${r.pensHome}-${r.pensAway})") else "")
             }
         }
         if (stage < 3) {
             val winners = ties.map { it.winner }
             c.cup.addAll(winners.chunked(2).map { CupTie(stage + 1, it[0], it[1]) })
         } else if (userId == null) {
-            news(c, "La Coppa va a ${c.club(cupWinner(c)).name}.")
+            news(c, tr("The Cup goes to ${c.club(cupWinner(c)).name}.", "La Coppa va a ${c.club(cupWinner(c)).name}."))
         }
         return out
     }
@@ -377,9 +378,9 @@ object Game {
         c.coins += prize
         if (pos == 1) {
             c.coins += 1_000_000; c.gems += 200
-            c.trophies += "Campionato · Stagione ${c.season}"
-            news(c, "CAMPIONI! ${c.userClub.name} vince il campionato: +1.000.000 monete e +200 gemme.")
-        } else news(c, "Stagione ${c.season} chiusa al $pos° posto. Premio: ${formatCoins(prize)} monete.")
+            c.trophies += tr("League · Season ${c.season}", "Campionato · Stagione ${c.season}")
+            news(c, tr("CHAMPIONS! ${c.userClub.name} win the league: +1,000,000 coins and +200 gems.", "CAMPIONI! ${c.userClub.name} vince il campionato: +1.000.000 monete e +200 gemme."))
+        } else news(c, tr("Season ${c.season} finished in position $pos. Prize: ${formatCoins(prize)} coins.", "Stagione ${c.season} chiusa al $pos° posto. Premio: ${formatCoins(prize)} monete."))
         addXp(c, (11 - pos) * 40)
     }
 
@@ -405,7 +406,7 @@ object Game {
         }
         startSeason(c, rnd)
         validLineup(c)
-        news(c, "Inizia la stagione ${c.season}. Forza ${c.userClub.name}!")
+        news(c, tr("Season ${c.season} begins. Come on ${c.userClub.name}!", "Inizia la stagione ${c.season}. Forza ${c.userClub.name}!"))
     }
 
     // ---------- Mercato ----------
@@ -426,32 +427,32 @@ object Game {
     fun sellPrice(p: Player) = (value(p) * 0.85 / 5000).roundToLong() * 5000
 
     fun buy(c: Career, id: Int): String? {
-        val p = c.player(id) ?: return "Giocatore non disponibile"
-        if (p.clubId >= 0) return "Giocatore non disponibile"
-        if (c.squad().size >= SQUAD_MAX) return "Rosa piena ($SQUAD_MAX giocatori): vendi qualcuno prima"
+        val p = c.player(id) ?: return tr("Player not available", "Giocatore non disponibile")
+        if (p.clubId >= 0) return tr("Player not available", "Giocatore non disponibile")
+        if (c.squad().size >= SQUAD_MAX) return tr("Squad full ($SQUAD_MAX players): sell someone first", "Rosa piena ($SQUAD_MAX giocatori): vendi qualcuno prima")
         val price = buyPrice(p)
-        if (c.coins < price) return "Monete insufficienti"
+        if (c.coins < price) return tr("Not enough coins", "Monete insufficienti")
         c.coins -= price
         p.number = freeNumber(c, c.userClubId, p.role)
         p.clubId = c.userClubId
         c.market.remove(id)
         progress(c, MissionType.BUY, 1)
         addXp(c, 30)
-        news(c, "Acquistato ${p.name} (${p.role.short}, ★${p.rating}) per ${formatCoins(price)}.")
+        news(c, tr("Signed ${p.name} (${p.role.short}, ★${p.rating}) for ${formatCoins(price)}.", "Acquistato ${p.name} (${p.role.short}, ★${p.rating}) per ${formatCoins(price)}."))
         return null
     }
 
     fun sell(c: Career, id: Int): String? {
-        val p = c.player(id) ?: return "Giocatore non trovato"
-        if (p.clubId != c.userClubId) return "Non è un tuo giocatore"
-        if (c.squad().size <= SQUAD_MIN) return "Servono almeno $SQUAD_MIN giocatori in rosa"
-        if (p.role == Role.GK && c.squad().count { it.role == Role.GK } <= 1) return "Non puoi restare senza portiere"
+        val p = c.player(id) ?: return tr("Player not found", "Giocatore non trovato")
+        if (p.clubId != c.userClubId) return tr("Not one of your players", "Non è un tuo giocatore")
+        if (c.squad().size <= SQUAD_MIN) return tr("You need at least $SQUAD_MIN players in the squad", "Servono almeno $SQUAD_MIN giocatori in rosa")
+        if (p.role == Role.GK && c.squad().count { it.role == Role.GK } <= 1) return tr("You can't be left without a goalkeeper", "Non puoi restare senza portiere")
         val price = sellPrice(p)
         c.coins += price
         c.players.remove(p)
         c.lineup.remove(id)
         validLineup(c)
-        news(c, "Ceduto ${p.name} per ${formatCoins(price)}.")
+        news(c, tr("Sold ${p.name} for ${formatCoins(price)}.", "Ceduto ${p.name} per ${formatCoins(price)}."))
         return null
     }
 
@@ -461,11 +462,11 @@ object Game {
 
     /** Allena un giocatore: costa monete e forma, può alzare la valutazione fino al potenziale. */
     fun train(c: Career, id: Int, rnd: Random = Random.Default): String {
-        val p = c.player(id) ?: return "Giocatore non trovato"
-        if (c.trainingLeft <= 0) return "Sessioni di oggi finite: torna domani o usa 10 gemme"
+        val p = c.player(id) ?: return tr("Player not found", "Giocatore non trovato")
+        if (c.trainingLeft <= 0) return tr("No sessions left today: come back tomorrow or use 10 gems", "Sessioni di oggi finite: torna domani o usa 10 gemme")
         val cost = trainingCost(p)
-        if (c.coins < cost) return "Monete insufficienti"
-        if (p.fitness < 40) return "${p.name} è troppo stanco per allenarsi"
+        if (c.coins < cost) return tr("Not enough coins", "Monete insufficienti")
+        if (p.fitness < 40) return tr("${p.name} is too tired to train", "${p.name} è troppo stanco per allenarsi")
         c.coins -= cost
         c.trainingLeft--
         p.trainedTimes++
@@ -476,20 +477,20 @@ object Game {
         val chance = when { gap >= 6 -> 1.0; gap >= 3 -> 0.7; gap >= 1 -> 0.4; else -> 0.0 }
         return if (rnd.nextDouble() < chance) {
             p.rating++
-            "${p.name} migliora: ★${p.rating}!"
-        } else if (gap <= 0) "${p.name} ha raggiunto il suo potenziale massimo"
-        else "Buona sessione, ma ${p.name} non è ancora migliorato"
+            tr("${p.name} improves: ★${p.rating}!", "${p.name} migliora: ★${p.rating}!")
+        } else if (gap <= 0) tr("${p.name} has reached his full potential", "${p.name} ha raggiunto il suo potenziale massimo")
+        else tr("Good session, but ${p.name} hasn't improved yet", "Buona sessione, ma ${p.name} non è ancora migliorato")
     }
 
     fun buyTraining(c: Career): String? {
-        if (c.gems < 10) return "Gemme insufficienti"
+        if (c.gems < 10) return tr("Not enough gems", "Gemme insufficienti")
         c.gems -= 10; c.trainingLeft++
         return null
     }
 
     /** Recupero: riporta la forma di tutta la rosa a 100 per 15 gemme. */
     fun recovery(c: Career): String? {
-        if (c.gems < 15) return "Gemme insufficienti"
+        if (c.gems < 15) return tr("Not enough gems", "Gemme insufficienti")
         c.gems -= 15
         c.squad().forEach { it.fitness = 100 }
         return null
@@ -503,12 +504,12 @@ object Game {
             c.trainingLeft = TRAININGS_PER_DAY
             c.rivalsLeft = RIVALS_PER_DAY
             c.missions = listOf(
-                Mission(MissionType.WIN, "Vinci 1 partita", 1, 40_000, 5),
-                Mission(MissionType.GOALS, "Segna 4 gol", 4, 30_000, 5),
-                Mission(MissionType.TRAIN, "Allena 2 giocatori", 2, 25_000, 5),
-                Mission(MissionType.BUY, "Acquista 1 giocatore", 1, 20_000, 5),
-                Mission(MissionType.RIVALS, "Gioca 2 sfide Rivals", 2, 20_000, 10),
-                Mission(MissionType.PLAY, "Gioca 2 partite", 2, 30_000, 5),
+                Mission(MissionType.WIN, tr("Win 1 match", "Vinci 1 partita"), 1, 40_000, 5),
+                Mission(MissionType.GOALS, tr("Score 4 goals", "Segna 4 gol"), 4, 30_000, 5),
+                Mission(MissionType.TRAIN, tr("Train 2 players", "Allena 2 giocatori"), 2, 25_000, 5),
+                Mission(MissionType.BUY, tr("Sign 1 player", "Acquista 1 giocatore"), 1, 20_000, 5),
+                Mission(MissionType.RIVALS, tr("Play 2 Rivals challenges", "Gioca 2 sfide Rivals"), 2, 20_000, 10),
+                Mission(MissionType.PLAY, tr("Play 2 matches", "Gioca 2 partite"), 2, 30_000, 5),
             ).shuffled(rnd).take(4).toMutableList()
         }
         if (c.eventWeek != week) { c.eventWeek = week; c.eventStage = 0 }
@@ -519,8 +520,8 @@ object Game {
     }
 
     fun claim(c: Career, index: Int): String? {
-        val m = c.missions.getOrNull(index) ?: return "Missione non trovata"
-        if (!m.done || m.claimed) return "Missione non completata"
+        val m = c.missions.getOrNull(index) ?: return tr("Mission not found", "Missione non trovata")
+        if (!m.done || m.claimed) return tr("Mission not completed", "Missione non completata")
         m.claimed = true
         c.coins += m.coins; c.gems += m.gems
         addXp(c, 50)
@@ -546,7 +547,7 @@ object Game {
     fun rivalPoints(r: Rival) = 600 + r.strength * 8 + r.trophies * 15
 
     fun rivalsRanking(c: Career): List<Pair<String, Int>> {
-        val list = c.rivals.map { "${it.manager} · ${it.club}" to rivalPoints(it) } + ("Tu · ${c.userClub.name}" to c.rivalsPoints)
+        val list = c.rivals.map { "${it.manager} · ${it.club}" to rivalPoints(it) } + (tr("You · ${c.userClub.name}", "Tu · ${c.userClub.name}") to c.rivalsPoints)
         return list.sortedByDescending { it.second }
     }
 
@@ -569,10 +570,10 @@ object Game {
         progress(c, MissionType.RIVALS, 1)
         val xp = if (o0.won) 50 else 15
         addXp(c, xp)
-        return o0.copy(coins = coins, gems = gems, xp = xp, note = "Punti Rivals: ${if (pts >= 0) "+" else ""}$pts (totale ${c.rivalsPoints})")
+        return o0.copy(coins = coins, gems = gems, xp = xp, note = tr("Rivals points: ${if (pts >= 0) "+" else ""}$pts (total ${c.rivalsPoints})", "Punti Rivals: ${if (pts >= 0) "+" else ""}$pts (totale ${c.rivalsPoints})"))
     }
 
-    val eventNames = listOf("Trofeo d'Inverno", "Coppa delle Stelle", "Torneo della Notte", "Supercoppa Estiva")
+    val eventNames: List<String> get() = listOf(tr("Winter Trophy", "Trofeo d'Inverno"), tr("Stars Cup", "Coppa delle Stelle"), tr("Night Tournament", "Torneo della Notte"), tr("Summer Super Cup", "Supercoppa Estiva"))
 
     fun eventName(c: Career): String = eventNames[(c.eventWeek.hashCode() and 0x7fffffff) % eventNames.size]
 
@@ -582,20 +583,20 @@ object Game {
         if (!eventActive(c)) return null
         val stage = c.eventStage
         val s = EVENT_STRENGTH[stage]
-        val opp = Side(-50 - stage, listOf("All Stars Bronzo", "All Stars Argento", "All Stars Oro")[stage], listOf("ASB", "ASA", "ASO")[stage],
+        val opp = Side(-50 - stage, listOf(tr("All Stars Bronze", "All Stars Bronzo"), tr("All Stars Silver", "All Stars Argento"), tr("All Stars Gold", "All Stars Oro"))[stage], listOf("ASB", "ASA", "ASO")[stage],
             listOf(0xFFB87333, 0xFFB0BEC5, 0xFFFFC107)[stage], 0xFF111111, 5, s, s,
             players = guestPlayers(200 + stage + (c.eventWeek.hashCode() and 0xff), s.toInt()))
         val r = MatchEngine.play(side(c, c.userClubId), opp, rnd, needWinner = true, neutral = true)
-        val o0 = Outcome(r, true, "${eventName(c)} · Turno ${stage + 1}/3", 0, 0, 0)
+        val o0 = Outcome(r, true, tr("${eventName(c)} · Round ${stage + 1}/3", "${eventName(c)} · Turno ${stage + 1}/3"), 0, 0, 0)
         return if (o0.won) {
             c.eventStage++
             val gems = EVENT_GEMS[stage]
             c.gems += gems
             addXp(c, 70)
-            o0.copy(gems = gems, xp = 70, note = if (c.eventStage == 3) "Evento completato! Torna la prossima settimana." else "Turno superato!")
+            o0.copy(gems = gems, xp = 70, note = if (c.eventStage == 3) tr("Event completed! Come back next week.", "Evento completato! Torna la prossima settimana.") else tr("Round cleared!", "Turno superato!"))
         } else {
             addXp(c, 20)
-            o0.copy(xp = 20, note = "Eliminato: puoi riprovare questo turno quando vuoi.")
+            o0.copy(xp = 20, note = tr("Knocked out: you can retry this round whenever you like.", "Eliminato: puoi riprovare questo turno quando vuoi."))
         }
     }
 
@@ -606,7 +607,7 @@ object Game {
         c.xp += xp
         if (c.level > before) {
             c.gems += 10 * (c.level - before)
-            news(c, "Livello ${c.level} raggiunto! +${10 * (c.level - before)} gemme")
+            news(c, tr("Level ${c.level} reached! +${10 * (c.level - before)} gems", "Livello ${c.level} raggiunto! +${10 * (c.level - before)} gemme"))
         }
     }
 

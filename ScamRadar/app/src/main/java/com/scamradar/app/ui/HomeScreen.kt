@@ -1,6 +1,8 @@
 // Copyright © Roberto Di Flumeri
 package com.scamradar.app.ui
 
+import com.scamradar.app.i18n.LanguageSwitch
+import com.scamradar.app.i18n.tr
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -73,11 +75,13 @@ fun HomeScreen(
             .padding(horizontal = 18.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        VSpace(12)
+        Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.End) {
+            LanguageSwitch(accent = C.cyan, onAccent = C.bg, textColor = C.text, background = C.card)
+        }
         Image(painterResource(R.drawable.logo_full), contentDescription = "ScamRadar", modifier = Modifier.size(150.dp))
-        Text("Controlla prima di cliccare", color = C.cyan, fontWeight = FontWeight.Bold, fontSize = 20.sp)
+        Text(tr("Check before you click", "Controlla prima di cliccare"), color = C.cyan, fontWeight = FontWeight.Bold, fontSize = 20.sp)
         Text(
-            "Ti dico in pochi secondi se un messaggio è una truffa.",
+            tr("I'll tell you in seconds whether a message is a scam.", "Ti dico in pochi secondi se un messaggio è una truffa."),
             color = C.muted, fontSize = 14.sp, textAlign = TextAlign.Center,
         )
         VSpace(16)
@@ -89,7 +93,7 @@ fun HomeScreen(
                 modifier = Modifier.fillMaxWidth(),
                 minLines = 6,
                 maxLines = 14,
-                placeholder = { Text("Incolla qui l'SMS, l'email, il messaggio WhatsApp o il link…", color = C.muted) },
+                placeholder = { Text(tr("Paste the SMS, email, WhatsApp message or link here…", "Incolla qui l'SMS, l'email, il messaggio WhatsApp o il link…"), color = C.muted) },
                 shape = RoundedCornerShape(14.dp),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = C.cyan, unfocusedBorderColor = C.border,
@@ -97,9 +101,9 @@ fun HomeScreen(
                 ),
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                SmallAction(Icons.Filled.ContentPaste, "Incolla", Modifier.weight(1f), onPaste)
+                SmallAction(Icons.Filled.ContentPaste, tr("Paste", "Incolla"), Modifier.weight(1f), onPaste)
                 SmallAction(Icons.Filled.Image, "Screenshot", Modifier.weight(1f), onScreenshot)
-                SmallAction(Icons.Filled.Close, "Cancella", Modifier.weight(1f)) { onInput("") }
+                SmallAction(Icons.Filled.Close, tr("Clear", "Cancella"), Modifier.weight(1f)) { onInput("") }
             }
             if (busy != null) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -124,7 +128,7 @@ fun HomeScreen(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Filled.Shield, null, tint = C.bg)
                 Spacer(Modifier.width(10.dp))
-                Text("Analizza", color = C.bg, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp)
+                Text(tr("Analyse", "Analizza"), color = C.bg, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp)
             }
         }
         VSpace(16)
@@ -133,17 +137,17 @@ fun HomeScreen(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Filled.Share, null, tint = C.cyan)
                 Spacer(Modifier.width(10.dp))
-                Text("Ancora più veloce", color = C.text, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                Text(tr("Even faster", "Ancora più veloce"), color = C.text, fontWeight = FontWeight.Bold, fontSize = 16.sp)
             }
             Text(
-                "Da WhatsApp, Telegram, SMS o email tieni premuto il messaggio e scegli Condividi → ScamRadar. " +
-                    "Puoi anche selezionare un testo e toccare ScamRadar nel menu, o condividere uno screenshot.",
+                tr("In WhatsApp, Telegram, SMS or email, long-press the message and choose Share → ScamRadar. ", "Da WhatsApp, Telegram, SMS o email tieni premuto il messaggio e scegli Condividi → ScamRadar. ") +
+                    tr("You can also select some text and tap ScamRadar in the menu, or share a screenshot.", "Puoi anche selezionare un testo e toccare ScamRadar nel menu, o condividere uno screenshot."),
                 color = C.muted, fontSize = 14.sp, lineHeight = 20.sp,
             )
         }
         VSpace(12)
 
-        Panel(title = "Prova con un esempio") {
+        Panel(title = tr("Try an example", "Prova con un esempio")) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 Examples.all.forEach { (label, text) ->
                     OutlinedButton(
@@ -159,9 +163,9 @@ fun HomeScreen(
         Panel {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("Controlla i link online", color = C.text, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+                    Text(tr("Check links online", "Controlla i link online"), color = C.text, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
                     Text(
-                        "Età del sito, liste dei siti pericolosi, link accorciati. Viaggia solo il nome del sito, mai il messaggio.",
+                        tr("Site age, dangerous-site lists, shortened links. Only the site name is sent, never the message.", "Età del sito, liste dei siti pericolosi, link accorciati. Viaggia solo il nome del sito, mai il messaggio."),
                         color = C.muted, fontSize = 13.sp, lineHeight = 18.sp,
                     )
                 }
@@ -176,7 +180,7 @@ fun HomeScreen(
         TextButton(onClick = onInfo) {
             Icon(Icons.Filled.Info, null, tint = C.cyan, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
-            Text("Come funziona e privacy", color = C.cyan)
+            Text(tr("How it works and privacy", "Come funziona e privacy"), color = C.cyan)
         }
         Copyright()
     }

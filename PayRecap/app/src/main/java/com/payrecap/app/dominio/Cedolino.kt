@@ -1,6 +1,8 @@
 // PayRecap — © Roberto Di Flumeri
 package com.payrecap.app.dominio
 
+import com.payrecap.app.i18n.L10n
+import com.payrecap.app.i18n.tr
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
@@ -71,7 +73,7 @@ data class Cedolino(
     val chiavePeriodo: Int get() = (anno * 100 + mese) * 2 + if (aggiuntiva) 1 else 0
 
     val etichettaPeriodo: String
-        get() = (if (aggiuntiva) "Mensilità aggiuntiva · " else "") + "${nomeMese(mese)} $anno"
+        get() = (if (aggiuntiva) tr("Extra month's pay · ", "Mensilità aggiuntiva · ") else "") + "${nomeMese(mese)} $anno"
 
     companion object {
         const val UNITA_GIORNI = "giorni"
@@ -84,12 +86,24 @@ fun sommaNonNulli(vararg valori: Double?): Double? {
     return if (presenti.isEmpty()) null else presenti.sum()
 }
 
-private val MESI = listOf(
+private val MESI_IT = listOf(
     "Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno",
     "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre",
 )
+private val MESI_EN = listOf(
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+)
+private val MESI: List<String> get() = if (L10n.isIt) MESI_IT else MESI_EN
 
-fun nomeMese(mese: Int): String = MESI.getOrElse(mese - 1) { "Mese $mese" }
+/** Etichetta mostrata per l'unità di ferie/ROL/straordinario (il valore salvato resta "giorni"/"ore"). */
+fun etichettaUnita(unita: String): String = when (unita) {
+    Cedolino.UNITA_GIORNI -> tr("days", "giorni")
+    Cedolino.UNITA_ORE -> tr("hours", "ore")
+    else -> unita
+}
+
+fun nomeMese(mese: Int): String = MESI.getOrElse(mese - 1) { tr("Month $mese", "Mese $mese") }
 
 fun nomeMeseBreve(mese: Int): String = nomeMese(mese).take(3)
 

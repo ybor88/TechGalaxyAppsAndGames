@@ -1,6 +1,7 @@
 // PayRecap — © Roberto Di Flumeri
 package com.payrecap.app.dati
 
+import com.payrecap.app.i18n.tr
 import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
@@ -43,11 +44,11 @@ class Estrattore(private val context: Context) {
         val mime = context.contentResolver.getType(uri).orEmpty()
         try {
             if (mime == "application/pdf" || nome?.lowercase()?.endsWith(".pdf") == true) estraiPdf(uri, password, nome)
-            else EsitoEstrazione.Testo(ocr(InputImage.fromFilePath(context, uri)), "OCR immagine", nome)
+            else EsitoEstrazione.Testo(ocr(InputImage.fromFilePath(context, uri)), tr("Image OCR", "OCR immagine"), nome)
         } catch (e: OutOfMemoryError) {
-            EsitoEstrazione.Errore("Il documento è troppo grande da elaborare.")
+            EsitoEstrazione.Errore(tr("The document is too large to process.", "Il documento è troppo grande da elaborare."))
         } catch (e: Exception) {
-            EsitoEstrazione.Errore("Impossibile leggere il documento: ${e.message ?: e.javaClass.simpleName}")
+            EsitoEstrazione.Errore(tr("Unable to read the document: ${e.message ?: e.javaClass.simpleName}", "Impossibile leggere il documento: ${e.message ?: e.javaClass.simpleName}"))
         }
     }
 
@@ -56,7 +57,7 @@ class Estrattore(private val context: Context) {
             PDFBoxResourceLoader.init(context.applicationContext)
             pdfboxPronto = true
         }
-        val input = context.contentResolver.openInputStream(uri) ?: return EsitoEstrazione.Errore("File non accessibile.")
+        val input = context.contentResolver.openInputStream(uri) ?: return EsitoEstrazione.Errore(tr("File not accessible.", "File non accessibile."))
         val doc = try {
             input.use { if (password != null) PDDocument.load(it, password) else PDDocument.load(it) }
         } catch (e: InvalidPasswordException) {
@@ -69,7 +70,7 @@ class Estrattore(private val context: Context) {
                 endPage = minOf(doc.numberOfPages, 6)
             }
             val testo = stripper.getText(doc)
-            if (testo.count { it.isLetterOrDigit() } >= 80) return EsitoEstrazione.Testo(testo, "Testo PDF", nome)
+            if (testo.count { it.isLetterOrDigit() } >= 80) return EsitoEstrazione.Testo(testo, tr("PDF text", "Testo PDF"), nome)
 
             // PDF scansionato: OCR delle prime pagine
             val renderer = PDFRenderer(doc)
@@ -79,7 +80,7 @@ class Estrattore(private val context: Context) {
                 sb.appendLine(ocr(InputImage.fromBitmap(bmp, 0)))
                 bmp.recycle()
             }
-            return EsitoEstrazione.Testo(sb.toString(), "OCR PDF scansionato", nome)
+            return EsitoEstrazione.Testo(sb.toString(), tr("Scanned PDF OCR", "OCR PDF scansionato"), nome)
         }
     }
 

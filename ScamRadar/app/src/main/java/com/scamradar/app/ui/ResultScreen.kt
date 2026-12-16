@@ -1,6 +1,7 @@
 // Copyright © Roberto Di Flumeri
 package com.scamradar.app.ui
 
+import com.scamradar.app.i18n.tr
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -88,8 +89,8 @@ fun ResultScreen(
             .padding(horizontal = 18.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Indietro", tint = C.text) }
-            Text("Risultato", color = C.text, fontWeight = FontWeight.Bold, fontSize = 20.sp)
+            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, tr("Back", "Indietro"), tint = C.text) }
+            Text(tr("Result", "Risultato"), color = C.text, fontWeight = FontWeight.Bold, fontSize = 20.sp)
         }
         VSpace(6)
 
@@ -143,14 +144,14 @@ fun ResultScreen(
         if (onlineRunning) {
             VSpace(10)
             LinearProgressIndicator(Modifier.fillMaxWidth(), color = C.cyan, trackColor = C.cardHi)
-            Text("Controllo dei link online in corso…", color = C.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
+            Text(tr("Checking links online…", "Controllo dei link online in corso…"), color = C.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
         }
         VSpace(14)
 
         val reasons = a.findings
-        Panel(title = "Perché") {
+        Panel(title = tr("Why", "Perché")) {
             if (reasons.isEmpty()) {
-                Bullet(C.green, "Nessun segnale sospetto", "Nel testo non ci sono frasi tipiche delle truffe e non ci sono link pericolosi.")
+                Bullet(C.green, tr("No suspicious signs", "Nessun segnale sospetto"), tr("The text has no typical scam phrases and no dangerous links.", "Nel testo non ci sono frasi tipiche delle truffe e non ci sono link pericolosi."))
             } else {
                 reasons.forEach { Bullet(severityColor(it.severity), it.title, it.detail) }
             }
@@ -158,7 +159,7 @@ fun ResultScreen(
 
         if (a.links.isNotEmpty()) {
             VSpace(12)
-            Panel(title = "Controllo dei link") {
+            Panel(title = tr("Link check", "Controllo dei link")) {
                 a.links.forEach { LinkCard(it, onlineEnabled) }
             }
         }
@@ -171,7 +172,7 @@ fun ResultScreen(
         }
 
         VSpace(12)
-        Panel(title = "Messaggio analizzato") {
+        Panel(title = tr("Analysed message", "Messaggio analizzato")) {
             Text(a.text, color = C.muted, fontSize = 13.sp, maxLines = 8, overflow = TextOverflow.Ellipsis)
         }
 
@@ -180,7 +181,7 @@ fun ResultScreen(
             OutlinedButton(onClick = { showReport = true }, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(16.dp)) {
                 Icon(Icons.Filled.Campaign, null, tint = C.cyan)
                 Spacer(Modifier.width(8.dp))
-                Text("A chi segnalarlo", color = C.text)
+                Text(tr("Who to report it to", "A chi segnalarlo"), color = C.text)
             }
             VSpace(8)
         }
@@ -191,13 +192,13 @@ fun ResultScreen(
         ) {
             Icon(Icons.Filled.Share, null)
             Spacer(Modifier.width(8.dp))
-            Text("Condividi il risultato", fontWeight = FontWeight.Bold)
+            Text(tr("Share the result", "Condividi il risultato"), fontWeight = FontWeight.Bold)
         }
         VSpace(8)
         OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(16.dp)) {
             Icon(Icons.Filled.Refresh, null, tint = C.cyan)
             Spacer(Modifier.width(8.dp))
-            Text("Nuova analisi", color = C.text)
+            Text(tr("New analysis", "Nuova analisi"), color = C.text)
         }
         Copyright()
     }
@@ -209,21 +210,21 @@ private fun ReportDialog(channels: List<String>, onDismiss: () -> Unit) {
         onDismissRequest = onDismiss,
         containerColor = C.card,
         icon = { Icon(Icons.Filled.Campaign, null, tint = C.cyan) },
-        title = { Text("A chi segnalarlo", color = C.text, fontWeight = FontWeight.Bold) },
+        title = { Text(tr("Who to report it to", "A chi segnalarlo"), color = C.text, fontWeight = FontWeight.Bold) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    "ScamRadar non segnala niente al posto tuo: valuta tu, con buon senso, se e a chi segnalarlo.",
+                    tr("ScamRadar doesn't report anything for you: use your own judgement on whether and to whom to report it.", "ScamRadar non segnala niente al posto tuo: valuta tu, con buon senso, se e a chi segnalarlo."),
                     color = C.text, fontSize = 15.sp, lineHeight = 21.sp,
                 )
                 channels.forEach { Bullet(C.cyan, null, it) }
                 Text(
-                    "Scrivi tu gli indirizzi e usa solo app e siti ufficiali, mai i link o i numeri del messaggio.",
+                    tr("Type the addresses yourself and use only official apps and sites, never the links or numbers in the message.", "Scrivi tu gli indirizzi e usa solo app e siti ufficiali, mai i link o i numeri del messaggio."),
                     color = C.muted, fontSize = 13.sp, lineHeight = 18.sp,
                 )
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Ho capito", color = C.cyan, fontWeight = FontWeight.Bold) } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(tr("Got it", "Ho capito"), color = C.cyan, fontWeight = FontWeight.Bold) } },
     )
 }
 
@@ -248,12 +249,12 @@ private fun LinkCard(r: LinkReport, onlineEnabled: Boolean) {
             Spacer(Modifier.width(8.dp))
             Text(r.host, color = C.text, fontFamily = FontFamily.Monospace, fontSize = 14.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
-        r.finalHost?.let { Line("Porta a", it) }
-        r.official?.let { Line("Sito ufficiale", it) }
-        r.ageDays?.let { Line("Età del sito", if (it < 365) "$it giorni" else "${it / 365} anni") }
+        r.finalHost?.let { Line(tr("Leads to", "Porta a"), it) }
+        r.official?.let { Line(tr("Official site", "Sito ufficiale"), it) }
+        r.ageDays?.let { Line(tr("Site age", "Età del sito"), if (it < 365) tr("$it days", "$it giorni") else tr("${it / 365} years", "${it / 365} anni")) }
         when {
-            r.onlineChecked -> Line("Liste siti pericolosi", if (r.listed) "SEGNALATO" else "non presente")
-            !onlineEnabled -> Line("Controlli online", "disattivati")
+            r.onlineChecked -> Line(tr("Dangerous-site lists", "Liste siti pericolosi"), if (r.listed) tr("REPORTED", "SEGNALATO") else tr("not listed", "non presente"))
+            !onlineEnabled -> Line(tr("Online checks", "Controlli online"), "disattivati")
         }
     }
 }

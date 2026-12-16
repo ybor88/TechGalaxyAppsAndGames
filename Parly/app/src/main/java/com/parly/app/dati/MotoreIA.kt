@@ -1,6 +1,8 @@
 // Parly — motore di conversazione: IA gratuita tramite il server AIForge, oppure dialoghi preparati. © Roberto Di Flumeri
 package com.parly.app.dati
 
+import com.parly.app.i18n.L10n
+import com.parly.app.i18n.tr
 import com.parly.app.dominio.CorrettoreBase
 import com.parly.app.dominio.DivisoreFrasi
 import com.parly.app.dominio.Livello
@@ -61,7 +63,7 @@ class MotoreServer(private val dispositivo: String) : MotoreIA {
         } catch (e: ErroreIA) {
             if (limiteRaggiunto) return demo.correggi(livello, storia) else throw e
         }
-        return Revisione.daTesto(testo) ?: throw ErroreIA("La correzione non è arrivata in un formato leggibile. Riprova.")
+        return Revisione.daTesto(testo) ?: throw ErroreIA(tr("The correction didn't arrive in a readable format. Try again.", "La correzione non è arrivata in un formato leggibile. Riprova."))
     }
 
     /** Messaggi alterni che iniziano e finiscono con l'utente. */
@@ -90,11 +92,11 @@ class MotoreServer(private val dispositivo: String) : MotoreIA {
                 readTimeout = 70_000
                 doOutput = true
                 setRequestProperty("Content-Type", "application/json; charset=utf-8")
-                setRequestProperty("Accept-Language", "it")
+                setRequestProperty("Accept-Language", L10n.lang)
                 outputStream.use { it.write(corpo.toString().toByteArray()) }
             }
         } catch (e: Exception) {
-            throw ErroreIA("Connessione non riuscita. Controlla internet e riprova.")
+            throw ErroreIA(tr("Connection failed. Check your internet and try again.", "Connessione non riuscita. Controlla internet e riprova."))
         }
         try {
             val codice = conn.responseCode
@@ -102,16 +104,16 @@ class MotoreServer(private val dispositivo: String) : MotoreIA {
             val json = runCatching { JSONObject(testo) }.getOrNull()
             if (codice == 429 && json?.optBoolean("limit") == true) {
                 limiteRaggiunto = true
-                throw ErroreIA(json.optString("error") + " Da ora continui con i dialoghi preparati.")
+                throw ErroreIA(tr("You've used all of today's free conversations. It starts again tomorrow!", json.optString("error")) + tr(" From now on you'll continue with prepared dialogues.", " Da ora continui con i dialoghi preparati."))
             }
             if (codice != 200 || json == null || !json.optBoolean("ok")) {
-                throw ErroreIA(json?.optString("error")?.takeIf { it.isNotBlank() } ?: "Il servizio gratuito non risponde. Riprova tra poco.")
+                throw ErroreIA(json?.optString("error")?.takeIf { it.isNotBlank() && L10n.isIt } ?: tr("The free service isn't responding. Try again shortly.", "Il servizio gratuito non risponde. Riprova tra poco."))
             }
             return json.optString("text")
         } catch (e: ErroreIA) {
             throw e
         } catch (e: Exception) {
-            throw ErroreIA("Connessione non riuscita. Controlla internet e riprova.")
+            throw ErroreIA(tr("Connection failed. Check your internet and try again.", "Connessione non riuscita. Controlla internet e riprova."))
         } finally {
             conn.disconnect()
         }
@@ -143,18 +145,18 @@ class MotoreDemo : MotoreIA {
         delay(300)
         val errori = CorrettoreBase.correggi(storia.filter { it.utente }.map { it.testo })
         val commento = if (errori.isEmpty()) {
-            "Ottimo lavoro! Nessun errore tipico trovato. Oggi il controllo è semplice perché hai finito le conversazioni gratuite: domani torna la correzione completa con l'IA."
+            tr("Great job! No typical mistakes found. Today's check is a simple one because you've used up your free conversations: tomorrow the full AI correction is back.", "Ottimo lavoro! Nessun errore tipico trovato. Oggi il controllo è semplice perché hai finito le conversazioni gratuite: domani torna la correzione completa con l'IA.")
         } else {
-            "Bravo, hai tenuto la conversazione! Ripassa le frasi corrette qui sotto: sono errori molto comuni per chi parla italiano."
+            tr("Well done, you kept the conversation going! Review the corrected sentences below: these are very common mistakes for Italian speakers.", "Bravo, hai tenuto la conversazione! Ripassa le frasi corrette qui sotto: sono errori molto comuni per chi parla italiano.")
         }
         return Revisione(errori, PAROLE_DEMO, commento)
     }
 
     companion object {
-        val PAROLE_DEMO = listOf(
-            ParolaNuova("to look forward to", "non vedere l'ora di", "I'm looking forward to the meeting."),
-            ParolaNuova("to sort out", "risolvere, sistemare", "Let's sort out the problem today."),
-            ParolaNuova("on the way", "in arrivo, per strada", "Your order is on the way."),
+        val PAROLE_DEMO get() = listOf(
+            ParolaNuova("to look forward to", tr("to be eager for something", "non vedere l'ora di"), "I'm looking forward to the meeting."),
+            ParolaNuova("to sort out", tr("to fix, to resolve", "risolvere, sistemare"), "Let's sort out the problem today."),
+            ParolaNuova("on the way", tr("coming, on its way", "in arrivo, per strada"), "Your order is on the way."),
         )
     }
 }

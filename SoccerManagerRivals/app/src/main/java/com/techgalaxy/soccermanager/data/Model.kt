@@ -1,11 +1,23 @@
 // Copyright © Roberto Di Flumeri
 package com.techgalaxy.soccermanager.data
 
+import com.techgalaxy.soccermanager.i18n.tr
 import kotlinx.serialization.Serializable
 
 @Serializable
-enum class Role(val label: String, val short: String) {
-    GK("Portiere", "POR"), DF("Difensore", "DIF"), MF("Centrocampista", "CEN"), FW("Attaccante", "ATT")
+enum class Role(
+    private val labelEn: String, private val labelIt: String,
+    private val pluralEn: String, private val pluralIt: String,
+    private val shortEn: String, private val shortIt: String,
+) {
+    GK("Goalkeeper", "Portiere", "Goalkeepers", "Portieri", "GK", "POR"),
+    DF("Defender", "Difensore", "Defenders", "Difensori", "DEF", "DIF"),
+    MF("Midfielder", "Centrocampista", "Midfielders", "Centrocampisti", "MID", "CEN"),
+    FW("Forward", "Attaccante", "Forwards", "Attaccanti", "FWD", "ATT");
+
+    val label: String get() = tr(labelEn, labelIt)
+    val plural: String get() = tr(pluralEn, pluralIt)
+    val short: String get() = tr(shortEn, shortIt)
 }
 
 @Serializable
@@ -39,7 +51,11 @@ data class Club(
 )
 
 @Serializable
-enum class Mentality(val label: String) { DEFENSIVE("Difensiva"), BALANCED("Equilibrata"), ATTACKING("Offensiva") }
+enum class Mentality(private val labelEn: String, private val labelIt: String) {
+    DEFENSIVE("Defensive", "Difensiva"), BALANCED("Balanced", "Equilibrata"), ATTACKING("Attacking", "Offensiva");
+
+    val label: String get() = tr(labelEn, labelIt)
+}
 
 /** Posizione in campo di un modulo: ruolo e coordinate (x 0..1 da sinistra, y 0..1 dalla porta avversaria). */
 @Serializable
@@ -103,6 +119,16 @@ enum class MissionType { WIN, GOALS, TRAIN, BUY, RIVALS, PLAY }
 @Serializable
 data class Mission(val type: MissionType, val text: String, val target: Int, val coins: Long, val gems: Int, var progress: Int = 0, var claimed: Boolean = false) {
     val done get() = progress >= target
+
+    /** Testo mostrato nella lingua scelta (quello salvato resta nella lingua del giorno in cui è nata la missione). */
+    val label: String get() = when (type) {
+        MissionType.WIN -> tr("Win $target match" + (if (target > 1) "es" else ""), "Vinci $target partit" + (if (target > 1) "e" else "a"))
+        MissionType.GOALS -> tr("Score $target goals", "Segna $target gol")
+        MissionType.TRAIN -> tr("Train $target players", "Allena $target giocatori")
+        MissionType.BUY -> tr("Sign $target player" + (if (target > 1) "s" else ""), "Acquista $target giocator" + (if (target > 1) "i" else "e"))
+        MissionType.RIVALS -> tr("Play $target Rivals challenges", "Gioca $target sfide Rivals")
+        MissionType.PLAY -> tr("Play $target matches", "Gioca $target partite")
+    }
 }
 
 @Serializable

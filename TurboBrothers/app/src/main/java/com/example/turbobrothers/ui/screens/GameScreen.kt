@@ -1,5 +1,6 @@
 package com.example.turbobrothers.ui.screens
 
+import com.example.turbobrothers.i18n.tr
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -218,7 +219,7 @@ fun GameScreen(
                             painter = painterResource(
                                 if (viewModel.isPaused) R.drawable.ic_ui_play else R.drawable.ic_ui_pause
                             ),
-                            contentDescription = "Pausa",
+                            contentDescription = tr("Pause", "Pausa"),
                             modifier = Modifier
                                 .size(38.dp)
                                 .clickable(
@@ -249,7 +250,7 @@ fun GameScreen(
             // direttamente invece di dover toccare un punto qualsiasi dello schermo.
             if (!viewModel.isPaused) {
                 GameButton(
-                    text = "SALTA",
+                    text = tr("JUMP", "SALTA"),
                     baseColor = Color(0xFFFF5C7A),
                     textColor = Color.White,
                     paddingHorizontal = 20.dp,
@@ -304,7 +305,7 @@ private fun LevelBadge(level: Int) {
             .background(Color.Black.copy(alpha = 0.35f))
             .padding(horizontal = 14.dp, vertical = 4.dp)
     ) {
-        OutlinedText(text = "LIVELLO $level", fontSize = 15.sp, color = TurboGold)
+        OutlinedText(text = tr("LEVEL $level", "LIVELLO $level"), fontSize = 15.sp, color = TurboGold)
     }
 }
 
@@ -325,9 +326,9 @@ private fun LevelUpBanner(level: Int) {
             modifier = Modifier.size(48.dp)
         )
         Spacer(modifier = Modifier.height(8.dp))
-        OutlinedText(text = "OTTIMO! BRAVO!", fontSize = 24.sp, color = Color.White)
+        OutlinedText(text = tr("GREAT! WELL DONE!", "OTTIMO! BRAVO!"), fontSize = 24.sp, color = Color.White)
         Spacer(modifier = Modifier.height(4.dp))
-        OutlinedText(text = "Livello $level!", fontSize = 20.sp, color = Color(0xFF0D1B2E))
+        OutlinedText(text = tr("Level $level!", "Livello $level!"), fontSize = 20.sp, color = Color(0xFF0D1B2E))
     }
 }
 
@@ -366,10 +367,10 @@ private fun PauseOverlay(onResume: () -> Unit, onMenu: () -> Unit) {
         contentAlignment = Alignment.Center
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            OutlinedText(text = "PAUSA", fontSize = 30.sp, color = Color.White)
+            OutlinedText(text = tr("PAUSED", "PAUSA"), fontSize = 30.sp, color = Color.White)
             Spacer(modifier = Modifier.height(24.dp))
             GameButton(
-                text = "RIPRENDI",
+                text = tr("RESUME", "RIPRENDI"),
                 baseColor = SaverioGreen,
                 iconRes = R.drawable.ic_ui_play,
                 onClick = onResume

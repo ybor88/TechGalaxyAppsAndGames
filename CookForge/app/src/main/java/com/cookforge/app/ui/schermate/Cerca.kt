@@ -1,6 +1,8 @@
 // CookForge — "Ho in casa": ingredienti scritti, dalla foto del frigo o dal codice a barre; risultati community, web e IA. © Roberto Di Flumeri
 package com.cookforge.app.ui.schermate
 
+import com.cookforge.app.i18n.etichettaTag
+import com.cookforge.app.i18n.tr
 import android.content.Context
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -97,7 +99,7 @@ fun SchermataCerca(vm: CookViewModel) {
         if (uri == null) return
         scope.launch {
             val jpeg = Immagini.jpeg(context, uri, lato = 1024, qualita = 80)
-            if (jpeg == null) vm.mostra("Non riesco a leggere la foto.") else vm.ingredientiDaFoto(jpeg)
+            if (jpeg == null) vm.mostra(tr("I can't read the photo.", "Non riesco a leggere la foto.")) else vm.ingredientiDaFoto(jpeg)
         }
     }
     val uriScatto = remember { uriFotoTemporanea(context) }
@@ -110,7 +112,7 @@ fun SchermataCerca(vm: CookViewModel) {
             .enableAutoZoom().build()
         GmsBarcodeScanning.getClient(context, opzioni).startScan()
             .addOnSuccessListener { b -> b.rawValue?.let { vm.codiceLetto(it) } }
-            .addOnFailureListener { vm.mostra("Lo scanner non è disponibile: aggiorna Google Play Services o scrivi l'ingrediente.") }
+            .addOnFailureListener { vm.mostra(tr("The scanner is not available: update Google Play Services or type the ingredient.", "Lo scanner non è disponibile: aggiorna Google Play Services o scrivi l'ingrediente.")) }
     }
 
     fun aggiungi() {
@@ -119,30 +121,30 @@ fun SchermataCerca(vm: CookViewModel) {
 
     LazyColumn(Modifier.fillMaxSize(), state = vm.listaCerca, contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)) {
         item {
-            Text("Cosa hai in casa?", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 8.dp))
-            Text("Aggiungi gli ingredienti: cerco tra le ricette della community, sul web e, se vuoi, ne creo una con l'IA.", color = Colori.TestoSoft)
+            Text(tr("What do you have at home?", "Cosa hai in casa?"), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 8.dp))
+            Text(tr("Add your ingredients: I search the community recipes and the web and, if you want, I create one with AI.", "Aggiungi gli ingredienti: cerco tra le ricette della community, sul web e, se vuoi, ne creo una con l'IA."), color = Colori.TestoSoft)
             OutlinedTextField(
                 testo, { testo = it }, Modifier.fillMaxWidth().padding(top = 12.dp),
-                placeholder = { Text("es. zucchine, uova, parmigiano") },
-                trailingIcon = { IconButton(onClick = { aggiungi() }, enabled = testo.isNotBlank()) { Icon(Icons.Rounded.Add, "Aggiungi", tint = Colori.Arancio) } },
+                placeholder = { Text(tr("e.g. zucchini, eggs, parmesan", "es. zucchine, uova, parmigiano")) },
+                trailingIcon = { IconButton(onClick = { aggiungi() }, enabled = testo.isNotBlank()) { Icon(Icons.Rounded.Add, tr("Add", "Aggiungi"), tint = Colori.Arancio) } },
                 singleLine = true, shape = RoundedCornerShape(18.dp),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { aggiungi() }),
                 colors = OutlinedTextFieldDefaults.colors(focusedContainerColor = Color.White, unfocusedContainerColor = Color.White, unfocusedBorderColor = Colori.Bordo),
             )
             Row(Modifier.fillMaxWidth().padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                BottoneStrumento(Icons.Rounded.PhotoCamera, "Foto frigo", Modifier.weight(1f), vm.fotoInCorso) { scatta.launch(uriScatto) }
-                BottoneStrumento(Icons.Rounded.PhotoLibrary, "Galleria", Modifier.weight(1f), false) {
+                BottoneStrumento(Icons.Rounded.PhotoCamera, tr("Fridge photo", "Foto frigo"), Modifier.weight(1f), vm.fotoInCorso) { scatta.launch(uriScatto) }
+                BottoneStrumento(Icons.Rounded.PhotoLibrary, tr("Gallery", "Galleria"), Modifier.weight(1f), false) {
                     galleria.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                 }
-                BottoneStrumento(Icons.Rounded.QrCodeScanner, "Codice", Modifier.weight(1f), false) { scansiona() }
+                BottoneStrumento(Icons.Rounded.QrCodeScanner, tr("Barcode", "Codice"), Modifier.weight(1f), false) { scansiona() }
             }
-            if (vm.fotoInCorso) Text("L'IA sta guardando la foto…", color = Colori.Viola, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp))
+            if (vm.fotoInCorso) Text(tr("AI is looking at the photo…", "L'IA sta guardando la foto…"), color = Colori.Viola, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp))
 
             if (vm.ingredienti.isNotEmpty()) {
                 Row(Modifier.fillMaxWidth().padding(top = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text("I tuoi ingredienti", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                    TextButton(onClick = { vm.svuotaIngredienti() }) { Text("Svuota") }
+                    Text(tr("Your ingredients", "I tuoi ingredienti"), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                    TextButton(onClick = { vm.svuotaIngredienti() }) { Text(tr("Clear", "Svuota")) }
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     vm.ingredienti.forEach { i ->
@@ -152,17 +154,17 @@ fun SchermataCerca(vm: CookViewModel) {
                         ) {
                             Text(i, color = Color(0xFF166534), fontWeight = FontWeight.Bold, fontSize = 14.sp)
                             IconButton(onClick = { vm.togliIngrediente(i) }, modifier = Modifier.size(30.dp)) {
-                                Icon(Icons.Rounded.Close, "Togli $i", tint = Color(0xFF166534), modifier = Modifier.size(16.dp))
+                                Icon(Icons.Rounded.Close, tr("Remove $i", "Togli $i"), tint = Color(0xFF166534), modifier = Modifier.size(16.dp))
                             }
                         }
                     }
                 }
-                Text("Preferenze (per l'IA)", color = Colori.TestoSoft, fontSize = 13.sp, modifier = Modifier.padding(top = 12.dp))
+                Text(tr("Preferences (for AI)", "Preferenze (per l'IA)"), color = Colori.TestoSoft, fontSize = 13.sp, modifier = Modifier.padding(top = 12.dp))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     PREFERENZE.forEach { p ->
                         val scelta = p in vm.preferenze
                         FilterChip(
-                            scelta, { vm.preferenze = if (scelta) vm.preferenze - p else vm.preferenze + p }, { Text(p) },
+                            scelta, { vm.preferenze = if (scelta) vm.preferenze - p else vm.preferenze + p }, { Text(etichettaTag(p)) },
                             colors = FilterChipDefaults.filterChipColors(selectedContainerColor = Colori.ArancioChiaro, selectedLabelColor = Color(0xFF9A3412)),
                         )
                     }
@@ -171,16 +173,16 @@ fun SchermataCerca(vm: CookViewModel) {
                     onClick = { vm.cercaPerIngredienti() }, enabled = !vm.cercando,
                     modifier = Modifier.fillMaxWidth().padding(top = 12.dp).height(52.dp), shape = RoundedCornerShape(16.dp),
                 ) {
-                    Icon(Icons.Rounded.Search, null); Spacer(Modifier.size(8.dp)); Text("Trova ricette")
+                    Icon(Icons.Rounded.Search, null); Spacer(Modifier.size(8.dp)); Text(tr("Find recipes", "Trova ricette"))
                 }
             }
         }
 
-        if (vm.cercando) item { Caricamento("Cerco nella community e sul web…") }
+        if (vm.cercando) item { Caricamento(tr("Searching the community and the web…", "Cerco nella community e sul web…")) }
 
         vm.community?.let { lista ->
-            item { Titoletto("Dalla community AIForge") }
-            if (lista.isEmpty()) item { Text(vm.erroreRicerca ?: "Nessuna ricetta della community con questi ingredienti. Pubblica la tua!", color = Colori.TestoSoft) }
+            item { Titoletto(tr("From the AIForge community", "Dalla community AIForge")) }
+            if (lista.isEmpty()) item { Text(vm.erroreRicerca ?: tr("No community recipe with these ingredients. Publish yours!", "Nessuna ricetta della community con questi ingredienti. Pubblica la tua!"), color = Colori.TestoSoft) }
             items(lista, key = { "c" + it.id }) { r ->
                 CardRicetta(r) { vm.apri(Pagina.Dettaglio(r.id)) }
                 Spacer(Modifier.height(10.dp))
@@ -192,8 +194,8 @@ fun SchermataCerca(vm: CookViewModel) {
         }
 
         vm.web?.let { lista ->
-            item { Titoletto("Dal web") }
-            if (lista.isEmpty()) item { Text("Nessuna ricetta trovata nell'archivio web.", color = Colori.TestoSoft) }
+            item { Titoletto(tr("From the web", "Dal web")) }
+            if (lista.isEmpty()) item { Text(tr("No recipe found in the web archive.", "Nessuna ricetta trovata nell'archivio web."), color = Colori.TestoSoft) }
             items(lista, key = { it.id }) { w ->
                 CardWeb(w) { vm.apri(Pagina.Web(w)) }
                 Spacer(Modifier.height(10.dp))
@@ -201,7 +203,7 @@ fun SchermataCerca(vm: CookViewModel) {
             if (vm.linkGoogle.isNotBlank()) item {
                 val uri = LocalUriHandler.current
                 OutlinedButton(onClick = { runCatching { uri.openUri(vm.linkGoogle) } }, modifier = Modifier.fillMaxWidth()) {
-                    Icon(Icons.Rounded.Language, null); Spacer(Modifier.size(8.dp)); Text("Cerca altre ricette su Google")
+                    Icon(Icons.Rounded.Language, null); Spacer(Modifier.size(8.dp)); Text(tr("Search more recipes on Google", "Cerca altre ricette su Google"))
                 }
             }
         }
@@ -212,22 +214,22 @@ fun SchermataCerca(vm: CookViewModel) {
         var nome by remember(p.codice) { mutableStateOf(p.ingrediente.ifBlank { p.nome }) }
         AlertDialog(
             onDismissRequest = { vm.prodotto = null },
-            title = { Text("Prodotto trovato") },
+            title = { Text(tr("Product found", "Prodotto trovato")) },
             text = {
                 Column {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         ImmagineWeb(p.immagine, Modifier.size(64.dp).clip(RoundedCornerShape(10.dp)))
                         Column(Modifier.padding(start = 10.dp)) {
-                            Text(p.nome.ifBlank { "Prodotto ${p.codice}" }, fontWeight = FontWeight.Bold)
+                            Text(p.nome.ifBlank { tr("Product ${p.codice}", "Prodotto ${p.codice}") }, fontWeight = FontWeight.Bold)
                             Text(listOf(p.marca, p.quantita).filter { it.isNotBlank() }.joinToString(" · "), color = Colori.TestoSoft, fontSize = 13.sp)
                         }
                     }
-                    OutlinedTextField(nome, { nome = it }, Modifier.fillMaxWidth().padding(top = 12.dp), label = { Text("Ingrediente da aggiungere") }, singleLine = true)
-                    Text("Dati: Open Food Facts", color = Colori.TestoSoft, fontSize = 11.sp, modifier = Modifier.padding(top = 6.dp))
+                    OutlinedTextField(nome, { nome = it }, Modifier.fillMaxWidth().padding(top = 12.dp), label = { Text(tr("Ingredient to add", "Ingrediente da aggiungere")) }, singleLine = true)
+                    Text(tr("Data: Open Food Facts", "Dati: Open Food Facts"), color = Colori.TestoSoft, fontSize = 11.sp, modifier = Modifier.padding(top = 6.dp))
                 }
             },
-            confirmButton = { Button(onClick = { vm.aggiungiProdotto(nome) }, enabled = nome.isNotBlank()) { Text("Aggiungi e cerca") } },
-            dismissButton = { TextButton(onClick = { vm.prodotto = null }) { Text("Annulla") } },
+            confirmButton = { Button(onClick = { vm.aggiungiProdotto(nome) }, enabled = nome.isNotBlank()) { Text(tr("Add and search", "Aggiungi e cerca")) } },
+            dismissButton = { TextButton(onClick = { vm.prodotto = null }) { Text(tr("Cancel", "Annulla")) } },
         )
     }
 }
@@ -252,15 +254,15 @@ private fun CardIa(vm: CookViewModel) {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Rounded.AutoAwesome, null, tint = Colori.Viola)
-            Text("Niente che ti convince?", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(start = 8.dp))
+            Text(tr("Nothing you like?", "Niente che ti convince?"), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(start = 8.dp))
         }
-        Text("L'IA crea una ricetta con quello che hai. Se ti piace, la modifichi e la pubblichi come tua.", color = Colori.TestoSoft, modifier = Modifier.padding(top = 4.dp))
+        Text(tr("AI creates a recipe with what you have. If you like it, edit it and publish it as yours.", "L'IA crea una ricetta con quello che hai. Se ti piace, la modifichi e la pubblichi come tua."), color = Colori.TestoSoft, modifier = Modifier.padding(top = 4.dp))
         Button(
             onClick = { vm.creaConIa() }, enabled = !vm.iaInCorso, modifier = Modifier.padding(top = 10.dp),
             colors = ButtonDefaults.buttonColors(containerColor = Colori.Viola),
         ) {
-            if (vm.iaInCorso) { CircularProgressIndicator(Modifier.size(18.dp), color = Color.White, strokeWidth = 2.dp); Spacer(Modifier.size(8.dp)); Text("Lo chef sta pensando…") }
-            else Text("Crea una ricetta con l'IA")
+            if (vm.iaInCorso) { CircularProgressIndicator(Modifier.size(18.dp), color = Color.White, strokeWidth = 2.dp); Spacer(Modifier.size(8.dp)); Text(tr("The chef is thinking…", "Lo chef sta pensando…")) }
+            else Text(tr("Create a recipe with AI", "Crea una ricetta con l'IA"))
         }
     }
 }
@@ -275,9 +277,9 @@ private fun CardWeb(w: RicettaWeb, onClick: () -> Unit) {
         ImmagineWeb(w.foto, Modifier.size(80.dp).clip(RoundedCornerShape(14.dp)), w.titolo)
         Column(Modifier.weight(1f).padding(start = 12.dp)) {
             Text(w.titolo, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            Text("Fonte: ${w.fonteNome}", color = Colori.TestoSoft, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(tr("Source: ${w.fonteNome}", "Fonte: ${w.fonteNome}"), color = Colori.TestoSoft, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Row(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Etichetta("${w.ingredienti.size} ingredienti", Colori.BluChiaro, Colori.Blu)
+                Etichetta(tr("${w.ingredienti.size} ingredients", "${w.ingredienti.size} ingredienti"), Colori.BluChiaro, Colori.Blu)
                 if (w.zona.isNotBlank()) Etichetta(w.zona)
             }
         }

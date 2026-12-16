@@ -1,6 +1,8 @@
 // PayRecap — © Roberto Di Flumeri
 package com.payrecap.app.ui
 
+import com.payrecap.app.dominio.etichettaUnita
+import com.payrecap.app.i18n.tr
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -112,24 +114,24 @@ fun SchermataRiepilogo(
                 }
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
-                    Text("Riepilogo Cedolino", fontWeight = FontWeight.ExtraBold, fontSize = 20.sp, color = Colori.Testo)
-                    Text("Cedolino di ${c.etichettaPeriodo}", fontSize = 13.sp, color = Colori.TestoSecondario)
+                    Text(tr("Payslip Summary", "Riepilogo Cedolino"), fontWeight = FontWeight.ExtraBold, fontSize = 20.sp, color = Colori.Testo)
+                    Text(tr("Payslip for ${c.etichettaPeriodo}", "Cedolino di ${c.etichettaPeriodo}"), fontSize = 13.sp, color = Colori.TestoSecondario)
                     if (!c.azienda.isNullOrBlank()) Text(c.azienda, fontSize = 12.sp, color = Colori.TestoSecondario, maxLines = 1)
                 }
                 IconButton(onClick = { if (indice > 0) onSeleziona(ordinati[indice - 1].id) }, enabled = indice > 0) {
-                    Icon(Icons.Filled.ChevronLeft, "Cedolino precedente")
+                    Icon(Icons.Filled.ChevronLeft, tr("Previous payslip", "Cedolino precedente"))
                 }
                 IconButton(onClick = { if (indice < ordinati.lastIndex) onSeleziona(ordinati[indice + 1].id) }, enabled = indice < ordinati.lastIndex) {
-                    Icon(Icons.Filled.ChevronRight, "Cedolino successivo")
+                    Icon(Icons.Filled.ChevronRight, tr("Next payslip", "Cedolino successivo"))
                 }
             }
         }
 
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Tessera(Modifier.weight(1f), Icons.Filled.Payments, "Lordo effettivo", euro(c.lordo), Colori.Navy, Colori.BluChiaro)
-                Tessera(Modifier.weight(1f), Icons.Filled.Percent, "Tasse e contributi", euro(c.totaleTasseEContributi), Colori.Rosso, Colori.RossoChiaro)
-                Tessera(Modifier.weight(1f), Icons.Filled.AccountBalanceWallet, "Netto effettivo", euro(c.netto), Colori.Verde, Colori.VerdeChiaro)
+                Tessera(Modifier.weight(1f), Icons.Filled.Payments, tr("Actual gross", "Lordo effettivo"), euro(c.lordo), Colori.Navy, Colori.BluChiaro)
+                Tessera(Modifier.weight(1f), Icons.Filled.Percent, tr("Taxes and contributions", "Tasse e contributi"), euro(c.totaleTasseEContributi), Colori.Rosso, Colori.RossoChiaro)
+                Tessera(Modifier.weight(1f), Icons.Filled.AccountBalanceWallet, tr("Actual net", "Netto effettivo"), euro(c.netto), Colori.Verde, Colori.VerdeChiaro)
             }
         }
 
@@ -144,11 +146,11 @@ fun SchermataRiepilogo(
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = { onModifica(c) }, modifier = Modifier.weight(1f)) {
-                    Icon(Icons.Filled.Edit, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Correggi dati")
+                    Icon(Icons.Filled.Edit, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(tr("Correct data", "Correggi dati"))
                 }
                 OutlinedButton(onClick = { confermaElimina = true }, modifier = Modifier.weight(1f),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = Colori.Rosso)) {
-                    Icon(Icons.Filled.Delete, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Elimina")
+                    Icon(Icons.Filled.Delete, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(tr("Delete", "Elimina"))
                 }
             }
         }
@@ -158,10 +160,10 @@ fun SchermataRiepilogo(
     if (confermaElimina) {
         AlertDialog(
             onDismissRequest = { confermaElimina = false },
-            title = { Text("Eliminare il cedolino?") },
-            text = { Text("Il riepilogo di ${c.etichettaPeriodo} verrà cancellato da questo telefono.") },
-            confirmButton = { TextButton(onClick = { confermaElimina = false; onElimina(c) }) { Text("Elimina", color = Colori.Rosso) } },
-            dismissButton = { TextButton(onClick = { confermaElimina = false }) { Text("Annulla") } },
+            title = { Text(tr("Delete the payslip?", "Eliminare il cedolino?")) },
+            text = { Text(tr("The summary for ${c.etichettaPeriodo} will be deleted from this phone.", "Il riepilogo di ${c.etichettaPeriodo} verrà cancellato da questo telefono.")) },
+            confirmButton = { TextButton(onClick = { confermaElimina = false; onElimina(c) }) { Text(tr("Delete", "Elimina"), color = Colori.Rosso) } },
+            dismissButton = { TextButton(onClick = { confermaElimina = false }) { Text(tr("Cancel", "Annulla")) } },
         )
     }
 }
@@ -187,32 +189,32 @@ private fun StatoVuoto(padding: PaddingValues, onCarica: () -> Unit, onEsempio: 
                     androidx.compose.ui.res.painterResource(com.payrecap.app.R.drawable.logo_payrecap), null, Modifier.size(84.dp),
                 )
                 SpazioVerticale()
-                Text("Il tuo cedolino,\nin un colpo d'occhio.", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold,
+                Text(tr("Your payslip,\nat a glance.", "Il tuo cedolino,\nin un colpo d'occhio."), color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold,
                     textAlign = TextAlign.Center, lineHeight = 28.sp)
                 SpazioVerticale(6.dp)
-                Text("Carica la busta paga in PDF o una foto: PayRecap estrae lordo, netto, tasse, contratto, ferie, ROL e straordinari.",
+                Text(tr("Upload your payslip as a PDF or a photo: PayRecap extracts gross, net, taxes, contract, holidays, ROL and overtime.", "Carica la busta paga in PDF o una foto: PayRecap estrae lordo, netto, tasse, contratto, ferie, ROL e straordinari."),
                     color = Color.White.copy(alpha = 0.85f), fontSize = 13.sp, textAlign = TextAlign.Center)
                 SpazioVerticale(16.dp)
                 Button(onClick = onCarica, colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Colori.Navy),
                     modifier = Modifier.fillMaxWidth().height(50.dp)) {
-                    Icon(Icons.Filled.UploadFile, null); Spacer(Modifier.width(8.dp)); Text("Carica il cedolino", fontWeight = FontWeight.Bold)
+                    Icon(Icons.Filled.UploadFile, null); Spacer(Modifier.width(8.dp)); Text(tr("Upload the payslip", "Carica il cedolino"), fontWeight = FontWeight.Bold)
                 }
                 TextButton(onClick = onEsempio) {
                     Icon(Icons.Filled.Science, null, tint = Color.White, modifier = Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
-                    Text("Prova con due cedolini di esempio", color = Color.White)
+                    Text(tr("Try with two sample payslips", "Prova con due cedolini di esempio"), color = Color.White)
                 }
             }
         }
-        item { Funzione(Icons.Filled.UploadFile, "Carica il cedolino", "PDF (anche protetto da password) o immagine") }
-        item { Funzione(Icons.Filled.Calculate, "Riepilogo economico", "Lordo, netto, IRPEF, addizionali e contributi") }
-        item { Funzione(Icons.Filled.WorkOutline, "Dettagli contratto", "Tipo, CCNL, livello e scadenza") }
-        item { Funzione(Icons.Filled.DateRange, "Residui sempre aggiornati", "Ferie e ROL maturati, goduti e residui; ore di straordinario") }
-        item { Funzione(Icons.Filled.CompareArrows, "Confronti e avvisi", "Variazioni rispetto ai mesi precedenti e anomalie") }
+        item { Funzione(Icons.Filled.UploadFile, tr("Upload the payslip", "Carica il cedolino"), tr("PDF (even password-protected) or image", "PDF (anche protetto da password) o immagine")) }
+        item { Funzione(Icons.Filled.Calculate, tr("Pay summary", "Riepilogo economico"), tr("Gross, net, IRPEF, surcharges and contributions", "Lordo, netto, IRPEF, addizionali e contributi")) }
+        item { Funzione(Icons.Filled.WorkOutline, tr("Contract details", "Dettagli contratto"), tr("Type, CCNL, level and end date", "Tipo, CCNL, livello e scadenza")) }
+        item { Funzione(Icons.Filled.DateRange, tr("Always up-to-date balances", "Residui sempre aggiornati"), tr("Holidays and ROL accrued, taken and remaining; overtime hours", "Ferie e ROL maturati, goduti e residui; ore di straordinario")) }
+        item { Funzione(Icons.Filled.CompareArrows, tr("Comparisons and alerts", "Confronti e avvisi"), tr("Changes from previous months and anomalies", "Variazioni rispetto ai mesi precedenti e anomalie")) }
         item {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
                 Icon(Icons.Filled.Lock, null, tint = Colori.Verde, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
-                Text("Tutto resta sul telefono: nessun invio dati, nessuna connessione.", fontSize = 12.sp, color = Colori.TestoSecondario)
+                Text(tr("Everything stays on the phone: no data sent, no connection.", "Tutto resta sul telefono: nessun invio dati, nessuna connessione."), fontSize = 12.sp, color = Colori.TestoSecondario)
             }
         }
         item { Copyright() }
@@ -237,7 +239,7 @@ private fun Funzione(icona: ImageVector, titolo: String, sottotitolo: String) {
 
 @Composable
 private fun SchedaAvvisi(avvisi: List<Avviso>) {
-    Scheda(titolo = "Avvisi", icona = Icons.Filled.Warning) {
+    Scheda(titolo = tr("Alerts", "Avvisi"), icona = Icons.Filled.Warning) {
         avvisi.forEachIndexed { i, a ->
             if (i > 0) Separatore()
             val (icona, colore) = when (a.gravita) {
@@ -260,45 +262,45 @@ private fun SchedaAvvisi(avvisi: List<Avviso>) {
 @Composable
 private fun SchedaTasse(c: Cedolino) {
     var mostraStima by remember { mutableStateOf(false) }
-    Scheda(titolo = "Tasse e contributi", icona = Icons.Filled.ReceiptLong) {
+    Scheda(titolo = tr("Taxes and contributions", "Tasse e contributi"), icona = Icons.Filled.ReceiptLong) {
         RigaValore("IRPEF", euro(c.irpef))
-        RigaValore("Addizionale regionale", euro(c.addizionaleRegionale))
-        RigaValore("Addizionale comunale", euro(c.addizionaleComunale))
-        RigaValore("Totale imposte", euro(c.totaleTasse), enfasi = true)
+        RigaValore(tr("Regional surcharge", "Addizionale regionale"), euro(c.addizionaleRegionale))
+        RigaValore(tr("Municipal surcharge", "Addizionale comunale"), euro(c.addizionaleComunale))
+        RigaValore(tr("Total taxes", "Totale imposte"), euro(c.totaleTasse), enfasi = true)
         Separatore()
-        RigaValore("Contributi previdenziali", euro(c.contributiPrevidenziali))
-        RigaValore("Totale tasse e contributi", euro(c.totaleTasseEContributi), enfasi = true, coloreValore = Colori.Rosso)
+        RigaValore(tr("Social security contributions", "Contributi previdenziali"), euro(c.contributiPrevidenziali))
+        RigaValore(tr("Total taxes and contributions", "Totale tasse e contributi"), euro(c.totaleTasseEContributi), enfasi = true, coloreValore = Colori.Rosso)
         if (c.lordo != null && c.totaleTasseEContributi != null && c.lordo > 0) {
             val incidenza = c.totaleTasseEContributi!! / c.lordo * 100
-            RigaValore("Incidenza sul lordo", "%.1f %%".format(java.util.Locale.ITALY, incidenza))
+            RigaValore(tr("Share of gross", "Incidenza sul lordo"), "%.1f %%".format(java.util.Locale.ITALY, incidenza))
         }
-        if (c.imponibileFiscale != null) RigaValore("Imponibile fiscale", euro(c.imponibileFiscale))
-        Text("Valori estratti dal cedolino.", fontSize = 11.sp, color = Colori.TestoSecondario)
+        if (c.imponibileFiscale != null) RigaValore(tr("Taxable income", "Imponibile fiscale"), euro(c.imponibileFiscale))
+        Text(tr("Values extracted from the payslip.", "Valori estratti dal cedolino."), fontSize = 11.sp, color = Colori.TestoSecondario)
 
         val stima = Analisi.stimaIrpef(c)
         if (stima != null) {
             SpazioVerticale(8.dp)
             Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Colori.ArancioChiaro).padding(12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Pillola("STIMA", Colori.Arancio, Color.White)
+                    Pillola(tr("ESTIMATE", "STIMA"), Colori.Arancio, Color.White)
                     Spacer(Modifier.width(8.dp))
-                    Text("IRPEF mensile stimata: ${euro(stima.irpefMensileStimata)}", fontWeight = FontWeight.SemiBold, fontSize = 13.sp,
+                    Text(tr("Estimated monthly IRPEF: ${euro(stima.irpefMensileStimata)}", "IRPEF mensile stimata: ${euro(stima.irpefMensileStimata)}"), fontWeight = FontWeight.SemiBold, fontSize = 13.sp,
                         modifier = Modifier.weight(1f))
                 }
                 if (mostraStima) {
                     SpazioVerticale(6.dp)
-                    RigaValore("Imponibile annuo ipotizzato (×12)", euro(stima.imponibileAnnuo))
-                    RigaValore("IRPEF lorda annua (scaglioni 2026)", euro(stima.irpefLordaAnnua))
-                    RigaValore("Detrazione lavoro dipendente", euro(stima.detrazioneLavoroAnnua))
-                    stima.differenza?.let { RigaValore("Differenza busta − stima", euro(it)) }
+                    RigaValore(tr("Assumed annual taxable income (×12)", "Imponibile annuo ipotizzato (×12)"), euro(stima.imponibileAnnuo))
+                    RigaValore(tr("Gross annual IRPEF (2026 brackets)", "IRPEF lorda annua (scaglioni 2026)"), euro(stima.irpefLordaAnnua))
+                    RigaValore(tr("Employee tax deduction", "Detrazione lavoro dipendente"), euro(stima.detrazioneLavoroAnnua))
+                    stima.differenza?.let { RigaValore(tr("Difference payslip − estimate", "Differenza busta − stima"), euro(it)) }
                 }
                 Text(
-                    "Stima indicativa: il ricalcolo dipende da contratto, imponibile progressivo, detrazioni per familiari, " +
-                        "cuneo fiscale e conguagli. Fa fede il cedolino.",
+                    tr("Rough estimate: the recalculation depends on contract, year-to-date taxable income, family deductions, ", "Stima indicativa: il ricalcolo dipende da contratto, imponibile progressivo, detrazioni per familiari, ") +
+                        tr("tax wedge and adjustments. The payslip is authoritative.", "cuneo fiscale e conguagli. Fa fede il cedolino."),
                     fontSize = 11.sp, color = Colori.TestoSecondario, lineHeight = 15.sp, modifier = Modifier.padding(top = 6.dp),
                 )
                 TextButton(onClick = { mostraStima = !mostraStima }, contentPadding = PaddingValues(0.dp)) {
-                    Text(if (mostraStima) "Nascondi calcolo" else "Mostra calcolo", fontSize = 12.sp)
+                    Text(if (mostraStima) tr("Hide calculation", "Nascondi calcolo") else tr("Show calculation", "Mostra calcolo"), fontSize = 12.sp)
                 }
             }
         }
@@ -307,26 +309,26 @@ private fun SchedaTasse(c: Cedolino) {
 
 @Composable
 private fun SchedaContratto(c: Cedolino, oggi: LocalDate) {
-    Scheda(titolo = "Contratto", icona = Icons.Filled.WorkOutline) {
-        RigaValore("Tipo contratto", c.tipoContratto ?: "—")
+    Scheda(titolo = tr("Contract", "Contratto"), icona = Icons.Filled.WorkOutline) {
+        RigaValore(tr("Contract type", "Tipo contratto"), c.tipoContratto ?: "—")
         RigaValore("CCNL", c.ccnl ?: "—")
-        RigaValore("Livello", c.livello?.let { if (it.endsWith("°")) "$it Livello" else it } ?: "—")
+        RigaValore(tr("Level", "Livello"), c.livello?.let { if (it.endsWith("°")) tr("Level $it", "$it Livello") else it } ?: "—")
         val scad = Analisi.parseData(c.scadenza)
         val nota = scad?.let {
             val g = ChronoUnit.DAYS.between(oggi, it)
-            if (g < 0) "scaduto da ${-g} giorni" else "tra $g giorni"
+            if (g < 0) tr("expired ${-g} days ago", "scaduto da ${-g} giorni") else tr("in $g days", "tra $g giorni")
         }
-        RigaValore("Scadenza", c.scadenza ?: "—", nota = nota,
+        RigaValore(tr("End date", "Scadenza"), c.scadenza ?: "—", nota = nota,
             coloreValore = if (scad != null && scad.isBefore(oggi.plusDays(60))) Colori.Arancio else Colori.Testo)
     }
 }
 
 @Composable
 private fun SchedaResidui(c: Cedolino) {
-    Scheda(titolo = "Residui", icona = Icons.Filled.DateRange) {
-        RigaResiduo(Icons.Filled.BeachAccess, "Ferie", c.ferieMaturate, c.ferieGodute, c.ferieResidue, c.unitaFerie, Colori.Verde)
+    Scheda(titolo = tr("Remaining", "Residui"), icona = Icons.Filled.DateRange) {
+        RigaResiduo(Icons.Filled.BeachAccess, tr("Holidays", "Ferie"), c.ferieMaturate, c.ferieGodute, c.ferieResidue, c.unitaFerie, Colori.Verde)
         Separatore()
-        RigaResiduo(Icons.Filled.AccessTime, "ROL / Permessi", c.rolMaturati, c.rolGoduti, c.rolResidui, c.unitaRol, Colori.Blu)
+        RigaResiduo(Icons.Filled.AccessTime, tr("ROL / Leave", "ROL / Permessi"), c.rolMaturati, c.rolGoduti, c.rolResidui, c.unitaRol, Colori.Blu)
     }
 }
 
@@ -340,10 +342,10 @@ private fun RigaResiduo(icona: ImageVector, nome: String, mat: Double?, god: Dou
             val frazione = if (res != null && mat != null && mat > 0) (res / mat).toFloat() else if (res != null) 1f else 0f
             BarraProgresso(frazione, colore, Modifier.weight(1f))
             Spacer(Modifier.width(12.dp))
-            Text(res?.let { "${numero(it)} $unita" } ?: "—", fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
+            Text(res?.let { "${numero(it)} ${etichettaUnita(unita)}" } ?: "—", fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
         }
         Text(
-            "Maturati ${numero(mat)} · Goduti ${numero(god)} · Residui ${numero(res)} $unita",
+            tr("Accrued ${numero(mat)} · Taken ${numero(god)} · Remaining ${numero(res)} ${etichettaUnita(unita)}", "Maturati ${numero(mat)} · Goduti ${numero(god)} · Residui ${numero(res)} ${etichettaUnita(unita)}"),
             fontSize = 11.sp, color = Colori.TestoSecondario, modifier = Modifier.padding(start = 28.dp, top = 2.dp),
         )
     }
@@ -351,41 +353,41 @@ private fun RigaResiduo(icona: ImageVector, nome: String, mat: Double?, god: Dou
 
 @Composable
 private fun SchedaStraordinario(c: Cedolino) {
-    Scheda(titolo = "Straordinario", icona = Icons.Filled.Timer) {
+    Scheda(titolo = tr("Overtime", "Straordinario"), icona = Icons.Filled.Timer) {
         val eff = c.straordinarioEffettuate
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 6.dp)) {
             Icon(Icons.Filled.MoreTime, null, tint = Colori.Viola, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(8.dp))
-            Text("Ore effettuate", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.width(110.dp))
+            Text(tr("Hours worked", "Ore effettuate"), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.width(110.dp))
             val frazione = if (eff != null && eff > 0) (((c.straordinarioPagate ?: 0.0) + (c.straordinarioAccantonate ?: 0.0)) / eff).toFloat() else 0f
             BarraProgresso(frazione, Colori.Viola, Modifier.weight(1f))
             Spacer(Modifier.width(12.dp))
-            Text(eff?.let { "${numero(it)} ore" } ?: "—", fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
+            Text(eff?.let { tr("${numero(it)} hours", "${numero(it)} ore") } ?: "—", fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
         }
-        RigaValore("Ore pagate in busta", c.straordinarioPagate?.let { "${numero(it)} ore" } ?: "—")
-        RigaValore("Ore accantonate", c.straordinarioAccantonate?.let { "${numero(it)} ore" } ?: "—")
-        RigaValore("Banca ore residua", c.bancaOreResidua?.let { "${numero(it)} ore" } ?: "—", enfasi = true)
-        Text("Lo straordinario non è un residuo come ferie e ROL: le ore si pagano nel mese o, se previsto, finiscono in banca ore.",
+        RigaValore(tr("Hours paid in payslip", "Ore pagate in busta"), c.straordinarioPagate?.let { tr("${numero(it)} hours", "${numero(it)} ore") } ?: "—")
+        RigaValore(tr("Hours banked", "Ore accantonate"), c.straordinarioAccantonate?.let { tr("${numero(it)} hours", "${numero(it)} ore") } ?: "—")
+        RigaValore(tr("Remaining hour bank", "Banca ore residua"), c.bancaOreResidua?.let { tr("${numero(it)} hours", "${numero(it)} ore") } ?: "—", enfasi = true)
+        Text(tr("Overtime isn't a balance like holidays and ROL: hours are paid in the month or, if provided, go into the hour bank.", "Lo straordinario non è un residuo come ferie e ROL: le ore si pagano nel mese o, se previsto, finiscono in banca ore."),
             fontSize = 11.sp, color = Colori.TestoSecondario, lineHeight = 15.sp)
     }
 }
 
 @Composable
 private fun SchedaConfronto(voci: List<Confronto>, prec: Cedolino) {
-    Scheda(titolo = "Confronto con ${prec.etichettaPeriodo}", icona = Icons.Filled.CompareArrows) {
+    Scheda(titolo = tr("Comparison with ${prec.etichettaPeriodo}", "Confronto con ${prec.etichettaPeriodo}"), icona = Icons.Filled.CompareArrows) {
         voci.filter { it.attuale != null || it.precedente != null }.forEachIndexed { i, v ->
             if (i > 0) Separatore()
             Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(v.voce, fontSize = 14.sp, color = Colori.Testo)
-                    Text("prima: ${formatta(v.precedente, v.unita)}", fontSize = 11.sp, color = Colori.TestoSecondario)
+                    Text(tr("before: ${formatta(v.precedente, v.unita)}", "prima: ${formatta(v.precedente, v.unita)}"), fontSize = 11.sp, color = Colori.TestoSecondario)
                 }
                 Column(horizontalAlignment = Alignment.End) {
                     Text(formatta(v.attuale, v.unita), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                     val d = v.delta
                     if (d != null && kotlin.math.abs(d) >= 0.005) {
                         // per tasse più alto = peggio; per le altre voci più alto = meglio
-                        val buono = if (v.voce.startsWith("Tasse") || v.voce == "IRPEF") d < 0 else d > 0
+                        val buono = if (v.voce.startsWith("Tasse") || v.voce.startsWith("Taxes") || v.voce == "IRPEF") d < 0 else d > 0
                         val colore = if (buono) Colori.Verde else Colori.Rosso
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(if (d > 0) Icons.AutoMirrored.Filled.TrendingUp else Icons.AutoMirrored.Filled.TrendingDown, null,
@@ -395,7 +397,7 @@ private fun SchedaConfronto(voci: List<Confronto>, prec: Cedolino) {
                             Text((if (d > 0) "+" else "") + formatta(d, v.unita) + perc, fontSize = 11.sp, color = colore)
                         }
                     } else {
-                        Text("invariato", fontSize = 11.sp, color = Colori.TestoSecondario)
+                        Text(tr("unchanged", "invariato"), fontSize = 11.sp, color = Colori.TestoSecondario)
                     }
                 }
             }
@@ -406,5 +408,5 @@ private fun SchedaConfronto(voci: List<Confronto>, prec: Cedolino) {
 private fun formatta(v: Double?, unita: String): String = when {
     v == null -> "—"
     unita == "€" -> euro(v)
-    else -> "${numero(v)} $unita"
+    else -> "${numero(v)} ${etichettaUnita(unita)}"
 }

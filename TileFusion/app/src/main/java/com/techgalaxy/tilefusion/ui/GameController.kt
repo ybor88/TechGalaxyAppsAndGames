@@ -79,7 +79,7 @@ class GameController(private val store: Store) {
         // Ingresso: tutte le tile scendono dall'alto.
         drops = List(CELLS) { SIZE }
         tick++
-        hint = if (s.daily && !s.targetReached) "Sfida: raggiungi la tile ${formatTile(s.target)}" else null
+        hint = if (s.daily && !s.targetReached) tr("Challenge: reach the ${formatTile(s.target)} tile", "Sfida: raggiungi la tile ${formatTile(s.target)}") else null
         checkStuck()
     }
 
@@ -137,8 +137,8 @@ class GameController(private val store: Store) {
         }
         armed = if (armed == p) null else p
         hint = when (armed) {
-            PowerUp.BOMB -> "Tocca una tile: esplode insieme alle 8 intorno"
-            PowerUp.HAMMER -> "Tocca la tile da rompere"
+            PowerUp.BOMB -> tr("Tap a tile: it explodes with the 8 around it", "Tocca una tile: esplode insieme alle 8 intorno")
+            PowerUp.HAMMER -> tr("Tap the tile to break", "Tocca la tile da rompere")
             else -> null
         }
     }
@@ -167,13 +167,13 @@ class GameController(private val store: Store) {
         store.updateBest(res.state.score)
         best = store.best
         store.saveGame(res.state)
-        hint = if (shuffled) "Tabellone mescolato" else null
+        hint = if (shuffled) tr("Board shuffled", "Tabellone mescolato") else null
         if (res.state.daily && res.state.targetReached && !wasReached) {
             store.completeDaily()
             dailyWon = true
         }
         if (res.state.daily && !res.state.targetReached && hint == null) {
-            hint = "Sfida: raggiungi la tile ${formatTile(res.state.target)}"
+            hint = tr("Challenge: reach the ${formatTile(res.state.target)} tile", "Sfida: raggiungi la tile ${formatTile(res.state.target)}")
         }
         checkStuck()
     }
@@ -182,7 +182,7 @@ class GameController(private val store: Store) {
         val s = state ?: return
         if (Engine.hasMoves(s.cells)) return
         if (Engine.canContinue(s)) {
-            hint = "Nessuna unione possibile: usa un aiuto!"
+            hint = tr("No merge possible: use a power-up!", "Nessuna unione possibile: usa un aiuto!")
         } else {
             finish()
         }

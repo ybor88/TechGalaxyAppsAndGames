@@ -1,6 +1,7 @@
 // Copyright (c) Roberto Di Flumeri
 package com.volcanoescape.app.data.repository
 
+import com.volcanoescape.app.i18n.tr
 import com.volcanoescape.app.data.local.RouteCacheStore
 import com.volcanoescape.app.data.model.EscapeRoute
 import com.volcanoescape.app.data.model.EscapeRouteOptions
@@ -74,7 +75,7 @@ class RoutingRepository(
             )
 
             val routes = response.routes.map { it.toEscapeRoute() }
-            require(routes.isNotEmpty()) { "TomTom non ha restituito alcun percorso" }
+            require(routes.isNotEmpty()) { tr("TomTom returned no route", "TomTom non ha restituito alcun percorso") }
 
             val best = routes.minByOrNull { it.trafficDelaySeconds } ?: routes.first()
             EscapeRouteOptions(

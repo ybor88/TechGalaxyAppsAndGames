@@ -1,6 +1,7 @@
 // PayRecap — © Roberto Di Flumeri
 package com.payrecap.app.ui
 
+import com.payrecap.app.i18n.tr
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -60,7 +61,7 @@ fun SchermataStorico(
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Icon(Icons.Filled.History, null, tint = Colori.TestoSecondario, modifier = Modifier.size(48.dp))
                 SpazioVerticale()
-                Text("Nessun cedolino ancora.\nCaricane uno dal Riepilogo per vedere l'andamento mese per mese.",
+                Text(tr("No payslips yet.\nUpload one from the Summary to see the month-by-month trend.", "Nessun cedolino ancora.\nCaricane uno dal Riepilogo per vedere l'andamento mese per mese."),
                     textAlign = TextAlign.Center, color = Colori.TestoSecondario)
             }
         }
@@ -77,25 +78,25 @@ fun SchermataStorico(
         verticalArrangement = SpaziaturaElenco,
     ) {
         item {
-            Text("Storico", fontWeight = FontWeight.ExtraBold, fontSize = 20.sp)
-            Text("${cedolini.size} cedolini salvati", fontSize = 13.sp, color = Colori.TestoSecondario)
+            Text(tr("History", "Storico"), fontWeight = FontWeight.ExtraBold, fontSize = 20.sp)
+            Text(tr(if (cedolini.size == 1) "1 payslip saved" else "${cedolini.size} payslips saved", "${cedolini.size} cedolini salvati"), fontSize = 13.sp, color = Colori.TestoSecondario)
         }
         item {
-            Scheda(titolo = "Andamento netto e lordo", icona = Icons.Filled.BarChart) {
+            Scheda(titolo = tr("Net and gross trend", "Andamento netto e lordo"), icona = Icons.Filled.BarChart) {
                 GraficoMensile(ultimi)
                 SpazioVerticale(8.dp)
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Legenda(Colori.BluChiaro, "Lordo"); Spacer(Modifier.width(16.dp)); Legenda(Colori.Verde, "Netto")
+                    Legenda(Colori.BluChiaro, tr("Gross", "Lordo")); Spacer(Modifier.width(16.dp)); Legenda(Colori.Verde, tr("Net", "Netto"))
                 }
             }
         }
         item {
-            Scheda(titolo = "Totali $annoCorrente") {
-                RigaValore("Lordo complessivo", euro(dellAnno.mapNotNull { it.lordo }.takeIf { it.isNotEmpty() }?.sum()))
-                RigaValore("Netto complessivo", euro(dellAnno.mapNotNull { it.netto }.takeIf { it.isNotEmpty() }?.sum()), enfasi = true, coloreValore = Colori.Verde)
-                RigaValore("Tasse e contributi", euro(dellAnno.mapNotNull { it.totaleTasseEContributi }.takeIf { it.isNotEmpty() }?.sum()), coloreValore = Colori.Rosso)
-                RigaValore("Netto medio mensile", euro(dellAnno.filter { !it.aggiuntiva }.mapNotNull { it.netto }.takeIf { it.isNotEmpty() }?.average()))
-                RigaValore("Ore di straordinario", dellAnno.mapNotNull { it.straordinarioEffettuate }.takeIf { it.isNotEmpty() }?.sum()?.let { "${numero(it)} ore" } ?: "—")
+            Scheda(titolo = tr("$annoCorrente totals", "Totali $annoCorrente")) {
+                RigaValore(tr("Total gross", "Lordo complessivo"), euro(dellAnno.mapNotNull { it.lordo }.takeIf { it.isNotEmpty() }?.sum()))
+                RigaValore(tr("Total net", "Netto complessivo"), euro(dellAnno.mapNotNull { it.netto }.takeIf { it.isNotEmpty() }?.sum()), enfasi = true, coloreValore = Colori.Verde)
+                RigaValore(tr("Taxes and contributions", "Tasse e contributi"), euro(dellAnno.mapNotNull { it.totaleTasseEContributi }.takeIf { it.isNotEmpty() }?.sum()), coloreValore = Colori.Rosso)
+                RigaValore(tr("Average monthly net", "Netto medio mensile"), euro(dellAnno.filter { !it.aggiuntiva }.mapNotNull { it.netto }.takeIf { it.isNotEmpty() }?.average()))
+                RigaValore(tr("Overtime hours", "Ore di straordinario"), dellAnno.mapNotNull { it.straordinarioEffettuate }.takeIf { it.isNotEmpty() }?.sum()?.let { tr("${numero(it)} hours", "${numero(it)} ore") } ?: "—")
             }
         }
         items(cedolini, key = { it.id }) { c ->
@@ -130,12 +131,12 @@ private fun RigaStorico(c: Cedolino, prec: Cedolino?, avvisi: Int, onClick: () -
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(c.etichettaPeriodo, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-            Text("Lordo ${euro(c.lordo)}", fontSize = 12.sp, color = Colori.TestoSecondario)
+            Text(tr("Gross ${euro(c.lordo)}", "Lordo ${euro(c.lordo)}"), fontSize = 12.sp, color = Colori.TestoSecondario)
             if (avvisi > 0) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Filled.Warning, null, tint = Colori.Arancio, modifier = Modifier.size(12.dp))
                     Spacer(Modifier.width(4.dp))
-                    Text("$avvisi avvis${if (avvisi == 1) "o" else "i"}", fontSize = 11.sp, color = Colori.Arancio)
+                    Text(tr("$avvisi alert${if (avvisi == 1) "" else "s"}", "$avvisi avvis${if (avvisi == 1) "o" else "i"}"), fontSize = 11.sp, color = Colori.Arancio)
                 }
             }
         }

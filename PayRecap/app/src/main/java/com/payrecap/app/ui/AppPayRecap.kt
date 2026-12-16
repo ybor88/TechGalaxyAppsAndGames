@@ -1,6 +1,7 @@
 // PayRecap — © Roberto Di Flumeri
 package com.payrecap.app.ui
 
+import com.payrecap.app.i18n.tr
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -88,7 +89,7 @@ fun AppPayRecap(vm: PayRecapViewModel) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(Modifier.weight(1f)) { Logo(30.dp) }
-                Icon(Icons.Filled.Lock, "Dati solo sul telefono", tint = Colori.Verde, modifier = Modifier.size(18.dp))
+                Icon(Icons.Filled.Lock, tr("Data only on the phone", "Dati solo sul telefono"), tint = Colori.Verde, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(4.dp))
                 Text("offline", fontSize = 11.sp, color = Colori.TestoSecondario)
             }
@@ -103,16 +104,16 @@ fun AppPayRecap(vm: PayRecapViewModel) {
                     ) {
                         Icon(Icons.Filled.UploadFile, null)
                         Spacer(Modifier.width(8.dp))
-                        Text("Carica un nuovo cedolino", fontWeight = FontWeight.Bold)
+                        Text(tr("Upload a new payslip", "Carica un nuovo cedolino"), fontWeight = FontWeight.Bold)
                     }
                 }
                 NavigationBar(containerColor = Color.White, tonalElevation = 0.dp) {
                     val colori = NavigationBarItemDefaults.colors(
                         selectedIconColor = Colori.Blu, selectedTextColor = Colori.Blu, indicatorColor = Colori.BluChiaro,
                     )
-                    NavigationBarItem(scheda == Scheda.RIEPILOGO, { vm.vaiA(Scheda.RIEPILOGO) }, { Icon(Icons.Filled.Home, null) }, label = { Text("Riepilogo") }, colors = colori)
-                    NavigationBarItem(scheda == Scheda.STORICO, { vm.vaiA(Scheda.STORICO) }, { Icon(Icons.Filled.History, null) }, label = { Text("Storico") }, colors = colori)
-                    NavigationBarItem(scheda == Scheda.IMPOSTAZIONI, { vm.vaiA(Scheda.IMPOSTAZIONI) }, { Icon(Icons.Filled.Settings, null) }, label = { Text("Impostazioni") }, colors = colori)
+                    NavigationBarItem(scheda == Scheda.RIEPILOGO, { vm.vaiA(Scheda.RIEPILOGO) }, { Icon(Icons.Filled.Home, null) }, label = { Text(tr("Summary", "Riepilogo")) }, colors = colori)
+                    NavigationBarItem(scheda == Scheda.STORICO, { vm.vaiA(Scheda.STORICO) }, { Icon(Icons.Filled.History, null) }, label = { Text(tr("History", "Storico")) }, colors = colori)
+                    NavigationBarItem(scheda == Scheda.IMPOSTAZIONI, { vm.vaiA(Scheda.IMPOSTAZIONI) }, { Icon(Icons.Filled.Settings, null) }, label = { Text(tr("Settings", "Impostazioni")) }, colors = colori)
                 }
             }
         },
@@ -140,13 +141,13 @@ fun AppPayRecap(vm: PayRecapViewModel) {
                 CircularProgressIndicator(color = Colori.Blu)
                 Spacer(Modifier.height(16.dp))
                 Text(s.messaggio, fontWeight = FontWeight.SemiBold)
-                Text("Elaborazione sul telefono, nessun invio dati.", fontSize = 12.sp, color = Colori.TestoSecondario)
+                Text(tr("Processed on the phone, no data sent.", "Elaborazione sul telefono, nessun invio dati."), fontSize = 12.sp, color = Colori.TestoSecondario)
             }
         }
         is StatoCaricamento.Password -> DialogoPassword(s.errata, onAnnulla = vm::annullaCaricamento) { vm.caricaDocumento(s.uri, it) }
         is StatoCaricamento.Errore -> AlertDialog(
             onDismissRequest = vm::annullaCaricamento,
-            title = { Text("Cedolino non letto") },
+            title = { Text(tr("Payslip not read", "Cedolino non letto")) },
             text = { Text(s.messaggio) },
             confirmButton = { TextButton(onClick = vm::annullaCaricamento) { Text("OK") } },
         )
@@ -159,11 +160,11 @@ private fun DialogoPassword(errata: Boolean, onAnnulla: () -> Unit, onConferma: 
     var pw by remember { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onAnnulla,
-        title = { Text("PDF protetto") },
+        title = { Text(tr("Protected PDF", "PDF protetto")) },
         text = {
             Column {
                 Text(
-                    if (errata) "Password errata, riprova." else "Il cedolino è protetto da password (spesso il codice fiscale o la data di nascita).",
+                    if (errata) tr("Wrong password, try again.", "Password errata, riprova.") else tr("The payslip is password-protected (often the tax code or date of birth).", "Il cedolino è protetto da password (spesso il codice fiscale o la data di nascita)."),
                     color = if (errata) Colori.Rosso else Colori.Testo, fontSize = 14.sp,
                 )
                 Spacer(Modifier.height(10.dp))
@@ -174,7 +175,7 @@ private fun DialogoPassword(errata: Boolean, onAnnulla: () -> Unit, onConferma: 
                 )
             }
         },
-        confirmButton = { TextButton(onClick = { onConferma(pw) }, enabled = pw.isNotEmpty()) { Text("Apri") } },
-        dismissButton = { TextButton(onClick = onAnnulla) { Text("Annulla") } },
+        confirmButton = { TextButton(onClick = { onConferma(pw) }, enabled = pw.isNotEmpty()) { Text(tr("Open", "Apri")) } },
+        dismissButton = { TextButton(onClick = onAnnulla) { Text(tr("Cancel", "Annulla")) } },
     )
 }

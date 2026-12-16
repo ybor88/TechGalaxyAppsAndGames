@@ -1,6 +1,8 @@
 // Copyright © Roberto Di Flumeri
 package com.scamradar.app.engine
 
+import com.scamradar.app.i18n.tr
+
 /**
  * Mette insieme segnali del testo e dei link e decide il semaforo.
  *
@@ -25,12 +27,12 @@ object Analyzer {
         val suspiciousLinks = links.filter { it.official == null }
 
         if (suspiciousLinks.isNotEmpty() && (types.isNotEmpty() || textFindings.any { it.points >= 4 })) {
-            findings += Finding(Severity.MEDIUM, "Ti chiede di aprire un link",
-                "Il messaggio vuole farti cliccare un link che non è di un sito ufficiale: è lì che i truffatori raccolgono dati e soldi.")
+            findings += Finding(Severity.MEDIUM, tr("It asks you to open a link", "Ti chiede di aprire un link"),
+                tr("The message wants you to click a link that isn't from an official site: that's where scammers collect data and money.", "Il messaggio vuole farti cliccare un link che non è di un sito ufficiale: è lì che i truffatori raccolgono dati e soldi."))
         }
         if (TextRules.isOtpNotice(text) && suspiciousLinks.isEmpty() && textFindings.none { it.points >= 4 }) {
-            findings += Finding(Severity.GOOD, "Sembra un normale codice di accesso",
-                "È il tipico SMS con un codice che ti avvisa di non condividerlo. Se non l'hai richiesto tu, qualcuno sta provando a entrare nel tuo account: non darlo a nessuno.")
+            findings += Finding(Severity.GOOD, tr("Looks like a normal access code", "Sembra un normale codice di accesso"),
+                tr("It's the typical SMS with a code that warns you not to share it. If you didn't request it, someone is trying to get into your account: don't give it to anyone.", "È il tipico SMS con un codice che ti avvisa di non condividerlo. Se non l'hai richiesto tu, qualcuno sta provando a entrare nel tuo account: non darlo a nessuno."))
         }
 
         val all = (findings + linkFindings)

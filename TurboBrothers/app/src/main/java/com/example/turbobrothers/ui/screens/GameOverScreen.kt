@@ -1,5 +1,6 @@
 package com.example.turbobrothers.ui.screens
 
+import com.example.turbobrothers.i18n.tr
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -77,9 +78,9 @@ fun GameOverScreen(
                 modifier = Modifier.size(140.dp)
             )
             Spacer(modifier = Modifier.height(8.dp))
-            OutlinedText(text = "Bravo ${viewModel.selectedCharacter.name}!", fontSize = 24.sp, color = Color.White)
+            OutlinedText(text = tr("Well done ${viewModel.selectedCharacter.name}!", "Bravo ${viewModel.selectedCharacter.name}!"), fontSize = 24.sp, color = Color.White)
             Spacer(modifier = Modifier.height(4.dp))
-            OutlinedText(text = "Livello raggiunto: ${viewModel.level}", fontSize = 16.sp, color = TurboGold)
+            OutlinedText(text = tr("Level reached: ${viewModel.level}", "Livello raggiunto: ${viewModel.level}"), fontSize = 16.sp, color = TurboGold)
             Spacer(modifier = Modifier.height(24.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Image(
@@ -92,14 +93,14 @@ fun GameOverScreen(
             }
             if (viewModel.isNewHighScore) {
                 Spacer(modifier = Modifier.height(8.dp))
-                OutlinedText(text = "🎉 NUOVO RECORD! 🎉", fontSize = 18.sp, color = Color.White)
+                OutlinedText(text = tr("🎉 NEW RECORD! 🎉", "🎉 NUOVO RECORD! 🎉"), fontSize = 18.sp, color = Color.White)
             } else {
                 Spacer(modifier = Modifier.height(8.dp))
                 OutlinedText(text = "Record: ${viewModel.highScore}", fontSize = 16.sp, color = Color.White.copy(alpha = 0.85f))
             }
             Spacer(modifier = Modifier.height(40.dp))
             GameButton(
-                text = "RIGIOCA",
+                text = tr("PLAY AGAIN", "RIGIOCA"),
                 baseColor = TurboGold,
                 iconRes = R.drawable.ic_ui_play,
                 textColor = TurboNavy,

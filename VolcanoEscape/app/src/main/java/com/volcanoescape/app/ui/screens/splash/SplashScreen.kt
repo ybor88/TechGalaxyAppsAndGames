@@ -1,6 +1,7 @@
 // Copyright (c) Roberto Di Flumeri
 package com.volcanoescape.app.ui.screens.splash
 
+import com.volcanoescape.app.i18n.tr
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
@@ -77,7 +78,7 @@ fun SplashScreen(onFinished: () -> Unit) {
                 modifier = Modifier.padding(top = 16.dp),
             )
             Text(
-                text = "Monitoraggio e vie di fuga dai vulcani italiani",
+                text = tr("Monitoring and escape routes from Italian volcanoes", "Monitoraggio e vie di fuga dai vulcani italiani"),
                 color = Color.White.copy(alpha = 0.9f),
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(top = 4.dp),

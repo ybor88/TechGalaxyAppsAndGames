@@ -1,6 +1,7 @@
 // Parly — navigazione tra le schermate. © Roberto Di Flumeri
 package com.parly.app.ui
 
+import com.parly.app.i18n.tr
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -58,7 +59,7 @@ fun Radice(vm: ParlyViewModel = viewModel()) {
                         )
                         NavigationBarItem(
                             selected = stato.schermata == Schermata.HOME, onClick = { vm.vai(Schermata.HOME) },
-                            icon = { Icon(Icons.Rounded.Home, null) }, label = { Text("Parla") }, colors = colori,
+                            icon = { Icon(Icons.Rounded.Home, null) }, label = { Text(tr("Talk", "Parla")) }, colors = colori,
                         )
                         NavigationBarItem(
                             selected = stato.schermata == Schermata.PAROLE, onClick = { vm.vai(Schermata.PAROLE) },
@@ -67,11 +68,11 @@ fun Radice(vm: ParlyViewModel = viewModel()) {
                                     if (stato.daRipassare.isNotEmpty()) Badge(containerColor = Colori.Arancio) { Text("${stato.daRipassare.size}") }
                                 }) { Icon(Icons.Rounded.Style, null) }
                             },
-                            label = { Text("Parole") }, colors = colori,
+                            label = { Text(tr("Words", "Parole")) }, colors = colori,
                         )
                         NavigationBarItem(
                             selected = stato.schermata == Schermata.PROFILO, onClick = { vm.vai(Schermata.PROFILO) },
-                            icon = { Icon(Icons.Rounded.Person, null) }, label = { Text("Profilo") }, colors = colori,
+                            icon = { Icon(Icons.Rounded.Person, null) }, label = { Text(tr("Profile", "Profilo")) }, colors = colori,
                         )
                     }
                 },

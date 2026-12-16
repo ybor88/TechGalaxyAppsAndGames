@@ -1,6 +1,8 @@
 // Parly — primo avvio: come funziona, livello, chiave IA. © Roberto Di Flumeri
 package com.parly.app.ui.schermate
 
+import com.parly.app.i18n.LanguageSwitch
+import com.parly.app.i18n.tr
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -57,44 +59,47 @@ fun SchermataBenvenuto(iniziali: Impostazioni, fine: (Impostazioni) -> Unit) {
     ) {
         when (passo) {
             0 -> {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                    LanguageSwitch(accent = Colori.Blu, onAccent = Color.White, textColor = Colori.Testo, background = Colori.Celeste)
+                }
                 Image(painterResource(R.drawable.parly_logo), "Parly", Modifier.fillMaxWidth(0.82f).padding(top = 8.dp))
                 Spacer(Modifier.height(18.dp))
-                Punto("🎙️", "Parli a voce", "Premi il microfono e parla in inglese: la tua voce diventa testo.")
-                Punto("🤖", "Il robot ti risponde a voce", "Risposte rapide e naturali, come in una telefonata vera.")
-                Punto("🧭", "Scenari pratici", "Colloquio, meeting, call con un cliente, aeroporto, ristorante, chiacchiere libere.")
-                Punto("✅", "Correzione gentile", "Nessuna interruzione: a fine sessione vedi gli errori, la frase corretta e la spiegazione in italiano.")
-                Punto("🔥", "10 minuti al giorno", "Serie di giorni consecutivi e nuove parole da ripassare.")
+                Punto("🎙️", tr("You speak out loud", "Parli a voce"), tr("Press the microphone and speak English: your voice becomes text.", "Premi il microfono e parla in inglese: la tua voce diventa testo."))
+                Punto("🤖", tr("The robot answers out loud", "Il robot ti risponde a voce"), tr("Quick, natural replies, like a real phone call.", "Risposte rapide e naturali, come in una telefonata vera."))
+                Punto("🧭", tr("Practical scenarios", "Scenari pratici"), tr("Interview, meeting, client call, airport, restaurant, free chat.", "Colloquio, meeting, call con un cliente, aeroporto, ristorante, chiacchiere libere."))
+                Punto("✅", tr("Gentle correction", "Correzione gentile"), tr("No interruptions: at the end of the session you see your mistakes, the correct sentence and an explanation.", "Nessuna interruzione: a fine sessione vedi gli errori, la frase corretta e la spiegazione in italiano."))
+                Punto("🔥", tr("10 minutes a day", "10 minuti al giorno"), tr("Daily streaks and new words to review.", "Serie di giorni consecutivi e nuove parole da ripassare."))
                 Spacer(Modifier.height(16.dp))
-                BottonePrincipale("Iniziamo") { passo = 1 }
+                BottonePrincipale(tr("Let's start", "Iniziamo")) { passo = 1 }
             }
             1 -> {
-                Text("Come ti chiami?", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.fillMaxWidth())
+                Text(tr("What's your name?", "Come ti chiami?"), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.fillMaxWidth())
                 Spacer(Modifier.height(10.dp))
-                OutlinedTextField(nome, { nome = it }, Modifier.fillMaxWidth(), placeholder = { Text("Il tuo nome") }, singleLine = true,
+                OutlinedTextField(nome, { nome = it }, Modifier.fillMaxWidth(), placeholder = { Text(tr("Your name", "Il tuo nome")) }, singleLine = true,
                     shape = RoundedCornerShape(16.dp))
                 Spacer(Modifier.height(24.dp))
-                Text("Qual è il tuo livello?", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.fillMaxWidth())
-                Text("Il robot adatta parole e velocità. Puoi cambiarlo quando vuoi.", color = Colori.TestoSoft,
+                Text(tr("What's your level?", "Qual è il tuo livello?"), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.fillMaxWidth())
+                Text(tr("The robot adapts words and speed. You can change it any time.", "Il robot adatta parole e velocità. Puoi cambiarlo quando vuoi."), color = Colori.TestoSoft,
                     modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 12.dp))
                 Livello.entries.forEach { l ->
                     SceltaLivello(l, l == livello) { livello = l }
                     Spacer(Modifier.height(8.dp))
                 }
                 Spacer(Modifier.height(16.dp))
-                BottonePrincipale("Avanti") { passo = 2 }
+                BottonePrincipale(tr("Next", "Avanti")) { passo = 2 }
             }
             else -> {
-                Text("Intelligenza artificiale", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.fillMaxWidth())
+                Text(tr("Artificial intelligence", "Intelligenza artificiale"), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.fillMaxWidth())
                 Text(
-                    "Parly è gratis: conversazioni e correzioni con l'IA funzionano subito, senza account e senza configurare niente. " +
-                        "Puoi fare circa 3–4 sessioni al giorno; dopo continui con dialoghi preparati fino al giorno dopo.",
+                    tr("Parly is free: AI conversations and corrections work right away, with no account and nothing to set up. ", "Parly è gratis: conversazioni e correzioni con l'IA funzionano subito, senza account e senza configurare niente. ") +
+                        tr("You can do about 3–4 sessions a day; after that you continue with prepared dialogues until the next day.", "Puoi fare circa 3–4 sessioni al giorno; dopo continui con dialoghi preparati fino al giorno dopo."),
                     color = Colori.TestoSoft, modifier = Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 14.dp),
                 )
                 Spacer(Modifier.height(24.dp))
-                BottonePrincipale("Inizia a parlare") {
+                BottonePrincipale(tr("Start talking", "Inizia a parlare")) {
                     fine(iniziali.copy(nome = nome, livello = livello))
                 }
-                Text("Indietro", color = Colori.Blu, fontWeight = FontWeight.Bold,
+                Text(tr("Back", "Indietro"), color = Colori.Blu, fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(16.dp).clickable { passo = 1 })
             }
         }

@@ -1,6 +1,7 @@
 // Parly — dati salvati sul telefono (impostazioni, minuti, parole, sessioni). © Roberto Di Flumeri
 package com.parly.app.dati
 
+import com.parly.app.i18n.tr
 import android.content.Context
 import com.parly.app.dominio.Livello
 import com.parly.app.dominio.ParolaRipasso
@@ -9,9 +10,11 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.time.LocalDate
 
-enum class Accento(val etichetta: String, val locale: String) {
-    UK("Inglese britannico", "en-GB"),
-    US("Inglese americano", "en-US"),
+enum class Accento(private val etichettaEn: String, private val etichettaIt: String, val locale: String) {
+    UK("British English", "Inglese britannico", "en-GB"),
+    US("American English", "Inglese americano", "en-US");
+
+    val etichetta: String get() = tr(etichettaEn, etichettaIt)
 }
 
 data class Impostazioni(

@@ -1,6 +1,7 @@
 // Parly — fine sessione: correzioni gentili e parole nuove. © Roberto Di Flumeri
 package com.parly.app.ui.schermate
 
+import com.parly.app.i18n.tr
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -48,28 +49,28 @@ import com.parly.app.ui.componenti.TitoloSezione
 fun SchermataRiepilogo(stato: UiStato, vm: ParlyViewModel) {
     val r = stato.riepilogo ?: return
     Column(Modifier.fillMaxSize().background(Colori.Sfondo).safeDrawingPadding().verticalScroll(rememberScrollState()).padding(18.dp)) {
-        Text("Sessione completata! 🎉", style = MaterialTheme.typography.headlineMedium)
+        Text(tr("Session complete! 🎉", "Sessione completata! 🎉"), style = MaterialTheme.typography.headlineMedium)
         Text("${r.scenario.emoji} ${r.scenario.titolo}", color = Colori.TestoSoft, modifier = Modifier.padding(top = 2.dp))
         Spacer(Modifier.height(14.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Numero(Abitudine.formatoMinuti(r.secondi), "durata", Modifier.weight(1f))
             Numero("${r.battute}", "battute", Modifier.weight(1f))
-            Numero("${r.paroleDette}", "parole dette", Modifier.weight(1f))
+            Numero("${r.paroleDette}", tr("words spoken", "parole dette"), Modifier.weight(1f))
         }
         Spacer(Modifier.height(10.dp))
         Scheda(Modifier.fillMaxWidth(), colore = Colori.BluNotte) {
-            Text("🔥 Serie: ${stato.serie} ${if (stato.serie == 1) "giorno" else "giorni"} · oggi ${stato.secondiOggi / 60} di ${stato.impostazioni.obiettivoMinuti} minuti",
+            Text(tr("🔥 Streak: ${stato.serie} ${if (stato.serie == 1) "day" else "days"} · today ${stato.secondiOggi / 60} of ${stato.impostazioni.obiettivoMinuti} minutes", "🔥 Serie: ${stato.serie} ${if (stato.serie == 1) "giorno" else "giorni"} · oggi ${stato.secondiOggi / 60} di ${stato.impostazioni.obiettivoMinuti} minuti"),
                 color = Color.White, fontWeight = FontWeight.Bold)
         }
 
         when {
             r.caricamento -> Column(Modifier.fillMaxWidth().padding(36.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 CircularProgressIndicator(color = Colori.Blu)
-                Text("Sto preparando le tue correzioni…", color = Colori.TestoSoft, modifier = Modifier.padding(top = 12.dp))
+                Text(tr("Preparing your corrections…", "Sto preparando le tue correzioni…"), color = Colori.TestoSoft, modifier = Modifier.padding(top = 12.dp))
             }
             r.errore != null -> Column(Modifier.fillMaxWidth().padding(vertical = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(r.errore, color = Colori.Rosso, textAlign = TextAlign.Center)
-                OutlinedButton(onClick = { vm.correggi() }, modifier = Modifier.padding(top = 10.dp)) { Text("Riprova") }
+                OutlinedButton(onClick = { vm.correggi() }, modifier = Modifier.padding(top = 10.dp)) { Text(tr("Try again", "Riprova")) }
             }
             r.revisione != null -> {
                 val rev = r.revisione
@@ -82,10 +83,10 @@ fun SchermataRiepilogo(stato: UiStato, vm: ParlyViewModel) {
                         }
                     }
                 }
-                TitoloSezione(if (rev.errori.isEmpty()) "Nessun errore: perfetto!" else "Le tue correzioni (${rev.errori.size})", Modifier.padding(top = 10.dp))
+                TitoloSezione(if (rev.errori.isEmpty()) tr("No mistakes: perfect!", "Nessun errore: perfetto!") else tr("Your corrections (${rev.errori.size})", "Le tue correzioni (${rev.errori.size})"), Modifier.padding(top = 10.dp))
                 rev.errori.forEach { e -> SchedaCorrezione(e) { vm.parlaParola(e.corretta) } }
                 if (rev.parole.isNotEmpty()) {
-                    TitoloSezione("Parole nuove da ripassare")
+                    TitoloSezione(tr("New words to review", "Parole nuove da ripassare"))
                     rev.parole.forEach { p ->
                         Scheda(Modifier.fillMaxWidth().padding(bottom = 8.dp), padding = 14.dp) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -94,21 +95,21 @@ fun SchermataRiepilogo(stato: UiStato, vm: ParlyViewModel) {
                                     Text(p.significato, color = Colori.Testo)
                                     if (p.esempio.isNotBlank()) Text("“${p.esempio}”", color = Colori.TestoSoft, fontSize = 13.sp)
                                 }
-                                Icon(Icons.Rounded.VolumeUp, "Ascolta", tint = Colori.Blu,
+                                Icon(Icons.Rounded.VolumeUp, tr("Listen", "Ascolta"), tint = Colori.Blu,
                                     modifier = Modifier.size(28.dp).clickable { vm.parlaParola(p.parola) })
                             }
                         }
                     }
-                    Text("Le trovi nella sezione Parole.", color = Colori.TestoSoft, fontSize = 13.sp)
+                    Text(tr("You'll find them in the Words section.", "Le trovi nella sezione Parole."), color = Colori.TestoSoft, fontSize = 13.sp)
                 }
             }
         }
         Spacer(Modifier.height(18.dp))
-        BottonePrincipale("Torna alla home", abilitato = !r.caricamento) { vm.vai(Schermata.HOME) }
+        BottonePrincipale(tr("Back to home", "Torna alla home"), abilitato = !r.caricamento) { vm.vai(Schermata.HOME) }
         OutlinedButton(
             onClick = { vm.avviaChiamata(r.scenario) }, enabled = !r.caricamento,
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp).height(52.dp), shape = RoundedCornerShape(18.dp),
-        ) { Text("Ripeti lo scenario", fontWeight = FontWeight.Bold) }
+        ) { Text(tr("Repeat the scenario", "Ripeti lo scenario"), fontWeight = FontWeight.Bold) }
         Copyright()
     }
 }
@@ -135,7 +136,7 @@ private fun SchedaCorrezione(e: Correzione, ascolta: () -> Unit) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("✓", color = Colori.Verde, fontWeight = FontWeight.ExtraBold, modifier = Modifier.width(22.dp))
                 Text(e.corretta, color = Colori.Testo, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                Icon(Icons.Rounded.VolumeUp, "Ascolta", tint = Colori.Blu, modifier = Modifier.size(26.dp).clickable(onClick = ascolta))
+                Icon(Icons.Rounded.VolumeUp, tr("Listen", "Ascolta"), tint = Colori.Blu, modifier = Modifier.size(26.dp).clickable(onClick = ascolta))
             }
             if (e.spiegazione.isNotBlank()) {
                 Text(

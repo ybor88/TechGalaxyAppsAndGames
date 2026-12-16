@@ -1,6 +1,7 @@
 // Copyright (c) Roberto Di Flumeri
 package com.volcanoescape.app.ui.screens.route
 
+import com.volcanoescape.app.i18n.tr
 import android.Manifest
 import android.content.Context
 import android.content.Intent
@@ -85,10 +86,10 @@ fun EscapeRouteScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Via di fuga · ${volcano.displayName}", fontWeight = FontWeight.Bold) },
+                title = { Text(tr("Escape route · ${volcano.displayName}", "Via di fuga · ${volcano.displayName}"), fontWeight = FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Indietro", tint = Color.White)
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Back", "Indietro"), tint = Color.White)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -135,10 +136,10 @@ private fun RouteSourceBanner(routeOptions: EscapeRouteOptions) {
         RouteSource.LIVE -> return
         RouteSource.CACHED -> {
             val time = SimpleDateFormat("dd/MM HH:mm", Locale.ITALY).format(Date(routeOptions.calculatedAt))
-            "Nessuna connessione: mostrato l'ultimo percorso stradale calcolato il $time. Potrebbe non essere più aggiornato."
+            tr("No connection: showing the last road route calculated on $time. It may be out of date.", "Nessuna connessione: mostrato l'ultimo percorso stradale calcolato il $time. Potrebbe non essere più aggiornato.")
         }
         RouteSource.OFFLINE_DIRECT ->
-            "Nessuna connessione e nessun percorso salvato: la linea mostrata è la direzione in linea d'aria verso la zona sicura, non un percorso stradale."
+            tr("No connection and no saved route: the line shown is the straight-line direction to the safe area, not a road route.", "Nessuna connessione e nessun percorso salvato: la linea mostrata è la direzione in linea d'aria verso la zona sicura, non un percorso stradale.")
     }
 
     Surface(
@@ -174,7 +175,7 @@ private fun RouteSummaryCard(route: EscapeRoute, onClick: () -> Unit) {
                 .padding(18.dp),
         ) {
             Text(
-                "Percorso meno trafficato",
+                tr("Least congested route", "Percorso meno trafficato"),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
@@ -182,10 +183,10 @@ private fun RouteSummaryCard(route: EscapeRoute, onClick: () -> Unit) {
             val minutes = route.travelTimeSeconds / 60
             val delayMinutes = route.trafficDelaySeconds / 60
             val km = route.lengthMeters / 1000.0
-            Text("Tempo stimato: $minutes min (ritardo da traffico: $delayMinutes min)", color = Color.White)
-            Text("Distanza: ${"%.1f".format(km)} km", color = Color.White)
+            Text(tr("Estimated time: $minutes min (traffic delay: $delayMinutes min)", "Tempo stimato: $minutes min (ritardo da traffico: $delayMinutes min)"), color = Color.White)
+            Text(tr("Distance: ${"%.1f".format(km)} km", "Distanza: ${"%.1f".format(km)} km"), color = Color.White)
             Text(
-                "Tocca per avviare la navigazione",
+                tr("Tap to start navigation", "Tocca per avviare la navigazione"),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color.White.copy(alpha = 0.85f),
                 modifier = Modifier.padding(top = 8.dp),
@@ -209,12 +210,12 @@ private fun EscapeDistancePicker(
     ) {
         Column(modifier = Modifier.padding(18.dp)) {
             Text(
-                "A che distanza vuoi allontanarti?",
+                tr("How far do you want to get away?", "A che distanza vuoi allontanarti?"),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
             )
             Text(
-                "Scegli quanti km percorrere per metterti in sicurezza",
+                tr("Choose how many km to travel to get to safety", "Scegli quanti km percorrere per metterti in sicurezza"),
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.padding(top = 4.dp, bottom = 8.dp),
             )
@@ -234,7 +235,7 @@ private fun EscapeDistancePicker(
                 )
             }
             Button(onClick = onConfirm, modifier = Modifier.fillMaxWidth()) {
-                Text("Calcola percorso")
+                Text(tr("Calculate route", "Calcola percorso"))
             }
         }
     }
@@ -313,7 +314,7 @@ private fun EscapeRouteMap(
             map.overlays.add(
                 Marker(map).apply {
                     position = OsmGeoPoint(location.latitude, location.longitude)
-                    title = "La tua posizione"
+                    title = tr("Your position", "La tua posizione")
                     setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
                 },
             )
@@ -334,7 +335,7 @@ private fun EscapeRouteMap(
                 map.overlays.add(
                     Marker(map).apply {
                         position = OsmGeoPoint(destination.latitude, destination.longitude)
-                        title = "Punto sicuro"
+                        title = tr("Safe point", "Punto sicuro")
                         setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
                     },
                 )

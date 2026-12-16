@@ -1,6 +1,8 @@
 // CookForge — dettaglio: ricetta della community, anteprima dal web, ricetta proposta dall'IA. © Roberto Di Flumeri
 package com.cookforge.app.ui.schermate
 
+import com.cookforge.app.i18n.etichettaTag
+import com.cookforge.app.i18n.tr
 import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -85,22 +87,22 @@ fun SchermataDettaglio(vm: CookViewModel, id: Int) {
     var conferma by remember { mutableStateOf(false) }
     var commento by remember { mutableStateOf("") }
     Column(Modifier.fillMaxSize()) {
-        BarraIndietro(r?.titolo ?: "Ricetta", { vm.indietro() }) {
+        BarraIndietro(r?.titolo ?: tr("Recipe", "Ricetta"), { vm.indietro() }) {
             if (r != null) {
                 IconButton(onClick = {
                     val i = Intent(Intent.ACTION_SEND).setType("text/plain")
-                        .putExtra(Intent.EXTRA_TEXT, "${r.titolo} — ricetta di ${r.autore.nome} su CookForge\n${r.url}")
-                    context.startActivity(Intent.createChooser(i, "Condividi la ricetta"))
-                }) { Icon(Icons.Rounded.Share, "Condividi") }
+                        .putExtra(Intent.EXTRA_TEXT, tr("${r.titolo} — recipe by ${r.autore.nome} on CookForge\n${r.url}", "${r.titolo} — ricetta di ${r.autore.nome} su CookForge\n${r.url}"))
+                    context.startActivity(Intent.createChooser(i, tr("Share the recipe", "Condividi la ricetta")))
+                }) { Icon(Icons.Rounded.Share, tr("Share", "Condividi")) }
                 if (r.mia) {
-                    IconButton(onClick = { vm.modifica(r) }) { Icon(Icons.Rounded.Edit, "Modifica") }
-                    IconButton(onClick = { conferma = true }) { Icon(Icons.Rounded.Delete, "Elimina") }
+                    IconButton(onClick = { vm.modifica(r) }) { Icon(Icons.Rounded.Edit, tr("Edit", "Modifica")) }
+                    IconButton(onClick = { conferma = true }) { Icon(Icons.Rounded.Delete, tr("Delete", "Elimina")) }
                 }
             }
         }
         when {
             r == null && vm.caricaRicetta -> Caricamento()
-            r == null -> Vuoto(vm.erroreRicetta ?: "Ricetta non disponibile.", "Riprova") { vm.caricaRicetta(id) }
+            r == null -> Vuoto(vm.erroreRicetta ?: tr("Recipe not available.", "Ricetta non disponibile."), tr("Try again", "Riprova")) { vm.caricaRicetta(id) }
             else -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
                 item {
                     ImmagineWeb(r.foto, Modifier.fillMaxWidth().height(240.dp), r.titolo)
@@ -111,14 +113,14 @@ fun SchermataDettaglio(vm: CookViewModel, id: Int) {
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Avatar(r.autore.avatar, r.autore.nome, 30.dp)
-                            Text("di ${r.autore.nome}", fontWeight = FontWeight.Bold, color = Colori.Blu, modifier = Modifier.padding(start = 8.dp))
+                            Text(tr("by ${r.autore.nome}", "di ${r.autore.nome}"), fontWeight = FontWeight.Bold, color = Colori.Blu, modifier = Modifier.padding(start = 8.dp))
                         }
                         if (r.intro.isNotBlank()) Text(r.intro, modifier = Modifier.padding(top = 10.dp))
                         Fatti(r.minuti, r.porzioni, r.difficolta)
                         if (r.tag.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 8.dp)) {
-                            r.tag.forEach { Etichetta(it, Colori.BluChiaro, Colori.Blu) }
+                            r.tag.forEach { Etichetta(etichettaTag(it), Colori.BluChiaro, Colori.Blu) }
                         }
-                        if (r.conIa) NotaIa("Ricetta nata con l'aiuto dell'IA e rivista da ${r.autore.nome}.")
+                        if (r.conIa) NotaIa(tr("Recipe created with the help of AI and reviewed by ${r.autore.nome}.", "Ricetta nata con l'aiuto dell'IA e rivista da ${r.autore.nome}."))
 
                         // azioni della community
                         Row(Modifier.fillMaxWidth().padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -128,7 +130,7 @@ fun SchermataDettaglio(vm: CookViewModel, id: Int) {
                             }
                             OutlinedButton(onClick = { vm.preferita() }, modifier = Modifier.weight(1f)) {
                                 Icon(if (r.preferita) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder, null, tint = Colori.Blu)
-                                Spacer(Modifier.size(6.dp)); Text(if (r.preferita) "Salvata" else "Salva")
+                                Spacer(Modifier.size(6.dp)); Text(if (r.preferita) tr("Saved", "Salvata") else tr("Save", "Salva"))
                             }
                         }
                         Button(
@@ -136,22 +138,22 @@ fun SchermataDettaglio(vm: CookViewModel, id: Int) {
                             modifier = Modifier.fillMaxWidth().padding(top = 8.dp).height(50.dp), shape = RoundedCornerShape(16.dp),
                         ) {
                             Icon(Icons.Rounded.LocalFireDepartment, null); Spacer(Modifier.size(8.dp))
-                            Text(if (r.cucinataOggi) "Cucinata oggi · ${r.cucinata} in tutto" else "L'ho cucinata! (${r.cucinata})")
+                            Text(if (r.cucinataOggi) tr("Cooked today · ${r.cucinata} in total", "Cucinata oggi · ${r.cucinata} in tutto") else tr("I cooked it! (${r.cucinata})", "L'ho cucinata! (${r.cucinata})"))
                         }
                     }
                 }
                 ingredientiEPassaggi(r.ingredienti, r.passaggi)
-                if (r.fonteUrl.isNotBlank()) item { LinkFonte("Ispirata a: ${r.fonteNome.ifBlank { r.fonteUrl }}", r.fonteUrl) }
+                if (r.fonteUrl.isNotBlank()) item { LinkFonte(tr("Inspired by: ${r.fonteNome.ifBlank { r.fonteUrl }}", "Ispirata a: ${r.fonteNome.ifBlank { r.fonteUrl }}"), r.fonteUrl) }
 
-                item { Column(Modifier.padding(horizontal = 16.dp)) { Titoletto("Commenti (${vm.commenti.size})") } }
+                item { Column(Modifier.padding(horizontal = 16.dp)) { Titoletto(tr("Comments (${vm.commenti.size})", "Commenti (${vm.commenti.size})")) } }
                 item {
                     Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                         OutlinedTextField(
-                            commento, { commento = it }, Modifier.weight(1f), placeholder = { Text("Com'è venuta? Un consiglio?") },
+                            commento, { commento = it }, Modifier.weight(1f), placeholder = { Text(tr("How did it turn out? Any tips?", "Com'è venuta? Un consiglio?")) },
                             maxLines = 4, shape = RoundedCornerShape(16.dp),
                         )
                         IconButton(onClick = { vm.commenta(commento) { commento = "" } }, enabled = commento.trim().length >= 2) {
-                            Icon(Icons.AutoMirrored.Rounded.Send, "Invia", tint = Colori.Arancio)
+                            Icon(Icons.AutoMirrored.Rounded.Send, tr("Send", "Invia"), tint = Colori.Arancio)
                         }
                     }
                 }
@@ -164,7 +166,7 @@ fun SchermataDettaglio(vm: CookViewModel, id: Int) {
                         }
                         val mio = vm.utente?.id == c.autore.id || r.mia
                         if (mio) IconButton(onClick = { vm.eliminaCommento(c) }, modifier = Modifier.size(32.dp)) {
-                            Icon(Icons.Rounded.Delete, "Elimina commento", tint = Colori.TestoSoft, modifier = Modifier.size(18.dp))
+                            Icon(Icons.Rounded.Delete, tr("Delete comment", "Elimina commento"), tint = Colori.TestoSoft, modifier = Modifier.size(18.dp))
                         }
                     }
                 }
@@ -175,10 +177,10 @@ fun SchermataDettaglio(vm: CookViewModel, id: Int) {
     if (conferma && r != null) {
         AlertDialog(
             onDismissRequest = { conferma = false },
-            title = { Text("Eliminare la ricetta?") },
-            text = { Text("\"${r.titolo}\" sparisce dalla community, con like e commenti. Non si può annullare.") },
-            confirmButton = { TextButton(onClick = { conferma = false; vm.eliminaRicetta() }) { Text("Elimina", color = Colori.Rosso) } },
-            dismissButton = { TextButton(onClick = { conferma = false }) { Text("Annulla") } },
+            title = { Text(tr("Delete the recipe?", "Eliminare la ricetta?")) },
+            text = { Text(tr("\"${r.titolo}\" disappears from the community, with its likes and comments. This cannot be undone.", "\"${r.titolo}\" sparisce dalla community, con like e commenti. Non si può annullare.")) },
+            confirmButton = { TextButton(onClick = { conferma = false; vm.eliminaRicetta() }) { Text(tr("Delete", "Elimina"), color = Colori.Rosso) } },
+            dismissButton = { TextButton(onClick = { conferma = false }) { Text(tr("Cancel", "Annulla")) } },
         )
     }
 }
@@ -198,9 +200,9 @@ fun SchermataWeb(vm: CookViewModel, w: RicettaWeb) {
                     Button(
                         onClick = { runCatching { uri.openUri(w.fonteUrl) } },
                         modifier = Modifier.fillMaxWidth().padding(top = 14.dp).height(50.dp), shape = RoundedCornerShape(16.dp),
-                    ) { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null); Spacer(Modifier.size(8.dp)); Text("Leggi la preparazione su ${w.fonteNome}") }
+                    ) { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null); Spacer(Modifier.size(8.dp)); Text(tr("Read the method on ${w.fonteNome}", "Leggi la preparazione su ${w.fonteNome}")) }
                     Text(
-                        "Questa è un'anteprima: il procedimento resta sul sito della fonte. Gli ingredienti possono essere in parte in inglese.",
+                        tr("This is a preview: the method stays on the source website. Some ingredients may be in English.", "Questa è un'anteprima: il procedimento resta sul sito della fonte. Gli ingredienti possono essere in parte in inglese."),
                         color = Colori.TestoSoft, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp),
                     )
                 }
@@ -208,9 +210,9 @@ fun SchermataWeb(vm: CookViewModel, w: RicettaWeb) {
             ingredientiEPassaggi(w.ingredienti, emptyList())
             item {
                 Column(Modifier.padding(16.dp).clip(RoundedCornerShape(18.dp)).background(Colori.BluChiaro).padding(14.dp)) {
-                    Text("L'hai rifatta a modo tuo?", style = MaterialTheme.typography.titleMedium, color = Colori.Blu)
-                    Text("Scrivila con parole tue e pubblicala: la fonte resta indicata come ispirazione.", color = Colori.Blu, modifier = Modifier.padding(top = 4.dp))
-                    OutlinedButton(onClick = { vm.ispiratiA(w) }, modifier = Modifier.padding(top = 8.dp)) { Text("Scrivi la tua versione") }
+                    Text(tr("Did you make it your own way?", "L'hai rifatta a modo tuo?"), style = MaterialTheme.typography.titleMedium, color = Colori.Blu)
+                    Text(tr("Write it in your own words and publish it: the source stays credited as inspiration.", "Scrivila con parole tue e pubblicala: la fonte resta indicata come ispirazione."), color = Colori.Blu, modifier = Modifier.padding(top = 4.dp))
+                    OutlinedButton(onClick = { vm.ispiratiA(w) }, modifier = Modifier.padding(top = 8.dp)) { Text(tr("Write your version", "Scrivi la tua versione")) }
                 }
             }
             item { Firma() }
@@ -223,21 +225,21 @@ fun SchermataWeb(vm: CookViewModel, w: RicettaWeb) {
 fun SchermataAnteprimaIa(vm: CookViewModel) {
     val b = vm.bozzaIa
     Column(Modifier.fillMaxSize()) {
-        BarraIndietro("Ricetta dell'IA", { vm.indietro() })
-        if (b == null) { Vuoto("Nessuna ricetta generata."); return@Column }
+        BarraIndietro(tr("AI recipe", "Ricetta dell'IA"), { vm.indietro() })
+        if (b == null) { Vuoto(tr("No recipe generated.", "Nessuna ricetta generata.")); return@Column }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
             item {
                 Column(Modifier.padding(horizontal = 16.dp)) {
-                    NotaIa("Creata ora dall'IA con i tuoi ingredienti. Controlla dosi e cotture prima di cucinare.")
+                    NotaIa(tr("Just created by AI with your ingredients. Check quantities and cooking times before cooking.", "Creata ora dall'IA con i tuoi ingredienti. Controlla dosi e cotture prima di cucinare."))
                     Text(b.titolo, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 12.dp))
                     if (b.intro.isNotBlank()) Text(b.intro, modifier = Modifier.padding(top = 6.dp))
                     Fatti(b.minuti, b.porzioni, b.difficolta)
                     Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(onClick = { vm.usaBozzaIa() }, modifier = Modifier.weight(1f), colors = ButtonDefaults.buttonColors(containerColor = Colori.Viola)) {
-                            Text("Modifica e pubblica")
+                            Text(tr("Edit and publish", "Modifica e pubblica"))
                         }
                         OutlinedButton(onClick = { vm.creaConIa() }, enabled = !vm.iaInCorso, modifier = Modifier.weight(1f)) {
-                            Text(if (vm.iaInCorso) "Ci penso…" else "Un'altra idea")
+                            Text(if (vm.iaInCorso) tr("Thinking…", "Ci penso…") else tr("Another idea", "Un'altra idea"))
                         }
                     }
                 }
@@ -250,7 +252,7 @@ fun SchermataAnteprimaIa(vm: CookViewModel) {
 
 private fun LazyListScope.ingredientiEPassaggi(ingredienti: List<Ingrediente>, passaggi: List<String>) {
     if (ingredienti.isNotEmpty()) {
-        item { Column(Modifier.padding(horizontal = 16.dp)) { Titoletto("Ingredienti") } }
+        item { Column(Modifier.padding(horizontal = 16.dp)) { Titoletto(tr("Ingredients", "Ingredienti")) } }
         items(ingredienti) { i ->
             Column(Modifier.padding(horizontal = 16.dp)) {
                 Row(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
@@ -262,7 +264,7 @@ private fun LazyListScope.ingredientiEPassaggi(ingredienti: List<Ingrediente>, p
         }
     }
     if (passaggi.isNotEmpty()) {
-        item { Column(Modifier.padding(horizontal = 16.dp)) { Titoletto("Preparazione") } }
+        item { Column(Modifier.padding(horizontal = 16.dp)) { Titoletto(tr("Method", "Preparazione")) } }
         itemsIndexed(passaggi) { n, p ->
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {
                 Text(
@@ -279,9 +281,9 @@ private fun LazyListScope.ingredientiEPassaggi(ingredienti: List<Ingrediente>, p
 @Composable
 private fun Fatti(minuti: Int, porzioni: Int, difficolta: String) {
     Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        if (minuti > 0) Dato(Icons.Rounded.Schedule, "$minuti min", Colori.Arancio)
-        if (porzioni > 0) Dato(Icons.Rounded.People, "$porzioni porzioni", Colori.Arancio)
-        Dato(Icons.Rounded.SignalCellularAlt, difficolta, Colori.Arancio)
+        if (minuti > 0) Dato(Icons.Rounded.Schedule, tr("$minuti min", "$minuti min"), Colori.Arancio)
+        if (porzioni > 0) Dato(Icons.Rounded.People, tr("$porzioni servings", "$porzioni porzioni"), Colori.Arancio)
+        Dato(Icons.Rounded.SignalCellularAlt, etichettaTag(difficolta), Colori.Arancio)
     }
 }
 

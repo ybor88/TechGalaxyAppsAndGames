@@ -1,5 +1,8 @@
 package com.example.turbobrothers.ui.screens
 
+import com.example.turbobrothers.i18n.tr
+import com.example.turbobrothers.i18n.LanguageSwitch
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -57,19 +60,23 @@ fun MenuScreen(highScore: Int, onPlayClick: () -> Unit, onResetHighScore: () -> 
             .background(Brush.verticalGradient(listOf(TurboNavy, TurboNavyLight))),
         contentAlignment = Alignment.Center
     ) {
+        LanguageSwitch(
+            Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(12.dp),
+            accent = TurboGold, onAccent = TurboNavy,
+        )
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier.padding(32.dp)
         ) {
             Image(
                 painter = painterResource(R.drawable.img_logo_title),
-                contentDescription = "I Tre Turbo Brothers",
+                contentDescription = tr("The Three Turbo Brothers", "I Tre Turbo Brothers"),
                 contentScale = ContentScale.Fit,
                 modifier = Modifier.fillMaxWidth()
             )
             Spacer(modifier = Modifier.height(36.dp))
             GameButton(
-                text = "GIOCA",
+                text = tr("PLAY", "GIOCA"),
                 baseColor = TurboGold,
                 iconRes = R.drawable.ic_ui_play,
                 textColor = TurboNavy,
@@ -90,21 +97,21 @@ fun MenuScreen(highScore: Int, onPlayClick: () -> Unit, onResetHighScore: () -> 
                 }
                 Spacer(modifier = Modifier.height(8.dp))
                 TextButton(onClick = { showResetConfirm = true }) {
-                    Text("Azzera record", color = TurboOrange.copy(alpha = 0.85f))
+                    Text(tr("Reset record", "Azzera record"), color = TurboOrange.copy(alpha = 0.85f))
                 }
                 if (showResetConfirm) {
                     AlertDialog(
                         onDismissRequest = { showResetConfirm = false },
-                        title = { Text("Azzerare il record?") },
-                        text = { Text("Il punteggio più alto salvato tornerà a 0.") },
+                        title = { Text(tr("Reset the record?", "Azzerare il record?")) },
+                        text = { Text(tr("The saved high score will go back to 0.", "Il punteggio più alto salvato tornerà a 0.")) },
                         confirmButton = {
                             TextButton(onClick = {
                                 onResetHighScore()
                                 showResetConfirm = false
-                            }) { Text("Azzera") }
+                            }) { Text(tr("Reset", "Azzera")) }
                         },
                         dismissButton = {
-                            TextButton(onClick = { showResetConfirm = false }) { Text("Annulla") }
+                            TextButton(onClick = { showResetConfirm = false }) { Text(tr("Cancel", "Annulla")) }
                         }
                     )
                 }

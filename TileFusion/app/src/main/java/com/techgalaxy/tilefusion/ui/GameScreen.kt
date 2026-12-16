@@ -76,7 +76,7 @@ fun GameScreen(ctrl: GameController, onMenu: () -> Unit, onShare: (String) -> Un
             Spacer(Modifier.height(6.dp))
             Board(ctrl)
             Text(
-                ctrl.hint ?: "Trascina il dito su tile uguali vicine per unirle",
+                ctrl.hint ?: tr("Drag your finger over matching adjacent tiles to merge them", "Trascina il dito su tile uguali vicine per unirle"),
                 color = if (ctrl.hint != null) Palette.gold else Palette.textDim,
                 fontSize = 14.sp, textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp),
@@ -103,7 +103,7 @@ fun GameScreen(ctrl: GameController, onMenu: () -> Unit, onShare: (String) -> Un
 }
 
 fun shareText(score: Long, maxTile: Long) =
-    "Ho fatto ${formatScore(score)} punti a Tile Fusion, con la tile ${formatTile(maxTile)}! Riesci a battermi? 👑"
+    tr("I scored ${formatScore(score)} points in Tile Fusion, with the ${formatTile(maxTile)} tile! Can you beat me? 👑", "Ho fatto ${formatScore(score)} punti a Tile Fusion, con la tile ${formatTile(maxTile)}! Riesci a battermi? 👑")
 
 @Composable
 private fun TopBar(score: Long, best: Long, onPause: () -> Unit) {
@@ -118,9 +118,9 @@ private fun TopBar(score: Long, best: Long, onPause: () -> Unit) {
             }
         }
         Spacer(Modifier.width(10.dp))
-        ScoreCard("👑", "Punteggio", score, Modifier.weight(1f))
+        ScoreCard("👑", tr("Score", "Punteggio"), score, Modifier.weight(1f))
         Spacer(Modifier.width(10.dp))
-        ScoreCard("🏆", "Migliore", best, Modifier.weight(1f))
+        ScoreCard("🏆", tr("Best", "Migliore"), best, Modifier.weight(1f))
     }
 }
 
@@ -150,7 +150,7 @@ private fun DailyBanner(target: Long, reached: Boolean) {
     ) {
         Text("⭐", fontSize = 18.sp)
         Text(
-            if (reached) "Sfida del giorno completata! Continua a fare punti" else "Sfida del giorno: raggiungi",
+            if (reached) tr("Daily challenge completed! Keep scoring", "Sfida del giorno completata! Continua a fare punti") else tr("Daily challenge: reach", "Sfida del giorno: raggiungi"),
             color = Palette.text, fontSize = 14.sp, fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(start = 8.dp).weight(1f),
         )
@@ -288,9 +288,9 @@ private fun AnimatedTile(
 private fun PowerUps(ctrl: GameController) {
     val s = ctrl.state ?: return
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-        PowerUpButton("💣", "Bomba", s.bombs, ctrl.armed == PowerUp.BOMB) { ctrl.choosePowerUp(PowerUp.BOMB) }
-        PowerUpButton("🔀", "Mescola", s.shuffles, false) { ctrl.choosePowerUp(PowerUp.SHUFFLE) }
-        PowerUpButton("🔨", "Martello", s.hammers, ctrl.armed == PowerUp.HAMMER) { ctrl.choosePowerUp(PowerUp.HAMMER) }
+        PowerUpButton("💣", tr("Bomb", "Bomba"), s.bombs, ctrl.armed == PowerUp.BOMB) { ctrl.choosePowerUp(PowerUp.BOMB) }
+        PowerUpButton("🔀", tr("Shuffle", "Mescola"), s.shuffles, false) { ctrl.choosePowerUp(PowerUp.SHUFFLE) }
+        PowerUpButton("🔨", tr("Hammer", "Martello"), s.hammers, ctrl.armed == PowerUp.HAMMER) { ctrl.choosePowerUp(PowerUp.HAMMER) }
     }
 }
 
@@ -339,38 +339,38 @@ private fun Overlay(content: @Composable () -> Unit) {
 
 @Composable
 private fun PauseDialog(onResume: () -> Unit, onRestart: () -> Unit, onMenu: () -> Unit) = Overlay {
-    Text("Pausa", color = Palette.text, fontSize = 28.sp, fontWeight = FontWeight.Black)
-    PillButton("Riprendi", onClick = onResume)
-    PillButton("Ricomincia", colors = listOf(Color(0xFFB388FF), Color(0xFF6A1B9A)), onClick = onRestart)
-    PillButton("Menu", subtitle = "La partita resta salvata", colors = listOf(Color(0xFF4FC3F7), Color(0xFF1565C0)), onClick = onMenu)
+    Text(tr("Paused", "Pausa"), color = Palette.text, fontSize = 28.sp, fontWeight = FontWeight.Black)
+    PillButton(tr("Resume", "Riprendi"), onClick = onResume)
+    PillButton(tr("Restart", "Ricomincia"), colors = listOf(Color(0xFFB388FF), Color(0xFF6A1B9A)), onClick = onRestart)
+    PillButton("Menu", subtitle = tr("Your game stays saved", "La partita resta salvata"), colors = listOf(Color(0xFF4FC3F7), Color(0xFF1565C0)), onClick = onMenu)
 }
 
 @Composable
 private fun GameOverDialog(o: GameOver, onAgain: () -> Unit, onShare: () -> Unit, onMenu: () -> Unit) = Overlay {
-    Text("Partita finita", color = Palette.text, fontSize = 28.sp, fontWeight = FontWeight.Black)
-    if (o.newRecord) Text("🏆 Nuovo record!", color = Palette.gold, fontSize = 20.sp, fontWeight = FontWeight.Black)
+    Text(tr("Game over", "Partita finita"), color = Palette.text, fontSize = 28.sp, fontWeight = FontWeight.Black)
+    if (o.newRecord) Text(tr("🏆 New record!", "🏆 Nuovo record!"), color = Palette.gold, fontSize = 20.sp, fontWeight = FontWeight.Black)
     Text(formatScore(o.score), color = Palette.text, fontSize = 44.sp, fontWeight = FontWeight.Black, style = shadowText)
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text("Tile più alta ", color = Palette.textDim, fontSize = 15.sp)
+        Text(tr("Highest tile ", "Tile più alta "), color = Palette.textDim, fontSize = 15.sp)
         TileView(o.maxTile, 36.dp)
     }
-    if (o.rank > 0) Text("${o.rank}° posto nella tua classifica", color = Palette.textDim, fontSize = 15.sp)
+    if (o.rank > 0) Text(tr("#${o.rank} in your leaderboard", "${o.rank}° posto nella tua classifica"), color = Palette.textDim, fontSize = 15.sp)
     if (o.daily) Text(
-        if (o.reached) "Sfida del giorno completata ✓" else "Sfida non completata: domani ce n'è una nuova",
+        if (o.reached) tr("Daily challenge completed ✓", "Sfida del giorno completata ✓") else tr("Challenge not completed: a new one comes tomorrow", "Sfida non completata: domani ce n'è una nuova"),
         color = if (o.reached) Color(0xFF6BF2B2) else Palette.textDim, fontSize = 14.sp, textAlign = TextAlign.Center,
     )
-    PillButton("Gioca ancora", onClick = onAgain)
-    PillButton("Sfida un amico", subtitle = "Condividi il punteggio", colors = listOf(Color(0xFF6BF2B2), Color(0xFF00897B)), onClick = onShare)
+    PillButton(tr("Play again", "Gioca ancora"), onClick = onAgain)
+    PillButton(tr("Challenge a friend", "Sfida un amico"), subtitle = tr("Share your score", "Condividi il punteggio"), colors = listOf(Color(0xFF6BF2B2), Color(0xFF00897B)), onClick = onShare)
     PillButton("Menu", colors = listOf(Color(0xFF4FC3F7), Color(0xFF1565C0)), onClick = onMenu)
 }
 
 @Composable
 private fun DailyWonDialog(target: Long, onClose: () -> Unit) = Overlay {
-    Text("🎉 Sfida completata!", color = Palette.gold, fontSize = 26.sp, fontWeight = FontWeight.Black, textAlign = TextAlign.Center)
+    Text(tr("🎉 Challenge completed!", "🎉 Sfida completata!"), color = Palette.gold, fontSize = 26.sp, fontWeight = FontWeight.Black, textAlign = TextAlign.Center)
     TileView(target, 72.dp, selected = true)
     Text(
-        "Premio: +1 bomba, +1 mescola e +1 martello nella prossima partita classica.",
+        tr("Reward: +1 bomb, +1 shuffle and +1 hammer in your next classic game.", "Premio: +1 bomba, +1 mescola e +1 martello nella prossima partita classica."),
         color = Palette.text, fontSize = 16.sp, textAlign = TextAlign.Center,
     )
-    PillButton("Continua a giocare", onClick = onClose)
+    PillButton(tr("Keep playing", "Continua a giocare"), onClick = onClose)
 }
