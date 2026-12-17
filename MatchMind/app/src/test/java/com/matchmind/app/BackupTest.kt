@@ -10,10 +10,14 @@ import com.matchmind.app.dominio.Mercato
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
+import org.junit.Before
 import org.junit.Test
 
 // Backup per il cambio di telefono: quello che si esporta si ritrova identico. © Roberto Di Flumeri
 class BackupTest {
+
+    /** I testi attesi sono quelli italiani. */
+    @Before fun lingua() { com.matchmind.app.i18n.L10n.lang = "it" }
 
     private val contenuto = Backup.Contenuto(
         creatoIl = 1_800_000_000_000L,

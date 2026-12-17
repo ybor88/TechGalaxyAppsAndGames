@@ -1,6 +1,8 @@
 // Copyright © Roberto Di Flumeri
 package com.scouttable.app.ui.ocr
 
+import com.scouttable.app.i18n.tr
+
 import android.content.Context
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -94,17 +96,17 @@ fun StatsImageButton(
                 val values = StatsOcr.extract(lines, labels.map { StatsOcr.specFor(sport, it) })
                 onValues(values)
                 when {
-                    lines.isEmpty() -> "Nessun testo leggibile nell'immagine."
-                    values.isEmpty() -> "Nessuna statistica riconosciuta: prova con un'immagine più nitida o ritagliata sulla tabella."
-                    else -> "Lette ${values.size} statistiche: " +
-                        values.entries.joinToString(", ") { (i, v) -> "${labels[i]} $v" } + ". Controllale prima di salvare."
+                    lines.isEmpty() -> tr("No readable text in the image.", "Nessun testo leggibile nell'immagine.")
+                    values.isEmpty() -> tr("No statistics recognised: try a sharper image or one cropped to the table.", "Nessuna statistica riconosciuta: prova con un'immagine più nitida o ritagliata sulla tabella.")
+                    else -> tr("Read ${values.size} statistics: ", "Lette ${values.size} statistiche: ") +
+                        values.entries.joinToString(", ") { (i, v) -> "${labels[i]} $v" } + tr(". Check them before saving.", ". Controllale prima di salvare.")
                 }
             }.getOrElse { e ->
                 // Primo utilizzo: il modello OCR di Google Play può essere ancora in download.
                 if (e.message.orEmpty().contains("download", ignoreCase = true)) {
-                    "Il modello di lettura del testo si sta scaricando da Google Play: riprova tra qualche istante."
+                    tr("The text recognition model is downloading from Google Play: try again in a moment.", "Il modello di lettura del testo si sta scaricando da Google Play: riprova tra qualche istante.")
                 } else {
-                    "Lettura dell'immagine non riuscita: ${e.message ?: e.javaClass.simpleName}"
+                    tr("Reading the image failed: ${e.message ?: e.javaClass.simpleName}", "Lettura dell'immagine non riuscita: ${e.message ?: e.javaClass.simpleName}")
                 }
             }
             busy = false
@@ -118,7 +120,7 @@ fun StatsImageButton(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (busy) CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
                 else Icon(Icons.Default.DocumentScanner, contentDescription = null, modifier = Modifier.size(18.dp))
-                Text(if (busy) "Lettura dell'immagine…" else "Statistiche da immagine", modifier = Modifier.padding(start = 8.dp))
+                Text(if (busy) tr("Reading the image…", "Lettura dell'immagine…") else tr("Statistics from image", "Statistiche da immagine"), modifier = Modifier.padding(start = 8.dp))
             }
         }
         message?.let {

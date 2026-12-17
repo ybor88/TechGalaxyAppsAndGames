@@ -13,6 +13,7 @@ import urllib.request
 import urllib.error
 
 from . import database
+from ..i18n import tr
 
 VT_HASH_URL = "https://www.virustotal.com/api/v3/files/{}"
 
@@ -40,9 +41,9 @@ def lookup_hash_virustotal(sha256: str, api_key: str, timeout=10) -> dict:
     except urllib.error.HTTPError as exc:
         if exc.code == 404:
             return {"known": False, "malicious": 0, "suspicious": 0, "harmless": 0}
-        raise CloudLookupError(f"Errore HTTP {exc.code} da VirusTotal") from exc
+        raise CloudLookupError(tr(f"HTTP error {exc.code} from VirusTotal", f"Errore HTTP {exc.code} da VirusTotal")) from exc
     except urllib.error.URLError as exc:
-        raise CloudLookupError(f"Connessione al cloud non riuscita: {exc.reason}") from exc
+        raise CloudLookupError(tr(f"Cloud connection failed: {exc.reason}", f"Connessione al cloud non riuscita: {exc.reason}")) from exc
 
     attrs = payload.get("data", {}).get("attributes", {})
     stats = attrs.get("last_analysis_stats", {})

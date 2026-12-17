@@ -47,6 +47,7 @@ import com.example.sentinelai.ui.theme.SentinelPanelBorder
 import com.example.sentinelai.ui.theme.SentinelText
 import com.example.sentinelai.ui.theme.SentinelTextDim
 import com.example.sentinelai.viewmodel.SentinelViewModel
+import com.example.sentinelai.i18n.tr
 
 @Composable
 fun ScanScreen(viewModel: SentinelViewModel) {
@@ -84,7 +85,7 @@ fun ScanScreen(viewModel: SentinelViewModel) {
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-            ScreenHeader("Scansione", "Rilevamento AI Avanzato: firme e euristiche di rischio")
+            ScreenHeader(tr("Scan", "Scansione"), tr("Advanced AI Detection: signatures and risk heuristics", "Rilevamento AI Avanzato: firme e euristiche di rischio"))
         }
 
         if (hasFullAccess) {
@@ -94,17 +95,17 @@ fun ScanScreen(viewModel: SentinelViewModel) {
                     colors = ButtonDefaults.buttonColors(containerColor = SentinelBlue),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Scansiona tutto il dispositivo")
+                    Text(tr("Scan the whole device", "Scansiona tutto il dispositivo"))
                 }
             }
             item {
-                Text("✓ Accesso completo concesso", color = SentinelOk, fontSize = 12.sp)
+                Text(tr("✓ Full access granted", "✓ Accesso completo concesso"), color = SentinelOk, fontSize = 12.sp)
             }
         } else {
             item {
                 Text(
-                    "Concedi l'accesso a tutti i file per scansionare l'intero dispositivo in un tocco, " +
-                        "senza scegliere una cartella alla volta — come nella versione desktop.",
+                    tr("Grant access to all files to scan the whole device in one tap, ", "Concedi l'accesso a tutti i file per scansionare l'intero dispositivo in un tocco, ") +
+                        tr("without picking one folder at a time — just like the desktop version.", "senza scegliere una cartella alla volta — come nella versione desktop."),
                     color = SentinelTextDim,
                     fontSize = 12.sp
                 )
@@ -116,7 +117,7 @@ fun ScanScreen(viewModel: SentinelViewModel) {
                     }
                     context.startActivity(intent)
                 }) {
-                    Text("Consenti scansione completa")
+                    Text(tr("Allow full scan", "Consenti scansione completa"))
                 }
             }
         }
@@ -124,7 +125,7 @@ fun ScanScreen(viewModel: SentinelViewModel) {
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedButton(onClick = { pickFolderLauncher.launch(null) }) {
-                    Text("Scegli cartella")
+                    Text(tr("Choose folder", "Scegli cartella"))
                 }
                 if (scanState.isScanning) {
                     CircularProgressIndicator(modifier = Modifier.padding(start = 8.dp), color = SentinelBlue)
@@ -139,7 +140,7 @@ fun ScanScreen(viewModel: SentinelViewModel) {
         if (scanState.results.isEmpty() && !scanState.isScanning) {
             item {
                 Text(
-                    "Nessuna minaccia rilevata finora.",
+                    tr("No threats detected so far.", "Nessuna minaccia rilevata finora."),
                     color = SentinelTextDim,
                     fontSize = 13.sp,
                     modifier = Modifier.padding(top = 12.dp)
@@ -185,7 +186,7 @@ fun ScanScreen(viewModel: SentinelViewModel) {
                         ),
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
                     ) {
-                        Text(if (alreadyQuarantined) "In quarantena" else "Metti in quarantena")
+                        Text(if (alreadyQuarantined) tr("Quarantined", "In quarantena") else tr("Quarantine", "Metti in quarantena"))
                     }
                 }
             }

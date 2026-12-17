@@ -9,6 +9,8 @@ import org.junit.Test
 
 /** Statistiche da allenatore lette dalle voci Wikipedia reali (scaricate in test/resources/coach). */
 class CoachStatsTest {
+    @org.junit.Before fun lingua() { com.scouttable.app.i18n.L10n.lang = "it" }
+
 
     private fun text(name: String) = javaClass.classLoader!!.getResource("coach/$name.txt")!!.readText()
 

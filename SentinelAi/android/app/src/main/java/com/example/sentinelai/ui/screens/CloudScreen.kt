@@ -33,6 +33,7 @@ import com.example.sentinelai.ui.theme.SentinelTeal
 import com.example.sentinelai.ui.theme.SentinelText
 import com.example.sentinelai.ui.theme.SentinelTextDim
 import com.example.sentinelai.viewmodel.SentinelViewModel
+import com.example.sentinelai.i18n.tr
 
 @Composable
 fun CloudScreen(viewModel: SentinelViewModel) {
@@ -45,28 +46,28 @@ fun CloudScreen(viewModel: SentinelViewModel) {
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-            ScreenHeader("Protezione Cloud e Offline", "Il database delle firme locali è sempre attivo. La verifica cloud è opzionale.")
+            ScreenHeader(tr("Cloud & Offline Protection", "Protezione Cloud e Offline"), tr("The local signature database is always active. Cloud verification is optional.", "Il database delle firme locali è sempre attivo. La verifica cloud è opzionale."))
         }
 
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                StatCard("Firme offline", Signatures.count().toString(), Modifier.weight(1f))
-                StatCard("Versione DB", Signatures.VERSION, Modifier.weight(1f))
+                StatCard(tr("Offline signatures", "Firme offline"), Signatures.count().toString(), Modifier.weight(1f))
+                StatCard(tr("DB version", "Versione DB"), Signatures.VERSION, Modifier.weight(1f))
             }
         }
 
         item {
             Text(
-                "La scansione offline confronta l'hash SHA-256 di ogni file con il database locale delle firme note, senza mai richiedere una connessione.",
+                tr("The offline scan compares each file's SHA-256 hash with the local database of known signatures, without ever needing a connection.", "La scansione offline confronta l'hash SHA-256 di ogni file con il database locale delle firme note, senza mai richiedere una connessione."),
                 color = SentinelTextDim,
                 fontSize = 12.sp
             )
         }
 
-        item { SectionTitle("Verifica cloud (VirusTotal)") }
+        item { SectionTitle(tr("Cloud verification (VirusTotal)", "Verifica cloud (VirusTotal)")) }
         item {
             Text(
-                "Inserisci la tua chiave API personale VirusTotal per verificare l'hash di un file sospetto. Senza chiave, SentinelAI resta esclusivamente offline.",
+                tr("Enter your personal VirusTotal API key to check the hash of a suspicious file. Without a key, SentinelAI stays fully offline.", "Inserisci la tua chiave API personale VirusTotal per verificare l'hash di un file sospetto. Senza chiave, SentinelAI resta esclusivamente offline."),
                 color = SentinelTextDim,
                 fontSize = 12.sp
             )
@@ -76,7 +77,7 @@ fun CloudScreen(viewModel: SentinelViewModel) {
             OutlinedTextField(
                 value = keyInput,
                 onValueChange = { keyInput = it },
-                label = { Text("Chiave API VirusTotal") },
+                label = { Text(tr("VirusTotal API key", "Chiave API VirusTotal")) },
                 visualTransformation = PasswordVisualTransformation(),
                 modifier = Modifier.fillMaxWidth(),
                 colors = OutlinedTextFieldDefaults.colors(
@@ -87,7 +88,7 @@ fun CloudScreen(viewModel: SentinelViewModel) {
             )
         }
         item {
-            Button(onClick = { viewModel.saveApiKey(keyInput) }) { Text("Salva") }
+            Button(onClick = { viewModel.saveApiKey(keyInput) }) { Text(tr("Save", "Salva")) }
         }
 
         item {
@@ -103,13 +104,13 @@ fun CloudScreen(viewModel: SentinelViewModel) {
                     onCheckedChange = null,
                     colors = CheckboxDefaults.colors(checkedColor = SentinelTeal)
                 )
-                Text("Abilita verifica cloud per i file sospetti", color = SentinelText, fontSize = 13.sp)
+                Text(tr("Enable cloud verification for suspicious files", "Abilita verifica cloud per i file sospetti"), color = SentinelText, fontSize = 13.sp)
             }
         }
 
         item {
             val statusText = if (cloudState.apiKey.isNotBlank() && cloudState.cloudEnabled)
-                "☁ Cloud: configurato e attivo" else "○ Cloud: non configurato — modalità offline"
+                tr("☁ Cloud: configured and active", "☁ Cloud: configurato e attivo") else tr("○ Cloud: not configured — offline mode", "○ Cloud: non configurato — modalità offline")
             val color = if (cloudState.apiKey.isNotBlank() && cloudState.cloudEnabled) SentinelOk else SentinelTextDim
             Text(statusText, color = color, fontSize = 13.sp)
         }
@@ -117,7 +118,7 @@ fun CloudScreen(viewModel: SentinelViewModel) {
         item {
             Button(onClick = {
                 viewModel.testCloudLookup("275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f")
-            }) { Text("Verifica hash EICAR nel cloud") }
+            }) { Text(tr("Check EICAR hash in the cloud", "Verifica hash EICAR nel cloud")) }
         }
         item {
             Text(cloudState.testResult, color = SentinelTextDim, fontSize = 12.sp)

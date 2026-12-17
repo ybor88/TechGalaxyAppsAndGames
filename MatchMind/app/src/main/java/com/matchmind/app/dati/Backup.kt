@@ -8,6 +8,7 @@ import com.matchmind.app.dominio.Strategia
 import com.matchmind.app.dominio.TipoMovimento
 import org.json.JSONArray
 import org.json.JSONObject
+import com.matchmind.app.i18n.tr
 
 /**
  * Backup completo di MatchMind in un file JSON, per passare a un altro telefono e ripartire dallo stesso stato:
@@ -80,11 +81,11 @@ object Backup {
     // ── Lettura ──────────────────────────────────────────────────────────────
 
     fun leggi(testo: String): Contenuto {
-        val r = try { JSONObject(testo) } catch (e: Exception) { throw BackupNonValido("Il file non è un backup di MatchMind", e) }
-        if (r.optString("app") != APP) throw BackupNonValido("Il file non è un backup di MatchMind")
+        val r = try { JSONObject(testo) } catch (e: Exception) { throw BackupNonValido(tr("This file is not a MatchMind backup", "Il file non è un backup di MatchMind"), e) }
+        if (r.optString("app") != APP) throw BackupNonValido(tr("This file is not a MatchMind backup", "Il file non è un backup di MatchMind"))
         val formato = r.optInt("formato", -1)
-        if (formato < 1) throw BackupNonValido("Backup non valido")
-        if (formato > FORMATO) throw BackupNonValido("Backup creato da una versione più recente di MatchMind: aggiorna l'app")
+        if (formato < 1) throw BackupNonValido(tr("Invalid backup", "Backup non valido"))
+        if (formato > FORMATO) throw BackupNonValido(tr("Backup created by a newer version of MatchMind: update the app", "Backup creato da una versione più recente di MatchMind: aggiorna l'app"))
         try {
             val schedine = r.lista("schedine").map { s ->
                 SchedinaEntity(
@@ -96,7 +97,7 @@ object Backup {
                 )
             }
             val idSchedine = schedine.map { it.id }.toSet()
-            if (idSchedine.size != schedine.size) throw BackupNonValido("Backup danneggiato: schedine duplicate")
+            if (idSchedine.size != schedine.size) throw BackupNonValido(tr("Damaged backup: duplicate betslips", "Backup danneggiato: schedine duplicate"))
             val selezioni = r.lista("selezioni").map { s ->
                 SelezioneEntity(
                     id = s.getLong("id"), schedinaId = s.getLong("schedinaId"), eventoId = s.getString("eventoId"), lega = s.getString("lega"),
@@ -106,7 +107,7 @@ object Backup {
                     risultato = s.testo("risultato"), allerta = s.testo("allerta"), storico = s.testo("storico"),
                 )
             }
-            if (selezioni.any { it.schedinaId !in idSchedine }) throw BackupNonValido("Backup danneggiato: pronostici senza schedina")
+            if (selezioni.any { it.schedinaId !in idSchedine }) throw BackupNonValido(tr("Damaged backup: picks without a betslip", "Backup danneggiato: pronostici senza schedina"))
             val movimenti = r.lista("movimenti").map { m ->
                 MovimentoEntity(id = m.getLong("id"), data = m.getLong("data"), tipo = m.enumerato("tipo", TipoMovimento.entries),
                     importo = m.getDouble("importo"), schedinaId = m.lungo("schedinaId"))
@@ -134,7 +135,7 @@ object Backup {
         } catch (e: BackupNonValido) {
             throw e
         } catch (e: Exception) {
-            throw BackupNonValido("Backup danneggiato o incompleto", e)
+            throw BackupNonValido(tr("Damaged or incomplete backup", "Backup danneggiato o incompleto"), e)
         }
     }
 
@@ -151,7 +152,7 @@ object Backup {
     /** Valore di un elenco noto (stato, sport…): un valore sconosciuto renderebbe illeggibile lo storico. */
     private fun <E : Enum<E>> JSONObject.enumerato(k: String, valori: List<E>): String {
         val v = getString(k)
-        if (valori.none { it.name == v }) throw BackupNonValido("Backup danneggiato: valore \"$v\" non riconosciuto")
+        if (valori.none { it.name == v }) throw BackupNonValido(tr("Damaged backup: unrecognised value \"$v\"", "Backup danneggiato: valore \"$v\" non riconosciuto"))
         return v
     }
 }

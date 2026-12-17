@@ -1,6 +1,8 @@
 // Copyright © Roberto Di Flumeri
 package com.scouttable.app.ui.trend
 
+import com.scouttable.app.i18n.tr
+
 import com.scouttable.app.ui.common.GenderTabs
 import com.scouttable.app.ui.common.ofGender
 import androidx.compose.foundation.clickable
@@ -67,19 +69,19 @@ private fun roleGroups(sport: Sport): List<Pair<String, (Player) -> Boolean>> =
     if (sport.isBasket) {
         listOf(
             "Playmaker" to { p -> basketRoleOf(p.ruolo) == BasketRole.PLAYMAKER },
-            "Guardie" to { p -> basketRoleOf(p.ruolo) == BasketRole.GUARDIA },
-            "Ali piccole" to { p -> basketRoleOf(p.ruolo) == BasketRole.ALA_PICCOLA },
-            "Ali grandi" to { p -> basketRoleOf(p.ruolo) == BasketRole.ALA_GRANDE },
-            "Centri" to { p -> basketRoleOf(p.ruolo) == BasketRole.CENTRO },
-            "Ruolo non indicato" to { p -> basketRoleOf(p.ruolo) == null },
+            tr("Guards", "Guardie") to { p -> basketRoleOf(p.ruolo) == BasketRole.GUARDIA },
+            tr("Small forwards", "Ali piccole") to { p -> basketRoleOf(p.ruolo) == BasketRole.ALA_PICCOLA },
+            tr("Power forwards", "Ali grandi") to { p -> basketRoleOf(p.ruolo) == BasketRole.ALA_GRANDE },
+            tr("Centers", "Centri") to { p -> basketRoleOf(p.ruolo) == BasketRole.CENTRO },
+            tr("Position not specified", "Ruolo non indicato") to { p -> basketRoleOf(p.ruolo) == null },
         )
     } else {
         listOf(
-            "Portieri" to { p -> calcioRepartoOf(p.ruolo) == CalcioReparto.PORTIERE },
-            "Difensori" to { p -> calcioRepartoOf(p.ruolo) == CalcioReparto.DIFENSORE },
-            "Centrocampisti" to { p -> calcioRepartoOf(p.ruolo) == CalcioReparto.CENTROCAMPISTA },
-            "Attaccanti" to { p -> calcioRepartoOf(p.ruolo) == CalcioReparto.ATTACCANTE },
-            "Ruolo non indicato" to { p -> calcioRepartoOf(p.ruolo) == null },
+            tr("Goalkeepers", "Portieri") to { p -> calcioRepartoOf(p.ruolo) == CalcioReparto.PORTIERE },
+            tr("Defenders", "Difensori") to { p -> calcioRepartoOf(p.ruolo) == CalcioReparto.DIFENSORE },
+            tr("Midfielders", "Centrocampisti") to { p -> calcioRepartoOf(p.ruolo) == CalcioReparto.CENTROCAMPISTA },
+            tr("Forwards", "Attaccanti") to { p -> calcioRepartoOf(p.ruolo) == CalcioReparto.ATTACCANTE },
+            tr("Position not specified", "Ruolo non indicato") to { p -> calcioRepartoOf(p.ruolo) == null },
         )
     }
 
@@ -104,24 +106,24 @@ fun ArrowTrendSection(sport: Sport, players: List<Player>) {
     var expanded by rememberSaveable(sport) { mutableStateOf(setOf<String>()) }
 
     Column(modifier = Modifier.fillMaxWidth()) {
-        Text("Andamento per freccia", style = MaterialTheme.typography.titleMedium)
+        Text(tr("Trend by arrow", "Andamento per freccia"), style = MaterialTheme.typography.titleMedium)
         Text(
-            if (sport.isBasket) "Freccia su se l'Eff medio × 2 supera i minuti medi a partita, giù se è minore; " +
-                "trattino se pari o senza Eff/minuti (solo con l'URL Proballers)."
-            else "Freccia su se i gol superano le presenze diviso 2,5 (attaccanti), 5 (centrocampisti) o 10 " +
-                "(difensori); portieri con al massimo 1,15 gol subiti a partita. Trattino se il ruolo non è riconosciuto " +
-                "o mancano le presenze.",
+            if (sport.isBasket) tr("Arrow up if average Eff × 2 exceeds average minutes per game, down if lower; ", "Freccia su se l'Eff medio × 2 supera i minuti medi a partita, giù se è minore; ") +
+                tr("dash if equal or without Eff/minutes (only with the Proballers URL).", "trattino se pari o senza Eff/minuti (solo con l'URL Proballers).")
+            else tr("Arrow up if goals exceed appearances divided by 2.5 (forwards), 5 (midfielders) or 10 ", "Freccia su se i gol superano le presenze diviso 2,5 (attaccanti), 5 (centrocampisti) o 10 ") +
+                tr("(defenders); goalkeepers with at most 1.15 goals conceded per game. Dash if the position isn't recognised ", "(difensori); portieri con al massimo 1,15 gol subiti a partita. Trattino se il ruolo non è riconosciuto ") +
+                tr("or appearances are missing.", "o mancano le presenze."),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 4.dp, bottom = 12.dp),
         )
         if (groups.isEmpty()) {
-            Text("Nessun giocatore in lista.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(tr("No players in the list.", "Nessun giocatore in lista."), color = MaterialTheme.colorScheme.onSurfaceVariant)
             return@Column
         }
         // Totale di tutti i ruoli.
         ArrowCounts(
-            label = "Tutti i giocatori",
+            label = tr("All players", "Tutti i giocatori"),
             up = groups.sumOf { it.up.size },
             down = groups.sumOf { it.down.size },
             flat = groups.sumOf { it.flat.size },
@@ -149,7 +151,7 @@ fun ArrowTrendSection(sport: Sport, players: List<Player>) {
                         )
                         Icon(
                             if (open) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                            contentDescription = if (open) "Chiudi" else "Mostra giocatori",
+                            contentDescription = if (open) tr("Close", "Chiudi") else tr("Show players", "Mostra giocatori"),
                         )
                     }
                     if (open) {
@@ -222,51 +224,51 @@ fun CalcioTrendScreen(padding: PaddingValues) {
         GenderTabs(female, { female = it }, modifier = Modifier.padding(bottom = 8.dp))
         ArrowTrendSection(Sport.CALCIO, players)
         Spacer(modifier = Modifier.size(28.dp))
-        Text("Andamento preferiti ⭐", style = MaterialTheme.typography.titleMedium)
+        Text(tr("Favourites trend ⭐", "Andamento preferiti ⭐"), style = MaterialTheme.typography.titleMedium)
         Text(
-            "Distribuzione dei soli giocatori con la stella per decennio di nascita, reparto e rendimento " +
-                "rispetto alla soglia stella del loro ruolo.",
+            tr("Distribution of starred players only by decade of birth, unit and performance ", "Distribuzione dei soli giocatori con la stella per decennio di nascita, reparto e rendimento ") +
+                tr("relative to their position's star threshold.", "rispetto alla soglia stella del loro ruolo."),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 4.dp, bottom = 16.dp),
         )
         if (starPlayers.size < 2) {
             Text(
-                "Servono almeno due preferiti per costruire i grafici.",
+                tr("At least two favourites are needed to build the charts.", "Servono almeno due preferiti per costruire i grafici."),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         } else {
             val withYear = starPlayers.filter { it.anno > 0 }
             if (withYear.isNotEmpty()) {
-                TrendPieCard("Per decennio di nascita", decadeSlices(withYear))
+                TrendPieCard(tr("By decade of birth", "Per decennio di nascita"), decadeSlices(withYear))
                 Spacer(modifier = Modifier.size(20.dp))
             }
-            TrendPieCard("Per reparto", repartoSlices(starPlayers))
+            TrendPieCard(tr("By unit", "Per reparto"), repartoSlices(starPlayers))
             Spacer(modifier = Modifier.size(20.dp))
-            TrendPieCard("Per rendimento (rispetto alla soglia stella)", rendimentoSlices(starPlayers))
+            TrendPieCard(tr("By performance (relative to the star threshold)", "Per rendimento (rispetto alla soglia stella)"), rendimentoSlices(starPlayers))
         }
     }
 }
 
 private fun repartoSlices(players: List<Player>): List<Slice> {
     val order = listOf(
-        CalcioReparto.PORTIERE to "Portieri",
-        CalcioReparto.DIFENSORE to "Difensori",
-        CalcioReparto.CENTROCAMPISTA to "Centrocampisti",
-        CalcioReparto.ATTACCANTE to "Attaccanti",
+        CalcioReparto.PORTIERE to tr("Goalkeepers", "Portieri"),
+        CalcioReparto.DIFENSORE to tr("Defenders", "Difensori"),
+        CalcioReparto.CENTROCAMPISTA to tr("Midfielders", "Centrocampisti"),
+        CalcioReparto.ATTACCANTE to tr("Forwards", "Attaccanti"),
     )
     val byReparto = players.groupingBy { calcioRepartoOf(it.ruolo) }.eachCount()
     val entries = order.mapNotNull { (r, label) -> byReparto[r]?.let { label to it } } +
-        listOfNotNull(byReparto[null]?.let { "Altro" to it })
+        listOfNotNull(byReparto[null]?.let { tr("Other", "Altro") to it })
     return colorize(entries)
 }
 
 // Fasce del rapporto rendimento/soglia stella, in percentuale.
-private val rendimentoBands = listOf(
-    0 to "Sotto soglia",
+private val rendimentoBands get() = listOf(
+    0 to tr("Below threshold", "Sotto soglia"),
     100 to "100-150%",
     150 to "150-200%",
-    200 to "Oltre 200%",
+    200 to tr("Over 200%", "Oltre 200%"),
 )
 
 private fun rendimentoSlices(players: List<Player>): List<Slice> {

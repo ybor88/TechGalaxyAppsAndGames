@@ -22,6 +22,7 @@ import com.lifehub.ai.ui.C
 import com.lifehub.ai.ui.componenti.*
 import java.time.LocalDate
 import java.time.YearMonth
+import com.lifehub.ai.i18n.tr
 
 @Composable
 fun FinanzeSchermata(vm: AppViewModel, indietro: () -> Unit) {
@@ -37,42 +38,42 @@ fun FinanzeSchermata(vm: AppViewModel, indietro: () -> Unit) {
 
     Box(Modifier.fillMaxSize()) {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 90.dp)) {
-            item { BarraTitolo("Finanze", "Entrate, uscite e budget", indietro) }
+            item { BarraTitolo(tr("Finances", "Finanze"), tr("Income, expenses and budget", "Entrate, uscite e budget"), indietro) }
             item {
                 Column(Modifier.padding(horizontal = 16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        IconButton({ mese = mese.minusMonths(1) }) { Icon(Icons.Filled.ChevronLeft, "Mese precedente") }
+                        IconButton({ mese = mese.minusMonths(1) }) { Icon(Icons.Filled.ChevronLeft, tr("Previous month", "Mese precedente")) }
                         Text(Formati.meseAnno(mese.atDay(1)), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
-                        IconButton({ mese = mese.plusMonths(1) }, enabled = mese < YearMonth.from(oggi)) { Icon(Icons.Filled.ChevronRight, "Mese successivo") }
+                        IconButton({ mese = mese.plusMonths(1) }, enabled = mese < YearMonth.from(oggi)) { Icon(Icons.Filled.ChevronRight, tr("Next month", "Mese successivo")) }
                     }
                     Scheda(brush = C.GradienteCard, bordo = C.Bordo2) {
-                        Text("Saldo del mese", color = C.Tenue, fontSize = 13.sp)
+                        Text(tr("Month balance", "Saldo del mese"), color = C.Tenue, fontSize = 13.sp)
                         Text(Formati.euro(tot.saldoCent), fontSize = 30.sp, fontWeight = FontWeight.ExtraBold, color = if (tot.saldoCent >= 0) C.Testo else C.Rosso)
                         Spacer(Modifier.height(10.dp))
                         Row {
-                            Totale("Entrate", tot.entrateCent, C.Verde, Icons.Filled.ArrowDownward, Modifier.weight(1f))
-                            Totale("Uscite", tot.usciteCent, C.Rosa, Icons.Filled.ArrowUpward, Modifier.weight(1f))
+                            Totale(tr("Income", "Entrate"), tot.entrateCent, C.Verde, Icons.Filled.ArrowDownward, Modifier.weight(1f))
+                            Totale(tr("Expenses", "Uscite"), tot.usciteCent, C.Rosa, Icons.Filled.ArrowUpward, Modifier.weight(1f))
                         }
                         if (tot.entrateCent > 0) {
                             Spacer(Modifier.height(8.dp))
-                            Text("Hai messo da parte il ${tot.risparmioPerc.coerceAtLeast(0)}% delle entrate", fontSize = 13.sp, color = C.Tenue)
+                            Text(tr("You've put aside ${tot.risparmioPerc.coerceAtLeast(0)}% of your income", "Hai messo da parte il ${tot.risparmioPerc.coerceAtLeast(0)}% delle entrate"), fontSize = 13.sp, color = C.Tenue)
                         }
                         if (mese == YearMonth.from(oggi) && tot.usciteCent > 0) {
-                            Text("Proiezione uscite a fine mese: ${Formati.euro(Report.proiezioneUscite(movimenti, oggi), true)}", fontSize = 13.sp, color = C.Tenue)
+                            Text(tr("Projected expenses at month end: ${Formati.euro(Report.proiezioneUscite(movimenti, oggi), true)}", "Proiezione uscite a fine mese: ${Formati.euro(Report.proiezioneUscite(movimenti, oggi), true)}"), fontSize = 13.sp, color = C.Tenue)
                         }
                     }
                     Spacer(Modifier.height(12.dp))
-                    Chips(listOf("movimenti" to "Movimenti", "budget" to "Budget", "categorie" to "Per categoria"), vista) { vista = it }
+                    Chips(listOf("movimenti" to tr("Transactions", "Movimenti"), "budget" to tr("Budget", "Budget"), "categorie" to tr("By category", "Per categoria")), vista) { vista = it }
                     Spacer(Modifier.height(8.dp))
                 }
             }
             when (vista) {
                 "movimenti" -> {
-                    if (delMese.isEmpty()) item { Box(Modifier.padding(16.dp)) { Vuoto(Icons.Filled.Receipt, "Nessun movimento in questo mese. Tocca + oppure scrivi all'assistente \"ho speso 20 euro di benzina\".") } }
+                    if (delMese.isEmpty()) item { Box(Modifier.padding(16.dp)) { Vuoto(Icons.Filled.Receipt, tr("No transactions this month. Tap + or tell the assistant \"I spent 20 euros on fuel\".", "Nessun movimento in questo mese. Tocca + oppure scrivi all'assistente \"ho speso 20 euro di benzina\".")) } }
                     items(delMese, key = { it.id }) { m -> RigaMovimento(m, oggi) { modifica = m } }
                 }
                 "budget" -> {
-                    item { Text("Tocca una categoria per impostare il limite mensile.", color = C.Tenue, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) }
+                    item { Text(tr("Tap a category to set the monthly limit.", "Tocca una categoria per impostare il limite mensile."), color = C.Tenue, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) }
                     items(CategoriaSpesa.uscite.sortedByDescending { c -> budget.any { it.categoria == c } }) { c ->
                         val b = budget.firstOrNull { it.categoria == c }
                         val speso = Report.spesoCategoria(movimenti, mese, c)
@@ -87,7 +88,7 @@ fun FinanzeSchermata(vm: AppViewModel, indietro: () -> Unit) {
                                 val p = speso.toFloat() / b.limiteCent
                                 Spacer(Modifier.height(8.dp))
                                 BarraProgresso(p, if (p > 1f) C.Rosso else if (p > .8f) C.Arancio else C.spesa(c))
-                                if (p > 1f) Text("Superato di ${Formati.euro(speso - b.limiteCent, true)}", fontSize = 12.sp, color = C.Rosso, modifier = Modifier.padding(top = 4.dp))
+                                if (p > 1f) Text(tr("Over by ${Formati.euro(speso - b.limiteCent, true)}", "Superato di ${Formati.euro(speso - b.limiteCent, true)}"), fontSize = 12.sp, color = C.Rosso, modifier = Modifier.padding(top = 4.dp))
                             }
                         }
                     }
@@ -96,12 +97,12 @@ fun FinanzeSchermata(vm: AppViewModel, indietro: () -> Unit) {
                     val cat = Report.spesePerCategoria(movimenti, mese)
                     item {
                         Column(Modifier.padding(horizontal = 16.dp)) {
-                            if (cat.isEmpty()) Vuoto(Icons.Filled.PieChart, "Nessuna spesa in questo mese.")
+                            if (cat.isEmpty()) Vuoto(Icons.Filled.PieChart, tr("No expenses this month.", "Nessuna spesa in questo mese."))
                             else Scheda {
                                 Box(Modifier.fillMaxWidth().height(190.dp), contentAlignment = Alignment.Center) {
                                     Ciambella(cat.map { it.second.toFloat() }, cat.map { C.spesa(it.first) }, Modifier.size(180.dp))
                                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                        Text("Uscite", color = C.Tenue, fontSize = 12.sp)
+                                        Text(tr("Expenses", "Uscite"), color = C.Tenue, fontSize = 12.sp)
                                         Text(Formati.euro(tot.usciteCent, true), fontWeight = FontWeight.Bold, fontSize = 20.sp)
                                     }
                                 }
@@ -123,7 +124,7 @@ fun FinanzeSchermata(vm: AppViewModel, indietro: () -> Unit) {
         }
         FloatingActionButton({ modifica = Movimento(tipo = TipoMovimento.USCITA, importoCent = 0, categoria = CategoriaSpesa.SPESA, descrizione = "",
             giorno = (if (mese == YearMonth.from(oggi)) oggi else mese.atEndOfMonth()).toEpochDay()) },
-            Modifier.align(Alignment.BottomEnd).padding(18.dp), containerColor = C.Indaco, contentColor = Color.White) { Icon(Icons.Filled.Add, "Nuovo movimento") }
+            Modifier.align(Alignment.BottomEnd).padding(18.dp), containerColor = C.Indaco, contentColor = Color.White) { Icon(Icons.Filled.Add, tr("New transaction", "Nuovo movimento")) }
     }
 
     modifica?.let { m ->
@@ -131,10 +132,10 @@ fun FinanzeSchermata(vm: AppViewModel, indietro: () -> Unit) {
     }
     budgetDa?.let { c ->
         var testo by remember(c) { mutableStateOf(testoImporto(budget.firstOrNull { it.categoria == c }?.limiteCent)) }
-        Modulo("Budget: ${c.etichetta}", onSalva = { vm.salvaBudget(c, centesimiDa(testo) ?: 0); budgetDa = null }, onChiudi = { budgetDa = null }) {
-            Text("Limite mensile di spesa. Lascia vuoto per toglierlo.", color = C.Tenue, fontSize = 13.sp)
+        Modulo(tr("Budget: ${c.etichetta}", "Budget: ${c.etichetta}"), onSalva = { vm.salvaBudget(c, centesimiDa(testo) ?: 0); budgetDa = null }, onChiudi = { budgetDa = null }) {
+            Text(tr("Monthly spending limit. Leave empty to remove it.", "Limite mensile di spesa. Lascia vuoto per toglierlo."), color = C.Tenue, fontSize = 13.sp)
             Spacer(Modifier.height(8.dp))
-            Campo(testo, { testo = it }, "Limite (€)", numerico = true)
+            Campo(testo, { testo = it }, tr("Limit (€)", "Limite (€)"), numerico = true)
         }
     }
 }
@@ -157,7 +158,7 @@ private fun RigaMovimento(m: Movimento, oggi: LocalDate, onClick: () -> Unit) {
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(m.descrizione, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(m.categoria.etichetta + " · " + Formati.relativo(LocalDate.ofEpochDay(m.giorno), oggi) + if (m.ricorrente) " · ogni mese" else "", fontSize = 12.sp, color = C.Tenue)
+                Text(m.categoria.etichetta + " · " + Formati.relativo(LocalDate.ofEpochDay(m.giorno), oggi) + if (m.ricorrente) tr(" · every month", " · ogni mese") else "", fontSize = 12.sp, color = C.Tenue)
             }
             Text((if (entrata) "+" else "−") + Formati.euro(m.importoCent), fontWeight = FontWeight.Bold, color = if (entrata) C.Verde else C.Testo)
         }
@@ -181,22 +182,22 @@ private fun ModuloMovimento(iniziale: Movimento, onSalva: (Movimento) -> Unit, o
     var giorno by remember { mutableStateOf(LocalDate.ofEpochDay(iniziale.giorno)) }
     var ricorrente by remember { mutableStateOf(iniziale.ricorrente) }
     val cent = centesimiDa(importo)
-    Modulo(if (iniziale.id == 0L) "Nuovo movimento" else "Modifica movimento", salvabile = cent != null && cent > 0, onChiudi = onChiudi, onElimina = onElimina, onSalva = {
+    Modulo(if (iniziale.id == 0L) tr("New transaction", "Nuovo movimento") else tr("Edit transaction", "Modifica movimento"), salvabile = cent != null && cent > 0, onChiudi = onChiudi, onElimina = onElimina, onSalva = {
         onSalva(iniziale.copy(tipo = tipo, importoCent = cent ?: 0, categoria = categoria, descrizione = descrizione.trim().ifBlank { categoria.etichetta },
             giorno = giorno.toEpochDay(), ricorrente = ricorrente))
     }) {
-        Chips(listOf("USCITA" to "Uscita", "ENTRATA" to "Entrata"), tipo.name) {
+        Chips(listOf("USCITA" to tr("Expense", "Uscita"), "ENTRATA" to tr("Income", "Entrata")), tipo.name) {
             tipo = TipoMovimento.valueOf(it)
             categoria = if (tipo == TipoMovimento.ENTRATA) CategoriaSpesa.STIPENDIO else CategoriaSpesa.SPESA
         }
         Spacer(Modifier.height(10.dp))
-        Campo(importo, { importo = it }, "Importo (€)", numerico = true, segnaposto = "Es. 12,50")
-        Selettore("Categoria", if (tipo == TipoMovimento.ENTRATA) CategoriaSpesa.entrate else CategoriaSpesa.uscite, categoria, { it.etichetta }) { categoria = it }
+        Campo(importo, { importo = it }, tr("Amount (€)", "Importo (€)"), numerico = true, segnaposto = tr("E.g. 12.50", "Es. 12,50"))
+        Selettore(tr("Category", "Categoria"), if (tipo == TipoMovimento.ENTRATA) CategoriaSpesa.entrate else CategoriaSpesa.uscite, categoria, { it.etichetta }) { categoria = it }
         Campo(descrizione, {
             descrizione = it
             if (tipo == TipoMovimento.USCITA && iniziale.id == 0L) LinguaggioIt.categoriaSpesa(it).let { c -> if (c != CategoriaSpesa.ALTRO) categoria = c }
-        }, "Descrizione")
-        CampoData("Data", giorno, { if (it != null) giorno = it })
-        Interruttore("Si ripete ogni mese", "Es. affitto, abbonamenti, stipendio", ricorrente) { ricorrente = it }
+        }, tr("Description", "Descrizione"))
+        CampoData(tr("Date", "Data"), giorno, { if (it != null) giorno = it })
+        Interruttore(tr("Repeats every month", "Si ripete ogni mese"), tr("E.g. rent, subscriptions, salary", "Es. affitto, abbonamenti, stipendio"), ricorrente) { ricorrente = it }
     }
 }

@@ -1,5 +1,7 @@
 package com.scouttable.app.ui.drive
 
+import com.scouttable.app.i18n.tr
+
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
@@ -50,12 +52,12 @@ fun DriveBackupDialog(onDismiss: () -> Unit) {
     ) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
         scope.launch {
-            statusMessage = "Esportazione in corso..."
+            statusMessage = tr("Exporting...", "Esportazione in corso...")
             val result = BackupManager.exportTo(context, uri)
             statusMessage = if (result.isSuccess) {
-                "Backup esportato."
+                tr("Backup exported.", "Backup esportato.")
             } else {
-                "Errore: ${result.exceptionOrNull()?.message}"
+                tr("Error: ${result.exceptionOrNull()?.message}", "Errore: ${result.exceptionOrNull()?.message}")
             }
         }
     }
@@ -65,12 +67,12 @@ fun DriveBackupDialog(onDismiss: () -> Unit) {
     ) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
         scope.launch {
-            statusMessage = "Importazione in corso..."
+            statusMessage = tr("Importing...", "Importazione in corso...")
             val result = BackupManager.importFrom(context, uri)
             statusMessage = if (result.isSuccess) {
-                "Dati importati. Riavvia l'app per vederli."
+                tr("Data imported. Restart the app to see it.", "Dati importati. Riavvia l'app per vederli.")
             } else {
-                "Errore: ${result.exceptionOrNull()?.message}"
+                tr("Error: ${result.exceptionOrNull()?.message}", "Errore: ${result.exceptionOrNull()?.message}")
             }
         }
     }
@@ -90,18 +92,18 @@ fun DriveBackupDialog(onDismiss: () -> Unit) {
                     .padding(24.dp)
                     .verticalScroll(rememberScrollState()),
             ) {
-                Text("Backup dati", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text(tr("Data backup", "Backup dati"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
 
                 Text(
-                    "Esporta un file di backup e salvalo dove preferisci (es. una cartella su " +
-                        "Google Drive, se l'app Drive è installata comparirà tra le posizioni " +
-                        "disponibili). Per ripristinare, importa quel file su questo o un altro " +
-                        "dispositivo.\n\nIl backup contiene tutto: giocatori di calcio, basket e basket " +
-                        "regionale, atleti di Lotta, MotoGP e Formula 1 e giocatori di Football, Rugby e Hockey, con statistiche, stelle, visionati " +
-                        "e link delle fonti, le immagini e le foto scelte " +
-                        "a mano dalla galleria e i dati di Detentori e NBA vs mondo. Stemmi e foto presi da " +
-                        "internet si ricaricano da soli dai loro siti. L'importazione sostituisce " +
-                        "i dati presenti sul telefono.",
+                    tr("Export a backup file and save it wherever you like (e.g. a folder on ", "Esporta un file di backup e salvalo dove preferisci (es. una cartella su ") +
+                        tr("Google Drive: if the Drive app is installed it will appear among the available ", "Google Drive, se l'app Drive è installata comparirà tra le posizioni ") +
+                        tr("locations). To restore, import that file on this or another ", "disponibili). Per ripristinare, importa quel file su questo o un altro ") +
+                        tr("device.\n\nThe backup contains everything: football, basketball and regional ", "dispositivo.\n\nIl backup contiene tutto: giocatori di calcio, basket e basket ") +
+                        tr("basketball players, with statistics, stars, scouted flags ", "regionale, con statistiche, stelle, visionati ") +
+                        tr("and source links, the images and photos picked ", "e link delle fonti, le immagini e le foto scelte ") +
+                        tr("by hand from the gallery and the Holders and NBA vs world data. Crests and photos taken from ", "a mano dalla galleria e i dati di Detentori e NBA vs mondo. Stemmi e foto presi da ") +
+                        tr("the internet reload by themselves from their sites. Importing replaces ", "internet si ricaricano da soli dai loro siti. L'importazione sostituisce ") +
+                        tr("the data on the phone.", "i dati presenti sul telefono."),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.padding(top = 16.dp),
                 )
@@ -113,16 +115,16 @@ fun DriveBackupDialog(onDismiss: () -> Unit) {
                     modifier = Modifier.fillMaxWidth().padding(top = 20.dp),
                     onClick = { exportLauncher.launch(BackupManager.BACKUP_FILE_NAME) },
                 ) {
-                    Text("Esporta backup")
+                    Text(tr("Export backup", "Esporta backup"))
                 }
                 OutlinedButton(
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                     onClick = { importLauncher.launch(arrayOf(BackupManager.BACKUP_MIME_TYPE, "application/octet-stream", "application/x-sqlite3", "*/*")) },
                 ) {
-                    Text("Importa backup")
+                    Text(tr("Import backup", "Importa backup"))
                 }
                 OutlinedButton(modifier = Modifier.fillMaxWidth().padding(top = 8.dp), onClick = onDismiss) {
-                    Text("Chiudi")
+                    Text(tr("Close", "Chiudi"))
                 }
             }
         }

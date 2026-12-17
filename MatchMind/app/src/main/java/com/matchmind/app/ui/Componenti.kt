@@ -35,8 +35,10 @@ import java.util.Locale
 
 private val italiano = Locale.ITALY
 private val euro = NumberFormat.getCurrencyInstance(italiano)
-private val dataOra = DateTimeFormatter.ofPattern("EEE d MMM, HH:mm", italiano)
-private val data = DateTimeFormatter.ofPattern("d MMM yyyy", italiano)
+/** Lingua delle date: segue lo switch IT/EN. */
+internal val linguaDate: Locale get() = if (com.matchmind.app.i18n.L10n.isIt) italiano else Locale.UK
+private val dataOra get() = DateTimeFormatter.ofPattern("EEE d MMM, HH:mm", linguaDate)
+private val data get() = DateTimeFormatter.ofPattern("d MMM yyyy", linguaDate)
 
 fun Double.euro(): String = euro.format(this)
 fun Double.euroConSegno(): String = (if (this > 0) "+" else "") + euro.format(this)

@@ -9,6 +9,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class PlayerDuplicatesTest {
+    @org.junit.Before fun lingua() { com.scouttable.app.i18n.L10n.lang = "it" }
+
 
     private fun p(
         id: String, nome: String, anno: Int = 1990, nazione: String = "Italia", url: String? = null,

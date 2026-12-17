@@ -120,10 +120,10 @@ class Repository(private val context: Context) {
     private fun categoriaImpegno(titolo: String): CategoriaImpegno {
         val n = LinguaggioIt.normalizza(titolo)
         return when {
-            Regex("riunion|call|meeting|cliente|report|colloquio|ufficio|lavoro|progetto").containsMatchIn(n) -> CategoriaImpegno.LAVORO
-            Regex("medic|dentist|visita|palestra|allenament|corsa|yoga|analisi").containsMatchIn(n) -> CategoriaImpegno.SALUTE
-            Regex("mamma|papa|figli|famiglia|nonn|compleanno|bambin").containsMatchIn(n) -> CategoriaImpegno.FAMIGLIA
-            Regex("lezione|esame|corso|studio|scuola|universita").containsMatchIn(n) -> CategoriaImpegno.STUDIO
+            Regex("riunion|call|meeting|cliente|report|colloquio|ufficio|lavoro|progetto|client|interview|office|work|project").containsMatchIn(n) -> CategoriaImpegno.LAVORO
+            Regex("medic|dentist|visita|palestra|allenament|corsa|yoga|analisi|doctor|gym|workout|run|check-?up").containsMatchIn(n) -> CategoriaImpegno.SALUTE
+            Regex("mamma|papa|figli|famiglia|nonn|compleanno|bambin|mum|mom|dad|kids|family|grand|birthday").containsMatchIn(n) -> CategoriaImpegno.FAMIGLIA
+            Regex("lezione|esame|corso|studio|scuola|universita|lesson|exam|course|study|school|university|class").containsMatchIn(n) -> CategoriaImpegno.STUDIO
             else -> CategoriaImpegno.PERSONALE
         }
     }

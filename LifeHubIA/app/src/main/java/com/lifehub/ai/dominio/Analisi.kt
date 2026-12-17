@@ -5,6 +5,7 @@ import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.temporal.ChronoUnit
+import com.lifehub.ai.i18n.tr
 
 /** Tutti i dati dell'utente in un momento: l'assistente e i suggerimenti lavorano su questa fotografia. */
 data class Istantanea(
@@ -41,7 +42,10 @@ object Ricorrenze {
         impegni.filter { cadeIl(it, g) }.sortedWith(compareBy({ it.minuti ?: -1 }, { it.titolo }))
 }
 
-enum class StatoScadenza(val etichetta: String) { SCADUTO("Scaduto"), IN_SCADENZA("In scadenza"), VALIDO("Valido"), SENZA_SCADENZA("Senza scadenza") }
+enum class StatoScadenza(private val etichettaF: () -> String) { SCADUTO({ tr("Expired", "Scaduto") }), IN_SCADENZA({ tr("Expiring", "In scadenza") }), VALIDO({ tr("Valid", "Valido") }), SENZA_SCADENZA({ tr("No expiry", "Senza scadenza") })
+    ;
+    val etichetta: String get() = etichettaF()
+}
 
 object Scadenze {
     fun giorniMancanti(d: Documento, oggi: LocalDate): Long? = d.scadenza?.let { it - oggi.toEpochDay() }
@@ -60,13 +64,13 @@ object Scadenze {
         documenti.filter { stato(it, oggi) in setOf(StatoScadenza.SCADUTO, StatoScadenza.IN_SCADENZA) }.sortedBy { it.scadenza }
 
     fun descrizione(d: Documento, oggi: LocalDate): String {
-        val g = giorniMancanti(d, oggi) ?: return "nessuna scadenza"
+        val g = giorniMancanti(d, oggi) ?: return tr("no expiry", "nessuna scadenza")
         return when {
-            g < -1 -> "scaduto da ${-g} giorni"
-            g == -1L -> "scaduto ieri"
-            g == 0L -> "scade oggi"
-            g == 1L -> "scade domani"
-            else -> "scade tra $g giorni"
+            g < -1 -> tr("expired ${-g} days ago", "scaduto da ${-g} giorni")
+            g == -1L -> tr("expired yesterday", "scaduto ieri")
+            g == 0L -> tr("expires today", "scade oggi")
+            g == 1L -> tr("expires tomorrow", "scade domani")
+            else -> tr("expires in $g days", "scade tra $g giorni")
         }
     }
 }

@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.lifehub.ai.ui.componenti.*
 import com.lifehub.ai.ui.schermate.*
+import com.lifehub.ai.i18n.tr
 
 enum class Schermata { HOME, AGENDA, ASSISTENTE, REPORT, PROFILO, ATTIVITA, FINANZE, DOCUMENTI, SALUTE, OBIETTIVI }
 
@@ -85,16 +86,16 @@ private fun BarraInferiore(attiva: Schermata?, vai: (Schermata) -> Unit) {
         HorizontalDivider(color = C.Bordo)
         Row(Modifier.fillMaxWidth().navigationBarsPadding().height(68.dp), verticalAlignment = Alignment.CenterVertically) {
             VoceBarra("Home", Icons.Outlined.Home, Icons.Filled.Home, attiva == Schermata.HOME) { vai(Schermata.HOME) }
-            VoceBarra("Agenda", Icons.Outlined.CalendarMonth, Icons.Filled.CalendarMonth, attiva == Schermata.AGENDA) { vai(Schermata.AGENDA) }
+            VoceBarra(tr("Agenda", "Agenda"), Icons.Outlined.CalendarMonth, Icons.Filled.CalendarMonth, attiva == Schermata.AGENDA) { vai(Schermata.AGENDA) }
             Column(Modifier.weight(1f).clickable { vai(Schermata.ASSISTENTE) }, horizontalAlignment = Alignment.CenterHorizontally) {
                 Box(Modifier.size(46.dp).clip(CircleShape).background(C.Gradiente)
                     .then(if (attiva == Schermata.ASSISTENTE) Modifier.border(2.dp, Color.White, CircleShape) else Modifier), contentAlignment = Alignment.Center) {
                     Icon(Icons.Filled.AutoAwesome, null, tint = Color.White, modifier = Modifier.size(24.dp))
                 }
-                Text("Assistente IA", fontSize = 10.sp, color = if (attiva == Schermata.ASSISTENTE) Color.White else C.Tenue, maxLines = 1)
+                Text(tr("AI Assistant", "Assistente IA"), fontSize = 10.sp, color = if (attiva == Schermata.ASSISTENTE) Color.White else C.Tenue, maxLines = 1)
             }
             VoceBarra("Report", Icons.Outlined.BarChart, Icons.Filled.BarChart, attiva == Schermata.REPORT) { vai(Schermata.REPORT) }
-            VoceBarra("Profilo", Icons.Outlined.Person, Icons.Filled.Person, attiva == Schermata.PROFILO) { vai(Schermata.PROFILO) }
+            VoceBarra(tr("Profile", "Profilo"), Icons.Outlined.Person, Icons.Filled.Person, attiva == Schermata.PROFILO) { vai(Schermata.PROFILO) }
         }
     }
 }
@@ -116,27 +117,29 @@ private fun Benvenuto(vm: AppViewModel, chiediNotifiche: () -> Unit) {
         Modifier.fillMaxSize().background(C.Sfondo).verticalScroll(rememberScrollState()).statusBarsPadding().navigationBarsPadding().imePadding().padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Spacer(Modifier.height(30.dp))
+        Spacer(Modifier.height(16.dp))
+        com.lifehub.ai.i18n.LanguageSwitch(accent = C.Viola, onAccent = androidx.compose.ui.graphics.Color.White, textColor = C.Testo)
+        Spacer(Modifier.height(14.dp))
         Box(Modifier.size(96.dp).clip(RoundedCornerShape(28.dp)).background(C.Gradiente), contentAlignment = Alignment.Center) {
             Icon(Icons.Filled.AutoAwesome, null, tint = Color.White, modifier = Modifier.size(52.dp))
         }
         Spacer(Modifier.height(20.dp))
         Text("LifeHub AI", style = MaterialTheme.typography.headlineMedium)
-        Text("La tua vita, organizzata in un unico posto", color = C.Tenue, textAlign = TextAlign.Center)
+        Text(tr("Your life, organised in one place", "La tua vita, organizzata in un unico posto"), color = C.Tenue, textAlign = TextAlign.Center)
         Spacer(Modifier.height(22.dp))
-        Campo(nome, { nome = it.take(30) }, "Come ti chiami?")
-        Interruttore("Carica dati di esempio", "Per provare subito l'app; puoi cancellarli dal Profilo", esempi) { esempi = it }
+        Campo(nome, { nome = it.take(30) }, tr("What's your name?", "Come ti chiami?"))
+        Interruttore(tr("Load sample data", "Carica dati di esempio"), tr("To try the app straight away; you can delete it from Profile", "Per provare subito l'app; puoi cancellarli dal Profilo"), esempi) { esempi = it }
         Spacer(Modifier.height(16.dp))
-        BottoneGradiente("Inizia", Icons.Filled.ArrowForward, Modifier.fillMaxWidth(), abilitato = nome.isNotBlank()) {
+        BottoneGradiente(tr("Start", "Inizia"), Icons.Filled.ArrowForward, Modifier.fillMaxWidth(), abilitato = nome.isNotBlank()) {
             vm.completaBenvenuto(nome, esempi)
         }
         Spacer(Modifier.height(26.dp))
         listOf(
-            Triple(Icons.Filled.CalendarMonth, "Agenda intelligente", "Impegni, ricorrenze e promemoria") to C.Blu,
-            Triple(Icons.Filled.AccountBalanceWallet, "Finanze personali", "Entrate, uscite e budget mensili") to C.Verde,
-            Triple(Icons.Filled.Description, "Documenti e scadenze", "CIE, SPID, bollette, assicurazioni, revisioni") to C.Arancio,
-            Triple(Icons.Filled.Favorite, "Salute e obiettivi", "Abitudini, allenamenti e traguardi") to C.Rosa,
-            Triple(Icons.Filled.AutoAwesome, "Assistente IA", "Scrivi come parli: \"riunione domani alle 10\"") to C.Viola,
+            Triple(Icons.Filled.CalendarMonth, tr("Smart agenda", "Agenda intelligente"), tr("Events, recurrences and reminders", "Impegni, ricorrenze e promemoria")) to C.Blu,
+            Triple(Icons.Filled.AccountBalanceWallet, tr("Personal finances", "Finanze personali"), tr("Income, expenses and monthly budgets", "Entrate, uscite e budget mensili")) to C.Verde,
+            Triple(Icons.Filled.Description, tr("Documents and deadlines", "Documenti e scadenze"), tr("ID cards, SPID, bills, insurance, car inspections", "CIE, SPID, bollette, assicurazioni, revisioni")) to C.Arancio,
+            Triple(Icons.Filled.Favorite, tr("Health and goals", "Salute e obiettivi"), tr("Habits, workouts and milestones", "Abitudini, allenamenti e traguardi")) to C.Rosa,
+            Triple(Icons.Filled.AutoAwesome, tr("AI Assistant", "Assistente IA"), tr("Write the way you talk: \"meeting tomorrow at 10\"", "Scrivi come parli: \"riunione domani alle 10\"")) to C.Viola,
         ).forEach { (t, col) ->
             Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 IconaTonda(t.first, col)
@@ -145,7 +148,7 @@ private fun Benvenuto(vm: AppViewModel, chiediNotifiche: () -> Unit) {
             }
         }
         Spacer(Modifier.height(16.dp))
-        Text("Tutti i dati restano sul tuo telefono: niente account, niente cloud.", fontSize = 12.sp, color = C.Tenue, textAlign = TextAlign.Center)
+        Text(tr("All data stays on your phone: no account, no cloud.", "Tutti i dati restano sul tuo telefono: niente account, niente cloud."), fontSize = 12.sp, color = C.Tenue, textAlign = TextAlign.Center)
         Text("© Roberto Di Flumeri", fontSize = 12.sp, color = C.Tenue, modifier = Modifier.padding(top = 6.dp))
     }
 }

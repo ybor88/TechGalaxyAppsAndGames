@@ -1,11 +1,11 @@
 // Copyright © Roberto Di Flumeri
 package com.scouttable.app.ui.ranking
 
+import com.scouttable.app.i18n.tr
+
 import com.scouttable.app.data.Player
 import com.scouttable.app.data.Sport
-import com.scouttable.app.data.athlete.AthleteScoring
-import com.scouttable.app.data.athlete.isFemale
-import com.scouttable.app.data.athlete.labelFor
+import com.scouttable.app.data.isFemale
 import com.scouttable.app.data.ranking.PlayerScoring
 
 // effMedio = 0 significa "mai calcolato" (nessun URL Proballers incollato), non un vero Eff
@@ -18,14 +18,6 @@ internal fun basketRanking(players: List<Player>): List<Player> =
 internal fun calcioRanking(filtro: CalcioRuoloFiltro, players: List<Player>): List<Player> =
     players.filter { it.presenze > 0 && matchesRuolo(filtro, it.ruolo) }
         .sortedByDescending { scoreFor(filtro, it) }
-
-/** Classifica generale di uno sport individuale (nelle lotte solo il genere [female]) con la sua etichetta. */
-private fun athleteRanking(sport: Sport, players: List<Player>, female: Boolean): Pair<List<Player>, String> {
-    val metric = AthleteScoring.generalMetric(sport)
-    val group = AthleteScoring.sameGroup(players, sport, female)
-    val label = "${metric.labelFor(sport)} ${if (female) "femminile" else "maschile"}"
-    return AthleteScoring.ranking(group, metric) to label
-}
 
 /** Posizione di un giocatore nella sua classifica: [position] su [total] giocatori classificati,
  *  [label] è il nome della classifica (es. "Eff medio", "Attaccanti"). */
@@ -40,12 +32,11 @@ fun rankPositionOf(sport: Sport, player: Player, allPlayers: List<Player>): Rank
     // Classifica del solo settore del giocatore (maschile o femminile).
     val players = allPlayers.filter { it.isFemale == player.isFemale }
     val (ranked, label) = when (sport) {
-        Sport.BASKET, Sport.BASKET_REGIONALE -> basketRanking(players) to "Eff medio"
+        Sport.BASKET, Sport.BASKET_REGIONALE -> basketRanking(players) to tr("Average Eff", "Eff medio")
         Sport.CALCIO -> {
             val filtro = CalcioRuoloFiltro.entries.first { matchesRuolo(it, player.ruolo) }
             calcioRanking(filtro, players) to filtro.label
         }
-        else -> athleteRanking(sport, players, player.isFemale)
     }
     val index = ranked.indexOfFirst { it.id == player.id }
     return if (index < 0) null else RankPosition(index + 1, ranked.size, label)
@@ -59,9 +50,8 @@ fun rankPositions(sport: Sport, players: List<Player>): Map<String, RankPosition
 /** [rankPositions] per un solo settore (maschile o femminile). */
 private fun sectorRankPositions(sport: Sport, players: List<Player>): Map<String, RankPosition> {
     val rankings = when (sport) {
-        Sport.BASKET, Sport.BASKET_REGIONALE -> listOf(basketRanking(players) to "Eff medio")
+        Sport.BASKET, Sport.BASKET_REGIONALE -> listOf(basketRanking(players) to tr("Average Eff", "Eff medio"))
         Sport.CALCIO -> CalcioRuoloFiltro.entries.map { calcioRanking(it, players) to it.label }
-        else -> listOf(athleteRanking(sport, players, false), athleteRanking(sport, players, true))
     }
     return buildMap {
         rankings.forEach { (ranked, label) ->
@@ -83,17 +73,16 @@ fun rankChangeMessage(
 ): String {
     val old = rankPositionOf(sport, before, playersBefore)
     val new = rankPositionOf(sport, after, playersAfter)
-        ?: return "${after.nome}: non in classifica (${when {
-            sport.isBasket -> "Eff medio non disponibile"
-            sport.isAthlete -> "statistiche non disponibili"
-            else -> "presenze non disponibili"
-        }})."
+        ?: return "${after.nome}: " + tr("not ranked", "non in classifica") + " (${
+            if (sport.isBasket) tr("Average Eff not available", "Eff medio non disponibile")
+            else tr("appearances not available", "presenze non disponibili")
+        })."
     val trend = when {
-        old == null -> "nuovo in classifica"
-        old.label != new.label -> "prima ${old.position}° in ${old.label}"
-        new.position < old.position -> "▲ ${old.position - new.position} (era ${old.position}°)"
-        new.position > old.position -> "▼ ${new.position - old.position} (era ${old.position}°)"
-        else -> "invariata"
+        old == null -> tr("new in ranking", "nuovo in classifica")
+        old.label != new.label -> tr("previously #${old.position} in ${old.label}", "prima ${old.position}° in ${old.label}")
+        new.position < old.position -> tr("▲ ${old.position - new.position} (was #${old.position})", "▲ ${old.position - new.position} (era ${old.position}°)")
+        new.position > old.position -> tr("▼ ${new.position - old.position} (was #${old.position})", "▼ ${new.position - old.position} (era ${old.position}°)")
+        else -> tr("unchanged", "invariata")
     }
-    return "${after.nome}: ${new.position}° su ${new.total} in classifica ${new.label} · $trend"
+    return tr("${after.nome}: #${new.position} of ${new.total} in the ${new.label} ranking · $trend", "${after.nome}: ${new.position}° su ${new.total} in classifica ${new.label} · $trend")
 }

@@ -1,6 +1,7 @@
 package com.matchmind.app.dominio
 
 import kotlin.math.ln
+import com.matchmind.app.i18n.tr
 
 /**
  * Analisi delle partite e composizione della bolletta sicura.
@@ -135,11 +136,11 @@ object Generatore {
         fun nonPerse(t: StatSquadra) = (t.vinte + t.pareggi).toDouble() / t.partite
         fun senzaPari(t: StatSquadra) = 1 - t.pareggi.toDouble() / t.partite
         return when (s) {
-            Scommessa.CASA -> vinte(c) to "${a.evento.casa} in stagione: ${c.vinte} vinte su ${c.partite}"
-            Scommessa.OSPITE -> vinte(o) to "${a.evento.ospite} in stagione: ${o.vinte} vinte su ${o.partite}"
-            Scommessa.CASA_O_PAREGGIO -> nonPerse(c) to "${a.evento.casa} in stagione: ${c.vinte + c.pareggi} non perse su ${c.partite}"
-            Scommessa.PAREGGIO_O_OSPITE -> nonPerse(o) to "${a.evento.ospite} in stagione: ${o.vinte + o.pareggi} non perse su ${o.partite}"
-            Scommessa.CASA_O_OSPITE -> minOf(senzaPari(c), senzaPari(o)) to "pareggi in stagione: ${a.evento.casa} ${c.pareggi}/${c.partite}, ${a.evento.ospite} ${o.pareggi}/${o.partite}"
+            Scommessa.CASA -> vinte(c) to tr("${a.evento.casa} this season: ${c.vinte} won out of ${c.partite}", "${a.evento.casa} in stagione: ${c.vinte} vinte su ${c.partite}")
+            Scommessa.OSPITE -> vinte(o) to tr("${a.evento.ospite} this season: ${o.vinte} won out of ${o.partite}", "${a.evento.ospite} in stagione: ${o.vinte} vinte su ${o.partite}")
+            Scommessa.CASA_O_PAREGGIO -> nonPerse(c) to tr("${a.evento.casa} this season: ${c.vinte + c.pareggi} unbeaten out of ${c.partite}", "${a.evento.casa} in stagione: ${c.vinte + c.pareggi} non perse su ${c.partite}")
+            Scommessa.PAREGGIO_O_OSPITE -> nonPerse(o) to tr("${a.evento.ospite} this season: ${o.vinte + o.pareggi} unbeaten out of ${o.partite}", "${a.evento.ospite} in stagione: ${o.vinte + o.pareggi} non perse su ${o.partite}")
+            Scommessa.CASA_O_OSPITE -> minOf(senzaPari(c), senzaPari(o)) to tr("draws this season: ${a.evento.casa} ${c.pareggi}/${c.partite}, ${a.evento.ospite} ${o.pareggi}/${o.partite}", "pareggi in stagione: ${a.evento.casa} ${c.pareggi}/${c.partite}, ${a.evento.ospite} ${o.pareggi}/${o.partite}")
             else -> null
         }
     }

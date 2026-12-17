@@ -103,7 +103,7 @@ object PlaybasketStats {
         // La squadra della scheda aperta ha nome breve nell'elenco stagioni ("Basket Benevento
         // 2017") e completo nell'intestazione ("A.S.D. Basket Benevento 2017").
         val topIsCurrent = topTeam == null || currentClub?.let { normalizeForMatch(it).contains(normalizeForMatch(topTeam)) } == true
-        val squadra = topTeam ?: currentClub?.ifBlank { null }
+        val squadra = (topTeam ?: currentClub)?.let { ClubNames.clean(it) }?.ifBlank { null }
         val competizione = if (topIsCurrent) currentCategory.ifBlank { topCategory.orEmpty() } else topCategory.orEmpty()
         val ultimaStagione = seasons.mapNotNull { it.seasonEnd }.maxOrNull() ?: seasonEnd
 

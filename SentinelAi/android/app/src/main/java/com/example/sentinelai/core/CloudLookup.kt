@@ -5,6 +5,7 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
+import com.example.sentinelai.i18n.tr
 
 data class CloudResult(
     val known: Boolean,
@@ -38,7 +39,7 @@ object CloudLookup {
                 return@withContext CloudResult(known = false)
             }
             if (code !in 200..299) {
-                throw CloudLookupException("Errore HTTP $code da VirusTotal")
+                throw CloudLookupException(tr("HTTP error $code from VirusTotal", "Errore HTTP $code da VirusTotal"))
             }
 
             val body = connection.inputStream.bufferedReader().use { it.readText() }
@@ -55,7 +56,7 @@ object CloudLookup {
         } catch (exc: CloudLookupException) {
             throw exc
         } catch (exc: Exception) {
-            throw CloudLookupException("Connessione al cloud non riuscita: ${exc.message}")
+            throw CloudLookupException(tr("Cloud connection failed: ${exc.message}", "Connessione al cloud non riuscita: ${exc.message}"))
         } finally {
             connection.disconnect()
         }

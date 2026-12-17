@@ -26,6 +26,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import com.matchmind.app.i18n.tr
 
 // Stato e azioni dell'app. © Roberto Di Flumeri
 class MatchMindViewModel(app: Application) : AndroidViewModel(app) {
@@ -84,7 +85,7 @@ class MatchMindViewModel(app: Application) : AndroidViewModel(app) {
             try {
                 azione()
             } catch (e: Exception) {
-                _messaggio.value = "Operazione non riuscita: ${e.message ?: "errore imprevisto"}"
+                _messaggio.value = tr("Operation failed: ${e.message ?: "unexpected error"}", "Operazione non riuscita: ${e.message ?: "errore imprevisto"}")
             } finally {
                 _attivita.value = null
             }
@@ -93,20 +94,20 @@ class MatchMindViewModel(app: Application) : AndroidViewModel(app) {
 
     // ── Primo avvio e credito ────────────────────────────────────────────────
 
-    fun configura(creditoIniziale: Double, puntata: Double) = esegui("Preparo il tuo conto virtuale…") {
+    fun configura(creditoIniziale: Double, puntata: Double) = esegui(tr("Setting up your virtual account…", "Preparo il tuo conto virtuale…")) {
         repo.ricarica(creditoIniziale)
         val p = preferenze.value ?: Preferenze()
         impostazioni.salva(p.copy(puntata = puntata, configurato = true))
     }
 
-    fun ricarica(importo: Double) = esegui("Ricarico…") {
+    fun ricarica(importo: Double) = esegui(tr("Topping up…", "Ricarico…")) {
         repo.ricarica(importo)
-        _messaggio.value = "Ricaricati ${importo.euro()} di credito virtuale"
+        _messaggio.value = tr("Topped up ${importo.euro()} of virtual credit", "Ricaricati ${importo.euro()} di credito virtuale")
     }
 
-    fun azzera() = esegui("Azzero il credito…") {
+    fun azzera() = esegui(tr("Resetting credit…", "Azzero il credito…")) {
         repo.azzera()
-        _messaggio.value = "Credito azzerato: puoi ricaricare un nuovo saldo virtuale"
+        _messaggio.value = tr("Credit reset: you can top up a new virtual balance", "Credito azzerato: puoi ricaricare un nuovo saldo virtuale")
     }
 
     fun salva(p: Preferenze) = viewModelScope.launch { impostazioni.salva(p) }
@@ -116,41 +117,41 @@ class MatchMindViewModel(app: Application) : AndroidViewModel(app) {
     /** Nome proposto per il file: MatchMind-backup-2026-11-09.json */
     fun nomeFileBackup() = "MatchMind-backup-${java.time.LocalDate.now()}.json"
 
-    fun esportaBackup(destinazione: android.net.Uri) = esegui("Salvo il backup…") {
+    fun esportaBackup(destinazione: android.net.Uri) = esegui(tr("Saving backup…", "Salvo il backup…")) {
         val testo = repo.esportaBackup(preferenze.value ?: impostazioni.preferenze.first())
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
             val uscita = getApplication<Application>().contentResolver.openOutputStream(destinazione, "wt")
-                ?: error("impossibile scrivere il file")
+                ?: error(tr("cannot write the file", "impossibile scrivere il file"))
             uscita.bufferedWriter(Charsets.UTF_8).use { it.write(testo) }
         }
         val n = schedine.value.size
-        _messaggio.value = "Backup salvato: $n ${if (n == 1) "schedina" else "schedine"}, credito ed esperienza. " +
-            "Copialo sul nuovo telefono e usa \"Importa backup\"."
+        _messaggio.value = tr("Backup saved: $n ${if (n == 1) "betslip" else "betslips"}, credit and experience. ", "Backup salvato: $n ${if (n == 1) "schedina" else "schedine"}, credito ed esperienza. ") +
+            tr("Copy it to the new phone and use \"Import backup\".", "Copialo sul nuovo telefono e usa \"Importa backup\".")
     }
 
-    fun importaBackup(origine: android.net.Uri) = esegui("Ripristino il backup…") {
+    fun importaBackup(origine: android.net.Uri) = esegui(tr("Restoring backup…", "Ripristino il backup…")) {
         val testo = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            val ingresso = getApplication<Application>().contentResolver.openInputStream(origine) ?: error("impossibile leggere il file")
+            val ingresso = getApplication<Application>().contentResolver.openInputStream(origine) ?: error(tr("cannot read the file", "impossibile leggere il file"))
             ingresso.bufferedReader(Charsets.UTF_8).use { it.readText() }
         }
         val c = try {
             repo.importaBackup(testo)
         } catch (e: com.matchmind.app.dati.Backup.BackupNonValido) {
-            _messaggio.value = "${e.message}. Nessun dato è stato modificato."
+            _messaggio.value = tr("${e.message}. No data was changed.", "${e.message}. Nessun dato è stato modificato.")
             return@esegui
         }
         impostazioni.salva(c.preferenze)
         aggiornaEsperienza()
-        val data = if (c.creatoIl > 0) " del ${c.creatoIl.dataOra()}" else ""
-        _messaggio.value = "Backup$data ripristinato: ${c.schedine.size} schedine, ${c.movimenti.size} movimenti, " +
-            "${c.osservazioni.size} partite di esperienza. Saldo: ${Contabilita.saldo(c.movimenti.map { it.inDominio() }).euro()}"
+        val data = if (c.creatoIl > 0) tr(" from ${c.creatoIl.dataOra()}", " del ${c.creatoIl.dataOra()}") else ""
+        _messaggio.value = tr("Backup$data restored: ${c.schedine.size} betslips, ${c.movimenti.size} transactions, ", "Backup$data ripristinato: ${c.schedine.size} schedine, ${c.movimenti.size} movimenti, ") +
+            tr("${c.osservazioni.size} experience matches. Balance: ${Contabilita.saldo(c.movimenti.map { it.inDominio() }).euro()}", "${c.osservazioni.size} partite di esperienza. Saldo: ${Contabilita.saldo(c.movimenti.map { it.inDominio() }).euro()}")
     }
 
-    fun cancellaTutto() = esegui("Cancello i dati…") {
+    fun cancellaTutto() = esegui(tr("Deleting data…", "Cancello i dati…")) {
         repo.cancellaTutto()
         impostazioni.salva(Preferenze())
         aggiornaEsperienza()
-        _messaggio.value = "Dati cancellati"
+        _messaggio.value = tr("Data deleted", "Dati cancellati")
     }
 
     // ── Bolletta sicura ──────────────────────────────────────────────────────
@@ -158,20 +159,20 @@ class MatchMindViewModel(app: Application) : AndroidViewModel(app) {
     /** Bolletta sicura unica, calcio e basket insieme: vincita e numero di partite li decide MatchMind (vedi [Generatore.bollettaSicura]). */
     fun bollettaSicura(singola: Boolean = false) {
         val p = preferenze.value ?: Preferenze()
-        val nome = "calcio e basket"
+        val nome = tr("football and basketball", "calcio e basket")
         val soglia = if (singola) Generatore.PROBABILITA_SINGOLA else Generatore.PROBABILITA_BOLLETTA_SICURA
-        esegui(if (singola) "Cerco la partita più sicura di $nome…" else "Cerco le partite più sicure di $nome…") {
+        esegui(if (singola) tr("Looking for the safest $nome match…", "Cerco la partita più sicura di $nome…") else tr("Looking for the safest $nome matches…", "Cerco le partite più sicure di $nome…")) {
             val proposta = repo.bollettaSicura(p.mercati, singola)
             aggiornaEsperienza()
             _messaggio.value = when {
                 proposta.schedina.pronostici.isNotEmpty() -> { _proposta.value = proposta; null }
                 proposta.erroriRete > 0 && proposta.partiteAnalizzate == 0 ->
-                    "Nessuna connessione con il server dei risultati: controlla la rete e riprova."
+                    tr("No connection to the results server: check your network and try again.", "Nessuna connessione con il server dei risultati: controlla la rete e riprova.")
                 proposta.partiteAnalizzate == 0 ->
-                    "Oggi e nei prossimi giorni non ci sono partite di $nome."
+                    tr("There are no $nome matches today or in the next few days.", "Oggi e nei prossimi giorni non ci sono partite di $nome.")
                 else ->
-                    "Su ${proposta.partiteAnalizzate} partite di $nome nessuna è abbastanza sicura (almeno il " +
-                        "${soglia.percentuale()}, squadre affidabili): oggi meglio non giocare. Riprova più tardi."
+                    tr("Of ${proposta.partiteAnalizzate} $nome matches none is safe enough (at least ", "Su ${proposta.partiteAnalizzate} partite di $nome nessuna è abbastanza sicura (almeno il ") +
+                        tr("${soglia.percentuale()}, reliable teams): better not to play today. Try again later.", "${soglia.percentuale()}, squadre affidabili): oggi meglio non giocare. Riprova più tardi.")
             }
         }
     }
@@ -181,42 +182,42 @@ class MatchMindViewModel(app: Application) : AndroidViewModel(app) {
     // ── Motore esperienza ────────────────────────────────────────────────────
 
     /** Lancia subito il motore esperienza: chiude le partite giocate e analizza tutte quelle dei prossimi giorni. */
-    fun motoreEsperienza() = esegui("Il motore esperienza analizza tutte le partite di tutte le leghe…") {
+    fun motoreEsperienza() = esegui(tr("The experience engine is analysing every match in every league…", "Il motore esperienza analizza tutte le partite di tutte le leghe…")) {
         val r = repo.motoreEsperienza()
         aggiornaEsperienza()
         _messaggio.value = if (r.analizzate == 0 && r.erroriRete > 0)
-            "Server dei risultati non raggiungibile: controlla la rete e riprova."
-        else "Motore esperienza: ${r.analizzate} partite analizzate (${r.nuove} nuove), ${r.imparate} appena imparate. " +
-            (if (r.autoGiocate > 0) "Ha giocato da solo ${r.autoGiocate} ${if (r.autoGiocate == 1) "bolletta" else "bollette"} di oggi (credito finto). " else "") +
-            "Il modello ha imparato da ${r.totaleImparate} partite in tutto. Gira da solo ogni " +
-            "${com.matchmind.app.dati.MotoreEsperienzaWorker.ORE_TRA_GIRI} ore, anche se non giochi."
+            tr("Results server unreachable: check your network and try again.", "Server dei risultati non raggiungibile: controlla la rete e riprova.")
+        else tr("Experience engine: ${r.analizzate} matches analysed (${r.nuove} new), ${r.imparate} just learned. ", "Motore esperienza: ${r.analizzate} partite analizzate (${r.nuove} nuove), ${r.imparate} appena imparate. ") +
+            (if (r.autoGiocate > 0) tr("It played ${r.autoGiocate} ${if (r.autoGiocate == 1) "betslip" else "betslips"} on its own today (fake credit). ", "Ha giocato da solo ${r.autoGiocate} ${if (r.autoGiocate == 1) "bolletta" else "bollette"} di oggi (credito finto). ") else "") +
+            tr("The model has learned from ${r.totaleImparate} matches in total. It runs on its own every ", "Il modello ha imparato da ${r.totaleImparate} partite in tutto. Gira da solo ogni ") +
+            tr("${com.matchmind.app.dati.MotoreEsperienzaWorker.ORE_TRA_GIRI} hours, even if you don't play.", "${com.matchmind.app.dati.MotoreEsperienzaWorker.ORE_TRA_GIRI} ore, anche se non giochi.")
     }
 
     fun gioca(puntata: Double) {
         val proposta = _proposta.value ?: return
-        esegui("Registro la schedina…") {
+        esegui(tr("Saving the betslip…", "Registro la schedina…")) {
             repo.gioca(proposta.schedina, puntata)
             _proposta.value = null
-            _messaggio.value = "Schedina giocata: ${puntata.euro()} a quota ${proposta.schedina.quotaTotale.quota()}"
+            _messaggio.value = tr("Betslip played: ${puntata.euro()} at odds ${proposta.schedina.quotaTotale.quota()}", "Schedina giocata: ${puntata.euro()} a quota ${proposta.schedina.quotaTotale.quota()}")
         }
     }
 
-    fun verifica(silenziosa: Boolean = false) = esegui("Verifico i risultati reali…") {
+    fun verifica(silenziosa: Boolean = false) = esegui(tr("Checking real results…", "Verifico i risultati reali…")) {
         val r = repo.verifica()
         aggiornaEsperienza()
         if (silenziosa && r.vinte + r.perse + r.rimborsate == 0) return@esegui
         _messaggio.value = when {
-            r.erroriRete > 0 && r.vinte + r.perse + r.rimborsate == 0 -> "Risultati non raggiungibili: controlla la connessione."
-            r.controllate == 0 -> "Nessuna schedina da verificare." + if (r.osservazioniChiuse > 0) " L'esperienza ha imparato da ${r.osservazioniChiuse} nuove partite." else ""
+            r.erroriRete > 0 && r.vinte + r.perse + r.rimborsate == 0 -> tr("Results unreachable: check your connection.", "Risultati non raggiungibili: controlla la connessione.")
+            r.controllate == 0 -> tr("No betslips to check.", "Nessuna schedina da verificare.") + if (r.osservazioniChiuse > 0) tr(" Experience learned from ${r.osservazioniChiuse} new matches.", " L'esperienza ha imparato da ${r.osservazioniChiuse} nuove partite.") else ""
             else -> buildString {
-                append("Verificate ${r.controllate}: ")
+                append(tr("Checked ${r.controllate}: ", "Verificate ${r.controllate}: "))
                 append(listOfNotNull(
-                    r.vinte.takeIf { it > 0 }?.let { "$it vinte" },
-                    r.perse.takeIf { it > 0 }?.let { "$it perse" },
-                    r.rimborsate.takeIf { it > 0 }?.let { "$it rimborsate" },
-                    r.ancoraInCorso.takeIf { it > 0 }?.let { "$it ancora in corso" },
+                    r.vinte.takeIf { it > 0 }?.let { tr("$it won", "$it vinte") },
+                    r.perse.takeIf { it > 0 }?.let { tr("$it lost", "$it perse") },
+                    r.rimborsate.takeIf { it > 0 }?.let { tr("$it refunded", "$it rimborsate") },
+                    r.ancoraInCorso.takeIf { it > 0 }?.let { tr("$it still pending", "$it ancora in corso") },
                 ).joinToString(", "))
-                if (r.osservazioniChiuse > 0) append(". Esperienza: +${r.osservazioniChiuse} partite")
+                if (r.osservazioniChiuse > 0) append(tr(". Experience: +${r.osservazioniChiuse} matches", ". Esperienza: +${r.osservazioniChiuse} partite"))
             }
         }
     }

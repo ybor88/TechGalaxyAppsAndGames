@@ -149,7 +149,7 @@ object RealGmCareerStats {
                 // Le tabelle NCAA hanno "School" al posto di "Team" (verificato su Stephen Behil,
                 // https://basketball.realgm.com/player/Stephen-Behil/Summary/209470: senza questo
                 // ripiego nessuna riga era letta e il giocatore risultava "non trovato").
-                val team = row.cellText(cols, "TEAM") ?: row.cellText(cols, "SCHOOL") ?: continue
+                val team = (row.cellText(cols, "TEAM") ?: row.cellText(cols, "SCHOOL"))?.let { ClubNames.clean(it) }?.ifBlank { null } ?: continue
                 // Riga riassuntiva di una stagione con più squadre: le singole squadre seguono.
                 if (team.equals("All Teams", ignoreCase = true)) continue
                 val season = row.cellText(cols, "SEASON") ?: continue

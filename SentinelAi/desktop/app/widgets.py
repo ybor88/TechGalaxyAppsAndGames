@@ -5,6 +5,7 @@ from PySide6.QtWidgets import (
 )
 
 from .theme import DANGER, OK, TEAL, TEXT_DIM, WARNING
+from .i18n import tr
 
 
 class StatCard(QFrame):
@@ -77,9 +78,9 @@ class ShieldStatusCard(QFrame):
 
         text_col = QVBoxLayout()
         text_col.setSpacing(2)
-        self.title_label = QLabel("Sistema protetto")
+        self.title_label = QLabel(tr("System protected", "Sistema protetto"))
         self.title_label.setStyleSheet("font-size: 18px; font-weight: 700;")
-        self.subtitle_label = QLabel("Protezione in tempo reale attiva")
+        self.subtitle_label = QLabel(tr("Real-time protection on", "Protezione in tempo reale attiva"))
         self.subtitle_label.setObjectName("muted")
         text_col.addWidget(self.title_label)
         text_col.addWidget(self.subtitle_label)
@@ -92,11 +93,11 @@ class ShieldStatusCard(QFrame):
         if protected:
             self.icon_label.setStyleSheet(f"font-size: 40px; color: {OK};")
             self.icon_label.setText("🛡")
-            self.title_label.setText("Sistema protetto")
+            self.title_label.setText(tr("System protected", "Sistema protetto"))
         else:
             self.icon_label.setStyleSheet(f"font-size: 40px; color: {WARNING};")
             self.icon_label.setText("⚠")
-            self.title_label.setText("Protezione in tempo reale disattivata")
+            self.title_label.setText(tr("Real-time protection off", "Protezione in tempo reale disattivata"))
         self.subtitle_label.setText(subtitle)
 
 
@@ -106,9 +107,9 @@ def verdict_color(verdict: str) -> str:
 
 def verdict_label(verdict: str) -> str:
     return {
-        "malicious": "Minaccia rilevata",
-        "suspicious": "Sospetto",
-        "clean": "Pulito",
+        "malicious": tr("Threat detected", "Minaccia rilevata"),
+        "suspicious": tr("Suspicious", "Sospetto"),
+        "clean": tr("Clean", "Pulito"),
     }.get(verdict, verdict)
 
 

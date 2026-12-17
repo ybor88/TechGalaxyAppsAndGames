@@ -7,11 +7,15 @@ import com.matchmind.app.dati.SelezioneEntity
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 import java.time.ZoneOffset
 
 // Report delle bollette perse: cosa è andato storto e perché. © Roberto Di Flumeri
 class ReportTest {
+
+    /** I testi attesi sono quelli italiani. */
+    @Before fun lingua() { com.matchmind.app.i18n.L10n.lang = "it" }
 
     private fun sel(id: Long, casa: String, ospite: String, scelta: String, p: Double, esito: String, risultato: String?,
                     pMercato: Double? = p, pModello: Double? = p, storico: String? = "$casa in stagione: 10 vinte su 12") =

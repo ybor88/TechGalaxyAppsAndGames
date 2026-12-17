@@ -1,6 +1,8 @@
 // Copyright © Roberto Di Flumeri
 package com.scouttable.app.ui.sporthome
 
+import com.scouttable.app.i18n.tr
+
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.height
@@ -53,42 +55,39 @@ import com.scouttable.app.ui.talent.TalentScreen
 import com.scouttable.app.ui.trend.BasketTrendScreen
 import com.scouttable.app.ui.trend.CalcioTrendScreen
 
-private enum class ScoutTab(val label: String) {
-    LISTA("Lista"),
-    GENERA("Genera"),
-    CLUB("Miglior club"),
+private enum class ScoutTab(private val labelF: () -> String) {
+    LISTA({ tr("List", "Lista") }),
+    GENERA({ tr("Generate", "Genera") }),
+    CLUB({ tr("Best club", "Miglior club") }),
     // Entrambi gli sport: raggruppamento per freccia di rendimento e ruolo (ArrowTrendSection);
     // solo nel basket anche i grafici per decennio ed Eff (BasketTrendScreen).
-    ANDAMENTO("Andamento"),
+    ANDAMENTO({ tr("Trend", "Andamento") }),
     // Entrambi gli sport: per il basket è la classifica per Eff medio (RankingScreen), per il
     // calcio le 4 classifiche per ruolo con sotto-tab (CalcioRankingTabsScreen).
-    CLASSIFICA("Classifica"),
+    CLASSIFICA({ tr("Ranking", "Classifica") }),
     // Entrambi gli sport: migliore formazione per ruolo dai rating delle classifiche (calcio
     // 4-4-2, basket quintetto) + panchina e link ai ranking FIBA/FIFA delle nazionali.
-    FORMAZIONE("Formazione"),
+    FORMAZIONE({ tr("Line-up", "Formazione") }),
     // Entrambi gli sport, aperta dall'icona in alto e non dalla barra in basso (che con 7 voci nel
     // basket è già piena): per ogni competizione il detentore, cioè il club che l'ha vinta più
     // volte, vedi CompetitionsScreen.
-    DETENTORI("Detentori"),
+    DETENTORI({ tr("Holders", "Detentori") }),
     // Tutte le card, dall'icona in alto (al posto della vecchia "Simula partita"): globo 3D, scelto
     // un paese i presunti giovani talenti (max 25 anni) cercati su Wikidata (vedi TalentScreen).
-    TALENTI("Talenti"),
+    TALENTI({ tr("Talents", "Talenti") }),
     // Solo basket (non regionale), dall'icona in alto: bilancio e albo d'oro delle partite tra
     // squadre NBA e squadre internazionali (vedi NbaInternationalScreen).
-    NBA_MONDO("NBA vs mondo"),
+    NBA_MONDO({ tr("NBA vs world", "NBA vs mondo") }),
     // Calcio e basket, dall'icona in alto (fischietto): schede degli allenatori con partite
     // allenate, vinte e perse lette da Wikipedia (vedi CoachScreen).
-    ALLENATORI("Allenatori"),
+    ALLENATORI({ tr("Coaches", "Allenatori") }),
+    ;
+    val label: String get() = labelF()
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SportHomeScreen(sport: Sport, onSwitchSport: () -> Unit, onOpenPlayer: (String) -> Unit) {
-    // Sport individuali e Football/Rugby/Hockey: home con le sezioni degli sport individuali.
-    if (sport.isAthlete) {
-        com.scouttable.app.ui.athlete.AthleteHomeScreen(sport, onSwitchSport, onOpenPlayer)
-        return
-    }
     // rememberSaveable: il tab scelto sopravvive anche se Android ricrea la schermata (la rotazione
     // è gestita dall'app senza ricrearla, vedi android:configChanges nel manifest).
     var tab by rememberSaveable(sport) { mutableStateOf(ScoutTab.LISTA) }
@@ -113,7 +112,7 @@ fun SportHomeScreen(sport: Sport, onSwitchSport: () -> Unit, onOpenPlayer: (Stri
                 },
                 navigationIcon = {
                     IconButton(onClick = onSwitchSport) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Cambia sport")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Change sport", "Cambia sport"))
                     }
                 },
                 actions = {
@@ -123,7 +122,7 @@ fun SportHomeScreen(sport: Sport, onSwitchSport: () -> Unit, onOpenPlayer: (Stri
                     // Basket regionale: niente Detentori (non ci sono competizioni da seguire).
                     if (sport != Sport.BASKET_REGIONALE) TopTabIcon(ScoutTab.DETENTORI, Icons.Default.WorkspacePremium, tab) { tab = it }
                     IconButton(onClick = { showDriveDialog = true }) {
-                        Icon(Icons.Default.CloudSync, contentDescription = "Backup dati")
+                        Icon(Icons.Default.CloudSync, contentDescription = tr("Data backup", "Backup dati"))
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(

@@ -4,11 +4,13 @@ package com.scouttable.app.data.competitions
 import com.scouttable.app.data.Sport
 
 /** Raggruppamento delle card in "Detentori", nell'ordine in cui vengono mostrate. */
-enum class CompetitionCategory(val label: String) {
-    NAZIONALI("Nazionali"),
-    CLUB_INTERNAZIONALI("Coppe internazionali per club"),
-    CAMPIONATI("Campionati"),
-    COPPE_NAZIONALI("Coppe nazionali"),
+enum class CompetitionCategory(private val en: String, private val it: String) {
+    NAZIONALI("National teams", "Nazionali"),
+    CLUB_INTERNAZIONALI("International club cups", "Coppe internazionali per club"),
+    CAMPIONATI("Leagues", "Campionati"),
+    COPPE_NAZIONALI("National cups", "Coppe nazionali"),
+    ;
+    val label: String get() = com.scouttable.app.i18n.tr(en, it)
 }
 
 /**

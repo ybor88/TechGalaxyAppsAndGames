@@ -3,6 +3,7 @@ package com.lifehub.ai.dominio
 
 import java.time.LocalDate
 import java.time.LocalDateTime
+import com.lifehub.ai.i18n.tr
 
 data class Avviso(val quando: LocalDateTime, val impegno: Impegno, val giorno: LocalDate)
 
@@ -41,7 +42,7 @@ object Avvisi {
 
     fun testo(a: Avviso): String {
         val quandoAvviso = a.quando.toLocalDate()
-        val ora = if (a.impegno.minuti != null) "alle ${Formati.ora(a.impegno.minuti)}" else Formati.relativo(a.giorno, quandoAvviso)
+        val ora = if (a.impegno.minuti != null) tr("at ${Formati.ora(a.impegno.minuti)}", "alle ${Formati.ora(a.impegno.minuti)}") else Formati.relativo(a.giorno, quandoAvviso)
         val prefisso = if (a.impegno.minuti != null && a.giorno != quandoAvviso) Formati.relativo(a.giorno, quandoAvviso) + " " else ""
         return "${a.impegno.titolo} $prefisso$ora" + (a.impegno.luogo?.let { " · $it" } ?: "")
     }
@@ -51,9 +52,9 @@ object Avvisi {
         val oggi = s.oggi
         val parti = mutableListOf<String>()
         val imp = Ricorrenze.delGiorno(s.impegni, oggi)
-        if (imp.isNotEmpty()) parti += "${imp.size} ${if (imp.size == 1) "impegno" else "impegni"} (primo: ${imp.first().titolo}${imp.first().minuti?.let { " alle ${Formati.ora(it)}" } ?: ""})"
+        if (imp.isNotEmpty()) parti += tr("${imp.size} ${if (imp.size == 1) "event" else "events"} (first: ${imp.first().titolo}${imp.first().minuti?.let { " at ${Formati.ora(it)}" } ?: ""})", "${imp.size} ${if (imp.size == 1) "impegno" else "impegni"} (primo: ${imp.first().titolo}${imp.first().minuti?.let { " alle ${Formati.ora(it)}" } ?: ""})")
         val oggiAtt = s.attivita.count { !it.completata && it.scadenza != null && it.scadenza <= oggi.toEpochDay() }
-        if (oggiAtt > 0) parti += "$oggiAtt ${if (oggiAtt == 1) "attività da chiudere" else "attività da chiudere"}"
+        if (oggiAtt > 0) parti += tr("$oggiAtt ${if (oggiAtt == 1) "task to close" else "tasks to close"}", "$oggiAtt ${if (oggiAtt == 1) "attività da chiudere" else "attività da chiudere"}")
         val doc = Scadenze.daGestire(s.documenti, oggi)
         if (doc.isNotEmpty()) parti += doc.take(2).joinToString(", ") { "${it.nome} ${Scadenze.descrizione(it, oggi)}" }
         return if (parti.isEmpty()) null else parti.joinToString(" · ")

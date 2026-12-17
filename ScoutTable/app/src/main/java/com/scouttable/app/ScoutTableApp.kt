@@ -5,6 +5,7 @@ import coil.ImageLoader
 import coil.ImageLoaderFactory
 import coil.decode.SvgDecoder
 import com.scouttable.app.data.lookup.AppContext
+import kotlinx.coroutines.launch
 import okhttp3.OkHttpClient
 
 /**
@@ -19,9 +20,14 @@ import okhttp3.OkHttpClient
 class ScoutTableApp : Application(), ImageLoaderFactory {
     override fun onCreate() {
         super.onCreate()
+        com.scouttable.app.i18n.L10n.init(this)
         // Serve al fallback WebView di ProballersWebViewFetcher (vedi ProballersCareerStats),
         // l'unico punto del layer di lookup che ha bisogno di un Context.
         AppContext.init(this)
+        // Una volta per avvio, in background: club salvati con la sigla di 3 lettere in fondo al nome.
+        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
+            runCatching { com.scouttable.app.data.buildRepository(this@ScoutTableApp).cleanClubCodes() }
+        }
     }
 
     override fun newImageLoader(): ImageLoader = ImageLoader.Builder(this)

@@ -1,6 +1,8 @@
 // Copyright © Roberto Di Flumeri
 package com.scouttable.app.ui.competitions
 
+import com.scouttable.app.i18n.tr
+
 import androidx.compose.foundation.background
 import com.scouttable.app.R
 import androidx.compose.ui.graphics.Color
@@ -123,7 +125,7 @@ fun CompetitionsScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (Stri
         awards = runCatching {
             awardRepository.refresh(sport) { done, total ->
                 withContext(Dispatchers.Main) {
-                    progress = RefreshProgress("Premi: MVP e Pallone d'oro (${minOf(done + 1, total)} di $total)", done.toFloat() / total)
+                    progress = RefreshProgress(tr("Awards: MVP and Ballon d'Or (${minOf(done + 1, total)} of $total)", "Premi: MVP e Pallone d'oro (${minOf(done + 1, total)} di $total)"), done.toFloat() / total)
                 }
             }
         }.getOrDefault(awards)
@@ -162,7 +164,7 @@ fun CompetitionsScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (Stri
             busy = false
             progress = null
             if (outcome == null) {
-                message = "Aggiornamento non riuscito (Wikipedia non raggiungibile o risposta inattesa): restano i dati salvati. Riprova tra poco."
+                message = tr("Update failed (Wikipedia unreachable or unexpected response): saved data is kept. Try again shortly.", "Aggiornamento non riuscito (Wikipedia non raggiungibile o risposta inattesa): restano i dati salvati. Riprova tra poco.")
                 return@launch
             }
             val (fresh, missing) = outcome
@@ -171,8 +173,8 @@ fun CompetitionsScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (Stri
             report = if (oldSnapshot == null) null else detentoriReport(sport, oldSnapshot, fresh, oldAwards, awards)
             val added = fresh.discovered.size - before
             message = listOfNotNull(
-                if (added > 0) "$added nuove competizioni aggiunte." else null,
-                if (missing > 0) "$missing competizioni senza dati (Wikipedia non ha risposto o non li riporta)." else null,
+                if (added > 0) tr("$added new competitions added.", "$added nuove competizioni aggiunte.") else null,
+                if (missing > 0) tr("$missing competitions without data (Wikipedia didn't respond or doesn't list them).", "$missing competizioni senza dati (Wikipedia non ha risposto o non li riporta).") else null,
             ).joinToString(" ").ifBlank { null }
         }
     }
@@ -216,12 +218,12 @@ fun CompetitionsScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (Stri
             Column(modifier = Modifier.padding(top = 16.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Detentori ${sport.label.lowercase()}", style = MaterialTheme.typography.titleMedium)
+                        Text(tr("${sport.label} holders", "Detentori ${sport.label.lowercase()}"), style = MaterialTheme.typography.titleMedium)
                         val current = snapshot
                         Text(
-                            if (current == null) "Download dei dati da Wikipedia in corso…"
-                            else "Aggiornato il ${formatDate(current.updatedAt)} · ${definitions.size} competizioni" +
-                                if (discoveredCount > 0) " ($discoveredCount aggiunte in automatico)" else "",
+                            if (current == null) tr("Downloading data from Wikipedia…", "Download dei dati da Wikipedia in corso…")
+                            else tr("Updated on ${formatDate(current.updatedAt)} · ${definitions.size} competitions", "Aggiornato il ${formatDate(current.updatedAt)} · ${definitions.size} competizioni") +
+                                if (discoveredCount > 0) tr(" ($discoveredCount added automatically)", " ($discoveredCount aggiunte in automatico)") else "",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -229,7 +231,7 @@ fun CompetitionsScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (Stri
                     Button(enabled = !busy, onClick = { startRefresh() }) {
                         Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Aggiorna")
+                        Text(tr("Update", "Aggiorna"))
                     }
                 }
 
@@ -237,7 +239,7 @@ fun CompetitionsScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (Stri
                     LoadingBar(
                         label = p.phase,
                         progress = p.fraction,
-                        detail = "Può richiedere qualche minuto: Wikipedia limita le richieste ravvicinate.",
+                        detail = tr("It may take a few minutes: Wikipedia rate-limits close requests.", "Può richiedere qualche minuto: Wikipedia limita le richieste ravvicinate."),
                         modifier = Modifier.padding(top = 12.dp),
                     )
                 }
@@ -251,7 +253,7 @@ fun CompetitionsScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (Stri
                 }
                 report?.let { r -> DetentoriReportCard(r, onClose = { report = null }) }
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp)) {
-                    listOf(false to "Maschile", true to "Femminile").forEach { (value, label) ->
+                    listOf(false to tr("Men", "Maschile"), true to tr("Women", "Femminile")).forEach { (value, label) ->
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier.clickable { women = value; categoryFilter = null }.padding(end = 16.dp),
@@ -262,7 +264,7 @@ fun CompetitionsScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (Stri
                     }
                 }
                 Row(modifier = Modifier.padding(top = 4.dp)) {
-                    listOf("comp" to "Competizioni", "top" to "Top club", "awards" to "Premi").forEach { (key, label) ->
+                    listOf("comp" to tr("Competitions", "Competizioni"), "top" to tr("Top clubs", "Top club"), "awards" to tr("Awards", "Premi")).forEach { (key, label) ->
                         FilterChip(
                             selected = view == key,
                             onClick = { view = key },
@@ -275,13 +277,13 @@ fun CompetitionsScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (Stri
                     OutlinedTextField(
                         value = query,
                         onValueChange = { query = it },
-                        label = { Text("Cerca competizione") },
+                        label = { Text(tr("Search competition", "Cerca competizione")) },
                         singleLine = true,
                         leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                     )
                     DropdownFilter(
-                        label = "Tipo di competizione",
+                        label = tr("Competition type", "Tipo di competizione"),
                         options = categoryOptions,
                         selected = categoryFilter,
                         onSelected = { categoryFilter = it },
@@ -293,7 +295,7 @@ fun CompetitionsScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (Stri
 
         if (!loaded) {
             item(key = "loading") {
-                LoadingBar(label = "Caricamento detentori salvati…", modifier = Modifier.padding(top = 16.dp))
+                LoadingBar(label = tr("Loading saved holders…", "Caricamento detentori salvati…"), modifier = Modifier.padding(top = 16.dp))
             }
             return@LazyColumn
         }
@@ -302,8 +304,8 @@ fun CompetitionsScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (Stri
             val defs = AwardCatalog.forSport(sport).filter { it.women == women }
             item(key = "awards_intro") {
                 Text(
-                    "Vetrina dei premi individuali ${if (women) "femminili" else "maschili"}: ultimo vincitore, chi l'ha vinto " +
-                        "più volte e l'albo d'oro completo. Si aggiorna da Wikipedia con \"Aggiorna\".",
+                    tr("Showcase of ${if (women) "women's" else "men's"} individual awards: latest winner, who has won it ", "Vetrina dei premi individuali ${if (women) "femminili" else "maschili"}: ultimo vincitore, chi l'ha vinto ") +
+                        tr("the most times and the full roll of honour. Updated from Wikipedia with \"Update\".", "più volte e l'albo d'oro completo. Si aggiorna da Wikipedia con \"Aggiorna\"."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 12.dp, bottom = 4.dp),
@@ -314,7 +316,7 @@ fun CompetitionsScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (Stri
             }
             item(key = "awards_footer") {
                 Text(
-                    "Fonte: Wikipedia · © Roberto Di Flumeri",
+                    tr("Source: Wikipedia · © Roberto Di Flumeri", "Fonte: Wikipedia · © Roberto Di Flumeri"),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
@@ -327,9 +329,9 @@ fun CompetitionsScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (Stri
         if (showTopPlayers) {
             item(key = "top_intro") {
                 Text(
-                    "Classifica dei club per titoli totali: per ogni club si sommano i titoli di tutte le competizioni " +
-                        "${if (women) "femminili" else "maschili"} (campionati, coppe nazionali e internazionali) di cui è " +
-                        "il detentore.",
+                    tr("Club ranking by total titles: for each club the titles of all ", "Classifica dei club per titoli totali: per ogni club si sommano i titoli di tutte le competizioni ") +
+                        tr("${if (women) "women's" else "men's"} competitions (leagues, national and international cups) it currently ", "${if (women) "femminili" else "maschili"} (campionati, coppe nazionali e internazionali) di cui è ") +
+                        tr("holds are added up.", "il detentore."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 12.dp, bottom = 4.dp),
@@ -338,14 +340,14 @@ fun CompetitionsScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (Stri
             val ranked = topClubs
             if (ranked == null) {
                 item(key = "top_loading") {
-                    LoadingBar(label = "Calcolo della classifica…", modifier = Modifier.padding(top = 16.dp))
+                    LoadingBar(label = tr("Calculating ranking…", "Calcolo della classifica…"), modifier = Modifier.padding(top = 16.dp))
                 }
                 return@LazyColumn
             }
             if (ranked.isEmpty()) {
                 item(key = "top_empty") {
                     Text(
-                        if (snapshot == null) "Download dei detentori in corso…" else "Nessun club detentore.",
+                        if (snapshot == null) tr("Downloading holders…", "Download dei detentori in corso…") else tr("No title-holding club.", "Nessun club detentore."),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.fillMaxWidth().padding(top = 24.dp),
@@ -362,7 +364,7 @@ fun CompetitionsScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (Stri
             }
             item(key = "top_footer") {
                 Text(
-                    "Fonte: en.wikipedia.org · © Roberto Di Flumeri",
+                    tr("Source: en.wikipedia.org · © Roberto Di Flumeri", "Fonte: en.wikipedia.org · © Roberto Di Flumeri"),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
@@ -395,7 +397,7 @@ fun CompetitionsScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (Stri
         if (visible.isEmpty()) {
             item(key = "empty") {
                 Text(
-                    "Nessuna competizione corrisponde ai filtri.",
+                    tr("No competition matches the filters.", "Nessuna competizione corrisponde ai filtri."),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().padding(top = 24.dp),
@@ -404,7 +406,7 @@ fun CompetitionsScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (Stri
         }
         item(key = "footer") {
             Text(
-                "Fonte: en.wikipedia.org · © Roberto Di Flumeri",
+                tr("Source: en.wikipedia.org · © Roberto Di Flumeri", "Fonte: en.wikipedia.org · © Roberto Di Flumeri"),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -434,20 +436,20 @@ private fun CompetitionCard(
             Text(def.label, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
             if (def.discovered) {
                 Text(
-                    "Aggiunta in automatico da Wikipedia",
+                    tr("Added automatically from Wikipedia", "Aggiunta in automatico da Wikipedia"),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary,
                 )
             }
             when {
                 data == null -> Text(
-                    if (hasSnapshot) "Dati non disponibili su Wikipedia" else "Download in corso…",
+                    if (hasSnapshot) tr("Data not available on Wikipedia", "Dati non disponibili su Wikipedia") else tr("Downloading…", "Download in corso…"),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 8.dp),
                 )
                 data.recordTeams.isEmpty() -> Text(
-                    "Wikipedia non indica la squadra con più titoli",
+                    tr("Wikipedia doesn't name the team with the most titles", "Wikipedia non indica la squadra con più titoli"),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 8.dp),
@@ -468,7 +470,7 @@ private fun CompetitionCard(
                                 color = ScoutGreen,
                             )
                             Text(
-                                if (data.recordTeams.size > 1) titlesWord(count) + " ciascuna" else titlesWord(count),
+                                if (data.recordTeams.size > 1) titlesWord(count) + tr(" each", " ciascuna") else titlesWord(count),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -511,7 +513,7 @@ private fun AwardCard(def: AwardDef, data: AwardData?, busy: Boolean) {
             val latest = data?.latest
             if (data == null || latest == null) {
                 Text(
-                    if (busy) "Download in corso…" else "Dati non disponibili: premi \"Aggiorna\"",
+                    if (busy) tr("Downloading…", "Download in corso…") else tr("Data not available: press \"Update\"", "Dati non disponibili: premi \"Aggiorna\""),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 8.dp),
@@ -520,7 +522,7 @@ private fun AwardCard(def: AwardDef, data: AwardData?, busy: Boolean) {
             }
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 10.dp)) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Ultimo vincitore", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(tr("Latest winner", "Ultimo vincitore"), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(
                         playerLabel(latest.player, latest.nationality),
                         style = MaterialTheme.typography.titleMedium,
@@ -542,7 +544,7 @@ private fun AwardCard(def: AwardDef, data: AwardData?, busy: Boolean) {
             // Solo se qualcuno l'ha vinto più di una volta (altrimenti sarebbero tutti i vincitori).
             data.mostWins?.takeIf { it.second > 1 }?.let { (players, count) ->
                 Text(
-                    "Più premiati: ${players.joinToString(", ")} ($count volte)",
+                    tr("Most awarded: ${players.joinToString(", ")} ($count times)", "Più premiati: ${players.joinToString(", ")} ($count volte)"),
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.primary,
@@ -554,7 +556,7 @@ private fun AwardCard(def: AwardDef, data: AwardData?, busy: Boolean) {
                 modifier = Modifier.fillMaxWidth().clickable { expanded = !expanded }.padding(top = 8.dp),
             ) {
                 Text(
-                    "Albo d'oro (${data.winners.size})",
+                    tr("Roll of honour (${data.winners.size})", "Albo d'oro (${data.winners.size})"),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.weight(1f),
@@ -579,7 +581,7 @@ private fun AwardCard(def: AwardDef, data: AwardData?, busy: Boolean) {
                     }
                 }
                 Text(
-                    "Aggiornato il ${formatDate(data.updatedAt)}",
+                    tr("Updated on ${formatDate(data.updatedAt)}", "Aggiornato il ${formatDate(data.updatedAt)}"),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 6.dp),
@@ -709,34 +711,34 @@ private fun DetentoriReportCard(r: DetentoriReport, onClose: () -> Unit) {
         Column(modifier = Modifier.fillMaxWidth().padding(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    "Dati aggiornati il ${formatDate(r.updatedAt)}",
+                    tr("Data updated on ${formatDate(r.updatedAt)}", "Dati aggiornati il ${formatDate(r.updatedAt)}"),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.weight(1f),
                 )
                 androidx.compose.material3.IconButton(onClick = onClose) {
-                    Icon(Icons.Default.Close, contentDescription = "Chiudi")
+                    Icon(Icons.Default.Close, contentDescription = tr("Close", "Chiudi"))
                 }
             }
             Text(
-                "${r.checkedCompetitions} competizioni e ${r.checkedAwards} premi verificati: " +
-                    "${r.competitions.size} detentori e ${r.awards.size} premi cambiati.",
+                tr("${r.checkedCompetitions} competitions and ${r.checkedAwards} awards checked: ", "${r.checkedCompetitions} competizioni e ${r.checkedAwards} premi verificati: ") +
+                    tr("${r.competitions.size} holders and ${r.awards.size} awards changed.", "${r.competitions.size} detentori e ${r.awards.size} premi cambiati."),
                 style = MaterialTheme.typography.bodySmall,
             )
             if (r.competitions.isEmpty() && r.awards.isEmpty()) {
                 Text(
-                    "Nessun dato cambiato rispetto all'aggiornamento precedente.",
+                    tr("No data changed since the previous update.", "Nessun dato cambiato rispetto all'aggiornamento precedente."),
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.Medium,
                     modifier = Modifier.padding(top = 8.dp),
                 )
             }
             if (r.competitions.isNotEmpty()) {
-                Text("Detentori (titoli)", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 12.dp, bottom = 4.dp))
+                Text(tr("Holders (titles)", "Detentori (titoli)"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 12.dp, bottom = 4.dp))
                 com.scouttable.app.ui.review.ChangesTable(r.competitions)
             }
             if (r.awards.isNotEmpty()) {
-                Text("Premi (ultimo vincitore)", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 12.dp, bottom = 4.dp))
+                Text(tr("Awards (latest winner)", "Premi (ultimo vincitore)"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 12.dp, bottom = 4.dp))
                 com.scouttable.app.ui.review.ChangesTable(r.awards)
             }
         }

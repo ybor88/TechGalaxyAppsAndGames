@@ -30,6 +30,7 @@ import com.lifehub.ai.dominio.Assistente
 import com.lifehub.ai.ui.AppViewModel
 import com.lifehub.ai.ui.C
 import com.lifehub.ai.ui.componenti.BarraTitolo
+import com.lifehub.ai.i18n.tr
 
 @Composable
 fun AssistenteSchermata(vm: AppViewModel) {
@@ -43,13 +44,13 @@ fun AssistenteSchermata(vm: AppViewModel) {
     val invia = { vm.chiedi(testo); testo = "" }
 
     Column(Modifier.fillMaxSize().imePadding()) {
-        BarraTitolo("Assistente IA", "Funziona sul telefono, anche offline") {
-            if (messaggi.isNotEmpty()) IconButton({ conferma = true }) { Icon(Icons.Filled.DeleteSweep, "Svuota chat", tint = C.Tenue) }
+        BarraTitolo(tr("AI Assistant", "Assistente IA"), tr("Runs on your phone, even offline", "Funziona sul telefono, anche offline")) {
+            if (messaggi.isNotEmpty()) IconButton({ conferma = true }) { Icon(Icons.Filled.DeleteSweep, tr("Clear chat", "Svuota chat"), tint = C.Tenue) }
         }
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = lista, contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             item {
-                Fumetto(false, "Ciao${if (nome.isNotBlank()) " $nome" else ""}! Sono il tuo assistente. Scrivimi come parleresti a una persona: " +
-                    "posso aggiungere impegni, attività e spese, dirti cosa hai in agenda, quanto hai speso e cosa sta per scadere. Scrivi \"aiuto\" per l'elenco completo.")
+                Fumetto(false, tr("Hi${if (nome.isNotBlank()) " $nome" else ""}! I\'m your assistant. Write to me as you would to a person: ", "Ciao${if (nome.isNotBlank()) " $nome" else ""}! Sono il tuo assistente. Scrivimi come parleresti a una persona: ") +
+                    tr("I can add events, tasks and expenses, tell you what's on your agenda, how much you've spent and what's about to expire. Type \"help\" for the full list.", "posso aggiungere impegni, attività e spese, dirti cosa hai in agenda, quanto hai speso e cosa sta per scadere. Scrivi \"aiuto\" per l'elenco completo."))
             }
             items(messaggi, key = { it.id }) { m -> Fumetto(m.dallUtente, m.testo) }
             if (scrive) item { Fumetto(false, "…") }
@@ -61,7 +62,7 @@ fun AssistenteSchermata(vm: AppViewModel) {
         }
         Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             OutlinedTextField(
-                testo, { nuovo -> if (nuovo.contains('\n')) { testo = nuovo.replace('\n', ' ').trim(); invia() } else testo = nuovo.take(300) }, Modifier.weight(1f), placeholder = { Text("Scrivi un messaggio…", color = C.Tenue) },
+                testo, { nuovo -> if (nuovo.contains('\n')) { testo = nuovo.replace('\n', ' ').trim(); invia() } else testo = nuovo.take(300) }, Modifier.weight(1f), placeholder = { Text(tr("Write a message…", "Scrivi un messaggio…"), color = C.Tenue) },
                 shape = RoundedCornerShape(24.dp), maxLines = 4,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send), keyboardActions = KeyboardActions(onSend = { invia() }),
                 colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = C.Ciano, unfocusedBorderColor = C.Bordo2, unfocusedContainerColor = C.Card, focusedContainerColor = C.Card),
@@ -69,15 +70,15 @@ fun AssistenteSchermata(vm: AppViewModel) {
             Spacer(Modifier.width(8.dp))
             Box(Modifier.size(50.dp).clip(CircleShape).background(if (testo.isBlank()) androidx.compose.ui.graphics.Brush.linearGradient(listOf(C.Card2, C.Card2)) else C.Gradiente)
                 .clickable(enabled = testo.isNotBlank() && !scrive) { invia() }, contentAlignment = Alignment.Center) {
-                Icon(Icons.Filled.Send, "Invia", tint = if (testo.isBlank()) C.Tenue else Color.White)
+                Icon(Icons.Filled.Send, tr("Send", "Invia"), tint = if (testo.isBlank()) C.Tenue else Color.White)
             }
         }
     }
     if (conferma) AlertDialog(
         onDismissRequest = { conferma = false }, containerColor = C.Card,
-        title = { Text("Svuotare la chat?") }, text = { Text("I messaggi vengono cancellati; impegni, attività e spese creati restano.") },
-        confirmButton = { TextButton({ vm.svuotaChat(); conferma = false }) { Text("Svuota", color = C.Rosso) } },
-        dismissButton = { TextButton({ conferma = false }) { Text("Annulla") } },
+        title = { Text(tr("Clear the chat?", "Svuotare la chat?")) }, text = { Text(tr("Messages are deleted; the events, tasks and expenses created are kept.", "I messaggi vengono cancellati; impegni, attività e spese creati restano.")) },
+        confirmButton = { TextButton({ vm.svuotaChat(); conferma = false }) { Text(tr("Clear", "Svuota"), color = C.Rosso) } },
+        dismissButton = { TextButton({ conferma = false }) { Text(tr("Cancel", "Annulla")) } },
     )
 }
 

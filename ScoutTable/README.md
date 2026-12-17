@@ -9,9 +9,11 @@ arrotondate, accenti in gradiente blu → verde.
 
 ## Stato del progetto
 
-> **Schermata iniziale:** per ora mostra solo 3 card: **Basket**, **Calcio** e **Basket regionale**.
-> Le card degli altri sport (lotta, MotoGP, Formula 1, football, rugby, hockey, baseball, ecc.)
-> sono nascoste in `SportSelectionScreen.kt`, ma il loro codice e i dati salvati restano.
+> **Sport gestiti:** solo **Basket**, **Calcio** e **Basket regionale**. Il codice degli altri sport
+> (lotta, MotoGP, Formula 1, football, rugby, hockey, baseball, ecc.) è stato rimosso dalla 0.2.0;
+> eventuali loro dati (versioni precedenti o backup) vengono cancellati all'apertura del database.
+>
+> **Lingua:** italiano e inglese, con lo switch IT/EN nella schermata iniziale (`i18n/L10n.kt`).
 
 Scaffold completo e funzionante offline (Room + WorkManager), per entrambe le sezioni
 Basket/Calcio:
@@ -57,19 +59,7 @@ Basket/Calcio:
   dei club per titoli, maschile e femminile. Se l'app contiene competizioni nuove mai scaricate,
   all'apertura i dati si aggiornano da soli.
 
-- **Altri sport** (card proprie, stesse schermate di Football/Rugby/Hockey): Baseball (statistiche
-  dall'infobox della voce inglese), Calcio a 5, Basket 3vs3, Beach soccer, Pallavolo e Ciclismo
-  (vittorie, tappe e Grandi Giri, monumento e mondiali dal Palmarès di it.wikipedia).
-- **Campo**: solo i titolari di ogni sport (hockey 6, rugby 15, baseball 9, pallavolo 6, calcio a 5 e
-  beach soccer 5, 3vs3 3, ciclismo 8); il football ha anche la panchina fino al roster NFL di 53. Nel
-  ring solo 4 lottatori. Campi disegnati in proporzione (pista da hockey non più schiacciata).
-- **Loghi delle leghe** (NBA, FIBA, FIFA, NFL, NHL, UFC, WWE, WBC/WBA/IBF/WBO, F1, MotoGP, MLB, FIVB,
-  UCI…) sui campi e nelle schermate "Miglior squadra/club": letti dall'infobox della voce inglese di
-  Wikipedia e scaricati al momento, con la sigla come riserva (`ui/common/LeagueBadges.kt`).
-- **Hockey, link IT + EN**: in Genera si possono incollare sulla stessa riga la voce italiana e quella
-  inglese (`link_it | link_en`); entrambe vengono memorizzate sul giocatore (se ne manca una la
-  trova l'app) e la scheda ha un pulsante per ciascuna.
-- **Statistiche da immagine** (tutti gli sport): "Statistiche da immagine" nei dialoghi di modifica e
+- **Statistiche da immagine**: "Statistiche da immagine" nei dialoghi di modifica e
   "Nuovo giocatore da immagine" in Genera. L'OCR di ML Kit (Google Play Services) legge l'immagine sul
   dispositivo e `data/ocr/StatsOcr.kt` abbina i numeri alle statistiche dello sport: tabelle con
   sigle (GP, G, A, PTS, HR, TD…, riga del totale) o righe "etichetta valore".

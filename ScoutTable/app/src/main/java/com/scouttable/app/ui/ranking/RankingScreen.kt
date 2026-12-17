@@ -1,5 +1,7 @@
 package com.scouttable.app.ui.ranking
 
+import com.scouttable.app.i18n.tr
+
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.setValue
 import com.scouttable.app.ui.common.GenderTabs
@@ -41,10 +43,10 @@ fun RankingScreen(padding: PaddingValues, onOpenPlayer: (String) -> Unit, sport:
     GenderTabs(female, { female = it }, modifier = Modifier.padding(start = 16.dp, top = 8.dp))
     PodiumRankingScreen(
         modifier = Modifier.weight(1f),
-        title = "Classifica per Eff medio · ${if (female) "femminile" else "maschile"}",
-        subtitle = "Giocatori ordinati per coefficiente di efficienza medio di carriera (Eff) più bonus NBA/WNBA, " +
-            "dal più forte. Disponibile solo per chi ha l'URL Proballers incollato.",
-        emptyMessage = "Nessun giocatore con Eff medio disponibile.",
+        title = tr("Ranking by average Eff · ${if (female) "women" else "men"}", "Classifica per Eff medio · ${if (female) "femminile" else "maschile"}"),
+        subtitle = tr("Players sorted by average career efficiency (Eff) plus NBA/WNBA bonus, ", "Giocatori ordinati per coefficiente di efficienza medio di carriera (Eff) più bonus NBA/WNBA, ") +
+            tr("strongest first. Available only for players with a pasted Proballers URL.", "dal più forte. Disponibile solo per chi ha l'URL Proballers incollato."),
+        emptyMessage = tr("No player with average Eff available.", "Nessun giocatore con Eff medio disponibile."),
         ranked = ranked,
         loading = loadedPlayers == null,
         onOpenPlayer = onOpenPlayer,

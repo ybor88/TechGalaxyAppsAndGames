@@ -10,6 +10,8 @@ import org.junit.Test
 
 /** Talenti: query e risposta reale di Wikidata (calciatori italiani, salvata il 21/11/2026). */
 class TalentSearchTest {
+    @org.junit.Before fun lingua() { com.scouttable.app.i18n.L10n.lang = "it" }
+
 
     private val today = LocalDate.of(2026, 11, 21)
 

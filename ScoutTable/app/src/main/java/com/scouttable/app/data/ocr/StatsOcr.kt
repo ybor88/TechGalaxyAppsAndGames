@@ -163,8 +163,6 @@ object StatsOcr {
         fun spec(keys: List<String>, abbr: List<String> = emptyList()) = OcrSpec(keys, if (national) emptyList() else abbr, national)
         val gamesAbbr = buildList {
             addAll(listOf("GP", "PG", "MP", "APP", "APPS", "PRES"))
-            // Baseball e football: "G" sono le partite; negli altri sport "G" sono i gol.
-            if (sport == Sport.BASEBALL || sport == Sport.FOOTBALL) add("G")
         }
         return when {
             national && ("presenz" in l || "partit" in l) ->
@@ -208,7 +206,6 @@ object StatsOcr {
             "gare disputate" in l -> spec(listOf("gare disputate", "gare", "gp disputati", "gran premi", "races", "starts", "entries"))
             "punti ottenuti" in l -> spec(listOf("punti ottenuti", "punti", "points", "career points"), listOf("PTS", "PT"))
             "incontri" in l -> spec(listOf("incontri disputati", "incontri", "total fights", "fights", "matches"))
-            sport == Sport.CICLISMO && l == "vittorie" -> spec(listOf("vittorie", "wins", "victories"))
             "stagioni" in l -> spec(listOf("stagioni", "stagioni giocate", "seasons", "anni da professionista"), listOf("SEASONS", "YRS"))
             "gol subiti" in l -> spec(listOf("gol subiti", "reti subite", "goals conceded", "goals against"), listOf("GA", "GS"))
             "gol evitati" in l -> spec(listOf("gol evitati", "intercetti", "interceptions"))

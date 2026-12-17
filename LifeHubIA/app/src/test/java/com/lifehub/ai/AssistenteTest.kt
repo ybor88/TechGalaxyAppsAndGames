@@ -4,11 +4,15 @@ package com.lifehub.ai
 import com.lifehub.ai.dominio.*
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 import java.time.LocalDate
 import java.time.YearMonth
 
 class AssistenteTest {
+
+    /** I testi attesi sono quelli italiani. */
+    @Before fun lingua() { com.lifehub.ai.i18n.L10n.lang = "it" }
     private val oggi = LocalDate.of(2026, 12, 4)
     private fun capisci(s: String) = Assistente.capisci(s, oggi)
 
@@ -120,5 +124,15 @@ class AssistenteTest {
     @Test fun riepilogoNonVuoto() {
         val r = Assistente.riepilogo(Istantanea(oggi))
         assertTrue(r.contains("nessun impegno") && r.contains("💡"))
+    }
+
+    @Test fun salutoTradotto() {
+        val s = Istantanea(LocalDate.of(2026, 12, 17))
+        assertTrue(Assistente.rispondi(Intento.Saluto, s).contains("Come posso aiutarti oggi?"))
+        com.lifehub.ai.i18n.L10n.lang = "en"
+        try {
+            val r = Assistente.rispondi(Intento.Saluto, s)
+            assertTrue(r, r.contains("How can I help you today?") && !r.contains("Come posso"))
+        } finally { com.lifehub.ai.i18n.L10n.lang = "it" }
     }
 }

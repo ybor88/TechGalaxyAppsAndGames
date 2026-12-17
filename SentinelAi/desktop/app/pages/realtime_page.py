@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (
 
 from ..core import database
 from ..widgets import verdict_color, verdict_label
+from ..i18n import tr
 
 
 class RealtimePage(QWidget):
@@ -19,21 +20,21 @@ class RealtimePage(QWidget):
         layout.setContentsMargins(32, 28, 32, 28)
         layout.setSpacing(16)
 
-        title = QLabel("Protezione in Tempo Reale")
+        title = QLabel(tr("Real-Time Protection", "Protezione in Tempo Reale"))
         title.setObjectName("pageTitle")
-        subtitle = QLabel("Monitora le cartelle scelte e analizza automaticamente ogni nuovo file")
+        subtitle = QLabel(tr("Watches the chosen folders and automatically analyzes every new file", "Monitora le cartelle scelte e analizza automaticamente ogni nuovo file"))
         subtitle.setObjectName("pageSubtitle")
         layout.addWidget(title)
         layout.addWidget(subtitle)
 
         toggle_row = QHBoxLayout()
-        self.toggle_checkbox = QCheckBox("Attiva protezione in tempo reale")
+        self.toggle_checkbox = QCheckBox(tr("Turn on real-time protection", "Attiva protezione in tempo reale"))
         self.toggle_checkbox.stateChanged.connect(self._on_toggle)
         toggle_row.addWidget(self.toggle_checkbox)
         toggle_row.addStretch()
         layout.addLayout(toggle_row)
 
-        folders_title = QLabel("Cartelle monitorate")
+        folders_title = QLabel(tr("Watched folders", "Cartelle monitorate"))
         folders_title.setObjectName("sectionTitle")
         layout.addWidget(folders_title)
 
@@ -42,10 +43,10 @@ class RealtimePage(QWidget):
         layout.addWidget(self.folders_list)
 
         folder_actions = QHBoxLayout()
-        add_btn = QPushButton("Aggiungi cartella")
+        add_btn = QPushButton(tr("Add folder", "Aggiungi cartella"))
         add_btn.setObjectName("secondary")
         add_btn.clicked.connect(self._add_folder)
-        remove_btn = QPushButton("Rimuovi selezionata")
+        remove_btn = QPushButton(tr("Remove selected", "Rimuovi selezionata"))
         remove_btn.setObjectName("secondary")
         remove_btn.clicked.connect(self._remove_folder)
         folder_actions.addWidget(add_btn)
@@ -53,7 +54,7 @@ class RealtimePage(QWidget):
         folder_actions.addStretch()
         layout.addLayout(folder_actions)
 
-        feed_title = QLabel("Attività recente")
+        feed_title = QLabel(tr("Recent activity", "Attività recente"))
         feed_title.setObjectName("sectionTitle")
         layout.addWidget(feed_title)
 
@@ -78,7 +79,7 @@ class RealtimePage(QWidget):
         return folders
 
     def _add_folder(self):
-        path = QFileDialog.getExistingDirectory(self, "Scegli una cartella da monitorare")
+        path = QFileDialog.getExistingDirectory(self, tr("Choose a folder to watch", "Scegli una cartella da monitorare"))
         if path:
             self.folders_list.addItem(path)
             self._save_folders()
@@ -126,7 +127,7 @@ class RealtimePage(QWidget):
             self.feed_list.takeItem(self.feed_list.count() - 1)
 
     def on_threat_blocked(self, result, quarantine_path):
-        item = QListWidgetItem(f"🛑 Bloccato e messo in quarantena: {Path(result.path).name}")
+        item = QListWidgetItem("🛑 " + tr("Blocked and quarantined", "Bloccato e messo in quarantena") + f": {Path(result.path).name}")
         item.setForeground(_qcolor("#ff4d6d"))
         self.feed_list.insertItem(0, item)
         self.main_window.refresh_dashboard()

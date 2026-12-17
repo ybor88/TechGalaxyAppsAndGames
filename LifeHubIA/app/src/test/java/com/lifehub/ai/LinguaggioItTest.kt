@@ -6,10 +6,14 @@ import com.lifehub.ai.dominio.Formati
 import com.lifehub.ai.dominio.LinguaggioIt
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Before
 import org.junit.Test
 import java.time.LocalDate
 
 class LinguaggioItTest {
+
+    /** I testi attesi sono quelli italiani. */
+    @Before fun lingua() { com.lifehub.ai.i18n.L10n.lang = "it" }
     private val oggi = LocalDate.of(2026, 12, 4) // venerdì
 
     private fun dt(s: String) = LinguaggioIt.estraiDataOra(s, oggi)

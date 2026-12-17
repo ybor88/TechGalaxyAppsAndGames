@@ -32,6 +32,7 @@ import com.example.sentinelai.ui.theme.SentinelText
 import com.example.sentinelai.ui.theme.SentinelTextDim
 import com.example.sentinelai.viewmodel.SentinelViewModel
 import kotlinx.coroutines.launch
+import com.example.sentinelai.i18n.tr
 
 @Composable
 fun SettingsScreen(viewModel: SentinelViewModel) {
@@ -48,7 +49,7 @@ fun SettingsScreen(viewModel: SentinelViewModel) {
             scope.launch {
                 val json = viewModel.exportProfileJson()
                 context.contentResolver.openOutputStream(uri)?.use { it.write(json.toByteArray()) }
-                importStatus = "Profilo esportato correttamente."
+                importStatus = tr("Profile exported successfully.", "Profilo esportato correttamente.")
             }
         }
     }
@@ -60,7 +61,7 @@ fun SettingsScreen(viewModel: SentinelViewModel) {
             val text = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
             if (text != null) {
                 viewModel.importProfileJson(text) { success ->
-                    importStatus = if (success) "Profilo importato correttamente." else "Importazione non riuscita."
+                    importStatus = if (success) tr("Profile imported successfully.", "Profilo importato correttamente.") else tr("Import failed.", "Importazione non riuscita.")
                 }
             }
         }
@@ -72,13 +73,20 @@ fun SettingsScreen(viewModel: SentinelViewModel) {
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-            ScreenHeader("Impostazioni", "Difesa Predittiva, protezione e sincronizzazione multipiattaforma")
+            ScreenHeader(tr("Settings", "Impostazioni"), tr("Predictive Defense, protection and cross-platform sync", "Difesa Predittiva, protezione e sincronizzazione multipiattaforma"))
         }
 
-        item { SectionTitle("Difesa Predittiva") }
+        item {
+            com.example.sentinelai.i18n.LanguageSwitch(
+                accent = com.example.sentinelai.ui.theme.SentinelTeal,
+                onAccent = androidx.compose.ui.graphics.Color(0xFF0B1220),
+            )
+        }
+
+        item { SectionTitle(tr("Predictive Defense", "Difesa Predittiva")) }
         item {
             Text(
-                "I file con un punteggio di rischio pari o superiore alla soglia scelta vengono messi in quarantena automaticamente dalla protezione in tempo reale.",
+                tr("Files with a risk score at or above the chosen threshold are automatically quarantined by real-time protection.", "I file con un punteggio di rischio pari o superiore alla soglia scelta vengono messi in quarantena automaticamente dalla protezione in tempo reale."),
                 color = SentinelTextDim,
                 fontSize = 12.sp
             )
@@ -97,10 +105,10 @@ fun SettingsScreen(viewModel: SentinelViewModel) {
             }
         }
 
-        item { SectionTitle("📱 Sicurezza Multipiattaforma") }
+        item { SectionTitle(tr("📱 Cross-Platform Security", "📱 Sicurezza Multipiattaforma")) }
         item {
             Text(
-                "Esporta il tuo profilo di protezione per riutilizzarlo su un'altra installazione di SentinelAI (desktop o mobile).",
+                tr("Export your protection profile to reuse it on another SentinelAI installation (desktop or mobile).", "Esporta il tuo profilo di protezione per riutilizzarlo su un'altra installazione di SentinelAI (desktop o mobile)."),
                 color = SentinelTextDim,
                 fontSize = 12.sp
             )
@@ -108,16 +116,16 @@ fun SettingsScreen(viewModel: SentinelViewModel) {
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedButton(onClick = { exportLauncher.launch("sentinelai_profile.json") }) {
-                    Text("Esporta profilo")
+                    Text(tr("Export profile", "Esporta profilo"))
                 }
                 OutlinedButton(onClick = { importLauncher.launch(arrayOf("application/json")) }) {
-                    Text("Importa profilo")
+                    Text(tr("Import profile", "Importa profilo"))
                 }
             }
         }
         item { Text(importStatus, color = SentinelTextDim, fontSize = 12.sp) }
 
-        item { SectionTitle("Informazioni") }
+        item { SectionTitle(tr("About", "Informazioni")) }
         item {
             Text(
                 "SentinelAI Mobile — Intelligent. Proactive. Protected.\n© Roberto Di Flumeri",

@@ -271,4 +271,12 @@ class ParserCedolinoTest {
         assertEquals(0, r.campiRiconosciuti)
         assertNull(r.cedolino.lordo)
     }
+
+    @Test fun inIngleseLeggeComunqueIMesiItaliani() {
+        L10n.lang = "en"
+        try {
+            assertEquals(11, ParserCedolino.analizza(Esempi.NOVEMBRE_2026, 2025, 1, "nov.pdf").cedolino.mese)
+            assertEquals(11, meseDaNome("Nov."))
+        } finally { L10n.lang = "it" }
+    }
 }

@@ -1,7 +1,7 @@
 // Copyright © Roberto Di Flumeri
 package com.scouttable.app.data.coach
 
-import com.scouttable.app.data.athlete.WikiTemplates
+import com.scouttable.app.data.lookup.WikiTemplates
 import com.scouttable.app.data.lookup.countryFromCode
 
 /**

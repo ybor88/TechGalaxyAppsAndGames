@@ -48,25 +48,12 @@ class PlayerRepository(
     private suspend fun resolve(sport: Sport, row: PlayerImportRow, existing: Player?, now: Long): Player {
         val id = existing?.id ?: row.id ?: UUID.randomUUID().toString()
         // Settore: quello letto dalla fonte, altrimenti quello già salvato (anche spostato a mano).
-        val row = row.copy(femminile = row.femminile ?: existing?.femminile)
-        if (sport.isAthlete) {
-            // Atleti: l'immagine è la foto da Wikipedia, non uno stemma di club da prestare tra
-            // giocatori (due piloti Ferrari non devono scambiarsi la foto). Una foto scelta a mano
-            // (file locale) resta; il genere della lotta arriva sempre dalla voce.
-            val athleteRow = row.copy(
-                logoPath = existing?.logoPath?.takeIf { it.isNotBlank() && !it.startsWith("http", ignoreCase = true) }
-                    ?: row.logoPath?.takeIf { it.isNotBlank() }
-                    ?: existing?.logoPath,
-                stato = resolveStato(row.stato, existing?.stato),
-                // Lotte: il genere sta anche nel ruolo, allineato al settore deciso sopra.
-                ruolo = if (sport.isCombat) {
-                    if (row.femminile == true) com.scouttable.app.data.athlete.GENERE_FEMMINILE else com.scouttable.app.data.athlete.GENERE_MASCHILE
-                } else row.ruolo,
-            )
-            val athlete = athleteRow.toPlayer(sport, now, id = id, visionato = existing?.visionato ?: false, star = false)
-                .copy(scouting = existing?.scouting ?: false)
-            return athlete.copy(star = PlayerScoring.computeStar(athlete))
-        }
+        // Club senza la sigla di 3 lettere che alcune fonti attaccano al nome (vedi ClubNames.clean).
+        val row = row.copy(
+            femminile = row.femminile ?: existing?.femminile,
+            carrieraMigliore = com.scouttable.app.data.lookup.ClubNames.clean(row.carrieraMigliore),
+            secondLogoClub = com.scouttable.app.data.lookup.ClubNames.clean(row.secondLogoClub),
+        )
         // "Visionato" non arriva mai da una ricerca automatica (nessuna fonte può saperlo):
         // va preservato dal giocatore esistente, altrimenti ogni "Genera"/"Aggiorna" lo
         // azzererebbe silenziosamente per chi era già stato segnato come visionato dal vivo.
@@ -165,14 +152,9 @@ class PlayerRepository(
     }
 
     /** Modifica manuale di un singolo giocatore (schermata "Mostra lista" / "Revisione"). */
-    /** Sposta il giocatore nel settore maschile o femminile (lotte: campo ruolo, altri sport: [Player.femminile]). */
+    /** Sposta il giocatore nel settore maschile o femminile ([Player.femminile]). */
     suspend fun setFemale(player: Player, female: Boolean) = updatePlayer(
-        if (player.sport.isCombat) {
-            player.copy(
-                ruolo = if (female) com.scouttable.app.data.athlete.GENERE_FEMMINILE else com.scouttable.app.data.athlete.GENERE_MASCHILE,
-                femminile = female,
-            )
-        } else player.copy(femminile = female),
+        player.copy(femminile = female),
     )
 
     suspend fun updatePlayer(player: Player) = dao.upsertOne(player.copy(updatedAt = System.currentTimeMillis()))
@@ -212,7 +194,6 @@ class PlayerRepository(
      * giocatori sono stati corretti.
      */
     suspend fun fixClubLogos(sport: Sport): Int {
-        if (sport.isAthlete) return 0
         val crests = dao.findClubLogos(sport)
             .filterNot { looksLikePlayerPhoto(it.logo) }
             .groupBy { com.scouttable.app.data.lookup.ClubNames.key(it.club) }
@@ -225,6 +206,25 @@ class PlayerRepository(
             val crest = crests[com.scouttable.app.data.lookup.ClubNames.key(p.carrieraMigliore)] ?: return@forEach
             dao.setLogo(p.id, crest)
             fixed++
+        }
+        return fixed
+    }
+
+    /**
+     * Toglie dai club già salvati la sigla di 3 lettere maiuscole che le revisioni aggiungevano
+     * accanto al nome (vedi ClubNames.clean). Eseguita all'avvio: restituisce quanti giocatori ha corretto.
+     */
+    suspend fun cleanClubCodes(): Int {
+        var fixed = 0
+        Sport.entries.forEach { sport ->
+            dao.getAllBySport(sport).forEach { p ->
+                val club = com.scouttable.app.data.lookup.ClubNames.clean(p.carrieraMigliore)
+                val second = com.scouttable.app.data.lookup.ClubNames.clean(p.secondLogoClub)
+                if (club != p.carrieraMigliore || second != p.secondLogoClub) {
+                    dao.upsertOne(p.copy(carrieraMigliore = club, secondLogoClub = second))
+                    fixed++
+                }
+            }
         }
         return fixed
     }

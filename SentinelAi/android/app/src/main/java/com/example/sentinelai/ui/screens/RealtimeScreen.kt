@@ -35,6 +35,7 @@ import com.example.sentinelai.ui.theme.SentinelText
 import com.example.sentinelai.ui.theme.SentinelTextDim
 import com.example.sentinelai.viewmodel.SentinelViewModel
 import java.io.File
+import com.example.sentinelai.i18n.tr
 
 @Composable
 fun RealtimeScreen(viewModel: SentinelViewModel) {
@@ -63,7 +64,7 @@ fun RealtimeScreen(viewModel: SentinelViewModel) {
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-            ScreenHeader("Protezione in Tempo Reale", "Monitora la cartella protetta e analizza ogni nuovo file")
+            ScreenHeader(tr("Real-Time Protection", "Protezione in Tempo Reale"), tr("Monitors the protected folder and analyses every new file", "Monitora la cartella protetta e analizza ogni nuovo file"))
         }
 
         item {
@@ -82,33 +83,33 @@ fun RealtimeScreen(viewModel: SentinelViewModel) {
                     onCheckedChange = null,
                     colors = CheckboxDefaults.colors(checkedColor = SentinelTeal)
                 )
-                Text("Attiva protezione in tempo reale", color = SentinelText, fontSize = 14.sp)
+                Text(tr("Enable real-time protection", "Attiva protezione in tempo reale"), color = SentinelText, fontSize = 14.sp)
             }
         }
 
-        item { SectionTitle("Cartella protetta") }
+        item { SectionTitle(tr("Protected folder", "Cartella protetta")) }
         item {
             Text(viewModel.protectedDirPath(), color = SentinelTextDim, fontSize = 12.sp)
         }
         item {
             Text(
-                "Android non permette a un'app normale di monitorare in tempo reale cartelle di sistema arbitrarie. " +
-                    "SentinelAI protegge questa cartella privata dell'app: aggiungi qui i file da tenere sotto controllo.",
+                tr("Android does not let a regular app monitor arbitrary system folders in real time. ", "Android non permette a un'app normale di monitorare in tempo reale cartelle di sistema arbitrarie. ") +
+                    tr("SentinelAI protects this private app folder: add the files you want to keep under watch here.", "SentinelAI protegge questa cartella privata dell'app: aggiungi qui i file da tenere sotto controllo."),
                 color = SentinelTextDim,
                 fontSize = 12.sp
             )
         }
         item {
             OutlinedButton(onClick = { addFileLauncher.launch(arrayOf("*/*")) }) {
-                Text("Aggiungi file alla cartella protetta")
+                Text(tr("Add files to the protected folder", "Aggiungi file alla cartella protetta"))
             }
         }
 
-        item { SectionTitle("Attività recente") }
+        item { SectionTitle(tr("Recent activity", "Attività recente")) }
 
         if (feed.isEmpty()) {
             item {
-                Text("Nessuna attività ancora.", color = SentinelTextDim, fontSize = 12.sp)
+                Text(tr("No activity yet.", "Nessuna attività ancora."), color = SentinelTextDim, fontSize = 12.sp)
             }
         }
         items(feed) { line ->

@@ -42,30 +42,10 @@ data class League(val sigla: String, val enTitle: String)
  * della voce inglese di Wikipedia (come gli stemmi dei club) e si scaricano al momento.
  */
 fun leagues(sport: Sport): List<League> = when (sport) {
-    Sport.BASKET, Sport.BASKET_REGIONALE -> listOf(League("NBA", "National Basketball Association"), League("FIBA", "FIBA"))
+    Sport.BASKET -> listOf(League("NBA", "National Basketball Association"), League("FIBA", "FIBA"))
+    // Basket regionale/giovanile (campionati italiani di playbasket.it): la federazione è la FIP.
+    Sport.BASKET_REGIONALE -> listOf(League("FIP", "Italian Basketball Federation"))
     Sport.CALCIO -> listOf(League("FIFA", "FIFA"))
-    Sport.HOCKEY -> listOf(League("NHL", "National Hockey League"))
-    Sport.FOOTBALL -> listOf(League("NFL", "National Football League"))
-    Sport.RUGBY -> listOf(League("World Rugby", "World Rugby"))
-    Sport.MMA -> listOf(League("UFC", "Ultimate Fighting Championship"))
-    Sport.WRESTLING -> listOf(League("WWE", "WWE"))
-    // Pugilato: le quattro sigle mondiali principali.
-    Sport.PUGILATO -> listOf(
-        League("WBC", "World Boxing Council"),
-        League("WBA", "World Boxing Association"),
-        League("IBF", "International Boxing Federation"),
-        League("WBO", "World Boxing Organization"),
-    )
-    Sport.KICKBOXING -> listOf(League("WAKO", "World Association of Kickboxing Organizations"))
-    Sport.SUMO -> listOf(League("JSA", "Japan Sumo Association"))
-    Sport.FORMULA1 -> listOf(League("F1", "Formula One"))
-    Sport.MOTOGP -> listOf(League("MotoGP", "Grand Prix motorcycle racing"))
-    Sport.BASEBALL -> listOf(League("MLB", "Major League Baseball"))
-    Sport.CALCIO_A_5 -> listOf(League("FIFA Futsal", "FIFA Futsal World Cup"))
-    Sport.BASKET_3X3 -> listOf(League("FIBA 3x3", "FIBA"))
-    Sport.BEACH_SOCCER -> listOf(League("BSWW", "Beach Soccer Worldwide"))
-    Sport.PALLAVOLO -> listOf(League("FIVB", "FIVB"))
-    Sport.CICLISMO -> listOf(League("UCI", "Union Cycliste Internationale"))
 }
 
 /** Sigle di [leagues] (testo di riserva). */

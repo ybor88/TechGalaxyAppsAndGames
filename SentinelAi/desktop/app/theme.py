@@ -146,6 +146,21 @@ QPushButton#secondary:hover {{
     background: transparent;
 }}
 
+QPushButton#langButton {{
+    background: transparent;
+    border: 1px solid {PANEL_BORDER};
+    color: {TEXT_DIM};
+    padding: 4px 0px;
+    font-size: 11px;
+    font-weight: 700;
+}}
+
+QPushButton#langButton:checked {{
+    background: {TEAL};
+    border: 1px solid {TEAL};
+    color: #06101f;
+}}
+
 QPushButton#danger {{
     background: {DANGER};
 }}

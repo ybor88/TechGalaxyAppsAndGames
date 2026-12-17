@@ -1,6 +1,8 @@
 // Copyright © Roberto Di Flumeri
 package com.scouttable.app.ui.common
 
+import com.scouttable.app.i18n.tr
+
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.background
@@ -68,18 +70,6 @@ fun PlayerRow(
     refreshing: Boolean = false,
 ) {
     val context = LocalContext.current
-    if (sport.isAthlete) {
-        // Senza la lista completa non c'è la media: niente freccia qui (c'è in Lista e Andamento).
-        com.scouttable.app.ui.athlete.AthleteRow(
-            player = player,
-            allPlayers = null,
-            onClick = onClick,
-            rank = rank,
-            onRefresh = onRefresh,
-            refreshing = refreshing,
-        )
-        return
-    }
 
     Card(
         modifier = Modifier
@@ -120,7 +110,7 @@ fun PlayerRow(
                         Spacer(modifier = Modifier.width(6.dp))
                         Icon(
                             Icons.Default.Visibility,
-                            contentDescription = "Visionato dal vivo",
+                            contentDescription = tr("Scouted live", "Visionato dal vivo"),
                             tint = ScoutGreen,
                             modifier = Modifier.size(16.dp),
                         )
@@ -191,8 +181,8 @@ fun PlayerRow(
                 if (sport == Sport.CALCIO) {
                     if (isPortiere(player.ruolo)) {
                         if (player.presenze > 0 || player.golSubiti > 0) {
-                            val presenzePart = if (player.presenze > 0) "${player.presenze} presenze" else ""
-                            val golSubitiPart = if (player.golSubiti > 0) "${player.golSubiti} gol subiti" else ""
+                            val presenzePart = if (player.presenze > 0) tr("${player.presenze} apps", "${player.presenze} presenze") else ""
+                            val golSubitiPart = if (player.golSubiti > 0) tr("${player.golSubiti} goals conceded", "${player.golSubiti} gol subiti") else ""
                             Text(
                                 listOf(presenzePart, golSubitiPart).filter { it.isNotBlank() }
                                     .joinToString(" · "),
@@ -201,11 +191,11 @@ fun PlayerRow(
                             )
                         }
                     } else if (player.presenze > 0 || player.punteggio > 0 || player.assist > 0) {
-                        val presenzePart = if (player.presenze > 0) "${player.presenze} presenze · " else ""
+                        val presenzePart = if (player.presenze > 0) tr("${player.presenze} apps · ", "${player.presenze} presenze · ") else ""
                         val difensoreCalcioPart = if (isDifensore(player.ruolo)) {
                             val voci = listOfNotNull(
                                 "${player.tackle} tackle".takeIf { player.tackle > 0 },
-                                "${player.golEvitati} gol evitati".takeIf { player.golEvitati > 0 },
+                                tr("${player.golEvitati} goals prevented", "${player.golEvitati} gol evitati").takeIf { player.golEvitati > 0 },
                             )
                             if (voci.isEmpty()) "" else " · ${voci.joinToString(" · ")}"
                         } else ""
@@ -213,7 +203,7 @@ fun PlayerRow(
                             " · ${player.assist} assist"
                         } else ""
                         Text(
-                            "$presenzePart${player.punteggio} gol$difensoreCalcioPart$centrocampistaCalcioPart",
+                            tr("$presenzePart${player.punteggio} goals$difensoreCalcioPart$centrocampistaCalcioPart", "$presenzePart${player.punteggio} gol$difensoreCalcioPart$centrocampistaCalcioPart"),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -248,7 +238,7 @@ fun PlayerRow(
                         }
                     } else {
                         IconButton(onClick = onRefresh) {
-                            Icon(Icons.Default.Refresh, contentDescription = "Aggiorna dal link", tint = MaterialTheme.colorScheme.primary)
+                            Icon(Icons.Default.Refresh, contentDescription = tr("Update from link", "Aggiorna dal link"), tint = MaterialTheme.colorScheme.primary)
                         }
                     }
                 }
@@ -257,7 +247,7 @@ fun PlayerRow(
                     val url = "https://www.google.com/search?q=$query&tbm=vid"
                     context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
                 }) {
-                    Icon(Icons.Default.PlayCircle, contentDescription = "Visiona", tint = MaterialTheme.colorScheme.primary)
+                    Icon(Icons.Default.PlayCircle, contentDescription = tr("Watch", "Visiona"), tint = MaterialTheme.colorScheme.primary)
                 }
             }
         }
@@ -319,9 +309,9 @@ private val TrendDownColor = Color(0xFFDC2626)
 @Composable
 private fun TrendIcon(trend: Int) {
     when (trend) {
-        1 -> Icon(Icons.Default.ArrowUpward, contentDescription = "Rendimento in crescita", tint = ScoutGreen, modifier = Modifier.size(16.dp))
-        -1 -> Icon(Icons.Default.ArrowDownward, contentDescription = "Rendimento in calo", tint = TrendDownColor, modifier = Modifier.size(16.dp))
-        else -> Icon(Icons.Default.Remove, contentDescription = "Rendimento non valutabile", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp))
+        1 -> Icon(Icons.Default.ArrowUpward, contentDescription = tr("Improving performance", "Rendimento in crescita"), tint = ScoutGreen, modifier = Modifier.size(16.dp))
+        -1 -> Icon(Icons.Default.ArrowDownward, contentDescription = tr("Declining performance", "Rendimento in calo"), tint = TrendDownColor, modifier = Modifier.size(16.dp))
+        else -> Icon(Icons.Default.Remove, contentDescription = tr("Performance not assessable", "Rendimento non valutabile"), tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp))
     }
 }
 
@@ -358,14 +348,14 @@ internal fun ReviewHintBadge(player: Player) {
 
 @Composable
 private fun reviewHint(player: Player): Pair<String, Color>? {
-    if (player.needsReview) return "Da revisionare" to MaterialTheme.colorScheme.error
+    if (player.needsReview) return tr("To review", "Da revisionare") to MaterialTheme.colorScheme.error
     val at = ReviewPrefs.nextReviewAt(player) ?: return null
     val days = ((at - System.currentTimeMillis() + DAY_MILLIS - 1) / DAY_MILLIS).toInt()
     return when {
-        days > REVIEW_HINT_DAYS -> "Revisione tra $days gg" to MaterialTheme.colorScheme.onSurfaceVariant
+        days > REVIEW_HINT_DAYS -> tr("Review in $days d", "Revisione tra $days gg") to MaterialTheme.colorScheme.onSurfaceVariant
         // Già scaduto ma non ancora in Revisione: aspetta che si liberi un posto nel blocco.
-        days <= 0 -> "In coda per revisione" to ReviewSoonColor
-        days == 1 -> "Revisione domani" to ReviewSoonColor
-        else -> "Revisione tra $days gg" to ReviewSoonColor
+        days <= 0 -> tr("Queued for review", "In coda per revisione") to ReviewSoonColor
+        days == 1 -> tr("Review tomorrow", "Revisione domani") to ReviewSoonColor
+        else -> tr("Review in $days d", "Revisione tra $days gg") to ReviewSoonColor
     }
 }

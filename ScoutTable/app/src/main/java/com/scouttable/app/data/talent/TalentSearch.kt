@@ -43,22 +43,6 @@ object TalentSearch {
     fun occupations(sport: Sport): List<String> = when (sport) {
         Sport.CALCIO -> listOf("Q937857") // calciatore
         Sport.BASKET, Sport.BASKET_REGIONALE -> listOf("Q3665646") // cestista
-        Sport.MOTOGP -> listOf("Q3014296") // pilota motociclistico
-        Sport.FORMULA1 -> listOf("Q10349745") // pilota automobilistico
-        Sport.PUGILATO -> listOf("Q11338576") // pugile
-        Sport.MMA -> listOf("Q11607585") // lottatore di arti marziali miste
-        Sport.KICKBOXING -> listOf("Q11296761") // kickboxer
-        Sport.SUMO -> listOf("Q2727289") // rikishi
-        Sport.WRESTLING -> listOf("Q13474373") // wrestler
-        Sport.FOOTBALL -> listOf("Q19204627") // giocatore di football americano
-        Sport.RUGBY -> listOf("Q14089670") // rugbista a 15
-        Sport.HOCKEY -> listOf("Q11774891") // hockeista su ghiaccio
-        Sport.BASEBALL -> listOf("Q10871364") // giocatore di baseball
-        Sport.CALCIO_A_5 -> listOf("Q18515558") // giocatore di calcio a 5
-        Sport.BASKET_3X3 -> listOf("Q3665646") // cestista (il 3x3 non ha una professione propria)
-        Sport.BEACH_SOCCER -> listOf("Q21057452") // giocatore di beach soccer
-        Sport.PALLAVOLO -> listOf("Q15117302") // pallavolista
-        Sport.CICLISMO -> listOf("Q2309784") // ciclista
     }
 
     // Le query di Wikidata durano fino a ~45 s per le nazioni più grandi (cestisti USA).
@@ -164,7 +148,7 @@ object TalentSearch {
                 squadra = currentTeam(v("teams")),
                 ruolo = v("pos").takeUnless { it.matches(Regex("Q\\d+")) }.orEmpty(),
                 notorieta = v("links").toIntOrNull() ?: 0,
-                link = v("enArt").ifBlank { v("itArt") }.ifBlank { null },
+                link = (if (com.scouttable.app.i18n.L10n.isIt) v("itArt").ifBlank { v("enArt") } else v("enArt").ifBlank { v("itArt") }).ifBlank { null },
             )
         }
         return out.sortedByDescending { it.notorieta }

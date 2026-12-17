@@ -24,6 +24,7 @@ import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
+import com.lifehub.ai.i18n.tr
 
 object Pianificatore {
     const val CANALE_PROMEMORIA = "promemoria"
@@ -35,8 +36,8 @@ object Pianificatore {
     fun creaCanali(context: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val nm = context.getSystemService(NotificationManager::class.java)
-        nm.createNotificationChannel(NotificationChannel(CANALE_PROMEMORIA, "Promemoria impegni", NotificationManager.IMPORTANCE_HIGH).apply { description = "Avvisi prima degli impegni in agenda" })
-        nm.createNotificationChannel(NotificationChannel(CANALE_RIEPILOGO, "Riepilogo del mattino", NotificationManager.IMPORTANCE_DEFAULT).apply { description = "Impegni, attività e scadenze del giorno" })
+        nm.createNotificationChannel(NotificationChannel(CANALE_PROMEMORIA, tr("Event reminders", "Promemoria impegni"), NotificationManager.IMPORTANCE_HIGH).apply { description = tr("Alerts before your scheduled events", "Avvisi prima degli impegni in agenda") })
+        nm.createNotificationChannel(NotificationChannel(CANALE_RIEPILOGO, tr("Morning summary", "Riepilogo del mattino"), NotificationManager.IMPORTANCE_DEFAULT).apply { description = tr("Today's events, tasks and deadlines", "Impegni, attività e scadenze del giorno") })
     }
 
     /** Programma il prossimo promemoria e il prossimo riepilogo del mattino. */
@@ -84,7 +85,7 @@ object Pianificatore {
             val oggi = LocalDate.now().toEpochDay()
             if (repo.prefs.ultimoRiepilogo != oggi) {
                 repo.prefs.ultimoRiepilogo = oggi
-                Avvisi.riepilogoMattino(repo.istantanea())?.let { notifica(context, 5000, CANALE_RIEPILOGO, "La tua giornata", it) }
+                Avvisi.riepilogoMattino(repo.istantanea())?.let { notifica(context, 5000, CANALE_RIEPILOGO, tr("Your day", "La tua giornata"), it) }
             }
         } else {
             val zona = ZoneId.systemDefault()
@@ -93,7 +94,7 @@ object Pianificatore {
             // al massimo un giorno indietro: dopo un lungo spegnimento non arriva una valanga di notifiche
             val da = maxOf(ultimo, adesso.minusDays(1))
             Avvisi.traIntervallo(repo.db.impegni().elenco(), da, adesso.plusSeconds(30)).forEach { a ->
-                notifica(context, (a.impegno.id * 31 + a.giorno.toEpochDay() % 1000).toInt(), CANALE_PROMEMORIA, "Promemoria", Avvisi.testo(a))
+                notifica(context, (a.impegno.id * 31 + a.giorno.toEpochDay() % 1000).toInt(), CANALE_PROMEMORIA, tr("Reminder", "Promemoria"), Avvisi.testo(a))
             }
             repo.prefs.ultimoAvviso = adesso.plusSeconds(30).toEpochSecond(zona.rules.getOffset(adesso))
         }

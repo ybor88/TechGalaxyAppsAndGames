@@ -69,6 +69,26 @@ object ClubNames {
         return aliases[stripped] ?: stripped
     }
 
+    // Sigla in maiuscolo attaccata in fondo al nome ("Esposito Gennaro EG", "Real Madrid (RM)"):
+    // alcune pagine delle fonti mettono nome lungo e sigla nello stesso link. Si toglie SOLO se
+    // ogni lettera della sigla è, nell'ordine, l'iniziale delle parole del nome: "Esposito Gennaro
+    // EG" diventa "Esposito Gennaro", "Esposito Gennaro HT" resta così com'è.
+    private val trailingCode = Regex("""^(.*\p{Ll}.*?)[\s\u00A0]+\(?(\p{Lu}{2,5})\)?$""")
+
+    /** Iniziali delle parole del nome (es. "Esposito Gennaro" -> "EG"), senza accenti. */
+    private fun initials(name: String): String =
+        name.split(Regex("""[\s\u00A0\-/.']+""")).filter { it.isNotBlank() }
+            .map { java.text.Normalizer.normalize(it.take(1), java.text.Normalizer.Form.NFD).take(1).uppercase() }
+            .joinToString("")
+
+    /** Nome del club senza la sigla finale fatta delle iniziali del nome (vedi [trailingCode]). */
+    fun clean(name: String?): String {
+        val t = name?.trim().orEmpty()
+        val m = trailingCode.matchEntire(t) ?: return t
+        val base = m.groupValues[1].trim()
+        return if (base.isNotBlank() && initials(base) == m.groupValues[2]) base else t
+    }
+
     /** Stessa squadra scritta in modo diverso (vedi [key]). */
     fun same(a: String?, b: String?): Boolean {
         val ka = key(a)

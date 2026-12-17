@@ -1,6 +1,8 @@
 // Copyright © Roberto Di Flumeri
 package com.scouttable.app.ui.common
 
+import com.scouttable.app.i18n.tr
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -21,7 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.scouttable.app.data.Player
 
-private val siNoOptions = listOf("Sì", "No")
+private val siNoOptions get() = listOf(tr("Yes", "Sì"), "No")
 
 /**
  * Filtri giocatore (nome, stato, nazione, carriera migliore, visionato, stella) condivisi tra la
@@ -57,9 +59,9 @@ class PlayerFilterState {
             (stato == null || p.stato == stato) &&
             (nazione == null || p.nazione == nazione) &&
             (club == null || p.carrieraMigliore == club) &&
-            (visionato == null || p.visionato == (visionato == "Sì")) &&
-            (star == null || p.star == (star == "Sì")) &&
-            (scouting == null || p.scouting == (scouting == "Sì"))
+            (visionato == null || p.visionato == (visionato == siNoOptions[0])) &&
+            (star == null || p.star == (star == siNoOptions[0])) &&
+            (scouting == null || p.scouting == (scouting == siNoOptions[0]))
 }
 
 @Composable
@@ -76,26 +78,26 @@ fun PlayerFiltersPanel(state: PlayerFilterState, players: List<Player>, modifier
         OutlinedTextField(
             value = state.query,
             onValueChange = { state.query = it },
-            label = { Text("Cerca giocatore") },
+            label = { Text(tr("Search player", "Cerca giocatore")) },
             leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
 
         Row(modifier = Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            DropdownFilter("Stato", stati, state.stato, { state.stato = it }, modifier = Modifier.weight(1f))
-            DropdownFilter("Nazione", nazioni, state.nazione, { state.nazione = it }, modifier = Modifier.weight(1f))
+            DropdownFilter(tr("Status", "Stato"), stati, state.stato, { state.stato = it }, modifier = Modifier.weight(1f))
+            DropdownFilter(tr("Country", "Nazione"), nazioni, state.nazione, { state.nazione = it }, modifier = Modifier.weight(1f))
         }
         DropdownFilter(
-            "Carriera migliore",
+            tr("Best career", "Carriera migliore"),
             club,
             state.club,
             { state.club = it },
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
         )
         Row(modifier = Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            DropdownFilter("Visionato", siNoOptions, state.visionato, { state.visionato = it }, modifier = Modifier.weight(1f))
-            DropdownFilter("Stella ⭐", siNoOptions, state.star, { state.star = it }, modifier = Modifier.weight(1f))
+            DropdownFilter(tr("Scouted live", "Visionato"), siNoOptions, state.visionato, { state.visionato = it }, modifier = Modifier.weight(1f))
+            DropdownFilter(tr("Star ⭐", "Stella ⭐"), siNoOptions, state.star, { state.star = it }, modifier = Modifier.weight(1f))
         }
         DropdownFilter(
             "Scouting 🔎",

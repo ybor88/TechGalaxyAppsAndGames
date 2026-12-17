@@ -13,6 +13,7 @@ def main():
     app.setApplicationName("SentinelAI")
 
     window = MainWindow()
+    app._sentinel_window = window  # replaced when the language changes
     window.showMaximized()
 
     sys.exit(app.exec())

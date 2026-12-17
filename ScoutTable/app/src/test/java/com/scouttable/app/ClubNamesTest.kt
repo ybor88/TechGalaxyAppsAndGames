@@ -7,6 +7,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ClubNamesTest {
+    @org.junit.Before fun lingua() { com.scouttable.app.i18n.L10n.lang = "it" }
+
     @Test fun stessoClubScrittoDaFontiDiverse() {
         assertTrue(ClubNames.same("Barcellona", "Barcelona"))
         assertTrue(ClubNames.same("FC Barcelona", "Barcellona"))

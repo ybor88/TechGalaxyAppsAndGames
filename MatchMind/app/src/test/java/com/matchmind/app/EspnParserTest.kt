@@ -12,10 +12,14 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 
 // Lettura di risposte ESPN reali salvate in test/resources/espn. © Roberto Di Flumeri
 class EspnParserTest {
+
+    /** I testi attesi sono quelli italiani. */
+    @Before fun lingua() { com.matchmind.app.i18n.L10n.lang = "it" }
 
     private fun leggi(nome: String) = javaClass.getResource("/espn/$nome")!!.readText()
 

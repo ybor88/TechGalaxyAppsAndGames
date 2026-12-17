@@ -1,6 +1,8 @@
 // Copyright © Roberto Di Flumeri
 package com.scouttable.app.work
 
+import com.scouttable.app.i18n.tr
+
 import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -27,14 +29,14 @@ object ReviewNotifier {
 
     fun notify(context: Context, sport: Sport, pending: List<Player>) {
         if (pending.isEmpty()) return
-        val title = "${sport.label}: ${pending.size} giocator${if (pending.size == 1) "e" else "i"} da revisionare"
+        val title = tr("${sport.label}: ${pending.size} player${if (pending.size == 1) "" else "s"} to review", "${sport.label}: ${pending.size} giocator${if (pending.size == 1) "e" else "i"} da revisionare")
         post(context, 1000 + sport.ordinal, sport.ordinal, title, pending.map { it.nome })
     }
 
     /** Stessa notifica per le card "Allenatori" (id separato, non sostituisce quella dei giocatori). */
     fun notifyCoaches(context: Context, sport: Sport, pending: List<Coach>) {
         if (pending.isEmpty()) return
-        val title = "${sport.label}: ${pending.size} allenator${if (pending.size == 1) "e" else "i"} da revisionare"
+        val title = tr("${sport.label}: ${pending.size} coach${if (pending.size == 1) "" else "es"} to review", "${sport.label}: ${pending.size} allenator${if (pending.size == 1) "e" else "i"} da revisionare")
         post(context, 2000 + sport.ordinal, 100 + sport.ordinal, title, pending.map { it.nome })
     }
 
@@ -50,7 +52,7 @@ object ReviewNotifier {
 
         val style = NotificationCompat.InboxStyle().setBigContentTitle(title)
         names.take(MAX_LINES).forEach(style::addLine)
-        if (names.size > MAX_LINES) style.setSummaryText("…e altri ${names.size - MAX_LINES}")
+        if (names.size > MAX_LINES) style.setSummaryText(tr("…and ${names.size - MAX_LINES} more", "…e altri ${names.size - MAX_LINES}"))
 
         val openApp = PendingIntent.getActivity(
             context,
@@ -74,8 +76,8 @@ object ReviewNotifier {
     }
 
     private fun ensureChannel(context: Context) {
-        val channel = NotificationChannel(CHANNEL_ID, "Revisione giocatori", NotificationManager.IMPORTANCE_DEFAULT)
-            .apply { description = "Giocatori attivi e allenatori da revisionare (ogni 30 giorni)" }
+        val channel = NotificationChannel(CHANNEL_ID, tr("Player review", "Revisione giocatori"), NotificationManager.IMPORTANCE_DEFAULT)
+            .apply { description = tr("Active players and coaches to review (every 30 days)", "Giocatori attivi e allenatori da revisionare (ogni 30 giorni)") }
         context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
     }
 }

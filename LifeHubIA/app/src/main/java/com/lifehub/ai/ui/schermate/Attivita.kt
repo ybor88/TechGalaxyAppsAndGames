@@ -22,6 +22,7 @@ import com.lifehub.ai.ui.AppViewModel
 import com.lifehub.ai.ui.C
 import com.lifehub.ai.ui.componenti.*
 import java.time.LocalDate
+import com.lifehub.ai.i18n.tr
 
 @Composable
 fun AttivitaSchermata(vm: AppViewModel, indietro: () -> Unit) {
@@ -39,16 +40,16 @@ fun AttivitaSchermata(vm: AppViewModel, indietro: () -> Unit) {
 
     Box(Modifier.fillMaxSize()) {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 90.dp)) {
-            item { BarraTitolo("Attività", "$aperte da fare" + if (ritardo > 0) " · $ritardo in ritardo" else "", indietro) }
+            item { BarraTitolo(tr("Tasks", "Attività"), tr("$aperte to do", "$aperte da fare") + if (ritardo > 0) tr(" · $ritardo overdue", " · $ritardo in ritardo") else "", indietro) }
             item {
                 Column(Modifier.padding(horizontal = 16.dp)) {
-                    Chips(listOf("aperte" to "Da fare", "fatte" to "Completate", "tutte" to "Tutte"), filtro) { filtro = it }
+                    Chips(listOf("aperte" to tr("To do", "Da fare"), "fatte" to tr("Completed", "Completate"), "tutte" to tr("All", "Tutte")), filtro) { filtro = it }
                     if (progetti.isNotEmpty()) {
                         Spacer(Modifier.height(8.dp))
-                        Chips(listOf("*" to "Tutti i progetti") + progetti.map { it to it }, progetto) { progetto = it }
+                        Chips(listOf("*" to tr("All projects", "Tutti i progetti")) + progetti.map { it to it }, progetto) { progetto = it }
                     }
                     Spacer(Modifier.height(10.dp))
-                    if (lista.isEmpty()) Vuoto(Icons.Filled.TaskAlt, if (filtro == "aperte") "Nessuna attività da fare. Ottimo lavoro!" else "Nessuna attività.")
+                    if (lista.isEmpty()) Vuoto(Icons.Filled.TaskAlt, if (filtro == "aperte") tr("No tasks to do. Great job!", "Nessuna attività da fare. Ottimo lavoro!") else tr("No tasks.", "Nessuna attività."))
                 }
             }
             items(lista, key = { it.id }) { a ->
@@ -56,7 +57,7 @@ fun AttivitaSchermata(vm: AppViewModel, indietro: () -> Unit) {
             }
         }
         FloatingActionButton({ modifica = Attivita(titolo = "", progetto = progetto.takeIf { it != "*" }) }, Modifier.align(Alignment.BottomEnd).padding(18.dp),
-            containerColor = C.Indaco, contentColor = Color.White) { Icon(Icons.Filled.Add, "Nuova attività") }
+            containerColor = C.Indaco, contentColor = Color.White) { Icon(Icons.Filled.Add, tr("New task", "Nuova attività")) }
     }
     modifica?.let { a ->
         ModuloAttivita(a, progetti, onSalva = { vm.salva(it); modifica = null }, onChiudi = { modifica = null },
@@ -82,9 +83,9 @@ private fun RigaAttivita(a: Attivita, oggi: LocalDate, onSpunta: () -> Unit, onC
                     if (sc != null && !a.completata) {
                         val ritardo = sc < oggi.toEpochDay()
                         Icon(Icons.Filled.Schedule, null, tint = if (ritardo) C.Rosso else C.Tenue, modifier = Modifier.size(13.dp))
-                        Text(" " + (if (ritardo) "in ritardo · " else "") + Formati.relativo(LocalDate.ofEpochDay(sc), oggi), fontSize = 12.sp, color = if (ritardo) C.Rosso else C.Tenue)
+                        Text(" " + (if (ritardo) tr("overdue · ", "in ritardo · ") else "") + Formati.relativo(LocalDate.ofEpochDay(sc), oggi), fontSize = 12.sp, color = if (ritardo) C.Rosso else C.Tenue)
                     }
-                    if (a.completata && a.completataIl != null) Text("fatta " + Formati.relativo(LocalDate.ofEpochDay(a.completataIl), oggi), fontSize = 12.sp, color = C.Tenue)
+                    if (a.completata && a.completataIl != null) Text(tr("done ", "fatta ") + Formati.relativo(LocalDate.ofEpochDay(a.completataIl), oggi), fontSize = 12.sp, color = C.Tenue)
                 }
             }
         }
@@ -98,17 +99,17 @@ private fun ModuloAttivita(iniziale: Attivita, progetti: List<String>, onSalva: 
     var priorita by remember { mutableStateOf(iniziale.priorita) }
     var scadenza by remember { mutableStateOf(iniziale.scadenza?.let { LocalDate.ofEpochDay(it) }) }
     var note by remember { mutableStateOf(iniziale.note ?: "") }
-    Modulo(if (iniziale.id == 0L) "Nuova attività" else "Modifica attività", salvabile = titolo.isNotBlank(), onChiudi = onChiudi, onElimina = onElimina, onSalva = {
+    Modulo(if (iniziale.id == 0L) tr("New task", "Nuova attività") else tr("Edit task", "Modifica attività"), salvabile = titolo.isNotBlank(), onChiudi = onChiudi, onElimina = onElimina, onSalva = {
         onSalva(iniziale.copy(titolo = titolo.trim(), progetto = progetto.trim().ifBlank { null }, priorita = priorita, scadenza = scadenza?.toEpochDay(), note = note.trim().ifBlank { null }))
     }) {
-        Campo(titolo, { titolo = it }, "Cosa devi fare?")
-        Campo(progetto, { progetto = it }, "Progetto (facoltativo)", segnaposto = progetti.firstOrNull()?.let { "Es. $it" })
+        Campo(titolo, { titolo = it }, tr("What do you need to do?", "Cosa devi fare?"))
+        Campo(progetto, { progetto = it }, tr("Project (optional)", "Progetto (facoltativo)"), segnaposto = progetti.firstOrNull()?.let { tr("E.g. $it", "Es. $it") })
         if (progetti.isNotEmpty()) {
             Chips(progetti.map { it to it }, progetto) { progetto = it }
             Spacer(Modifier.height(8.dp))
         }
-        Selettore("Priorità", Priorita.entries.reversed(), priorita, { it.etichetta }) { priorita = it }
-        CampoData("Scadenza", scadenza, { scadenza = it }, facoltativa = true)
-        Campo(note, { note = it }, "Note", righe = 2)
+        Selettore(tr("Priority", "Priorità"), Priorita.entries.reversed(), priorita, { it.etichetta }) { priorita = it }
+        CampoData(tr("Due date", "Scadenza"), scadenza, { scadenza = it }, facoltativa = true)
+        Campo(note, { note = it }, tr("Notes", "Note"), righe = 2)
     }
 }

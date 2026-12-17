@@ -1,6 +1,8 @@
 // Copyright © Roberto Di Flumeri
 package com.scouttable.app.ui.common
 
+import com.scouttable.app.i18n.tr
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -66,14 +68,14 @@ fun DuplicatePlayersButton(sport: Sport, onResult: (String) -> Unit) {
                 if (found.groups.isEmpty()) {
                     val fixed = repository.fixClubLogos(sport)
                     searching = false
-                    onResult("Nessun duplicato trovato in ${sport.label}." + homonymsMessage(found.homonyms.size) + logosMessage(fixed))
+                    onResult(tr("No duplicates found in ${sport.label}.", "Nessun duplicato trovato in ${sport.label}.") + homonymsMessage(found.homonyms.size) + logosMessage(fixed))
                 } else {
                     searching = false
                     report = found
                 }
             }
         }) {
-            Icon(Icons.Default.ContentCopy, contentDescription = "Correggi lista: elimina duplicati e completa gli stemmi")
+            Icon(Icons.Default.ContentCopy, contentDescription = tr("Fix list: remove duplicates and complete the crests", "Correggi lista: elimina duplicati e completa gli stemmi"))
         }
     }
 
@@ -87,15 +89,15 @@ fun DuplicatePlayersButton(sport: Sport, onResult: (String) -> Unit) {
                     val removed = repository.removeDuplicates(confirmed)
                     val fixed = repository.fixClubLogos(sport)
                     onResult(
-                        (if (removed == 0) "Nessun duplicato eliminato."
-                        else "Eliminati $removed duplicati (${confirmed.size} ${if (confirmed.size == 1) "giocatore" else "giocatori"} unificati).") +
+                        (if (removed == 0) tr("No duplicates removed.", "Nessun duplicato eliminato.")
+                        else tr("Removed $removed duplicates (${confirmed.size} ${if (confirmed.size == 1) "player" else "players"} merged).", "Eliminati $removed duplicati (${confirmed.size} ${if (confirmed.size == 1) "giocatore" else "giocatori"} unificati).")) +
                             logosMessage(fixed),
                     )
                 }
             },
             onDismiss = {
                 report = null
-                onResult("Eliminazione duplicati annullata, lista invariata.")
+                onResult(tr("Duplicate removal cancelled, list unchanged.", "Eliminazione duplicati annullata, lista invariata."))
             },
         )
     }
@@ -120,22 +122,22 @@ private fun DuplicatePlayersDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Duplicati in ${sport.label}") },
+        title = { Text(tr("Duplicates in ${sport.label}", "Duplicati in ${sport.label}")) },
         text = {
             Column {
                 Text(
-                    "Duplicati certi: ${report.sure.size} (già spuntati). Possibili duplicati: ${report.possible.size} " +
-                        "(nomi simili ma dati uguali: non spuntati, spunta tu quelli da eliminare). " +
-                        "Per ogni gruppo resta la scheda selezionata (tocca un'altra riga per cambiarla), le altre " +
-                        "vengono eliminate. Stella, scouting e visionato passano alla scheda tenuta." +
-                        if (report.homonyms.isNotEmpty()) " Gli omonimi in fondo sono persone diverse e non vengono toccati." else "",
+                    tr("Certain duplicates: ${report.sure.size} (already ticked). Possible duplicates: ${report.possible.size} ", "Duplicati certi: ${report.sure.size} (già spuntati). Possibili duplicati: ${report.possible.size} ") +
+                        tr("(similar names but same data: not ticked, tick the ones to remove yourself). ", "(nomi simili ma dati uguali: non spuntati, spunta tu quelli da eliminare). ") +
+                        tr("For each group the selected card is kept (tap another row to change it), the others ", "Per ogni gruppo resta la scheda selezionata (tocca un'altra riga per cambiarla), le altre ") +
+                        tr("are deleted. Star, scouting and scouted-live move to the kept card.", "vengono eliminate. Stella, scouting e visionato passano alla scheda tenuta.") +
+                        if (report.homonyms.isNotEmpty()) tr(" The namesakes at the bottom are different people and are left untouched.", " Gli omonimi in fondo sono persone diverse e non vengono toccati.") else "",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 LazyColumn(modifier = Modifier.heightIn(max = 420.dp).padding(top = 8.dp)) {
                     groups.forEachIndexed { i, g ->
                         if (i == report.sure.size && g.possible) item(key = "hp") {
-                            SectionTitle("Possibili duplicati: da approvare")
+                            SectionTitle(tr("Possible duplicates: to approve", "Possibili duplicati: da approvare"))
                         }
                         item(key = "g$i") {
                             val included = i !in excluded
@@ -144,7 +146,7 @@ private fun DuplicatePlayersDialog(
                                 Column(Modifier.weight(1f)) {
                                     Text(g.keep.nome, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                                     if (g.possible) Text(
-                                        if (included) "possibile duplicato: approvato" else "possibile duplicato: spunta per approvare",
+                                        if (included) tr("possible duplicate: approved", "possibile duplicato: approvato") else tr("possible duplicate: tick to approve", "possibile duplicato: spunta per approvare"),
                                         style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.tertiary,
                                     )
@@ -162,7 +164,7 @@ private fun DuplicatePlayersDialog(
                                     Column(Modifier.weight(1f)) {
                                         Text(describe(p), style = MaterialTheme.typography.bodySmall)
                                         Text(
-                                            if (!included) "non toccato" else if (keep) "resta" else "da eliminare",
+                                            if (!included) tr("untouched", "non toccato") else if (keep) "resta" else tr("to delete", "da eliminare"),
                                             style = MaterialTheme.typography.labelSmall,
                                             color = when {
                                                 !included -> MaterialTheme.colorScheme.onSurfaceVariant
@@ -177,7 +179,7 @@ private fun DuplicatePlayersDialog(
                         }
                     }
                     if (report.homonyms.isNotEmpty()) {
-                        item(key = "hh") { SectionTitle("Omonimi: persone diverse, non vengono toccati") }
+                        item(key = "hh") { SectionTitle(tr("Namesakes: different people, left untouched", "Omonimi: persone diverse, non vengono toccati")) }
                         report.homonyms.forEachIndexed { h, list ->
                             item(key = "h$h") {
                                 Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
@@ -195,10 +197,10 @@ private fun DuplicatePlayersDialog(
         },
         confirmButton = {
             TextButton(onClick = { onConfirm(chosen) }, enabled = toDelete > 0) {
-                Text(if (toDelete == 1) "Elimina 1 scheda" else "Elimina $toDelete schede", color = MaterialTheme.colorScheme.error)
+                Text(if (toDelete == 1) tr("Delete 1 card", "Elimina 1 scheda") else tr("Delete $toDelete cards", "Elimina $toDelete schede"), color = MaterialTheme.colorScheme.error)
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Annulla") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(tr("Cancel", "Annulla")) } },
     )
 }
 
@@ -215,14 +217,14 @@ private fun SectionTitle(text: String) {
 
 private fun homonymsMessage(n: Int): String = when (n) {
     0 -> ""
-    1 -> " 1 omonimo riconosciuto e lasciato separato."
-    else -> " $n omonimi riconosciuti e lasciati separati."
+    1 -> tr(" 1 namesake recognised and kept separate.", " 1 omonimo riconosciuto e lasciato separato.")
+    else -> tr(" $n namesakes recognised and kept separate.", " $n omonimi riconosciuti e lasciati separati.")
 }
 
 private fun logosMessage(fixed: Int): String = when (fixed) {
     0 -> ""
-    1 -> " Completato lo stemma di 1 giocatore preso da un compagno di squadra."
-    else -> " Completati gli stemmi di $fixed giocatori presi da compagni di squadra."
+    1 -> tr(" Completed the crest of 1 player, taken from a teammate.", " Completato lo stemma di 1 giocatore preso da un compagno di squadra.")
+    else -> tr(" Completed the crests of $fixed players, taken from teammates.", " Completati gli stemmi di $fixed giocatori presi da compagni di squadra.")
 }
 
 /** Riga di riconoscimento: anno, nazione, club, dati principali e fonte. */
@@ -231,8 +233,8 @@ private fun describe(p: Player): String = listOfNotNull(
     p.nazione.takeIf { it.isNotBlank() },
     p.ruolo.takeIf { it.isNotBlank() },
     p.carrieraMigliore.takeIf { it.isNotBlank() },
-    p.presenze.takeIf { it > 0 }?.let { "$it pres." },
+    p.presenze.takeIf { it > 0 }?.let { tr("$it apps", "$it pres.") },
     p.punteggio.takeIf { it > 0 }?.let { "$it ${if (p.sport.isBasket) "punti" else "gol"}" },
     p.stato.takeIf { it.isNotBlank() },
     p.proballersUrl?.takeIf { it.isNotBlank() }?.let { it.substringAfter("://").substringBefore('/') },
-).joinToString(" · ").ifEmpty { "nessun dato" }
+).joinToString(" · ").ifEmpty { tr("no data", "nessun dato") }

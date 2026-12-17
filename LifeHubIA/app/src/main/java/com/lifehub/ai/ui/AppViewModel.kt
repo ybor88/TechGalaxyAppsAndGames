@@ -10,6 +10,7 @@ import com.lifehub.ai.dominio.*
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import java.time.LocalDate
+import com.lifehub.ai.i18n.tr
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {
     val repo = Repository.get(app)
@@ -98,7 +99,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         staScrivendo.value = true
         esegui {
             repo.aggiungiMessaggio(Messaggio(dallUtente = true, testo = t))
-            val risposta = runCatching { repo.eseguiRichiesta(t, oggi.value) }.getOrElse { "Si è verificato un errore: riprova." }
+            val risposta = runCatching { repo.eseguiRichiesta(t, oggi.value) }.getOrElse { tr("An error occurred: please try again.", "Si è verificato un errore: riprova.") }
             kotlinx.coroutines.delay(350)
             repo.aggiungiMessaggio(Messaggio(dallUtente = false, testo = risposta))
             staScrivendo.value = false

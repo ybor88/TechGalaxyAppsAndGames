@@ -1,5 +1,7 @@
 package com.scouttable.app.ui.ranking
 
+import com.scouttable.app.i18n.tr
+
 import androidx.compose.ui.unit.dp
 import com.scouttable.app.ui.common.GenderTabs
 import com.scouttable.app.ui.common.ofGender
@@ -27,27 +29,30 @@ import com.scouttable.app.data.rememberPlayerRepository
 
 /** I 4 ruoli calcio con classifica dedicata: vedi [matchesRuolo] per come un [Player.ruolo]
  *  grezzo viene assegnato a uno di questi. */
-enum class CalcioRuoloFiltro(val label: String, val subtitle: String) {
+enum class CalcioRuoloFiltro(private val labelF: () -> String, private val subtitleF: () -> String) {
     ATTACCANTI(
-        "Attaccanti",
-        "Ordinati per rendimento gol di carriera: gol totali rapportati alle presenze totali " +
-            "(non solo alla stagione migliore), dal più forte.",
+        { tr("Forwards", "Attaccanti") },
+        { tr("Sorted by career goal rate: total goals relative to total appearances ", "Ordinati per rendimento gol di carriera: gol totali rapportati alle presenze totali ") +
+            tr("(not just the best season), strongest first.", "(non solo alla stagione migliore), dal più forte.") },
     ),
     CENTROCAMPISTI(
-        "Centrocampisti",
-        "Ordinati per rendimento gol di carriera: gol totali rapportati alle presenze totali " +
-            "(non solo alla stagione migliore), dal più forte.",
+        { tr("Midfielders", "Centrocampisti") },
+        { tr("Sorted by career goal rate: total goals relative to total appearances ", "Ordinati per rendimento gol di carriera: gol totali rapportati alle presenze totali ") +
+            tr("(not just the best season), strongest first.", "(non solo alla stagione migliore), dal più forte.") },
     ),
     DIFENSORI(
-        "Difensori",
-        "Ordinati per presenze totali di carriera, con in più il rendimento gol (stessa formula " +
-            "di attaccanti e centrocampisti) come bonus per il contributo offensivo.",
+        { tr("Defenders", "Difensori") },
+        { tr("Sorted by total career appearances, plus the goal rate (same formula ", "Ordinati per presenze totali di carriera, con in più il rendimento gol (stessa formula ") +
+            tr("as forwards and midfielders) as a bonus for attacking contribution.", "di attaccanti e centrocampisti) come bonus per il contributo offensivo.") },
     ),
     PORTIERI(
-        "Portieri",
-        "Ordinati per rendimento portiere di carriera: capacità di non subire gol rapportata a " +
-            "presenze e gol subiti totali, dal più forte.",
+        { tr("Goalkeepers", "Portieri") },
+        { tr("Sorted by career goalkeeper rating: ability to keep goals out relative to ", "Ordinati per rendimento portiere di carriera: capacità di non subire gol rapportata a ") +
+            tr("total appearances and goals conceded, strongest first.", "presenze e gol subiti totali, dal più forte.") },
     ),
+    ;
+    val label: String get() = labelF()
+    val subtitle: String get() = subtitleF()
 }
 
 // Stesso raggruppamento usato da PlayerScoring.calcioScore per la stella automatica: attaccanti
@@ -70,17 +75,17 @@ internal fun scoreFor(filtro: CalcioRuoloFiltro, player: Player): Int = when (fi
 // parte, vedi bonusLineFor): la somma delle due è scoreFor, stesso schema dell'Eff+bonus NBA nel
 // basket.
 private fun primaryLineFor(filtro: CalcioRuoloFiltro, player: Player): String = when (filtro) {
-    CalcioRuoloFiltro.DIFENSORI -> "${player.presenze} presenze"
+    CalcioRuoloFiltro.DIFENSORI -> tr("${player.presenze} apps", "${player.presenze} presenze")
     CalcioRuoloFiltro.PORTIERI -> if (PlayerScoring.missingGoalsConceded(player)) {
-        "Gol subiti mancanti: inseriscili da Modifica giocatore"
-    } else "Rendimento ${scoreFor(filtro, player)}"
-    else -> "Rendimento ${scoreFor(filtro, player)}"
+        tr("Goals conceded missing: enter them from Edit player", "Gol subiti mancanti: inseriscili da Modifica giocatore")
+    } else tr("Rating ${scoreFor(filtro, player)}", "Rendimento ${scoreFor(filtro, player)}")
+    else -> tr("Rating ${scoreFor(filtro, player)}", "Rendimento ${scoreFor(filtro, player)}")
 }
 
 private fun bonusLineFor(filtro: CalcioRuoloFiltro, player: Player): String? {
     if (filtro != CalcioRuoloFiltro.DIFENSORI) return null
     val bonus = PlayerScoring.goalScore(player)
-    return if (bonus > 0) "+$bonus rendimento gol" else null
+    return if (bonus > 0) tr("+$bonus goal rate", "+$bonus rendimento gol") else null
 }
 
 /** Classifica calcio per un singolo ruolo (vedi [CalcioRuoloFiltro]): stesso podio/lista della
@@ -95,9 +100,9 @@ fun CalcioRankingScreen(filtro: CalcioRuoloFiltro, modifier: Modifier = Modifier
 
     PodiumRankingScreen(
         modifier = modifier,
-        title = "Classifica ${filtro.label} · ${if (female) "femminile" else "maschile"}",
+        title = tr("${filtro.label} ranking · ${if (female) "women" else "men"}", "Classifica ${filtro.label} · ${if (female) "femminile" else "maschile"}"),
         subtitle = filtro.subtitle,
-        emptyMessage = "Nessun giocatore in ruolo ${filtro.label.lowercase()} con statistiche disponibili.",
+        emptyMessage = tr("No player in position ${filtro.label.lowercase()} with available statistics.", "Nessun giocatore in ruolo ${filtro.label.lowercase()} con statistiche disponibili."),
         ranked = ranked,
         loading = loadedPlayers == null,
         onOpenPlayer = onOpenPlayer,

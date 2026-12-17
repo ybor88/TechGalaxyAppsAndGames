@@ -34,6 +34,7 @@ import com.example.sentinelai.ui.theme.SentinelPanel
 import com.example.sentinelai.ui.theme.SentinelText
 import com.example.sentinelai.ui.theme.SentinelTextDim
 import com.example.sentinelai.viewmodel.SentinelViewModel
+import com.example.sentinelai.i18n.tr
 
 @Composable
 fun QuarantineScreen(viewModel: SentinelViewModel) {
@@ -45,8 +46,8 @@ fun QuarantineScreen(viewModel: SentinelViewModel) {
     if (pendingDeleteId != null) {
         AlertDialog(
             onDismissRequest = { pendingDeleteId = null },
-            title = { Text("Conferma eliminazione") },
-            text = { Text("Eliminare definitivamente questo file? L'operazione non è reversibile.") },
+            title = { Text(tr("Confirm deletion", "Conferma eliminazione")) },
+            text = { Text(tr("Permanently delete this file? This cannot be undone.", "Eliminare definitivamente questo file? L'operazione non è reversibile.")) },
             confirmButton = {
                 Button(
                     onClick = {
@@ -54,10 +55,10 @@ fun QuarantineScreen(viewModel: SentinelViewModel) {
                         pendingDeleteId = null
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = SentinelDanger)
-                ) { Text("Elimina") }
+                ) { Text(tr("Delete", "Elimina")) }
             },
             dismissButton = {
-                OutlinedButton(onClick = { pendingDeleteId = null }) { Text("Annulla") }
+                OutlinedButton(onClick = { pendingDeleteId = null }) { Text(tr("Cancel", "Annulla")) }
             }
         )
     }
@@ -68,12 +69,12 @@ fun QuarantineScreen(viewModel: SentinelViewModel) {
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-            ScreenHeader("Quarantena", "File isolati e neutralizzati: puoi ripristinarli o eliminarli")
+            ScreenHeader(tr("Quarantine", "Quarantena"), tr("Isolated and neutralised files: you can restore or delete them", "File isolati e neutralizzati: puoi ripristinarli o eliminarli"))
         }
 
         if (items.isEmpty()) {
             item {
-                Text("Nessun elemento in quarantena. Il sistema è pulito.", color = SentinelTextDim, fontSize = 13.sp)
+                Text(tr("Nothing in quarantine. The system is clean.", "Nessun elemento in quarantena. Il sistema è pulito."), color = SentinelTextDim, fontSize = 13.sp)
             }
         }
 
@@ -92,7 +93,7 @@ fun QuarantineScreen(viewModel: SentinelViewModel) {
                         maxLines = 1
                     )
                     Text(item.threatName, color = SentinelTextDim, fontSize = 12.sp)
-                    Text("Rischio: ${item.riskScore}/100 — ${item.quarantinedAt}", color = SentinelTextDim, fontSize = 11.sp)
+                    Text(tr("Risk: ${item.riskScore}/100 — ${item.quarantinedAt}", "Rischio: ${item.riskScore}/100 — ${item.quarantinedAt}"), color = SentinelTextDim, fontSize = 11.sp)
                     Row(
                         modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -100,12 +101,12 @@ fun QuarantineScreen(viewModel: SentinelViewModel) {
                         OutlinedButton(
                             onClick = { viewModel.restoreQuarantineItem(item.id) },
                             modifier = Modifier.weight(1f)
-                        ) { Text("Ripristina") }
+                        ) { Text(tr("Restore", "Ripristina")) }
                         Button(
                             onClick = { pendingDeleteId = item.id },
                             colors = ButtonDefaults.buttonColors(containerColor = SentinelDanger),
                             modifier = Modifier.weight(1f)
-                        ) { Text("Elimina") }
+                        ) { Text(tr("Delete", "Elimina")) }
                     }
                 }
             }

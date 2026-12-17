@@ -21,11 +21,15 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 import kotlin.random.Random
 
 // Apprendimento dall'esperienza e composizione della bolletta. © Roberto Di Flumeri
 class EsperienzaGeneratoreTest {
+
+    /** I testi attesi sono quelli italiani. */
+    @Before fun lingua() { com.matchmind.app.i18n.L10n.lang = "it" }
 
     private val adesso = 1_800_000_000_000L
     private val ora = 3_600_000L

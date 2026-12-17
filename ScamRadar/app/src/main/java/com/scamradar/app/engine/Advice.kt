@@ -1,6 +1,7 @@
 // Copyright © Roberto Di Flumeri
 package com.scamradar.app.engine
 
+import com.scamradar.app.i18n.L10n
 import com.scamradar.app.i18n.tr
 
 /** I consigli pratici: cosa fare adesso, a chi segnalarlo e cosa fare se hai già cliccato. */
@@ -65,17 +66,18 @@ object Advice {
         out += tr("To the Polizia Postale, via the online report form of the Commissariato di PS online: www.commissariatodips.it", "Alla Polizia Postale, con la segnalazione online del Commissariato di PS online: www.commissariatodips.it")
         val imitated = types.mapNotNull {
             when (it) {
-                ScamType.BANCA -> tr("your bank or Poste", "la tua banca o Poste")
-                ScamType.PACCO -> tr("the courier", "il corriere")
-                ScamType.ENTE -> tr("the imitated body (INPS, Agenzia delle Entrate, town hall…)", "l'ente imitato (INPS, Agenzia delle Entrate, Comune…)")
-                ScamType.BOLLETTA -> tr("your electricity or gas supplier", "il tuo fornitore di luce o gas")
-                ScamType.ACCOUNT -> tr("the company behind the account (Netflix, Amazon, Apple…)", "l'azienda dell'account (Netflix, Amazon, Apple…)")
-                ScamType.ANNUNCI -> tr("the classified-ads site (Subito, Vinted…), from the app", "il sito di annunci (Subito, Vinted…), dall'app")
+                ScamType.BANCA -> tr("your bank or Poste", "alla tua banca o a Poste")
+                ScamType.PACCO -> tr("the courier", "al corriere")
+                ScamType.ENTE -> tr("the imitated body (INPS, Agenzia delle Entrate, town hall…)", "all'ente imitato (INPS, Agenzia delle Entrate, Comune…)")
+                ScamType.BOLLETTA -> tr("your electricity or gas supplier", "al tuo fornitore di luce o gas")
+                ScamType.ACCOUNT -> tr("the company behind the account (Netflix, Amazon, Apple…)", "all'azienda dell'account (Netflix, Amazon, Apple…)")
+                ScamType.ANNUNCI -> tr("the classified-ads site (Subito, Vinted…), from the app", "al sito di annunci (Subito, Vinted…), dall'app")
                 else -> null
             }
         }
         out += if (imitated.isNotEmpty()) {
-            tr("To ", "A ") + imitated.joinToString(", ") + tr(", using only the contacts on the official site or app.", ", usando solo i contatti del sito o dell'app ufficiale.")
+            // in italiano ogni voce ha già la sua preposizione (al corriere, all'ente…)
+            tr("To ", "") + imitated.joinToString(", ").let { if (L10n.isIt) it.replaceFirstChar { c -> c.uppercaseChar() } else it } + tr(", using only the contacts on the official site or app.", ", usando solo i contatti del sito o dell'app ufficiale.")
         } else {
             tr("To the company the message pretends to be, using only the contacts on its official site or app.", "All'azienda che il messaggio finge di essere, usando solo i contatti del suo sito o della sua app ufficiale.")
         }

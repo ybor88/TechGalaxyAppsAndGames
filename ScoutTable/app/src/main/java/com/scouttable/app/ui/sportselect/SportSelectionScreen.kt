@@ -1,6 +1,8 @@
 // Copyright © Roberto Di Flumeri
 package com.scouttable.app.ui.sportselect
 
+import com.scouttable.app.i18n.tr
+
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.Image
@@ -82,27 +84,34 @@ fun SportSelectionScreen(onSportSelected: (Sport) -> Unit) {
                         fontSize = 12.sp,
                         letterSpacing = 2.sp,
                         color = ScoutGreen,
-                        modifier = Modifier.padding(bottom = 32.dp),
+                        modifier = Modifier.padding(bottom = 16.dp),
+                    )
+                    com.scouttable.app.i18n.LanguageSwitch(
+                        accent = ScoutGreen,
+                        onAccent = Color.White,
+                        textColor = MaterialTheme.colorScheme.onBackground,
+                        background = MaterialTheme.colorScheme.surfaceVariant,
+                        modifier = Modifier.padding(bottom = 24.dp),
                     )
                     Text(
-                        text = "Scegli lo sport da scoutare",
+                        text = tr("Choose the sport to scout", "Scegli lo sport da scoutare"),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(bottom = 16.dp),
                     )
 
                     SportCard(
-                        title = "Basket",
+                        title = tr("Basketball", "Basket"),
                         icon = Icons.Default.SportsBasketball,
                         onClick = { onSportSelected(Sport.BASKET) },
                     )
                     SportCard(
-                        title = "Calcio",
+                        title = tr("Football", "Calcio"),
                         icon = Icons.Default.SportsSoccer,
                         onClick = { onSportSelected(Sport.CALCIO) },
                     )
                     // Leghe minori (playbasket.it): stesse funzioni del basket, lista separata.
                     SportCard(
-                        title = "Basket regionale",
+                        title = tr("Regional basketball", "Basket regionale"),
                         icon = Icons.Default.SportsBasketball,
                         onClick = { onSportSelected(Sport.BASKET_REGIONALE) },
                     )
@@ -110,7 +119,7 @@ fun SportSelectionScreen(onSportSelected: (Sport) -> Unit) {
                     // motori, football, rugby, hockey...) sono nascoste ma il loro codice resta.
 
                     Text(
-                        text = "Stato fonti dati",
+                        text = tr("Data source status", "Stato fonti dati"),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 12.sp,
                         modifier = Modifier.fillMaxWidth().padding(top = 32.dp, bottom = 8.dp),
@@ -194,9 +203,9 @@ private fun SourceStatusRow(source: DataSource) {
             )
             Text(
                 when (state) {
-                    SourceState.CHECKING -> "verifica…"
+                    SourceState.CHECKING -> tr("checking…", "verifica…")
                     SourceState.ONLINE -> "online"
-                    SourceState.OFFLINE -> "non raggiungibile"
+                    SourceState.OFFLINE -> tr("unreachable", "non raggiungibile")
                 },
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,

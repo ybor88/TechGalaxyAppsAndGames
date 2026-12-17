@@ -2,6 +2,7 @@
 package com.scamradar.app
 
 import com.scamradar.app.data.OnlineChecker
+import com.scamradar.app.engine.Advice
 import com.scamradar.app.engine.Analyzer
 import com.scamradar.app.engine.Brands
 import com.scamradar.app.engine.Examples
@@ -130,5 +131,15 @@ class AnalyzerTest {
         assertEquals(LocalDate.of(2000, 5, 29), OnlineChecker.parseWhoisCreated(whois))
         assertEquals(Severity.CRITICAL, OnlineChecker.ageFinding("x.com", 3).severity)
         assertEquals(Severity.INFO, OnlineChecker.ageFinding("x.com", 4000).severity)
+    }
+
+    @Test
+    fun canaliDiSegnalazioneConPreposizioneGiusta() {
+        val it = Advice.reportChannels(setOf(ScamType.PACCO, ScamType.ENTE))[1]
+        assertTrue(it, it.startsWith("Al corriere, all'ente imitato"))
+        L10n.lang = "en"
+        val en = Advice.reportChannels(setOf(ScamType.PACCO))[1]
+        assertTrue(en, en.startsWith("To the courier"))
+        L10n.lang = "it"
     }
 }

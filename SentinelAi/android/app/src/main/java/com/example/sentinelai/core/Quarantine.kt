@@ -4,6 +4,7 @@ import android.content.Context
 import java.io.File
 import java.io.InputStream
 import java.util.UUID
+import com.example.sentinelai.i18n.tr
 
 /**
  * Quarantine: neutralizes a flagged file by copying its bytes (XOR-
@@ -38,12 +39,12 @@ class Quarantine(private val context: Context, private val db: Database) {
         deleteOriginal()
 
         val id = db.addQuarantine(originalPath, dest.absolutePath, threatName, riskScore)
-        db.logEvent("warning", "Messo in quarantena: $originalPath ($threatName)")
+        db.logEvent("warning", tr("Quarantined: $originalPath ($threatName)", "Messo in quarantena: $originalPath ($threatName)"))
         return id
     }
 
     fun restoreFile(id: Long): String {
-        val item = db.getQuarantineItem(id) ?: throw IllegalArgumentException("Elemento in quarantena non trovato")
+        val item = db.getQuarantineItem(id) ?: throw IllegalArgumentException(tr("Quarantined item not found", "Elemento in quarantena non trovato"))
         val quarantineFile = File(item.quarantinePath)
         val restoredDir = File(context.getExternalFilesDir(null), "Ripristinati")
         if (!restoredDir.exists()) restoredDir.mkdirs()
@@ -59,14 +60,14 @@ class Quarantine(private val context: Context, private val db: Database) {
         quarantineFile.delete()
 
         db.markQuarantineRestored(id)
-        db.logEvent("info", "Ripristinato dalla quarantena: ${target.name}")
+        db.logEvent("info", tr("Restored from quarantine: ${target.name}", "Ripristinato dalla quarantena: ${target.name}"))
         return target.absolutePath
     }
 
     fun deletePermanently(id: Long) {
-        val item = db.getQuarantineItem(id) ?: throw IllegalArgumentException("Elemento in quarantena non trovato")
+        val item = db.getQuarantineItem(id) ?: throw IllegalArgumentException(tr("Quarantined item not found", "Elemento in quarantena non trovato"))
         File(item.quarantinePath).delete()
         db.deleteQuarantineRecord(id)
-        db.logEvent("info", "Eliminato definitivamente: ${item.originalPath.substringAfterLast('/')}")
+        db.logEvent("info", tr("Permanently deleted: ${item.originalPath.substringAfterLast('/')}", "Eliminato definitivamente: ${item.originalPath.substringAfterLast('/')}"))
     }
 }

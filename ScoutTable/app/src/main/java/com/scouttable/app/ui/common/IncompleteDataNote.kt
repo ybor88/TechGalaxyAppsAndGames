@@ -1,6 +1,8 @@
 // Copyright © Roberto Di Flumeri
 package com.scouttable.app.ui.common
 
+import com.scouttable.app.i18n.tr
+
 import com.scouttable.app.data.Sport
 import com.scouttable.app.data.importexport.PlayerImportRow
 
@@ -14,18 +16,17 @@ import com.scouttable.app.data.importexport.PlayerImportRow
 fun incompleteDataNote(rows: List<PlayerImportRow>, sport: Sport): String? {
     val entries = rows.mapNotNull { row ->
         val gaps = mutableListOf<String>()
-        val noStats = row.presenze == 0 && row.punteggio == 0 && (sport == Sport.CALCIO || sport.isAthlete || row.assist == 0)
-        if (noStats) gaps += "statistiche"
-        if (row.nazione.isBlank()) gaps += "nazionalità"
-        // Negli sport individuali il ruolo non esiste (nella lotta è il genere, sempre presente).
-        if (row.ruolo.isBlank() && !sport.isAthlete) gaps += "ruolo"
-        if (gaps.isEmpty()) null else "${row.nome} (manca: ${gaps.joinToString(", ")})"
+        val noStats = row.presenze == 0 && row.punteggio == 0 && (sport == Sport.CALCIO || row.assist == 0)
+        if (noStats) gaps += tr("statistics", "statistiche")
+        if (row.nazione.isBlank()) gaps += tr("nationality", "nazionalità")
+        if (row.ruolo.isBlank()) gaps += tr("position", "ruolo")
+        if (gaps.isEmpty()) null else tr("${row.nome} (missing: ${gaps.joinToString(", ")})", "${row.nome} (manca: ${gaps.joinToString(", ")})")
     }
     if (entries.isEmpty()) return null
 
     val suggestion = if (sport.isBasket) {
-        " Per le statistiche mancanti incolla l'URL Proballers del giocatore, o in mancanza la sua voce " +
-            "Wikipedia (in \"Modifica giocatore\", o rilanciando la ricerca con quel link)."
+        tr(" For the missing statistics paste the player's Proballers URL, or failing that their ", " Per le statistiche mancanti incolla l'URL Proballers del giocatore, o in mancanza la sua voce ") +
+            tr("Wikipedia article (in \"Edit player\", or by running the search again with that link).", "Wikipedia (in \"Modifica giocatore\", o rilanciando la ricerca con quel link).")
     } else ""
-    return "Dati incompleti (fonti automatiche senza queste informazioni):\n${entries.joinToString("\n")}.$suggestion"
+    return tr("Incomplete data (automatic sources without this information):\n${entries.joinToString("\n")}.$suggestion", "Dati incompleti (fonti automatiche senza queste informazioni):\n${entries.joinToString("\n")}.$suggestion")
 }

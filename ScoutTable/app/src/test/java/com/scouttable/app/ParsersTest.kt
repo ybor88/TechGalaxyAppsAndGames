@@ -11,6 +11,8 @@ import org.junit.Test
 
 /** Parser delle fonti verificati sulle pagine reali salvate in src/test/resources/fixtures. */
 class ParsersTest {
+    @org.junit.Before fun lingua() { com.scouttable.app.i18n.L10n.lang = "it" }
+
 
     private fun fixture(name: String): String =
         javaClass.classLoader!!.getResource("fixtures/$name")!!.readText(Charsets.UTF_8)

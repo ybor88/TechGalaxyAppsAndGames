@@ -3,6 +3,7 @@ package com.example.sentinelai.core
 import java.io.InputStream
 import java.security.MessageDigest
 import kotlin.math.log2
+import com.example.sentinelai.i18n.tr
 
 /** A file to scan, abstracted over its real source (SAF document tree or app-private storage). */
 data class ScannableFile(
@@ -109,7 +110,7 @@ object Scanner {
                     path = file.displayPath,
                     sha256 = sha256,
                     riskScore = 100,
-                    reasons = listOf("Hash corrispondente a firma nota nel database offline"),
+                    reasons = listOf(tr("Hash matches a known signature in the offline database", "Hash corrispondente a firma nota nel database offline")),
                     threatName = known,
                     verdict = "malicious"
                 )
@@ -122,32 +123,32 @@ object Scanner {
 
             if (lowered == "autorun.inf") {
                 score += 20
-                reasons.add("File autorun.inf rilevato")
+                reasons.add(tr("autorun.inf file detected", "File autorun.inf rilevato"))
             }
             if (hasDoubleExtension(file.name)) {
                 score += 35
-                reasons.add("Doppia estensione sospetta (es. .pdf.exe)")
+                reasons.add(tr("Suspicious double extension (e.g. .pdf.exe)", "Doppia estensione sospetta (es. .pdf.exe)"))
             }
             if (SUSPICIOUS_KEYWORDS.any { lowered.contains(it) } && ext in EXECUTABLE_EXTENSIONS) {
                 score += 15
-                reasons.add("Nome file contiene termini associati a software pirata/malevolo")
+                reasons.add(tr("File name contains terms associated with pirated/malicious software", "Nome file contiene termini associati a software pirata/malevolo"))
             }
             if (ext in EXECUTABLE_EXTENSIONS && file.size > 0 && sampleFilled > 0) {
                 val entropy = shannonEntropy(sampleBuffer!!.copyOf(sampleFilled))
                 if (entropy >= 7.5) {
                     score += 25
-                    reasons.add("Entropia elevata (%.2f/8.0): possibile file impacchettato/offuscato".format(entropy))
+                    reasons.add(tr("High entropy (%.2f/8.0): possibly packed/obfuscated file", "Entropia elevata (%.2f/8.0): possibile file impacchettato/offuscato").format(entropy))
                 }
             }
             if (ext in EXECUTABLE_EXTENSIONS && file.size == 0L) {
                 score += 10
-                reasons.add("Eseguibile di dimensione zero (anomalo)")
+                reasons.add(tr("Zero-size executable (anomalous)", "Eseguibile di dimensione zero (anomalo)"))
             }
             if (ext in EXECUTABLE_EXTENSIONS && (file.displayPath.contains("/temp/", true) ||
                     file.displayPath.contains("/tmp/", true) || file.displayPath.contains("/cache/", true))
             ) {
                 score += 10
-                reasons.add("Eseguibile in una cartella temporanea/cache")
+                reasons.add(tr("Executable in a temp/cache folder", "Eseguibile in una cartella temporanea/cache"))
             }
 
             score = minOf(score, 99)
@@ -165,7 +166,7 @@ object Scanner {
                 verdict = verdict
             )
         } catch (exc: Exception) {
-            DetectionResult(path = file.displayPath, error = exc.message ?: "Errore sconosciuto")
+            DetectionResult(path = file.displayPath, error = exc.message ?: tr("Unknown error", "Errore sconosciuto"))
         }
     }
 }

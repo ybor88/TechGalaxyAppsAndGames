@@ -15,6 +15,7 @@ import com.matchmind.app.dominio.Verifica
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Before
 import org.junit.Test
 import java.time.LocalDateTime
 import java.time.YearMonth
@@ -22,6 +23,9 @@ import java.time.ZoneOffset
 
 // Verifica dei risultati e contabilità del credito virtuale. © Roberto Di Flumeri
 class VerificaContabilitaTest {
+
+    /** I testi attesi sono quelli italiani. */
+    @Before fun lingua() { com.matchmind.app.i18n.L10n.lang = "it" }
 
     private val inizio = 1_800_000_000_000L
     private val ora = 3_600_000L

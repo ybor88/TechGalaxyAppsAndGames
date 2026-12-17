@@ -25,7 +25,8 @@ object LinguaggioIt {
         "sette" to 7, "otto" to 8, "nove" to 9, "dieci" to 10, "quindici" to 15, "venti" to 20, "trenta" to 30,
     )
     private val giorni = listOf("lunedi", "martedi", "mercoledi", "giovedi", "venerdi", "sabato", "domenica")
-    private val mesiRe = Formati.mesi.joinToString("|") { normalizza(it) }
+    private val mesiIt = listOf("gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre")
+    private val mesiRe = mesiIt.joinToString("|")
     private val num = "(\\d{1,2}|${numeriParole.keys.joinToString("|")})"
 
     private fun numero(s: String): Int = s.toIntOrNull() ?: numeriParole[s] ?: 1
@@ -100,7 +101,7 @@ object LinguaggioIt {
         }
         if (giorno == null) trova(Regex("\\b(?:il\\s+|l')?(\\d{1,2})\\s+($mesiRe)(?:\\s+(\\d{4}))?\\b"))?.let { m ->
             val g = m.groupValues[1].toInt()
-            val mese = Formati.mesi.map { normalizza(it) }.indexOf(m.groupValues[2]) + 1
+            val mese = mesiIt.indexOf(m.groupValues[2]) + 1
             val anno = m.groupValues[3].toIntOrNull()
             costruisci(g, mese, anno, oggi)?.let { giorno = it; togli(m) }
         }
@@ -130,7 +131,7 @@ object LinguaggioIt {
         val sb = StringBuilder(testo)
         tolti.sortedByDescending { it.first }.forEach { sb.replace(it.first, it.last + 1, " ") }
         var r = sb.toString().replace(Regex("\\s+"), " ").trim()
-        val appese = Regex("^(?:di|il|la|lo|per|a|alle|al|e|,|-|:)\\s+|\\s+(?:di|il|la|lo|per|a|alle|al|e|del|della|,|-|:)$", RegexOption.IGNORE_CASE)
+        val appese = Regex("^(?:di|il|la|lo|per|a|alle|al|e|,|-|:)\\s+|\\s+(?:di|il|la|lo|per|a|alle|al|e|del|della|on|at|by|the|,|-|:)$", RegexOption.IGNORE_CASE)
         repeat(4) { r = r.replace(appese, "").trim().trim(',', '-', ':', '.').trim() }
         return r
     }
@@ -168,16 +169,16 @@ object LinguaggioIt {
     fun categoriaSpesa(testo: String): CategoriaSpesa {
         val n = normalizza(testo)
         val regole = listOf(
-            CategoriaSpesa.SPESA to listOf("supermercat", "spesa", "esselunga", "coop", "conad", "lidl", "carrefour", "eurospin", "alimentari", "frutta", "pane", "mercato"),
-            CategoriaSpesa.RISTORANTI to listOf("ristorant", "pizz", "trattoria", "bar", "caffe", "cena", "pranzo", "aperitivo", "sushi", "panino", "colazione", "gelato", "kebab", "mcdonald", "deliveroo", "glovo", "just eat"),
-            CategoriaSpesa.TRASPORTI to listOf("trasport", "benzina", "carburante", "diesel", "gasolio", "treno", "autobus", "bus", "metro", "taxi", "uber", "parcheggio", "autostrada", "pedaggio", "biglietto", "trenitalia", "italo", "meccanico", "gomme"),
-            CategoriaSpesa.BOLLETTE to listOf("bollett", "luce", "gas", "acqua", "internet", "telefono", "fibra", "enel", "tim", "vodafone", "wind", "iliad", "fastweb", "tari", "condominio"),
-            CategoriaSpesa.ABBONAMENTI to listOf("abbonament", "netflix", "spotify", "disney", "prime", "amazon prime", "dazn", "sky", "youtube", "icloud", "palestra", "now tv", "chatgpt", "app store"),
-            CategoriaSpesa.CASA to listOf("affitt", "mutuo", "casa", "mobili", "ikea", "elettrodomestic", "pulizie", "ferramenta"),
-            CategoriaSpesa.SALUTE to listOf("farmac", "medic", "dentista", "visita", "analisi", "ticket", "medicine", "farmaci", "ottico", "fisioterap"),
-            CategoriaSpesa.SVAGO to listOf("cinema", "concerto", "teatro", "museo", "viagg", "vacanz", "svago", "hotel", "libro", "videogioco", "giochi", "partita", "evento"),
-            CategoriaSpesa.SHOPPING to listOf("vestit", "scarp", "shopping", "abbigliamento", "zara", "amazon", "regalo", "shopping", "profumo", "cosmetic"),
-            CategoriaSpesa.ISTRUZIONE to listOf("scuola", "corso", "universita", "libri di testo", "tasse universitarie", "master"),
+            CategoriaSpesa.SPESA to listOf("supermercat", "spesa", "esselunga", "coop", "conad", "lidl", "carrefour", "eurospin", "alimentari", "frutta", "pane", "mercato", "supermarket", "grocer", "food shopping"),
+            CategoriaSpesa.RISTORANTI to listOf("ristorant", "pizz", "trattoria", "bar", "caffe", "cena", "pranzo", "aperitivo", "sushi", "panino", "colazione", "gelato", "kebab", "mcdonald", "deliveroo", "glovo", "just eat", "restaurant", "coffee", "lunch", "dinner", "breakfast", "takeaway", "ice cream"),
+            CategoriaSpesa.TRASPORTI to listOf("trasport", "benzina", "carburante", "diesel", "gasolio", "treno", "autobus", "bus", "metro", "taxi", "uber", "parcheggio", "autostrada", "pedaggio", "biglietto", "trenitalia", "italo", "meccanico", "gomme", "fuel", "petrol", "gas station", "train", "parking", "toll", "ticket", "mechanic", "tyres"),
+            CategoriaSpesa.BOLLETTE to listOf("bollett", "luce", "gas", "acqua", "internet", "telefono", "fibra", "enel", "tim", "vodafone", "wind", "iliad", "fastweb", "tari", "condominio", "bill", "electricity", "phone"),
+            CategoriaSpesa.ABBONAMENTI to listOf("abbonament", "netflix", "spotify", "disney", "prime", "amazon prime", "dazn", "sky", "youtube", "icloud", "palestra", "now tv", "chatgpt", "app store", "subscription"),
+            CategoriaSpesa.CASA to listOf("affitt", "mutuo", "casa", "mobili", "ikea", "elettrodomestic", "pulizie", "ferramenta", "rent", "mortgage", "furniture", "cleaning"),
+            CategoriaSpesa.SALUTE to listOf("farmac", "medic", "dentista", "visita", "analisi", "ticket", "medicine", "farmaci", "ottico", "fisioterap", "pharmacy", "doctor", "medicine", "dentist", "optician"),
+            CategoriaSpesa.SVAGO to listOf("cinema", "concerto", "teatro", "museo", "viagg", "vacanz", "svago", "hotel", "libro", "videogioco", "giochi", "partita", "evento", "concert", "theatre", "theater", "museum", "trip", "holiday", "vacation", "book", "game"),
+            CategoriaSpesa.SHOPPING to listOf("vestit", "scarp", "shopping", "abbigliamento", "zara", "amazon", "regalo", "shopping", "profumo", "cosmetic", "clothes", "shoes", "gift", "perfume"),
+            CategoriaSpesa.ISTRUZIONE to listOf("scuola", "corso", "universita", "libri di testo", "tasse universitarie", "master", "school", "course", "university", "tuition"),
         )
         for ((cat, parole) in regole) if (parole.any { Regex("\\b${Regex.escape(it)}").containsMatchIn(n) }) return cat
         return CategoriaSpesa.ALTRO

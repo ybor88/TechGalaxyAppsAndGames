@@ -60,6 +60,7 @@ import com.matchmind.app.dominio.StatoSchedina
 import com.matchmind.app.dominio.Strategia
 import com.matchmind.app.dominio.etichettaSport
 import com.matchmind.app.dominio.sportDi
+import com.matchmind.app.i18n.tr
 
 // Elenco delle schedine, dettaglio e validazione sui risultati reali. © Roberto Di Flumeri
 
@@ -79,27 +80,27 @@ fun SchermataSchedine(vm: MatchMindViewModel, apri: (Long) -> Unit) {
 
     Column {
         Row(Modifier.padding(start = 16.dp, end = 8.dp, top = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text("Schedine", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
+            Text(tr("Betslips", "Schedine"), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
             Button(onClick = { vm.verifica() }, shape = RoundedCornerShape(14.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Colori.Verde, contentColor = Colori.Sfondo)) {
                 Icon(Icons.Filled.FactCheck, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
-                Text("Verifica")
+                Text(tr("Check", "Verifica"))
             }
         }
         TabRow(
             selectedTabIndex = tab, containerColor = Colori.Sfondo, contentColor = Colori.Verde,
             indicator = { pos -> TabRowDefaults.SecondaryIndicator(Modifier.tabIndicatorOffset(pos[tab]), color = if (tab == 2) Colori.Arancio else Colori.Verde) },
         ) {
-            listOf("Tutte", "Calcio", "Basket").forEachIndexed { i, t ->
+            listOf(tr("All", "Tutte"), tr("Football", "Calcio"), tr("Basketball", "Basket")).forEachIndexed { i, t ->
                 Tab(selected = tab == i, onClick = { tab = i }, text = { Text(t) },
                     selectedContentColor = if (i == 2) Colori.Arancio else Colori.Verde, unselectedContentColor = Colori.Tenue)
             }
         }
         Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             // il filtro Cashout resta solo per chi ha ancora bollette vecchie chiuse così
-            (listOf(null to "Tutte", StatoSchedina.IN_CORSO.name to "In attesa", StatoSchedina.VINTA.name to "Vinte",
-                StatoSchedina.PERSA.name to "Perse") +
+            (listOf(null to tr("All", "Tutte"), StatoSchedina.IN_CORSO.name to tr("Pending", "In attesa"), StatoSchedina.VINTA.name to tr("Won", "Vinte"),
+                StatoSchedina.PERSA.name to tr("Lost", "Perse")) +
                 if (schedine.any { it.schedina.stato == StatoSchedina.CASHOUT.name }) listOf(StatoSchedina.CASHOUT.name to "Cashout") else emptyList())
                 .forEach { (valore, etichetta) ->
                     FilterChip(selected = filtro == valore, onClick = { filtro = valore }, label = { Text(etichetta) },
@@ -107,7 +108,7 @@ fun SchermataSchedine(vm: MatchMindViewModel, apri: (Long) -> Unit) {
                 }
         }
         if (elenco.isEmpty()) {
-            Text(if (schedine.isEmpty()) "Nessuna schedina ancora: creane una dalla Home." else "Nessuna schedina con questo filtro.",
+            Text(if (schedine.isEmpty()) tr("No betslips yet: create one from Home.", "Nessuna schedina ancora: creane una dalla Home.") else tr("No betslips with this filter.", "Nessuna schedina con questo filtro."),
                 color = Colori.Tenue, modifier = Modifier.padding(16.dp))
         }
         LazyColumn(contentPadding = PaddingValues(16.dp, 4.dp, 16.dp, 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -130,9 +131,9 @@ fun CartaSchedina(s: SchedinaCompleta, onClick: () -> Unit) {
                 tint = coloreSport(sport), modifier = Modifier.size(30.dp))
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text("${etichettaSport(sport)} · ${s.selezioni.size} partite", style = MaterialTheme.typography.titleMedium)
-                Text("${s.schedina.creataIl.dataOra()} · quota ${s.schedina.quotaTotale.quota()}", style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
-                Text("Indovinate $indovinate su ${s.selezioni.size}", style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
+                Text(tr("${etichettaSport(sport)} · ${s.selezioni.size} matches", "${etichettaSport(sport)} · ${s.selezioni.size} partite"), style = MaterialTheme.typography.titleMedium)
+                Text(tr("${s.schedina.creataIl.dataOra()} · odds ${s.schedina.quotaTotale.quota()}", "${s.schedina.creataIl.dataOra()} · quota ${s.schedina.quotaTotale.quota()}"), style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
+                Text(tr("$indovinate of ${s.selezioni.size} correct", "Indovinate $indovinate su ${s.selezioni.size}"), style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
             }
             Column(horizontalAlignment = Alignment.End) {
                 Pillola(stato.etichetta, colore)
@@ -156,7 +157,7 @@ fun DettaglioSchedina(vm: MatchMindViewModel, id: Long, chiudi: () -> Unit) {
     val schedine by vm.schedine.collectAsState()
     val s = schedine.firstOrNull { it.schedina.id == id }
     if (s == null) {
-        Text("Schedina non trovata", modifier = Modifier.padding(16.dp))
+        Text(tr("Betslip not found", "Schedina non trovata"), modifier = Modifier.padding(16.dp))
         return
     }
     val stato = s.stato()
@@ -167,46 +168,46 @@ fun DettaglioSchedina(vm: MatchMindViewModel, id: Long, chiudi: () -> Unit) {
     LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = chiudi) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Indietro") }
-                Text("Schedina ${etichettaSport(sport)}", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
+                IconButton(onClick = chiudi) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Back", "Indietro")) }
+                Text(tr("Betslip ${etichettaSport(sport)}", "Schedina ${etichettaSport(sport)}"), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
                 Pillola(stato.etichetta, colore)
             }
         }
         item {
             Scheda(bordo = colore) {
                 Text(when (stato) {
-                    StatoSchedina.VINTA -> "Indovinata! Tutti i pronostici sono corretti."
-                    StatoSchedina.PERSA -> s.selezioni.count { it.esito == EsitoSelezione.PERSA.name }.let { n -> if (n == 1) "Persa: 1 pronostico sbagliato." else "Persa: $n pronostici sbagliati." }
-                    StatoSchedina.RIMBORSATA -> "Rimborsata: tutte le partite sono state annullate."
-                    StatoSchedina.CASHOUT -> "Chiusa con il cashout: incassati ${s.schedina.vincita.euro()} su ${s.schedina.puntata.euro()} puntati."
-                    StatoSchedina.IN_CORSO -> "In attesa dei risultati: premi Verifica dopo le partite."
+                    StatoSchedina.VINTA -> tr("Spot on! All picks are correct.", "Indovinata! Tutti i pronostici sono corretti.")
+                    StatoSchedina.PERSA -> s.selezioni.count { it.esito == EsitoSelezione.PERSA.name }.let { n -> if (n == 1) tr("Lost: 1 wrong pick.", "Persa: 1 pronostico sbagliato.") else tr("Lost: $n wrong picks.", "Persa: $n pronostici sbagliati.") }
+                    StatoSchedina.RIMBORSATA -> tr("Refunded: all matches were voided.", "Rimborsata: tutte le partite sono state annullate.")
+                    StatoSchedina.CASHOUT -> tr("Closed with cashout: collected ${s.schedina.vincita.euro()} of ${s.schedina.puntata.euro()} staked.", "Chiusa con il cashout: incassati ${s.schedina.vincita.euro()} su ${s.schedina.puntata.euro()} puntati.")
+                    StatoSchedina.IN_CORSO -> tr("Waiting for results: tap Check after the matches.", "In attesa dei risultati: premi Verifica dopo le partite.")
                 }, style = MaterialTheme.typography.titleMedium, color = colore)
                 RigaValori(
-                    Triple("Puntata", s.schedina.puntata.euro(), Colori.Testo),
-                    Triple("Quota", s.schedina.quotaTotale.quota(), Colori.Testo),
-                    Triple(if (stato == StatoSchedina.IN_CORSO) "Vincita potenziale" else "Incassato",
+                    Triple(tr("Stake", "Puntata"), s.schedina.puntata.euro(), Colori.Testo),
+                    Triple(tr("Odds", "Quota"), s.schedina.quotaTotale.quota(), Colori.Testo),
+                    Triple(if (stato == StatoSchedina.IN_CORSO) tr("Potential win", "Vincita potenziale") else tr("Collected", "Incassato"),
                         (if (stato == StatoSchedina.IN_CORSO) s.schedina.puntata * s.schedina.quotaTotale else s.schedina.vincita).euro(),
                         if (stato == StatoSchedina.PERSA) Colori.Rosso else Colori.Verde),
                 )
-                Text("Giocata ${s.schedina.creataIl.dataOra()} · strategia ${strategia?.etichetta ?: "-"} · probabilità stimata di vincerla ${s.schedina.probabilita.percentualeFine()}",
+                Text(tr("Played ${s.schedina.creataIl.dataOra()} · strategy ${strategia?.etichetta ?: "-"} · estimated chance of winning it ${s.schedina.probabilita.percentualeFine()}", "Giocata ${s.schedina.creataIl.dataOra()} · strategia ${strategia?.etichetta ?: "-"} · probabilità stimata di vincerla ${s.schedina.probabilita.percentualeFine()}"),
                     style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
-                s.schedina.verificataIl?.let { Text("Ultima verifica: ${it.dataOra()}", style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue) }
+                s.schedina.verificataIl?.let { Text(tr("Last check: ${it.dataOra()}", "Ultima verifica: ${it.dataOra()}"), style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue) }
                 if (stato == StatoSchedina.PERSA) {
                     val context = androidx.compose.ui.platform.LocalContext.current
                     Button(onClick = { com.matchmind.app.dati.Report.sconfitta(s)?.let { condividi(context, it) } }, modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(14.dp), colors = ButtonDefaults.buttonColors(containerColor = Colori.Rosso, contentColor = Colori.Sfondo)) {
-                        Text("Condividi il report della sconfitta")
+                        Text(tr("Share the loss report", "Condividi il report della sconfitta"))
                     }
                 }
                 if (stato == StatoSchedina.IN_CORSO) {
                     Button(onClick = { vm.verifica() }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Colori.Verde, contentColor = Colori.Sfondo)) {
-                        Text("Verifica risultati ora")
+                        Text(tr("Check results now", "Verifica risultati ora"))
                     }
                 }
             }
         }
-        item { Text("Pronostici", style = MaterialTheme.typography.titleMedium) }
+        item { Text(tr("Picks", "Pronostici"), style = MaterialTheme.typography.titleMedium) }
         items(s.selezioni.sortedBy { it.inizio }, key = { it.id }) { RigaSelezione(it) }
     }
 }
@@ -232,18 +233,18 @@ fun RigaSelezione(sel: SelezioneEntity) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(descriviScelta(sel), color = Colori.Verde, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
             Pillola(when (esito) {
-                EsitoSelezione.VINTA -> "Indovinata"
-                EsitoSelezione.PERSA -> "Sbagliata"
-                EsitoSelezione.NULLA -> "Annullata"
-                EsitoSelezione.IN_ATTESA -> "In attesa"
+                EsitoSelezione.VINTA -> tr("Correct", "Indovinata")
+                EsitoSelezione.PERSA -> tr("Wrong", "Sbagliata")
+                EsitoSelezione.NULLA -> tr("Void", "Annullata")
+                EsitoSelezione.IN_ATTESA -> tr("Pending", "In attesa")
             }, colore)
         }
         Text(buildString {
-            append("Quota ${sel.quota.quota()}")
-            if (sel.quotaStimata) append(" (stimata)")
-            append(" · probabilità ${sel.probabilita.percentuale()}")
-            sel.pMercato?.let { append(" · mercato ${it.percentuale()}") }
-            sel.pModello?.let { append(" · statistica ${it.percentuale()}") }
+            append(tr("Odds ${sel.quota.quota()}", "Quota ${sel.quota.quota()}"))
+            if (sel.quotaStimata) append(tr(" (estimated)", " (stimata)"))
+            append(tr(" · probability ${sel.probabilita.percentuale()}", " · probabilità ${sel.probabilita.percentuale()}"))
+            sel.pMercato?.let { append(tr(" · market ${it.percentuale()}", " · mercato ${it.percentuale()}")) }
+            sel.pModello?.let { append(tr(" · statistics ${it.percentuale()}", " · statistica ${it.percentuale()}")) }
         }, style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
     }
 }

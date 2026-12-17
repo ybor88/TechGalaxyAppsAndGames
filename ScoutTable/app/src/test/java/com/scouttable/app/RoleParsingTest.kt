@@ -13,6 +13,8 @@ import org.junit.Test
 
 /** Ruoli da it.wikipedia (portieri, ex giocatori diventati allenatori) e classifica portieri. */
 class RoleParsingTest {
+    @org.junit.Before fun lingua() { com.scouttable.app.i18n.L10n.lang = "it" }
+
 
     @Test
     fun coach_exGoalkeeper_keepsPlayingRole() {

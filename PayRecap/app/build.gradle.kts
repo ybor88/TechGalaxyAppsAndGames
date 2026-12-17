@@ -13,8 +13,8 @@ android {
         applicationId = "com.payrecap.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.2.0"
         // telefoni ARM a 32/64 bit + emulatore x86_64 (la x86 a 32 bit pesa 11 MB e non serve)
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
     }

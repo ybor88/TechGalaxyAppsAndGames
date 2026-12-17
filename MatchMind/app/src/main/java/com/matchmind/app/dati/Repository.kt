@@ -31,6 +31,7 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZoneOffset
+import com.matchmind.app.i18n.tr
 
 /**
  * Logica applicativa: crea la bolletta "Prova a guadagnare" dalle partite reali, le registra, le verifica sui risultati reali,
@@ -263,8 +264,8 @@ class Repository(private val db: MatchMindDb, private val espn: EspnClient) {
 
     /** Salva la schedina; solo quelle vere scalano la puntata dal credito. */
     private fun registra(schedina: Schedina, puntata: Double, adesso: Long, automatica: Boolean): Long {
-        require(schedina.pronostici.isNotEmpty()) { "Schedina vuota" }
-        require(puntata > 0) { "Puntata non valida" }
+        require(schedina.pronostici.isNotEmpty()) { tr("Empty betslip", "Schedina vuota") }
+        require(puntata > 0) { tr("Invalid stake", "Puntata non valida") }
         return db.runInTransaction<Long> {
             val id = db.schedine().inserisci(SchedinaEntity(automatica = automatica,
                 sport = schedina.sport?.name ?: com.matchmind.app.dominio.SPORT_MISTO, strategia = schedina.strategia.name, creataIl = adesso, puntata = puntata,
@@ -376,7 +377,7 @@ class Repository(private val db: MatchMindDb, private val espn: EspnClient) {
     // ── Credito virtuale ─────────────────────────────────────────────────────
 
     suspend fun ricarica(importo: Double, adesso: Long = System.currentTimeMillis()) = withContext(Dispatchers.IO) {
-        require(importo > 0) { "Importo non valido" }
+        require(importo > 0) { tr("Invalid amount", "Importo non valido") }
         db.movimenti().inserisci(MovimentoEntity(data = adesso, tipo = TipoMovimento.RICARICA.name, importo = Verifica.arrotonda(importo)))
     }
 

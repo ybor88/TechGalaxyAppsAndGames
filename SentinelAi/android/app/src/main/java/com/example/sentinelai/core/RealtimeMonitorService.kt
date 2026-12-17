@@ -22,6 +22,7 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
 import java.io.File
+import com.example.sentinelai.i18n.tr
 
 sealed class RealtimeEvent {
     data class FileScanned(val result: DetectionResult) : RealtimeEvent()
@@ -71,6 +72,7 @@ class RealtimeMonitorService : Service() {
     override fun onCreate() {
         super.onCreate()
         db = Database(applicationContext)
+        com.example.sentinelai.i18n.L10n.init(applicationContext)
         quarantine = Quarantine(applicationContext, db)
         createChannel()
     }
@@ -85,7 +87,7 @@ class RealtimeMonitorService : Service() {
 
     private fun startWatching() {
         val dir = protectedDir(applicationContext)
-        db.logEvent("info", "Protezione in tempo reale avviata su ${dir.absolutePath}")
+        db.logEvent("info", tr("Real-time protection started on ${dir.absolutePath}", "Protezione in tempo reale avviata su ${dir.absolutePath}"))
 
         @Suppress("DEPRECATION")
         observer = object : FileObserver(dir.absolutePath, CREATE or MODIFY or MOVED_TO) {
@@ -136,7 +138,7 @@ class RealtimeMonitorService : Service() {
                     )
                     _events.emit(RealtimeEvent.ThreatBlocked(result))
                 } catch (exc: Exception) {
-                    db.logEvent("error", "Quarantena non riuscita per ${file.name}: ${exc.message}")
+                    db.logEvent("error", tr("Quarantine failed for ${file.name}: ${exc.message}", "Quarantena non riuscita per ${file.name}: ${exc.message}"))
                 }
             }
         }
@@ -147,10 +149,10 @@ class RealtimeMonitorService : Service() {
             val manager = getSystemService(NotificationManager::class.java)
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                "Protezione in tempo reale",
+                tr("Real-time protection", "Protezione in tempo reale"),
                 NotificationManager.IMPORTANCE_LOW
             ).apply {
-                description = "Notifica persistente mentre SentinelAI monitora la cartella protetta"
+                description = tr("Persistent notification while SentinelAI monitors the protected folder", "Notifica persistente mentre SentinelAI monitora la cartella protetta")
             }
             manager?.createNotificationChannel(channel)
         }
@@ -163,8 +165,8 @@ class RealtimeMonitorService : Service() {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("SentinelAI — Protezione attiva")
-            .setContentText("Monitoraggio in tempo reale della cartella protetta")
+            .setContentTitle(tr("SentinelAI — Protection active", "SentinelAI — Protezione attiva"))
+            .setContentText(tr("Real-time monitoring of the protected folder", "Monitoraggio in tempo reale della cartella protetta"))
             .setSmallIcon(android.R.drawable.ic_lock_lock)
             .setContentIntent(pendingIntent)
             .setOngoing(true)
@@ -176,7 +178,7 @@ class RealtimeMonitorService : Service() {
         observer = null
         isRunning = false
         serviceJob.cancel()
-        db.logEvent("info", "Protezione in tempo reale disattivata")
+        db.logEvent("info", tr("Real-time protection disabled", "Protezione in tempo reale disattivata"))
         super.onDestroy()
     }
 

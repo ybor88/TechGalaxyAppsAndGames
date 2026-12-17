@@ -24,6 +24,7 @@ import com.matchmind.app.dominio.Esperienza
 import com.matchmind.app.dominio.Leghe
 import com.matchmind.app.dominio.Sport
 import com.matchmind.app.dominio.StatoSchedina
+import com.matchmind.app.i18n.tr
 
 // Statistiche: andamento mensile, saldo, rendimento del metodo e apprendimento. © Roberto Di Flumeri
 
@@ -47,10 +48,10 @@ fun SchermataStatistiche(vm: MatchMindViewModel) {
     val verita = Contabilita.verita(chiuse)
 
     LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        item { Text("Statistiche", style = MaterialTheme.typography.headlineSmall) }
+        item { Text(tr("Statistics", "Statistiche"), style = MaterialTheme.typography.headlineSmall) }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(null to "Tutto", Sport.CALCIO to "Calcio", Sport.BASKET to "Basket").forEach { (s, t) ->
+                listOf(null to tr("All", "Tutto"), Sport.CALCIO to tr("Football", "Calcio"), Sport.BASKET to tr("Basketball", "Basket")).forEach { (s, t) ->
                     FilterChip(selected = filtro == s, onClick = { filtro = s }, label = { Text(t) },
                         colors = FilterChipDefaults.filterChipColors(
                             selectedContainerColor = (if (s == Sport.BASKET) Colori.Arancio else Colori.Verde).copy(alpha = 0.2f),
@@ -60,18 +61,18 @@ fun SchermataStatistiche(vm: MatchMindViewModel) {
         }
         item {
             Scheda(bordo = if (utile >= 0) Colori.Verde.copy(alpha = 0.6f) else Colori.Rosso.copy(alpha = 0.6f)) {
-                Etichetta("Il metodo crea credito o debito?")
-                Text(if (chiuse.isEmpty()) "Ancora nessuna schedina chiusa" else if (utile >= 0) "Credito ${utile.euroConSegno()}" else "Debito ${utile.euroConSegno()}",
+                Etichetta(tr("Does the method create credit or debt?", "Il metodo crea credito o debito?"))
+                Text(if (chiuse.isEmpty()) tr("No closed betslips yet", "Ancora nessuna schedina chiusa") else if (utile >= 0) tr("Credit ${utile.euroConSegno()}", "Credito ${utile.euroConSegno()}") else tr("Debt ${utile.euroConSegno()}", "Debito ${utile.euroConSegno()}"),
                     style = MaterialTheme.typography.headlineSmall, color = if (chiuse.isEmpty()) Colori.Tenue else if (utile >= 0) Colori.Verde else Colori.Rosso)
                 RigaValori(
-                    Triple("Giocate", "$giocate", Colori.Testo),
-                    Triple("Vinte", "$vinte", Colori.Verde),
-                    Triple("Perse", "$perse", Colori.Rosso),
+                    Triple(tr("Played", "Giocate"), "$giocate", Colori.Testo),
+                    Triple(tr("Won", "Vinte"), "$vinte", Colori.Verde),
+                    Triple(tr("Lost", "Perse"), "$perse", Colori.Rosso),
                 )
                 RigaValori(
-                    Triple("Puntato", puntato.euro(), Colori.Testo),
-                    Triple("Incassato", incassato.euro(), Colori.Verde),
-                    Triple("Rendimento", if (puntato > 0) (utile / puntato).percentuale() else "–", if (utile >= 0) Colori.Verde else Colori.Rosso),
+                    Triple(tr("Staked", "Puntato"), puntato.euro(), Colori.Testo),
+                    Triple(tr("Collected", "Incassato"), incassato.euro(), Colori.Verde),
+                    Triple(tr("Return", "Rendimento"), if (puntato > 0) (utile / puntato).percentuale() else "–", if (utile >= 0) Colori.Verde else Colori.Rosso),
                 )
             }
         }
@@ -79,14 +80,14 @@ fun SchermataStatistiche(vm: MatchMindViewModel) {
         item { CartaMotore(vm) }
         item {
             Scheda {
-                Text("Andamento mensile", style = MaterialTheme.typography.titleMedium)
-                if (mesi.isEmpty()) Text("Il grafico compare quando la prima schedina viene verificata.", color = Colori.Tenue)
+                Text(tr("Monthly trend", "Andamento mensile"), style = MaterialTheme.typography.titleMedium)
+                if (mesi.isEmpty()) Text(tr("The chart appears once the first betslip has been checked.", "Il grafico compare quando la prima schedina viene verificata."), color = Colori.Tenue)
                 else {
                     GraficoMensile(mesi)
                     HorizontalDivider(color = Colori.Bordo)
                     mesi.takeLast(6).reversed().forEach { m ->
                         Row(Modifier.fillMaxWidth()) {
-                            Text(m.mese.format(java.time.format.DateTimeFormatter.ofPattern("MMMM yyyy", java.util.Locale.ITALY)).replaceFirstChar { it.uppercase() },
+                            Text(m.mese.format(java.time.format.DateTimeFormatter.ofPattern("MMMM yyyy", linguaDate)).replaceFirstChar { it.uppercase() },
                                 modifier = Modifier.weight(1.3f))
                             Text("+${m.incassato.euro()}", color = Colori.Verde, modifier = Modifier.weight(1f))
                             Text("-${m.perso.euro()}", color = Colori.Rosso, modifier = Modifier.weight(1f))
@@ -99,10 +100,10 @@ fun SchermataStatistiche(vm: MatchMindViewModel) {
         if (filtro == null) {
             item {
                 Scheda {
-                    Text("Saldo nel tempo", style = MaterialTheme.typography.titleMedium)
+                    Text(tr("Balance over time", "Saldo nel tempo"), style = MaterialTheme.typography.titleMedium)
                     val punti = Contabilita.andamento(movimenti)
-                    if (punti.size < 2) Text("Servono almeno due movimenti.", color = Colori.Tenue) else GraficoSaldo(punti)
-                    Text("Comprende ricariche e azzeramenti del credito virtuale.", style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
+                    if (punti.size < 2) Text(tr("At least two transactions are needed.", "Servono almeno due movimenti."), color = Colori.Tenue) else GraficoSaldo(punti)
+                    Text(tr("Includes top-ups and resets of the virtual credit.", "Comprende ricariche e azzeramenti del credito virtuale."), style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
                 }
             }
         }
@@ -111,13 +112,13 @@ fun SchermataStatistiche(vm: MatchMindViewModel) {
         }
         item {
             Scheda {
-                Text("Come ragiona MatchMind", style = MaterialTheme.typography.titleMedium)
-                Text("• Mercato: le quote reali del bookmaker (1X2 e Under/Over) diventano probabilità togliendo il margine.\n" +
-                    "• Statistica: calcio con modello di Poisson sui gol fatti e subiti, basket con la differenza punti; vantaggio del campo di casa.\n" +
-                    "• Gol: dai gol attesi coerenti con le quote si ricavano pareggio, doppia chance, Goal/NoGoal e Under/Over.\n" +
-                    "• Esperienza: ogni partita analizzata viene confrontata con il risultato reale. Il modello impara quanto pesare mercato e statistica, corregge le probabilità di ogni tipo di pronostico e premia le leghe più prevedibili.\n" +
-                    "• Schedina: niente numero fisso di partite; si aggiungono pronostici sicuri finché la probabilità di vincerla resta sopra la soglia scelta.\n" +
-                    "• Una schedina multipla vince solo se tutti i pronostici sono giusti, e il margine del bookmaker si moltiplica su ogni partita. Il grafico mostra onestamente se nel tempo il metodo crea credito o debito.",
+                Text(tr("How MatchMind thinks", "Come ragiona MatchMind"), style = MaterialTheme.typography.titleMedium)
+                Text(tr("• Market: the bookmaker's real odds (1X2 and Under/Over) become probabilities once the margin is removed.\n", "• Mercato: le quote reali del bookmaker (1X2 e Under/Over) diventano probabilità togliendo il margine.\n") +
+                    tr("• Statistics: football with a Poisson model on goals scored and conceded, basketball with point differential; home advantage.\n", "• Statistica: calcio con modello di Poisson sui gol fatti e subiti, basket con la differenza punti; vantaggio del campo di casa.\n") +
+                    tr("• Goals: draw, double chance, Goal/NoGoal and Under/Over come from expected goals consistent with the odds.\n", "• Gol: dai gol attesi coerenti con le quote si ricavano pareggio, doppia chance, Goal/NoGoal e Under/Over.\n") +
+                    tr("• Experience: every analysed match is compared with the real result. The model learns how much to weigh market and statistics, corrects the probabilities of each pick type and rewards the most predictable leagues.\n", "• Esperienza: ogni partita analizzata viene confrontata con il risultato reale. Il modello impara quanto pesare mercato e statistica, corregge le probabilità di ogni tipo di pronostico e premia le leghe più prevedibili.\n") +
+                    tr("• Betslip: no fixed number of matches; safe picks are added as long as the chance of winning stays above the chosen threshold.\n", "• Schedina: niente numero fisso di partite; si aggiungono pronostici sicuri finché la probabilità di vincerla resta sopra la soglia scelta.\n") +
+                    tr("• A multiple betslip only wins if every pick is right, and the bookmaker's margin multiplies on each match. The chart honestly shows whether the method creates credit or debt over time.", "• Una schedina multipla vince solo se tutti i pronostici sono giusti, e il margine del bookmaker si moltiplica su ogni partita. Il grafico mostra onestamente se nel tempo il metodo crea credito o debito."),
                     style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
             }
         }
@@ -128,29 +129,29 @@ fun SchermataStatistiche(vm: MatchMindViewModel) {
 fun CartaEsperienza(e: Esperienza, inAttesa: Int) {
     val colore = if (e.sport == Sport.CALCIO) Colori.Verde else Colori.Arancio
     Scheda {
-        Text("Esperienza ${e.sport.etichetta.lowercase()}", style = MaterialTheme.typography.titleMedium, color = colore)
+        Text(tr("Experience ${e.sport.etichetta.lowercase()}", "Esperienza ${e.sport.etichetta.lowercase()}"), style = MaterialTheme.typography.titleMedium, color = colore)
         if (e.osservazioni == 0) {
-            Text("Nessuna partita conclusa da cui imparare. Ogni schedina generata registra tutte le partite analizzate: dopo la verifica il modello inizia a imparare.",
+            Text(tr("No finished matches to learn from yet. Every generated betslip records all analysed matches: after the check the model starts learning.", "Nessuna partita conclusa da cui imparare. Ogni schedina generata registra tutte le partite analizzate: dopo la verifica il modello inizia a imparare."),
                 style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
-            if (inAttesa > 0) Text("Partite in attesa di risultato: $inAttesa", style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
+            if (inAttesa > 0) Text(tr("Matches awaiting a result: $inAttesa", "Partite in attesa di risultato: $inAttesa"), style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
             return@Scheda
         }
         RigaValori(
-            Triple("Partite studiate", "${e.osservazioni}", Colori.Testo),
-            Triple("Favorite vincenti", e.precisione.percentuale(), colore),
-            Triple("Peso quote", e.pesoMercato.percentuale(), Colori.Testo),
+            Triple(tr("Matches studied", "Partite studiate"), "${e.osservazioni}", Colori.Testo),
+            Triple(tr("Winning favourites", "Favorite vincenti"), e.precisione.percentuale(), colore),
+            Triple(tr("Odds weight", "Peso quote"), e.pesoMercato.percentuale(), Colori.Testo),
         )
         if (e.osservazioni < Esperienza.MINIMO_PER_IMPARARE) {
-            Text("Ancora poche partite: le correzioni restano prudenti fino a ${Esperienza.MINIMO_PER_IMPARARE}.", style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
+            Text(tr("Few matches so far: corrections stay cautious until ${Esperienza.MINIMO_PER_IMPARARE}.", "Ancora poche partite: le correzioni restano prudenti fino a ${Esperienza.MINIMO_PER_IMPARARE}."), style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
         }
         e.brierCombinato?.let { b ->
-            Text("Errore medio (Brier): ${String.format(java.util.Locale.ITALY, "%.3f", b)}" +
-                (e.brierMercato?.let { " · solo quote ${String.format(java.util.Locale.ITALY, "%.3f", it)}" } ?: ""),
+            Text(tr("Mean error (Brier): ${String.format(java.util.Locale.ITALY, "%.3f", b)}", "Errore medio (Brier): ${String.format(java.util.Locale.ITALY, "%.3f", b)}") +
+                (e.brierMercato?.let { tr(" · odds only ${String.format(java.util.Locale.ITALY, "%.3f", it)}", " · solo quote ${String.format(java.util.Locale.ITALY, "%.3f", it)}") } ?: ""),
                 style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
         }
         if (e.riepilogo.isNotEmpty()) {
             HorizontalDivider(color = Colori.Bordo)
-            Etichetta("Per tipo di pronostico: previsto vs avvenuto")
+            Etichetta(tr("By pick type: predicted vs happened", "Per tipo di pronostico: previsto vs avvenuto"))
             e.riepilogo.forEach { r ->
                 Row(Modifier.fillMaxWidth()) {
                     Text(r.mercato.etichetta, modifier = Modifier.weight(1.4f))
@@ -164,11 +165,11 @@ fun CartaEsperienza(e: Esperienza, inAttesa: Int) {
         val fasce = e.fasce[com.matchmind.app.dominio.Mercato.VINCENTE].orEmpty().filter { it.n > 0 }
         if (fasce.isNotEmpty()) {
             HorizontalDivider(color = Colori.Bordo)
-            Etichetta("Calibrazione del vincente: prevista vs reale")
+            Etichetta(tr("Winner calibration: predicted vs actual", "Calibrazione del vincente: prevista vs reale"))
             fasce.forEach { f ->
                 Row(Modifier.fillMaxWidth()) {
                     Text(f.etichetta, modifier = Modifier.weight(1f))
-                    Text("${f.n} previsioni", color = Colori.Tenue, modifier = Modifier.weight(1f))
+                    Text(tr("${f.n} predictions", "${f.n} previsioni"), color = Colori.Tenue, modifier = Modifier.weight(1f))
                     Text(f.prevista.percentuale(), modifier = Modifier.weight(0.7f))
                     Text(f.reale.percentuale(), fontWeight = FontWeight.Bold,
                         color = if (f.reale >= f.prevista - 0.03) Colori.Verde else Colori.Rosso, modifier = Modifier.weight(0.7f))
@@ -178,7 +179,7 @@ fun CartaEsperienza(e: Esperienza, inAttesa: Int) {
         val leghe = e.leghe.values.filter { it.n >= 5 }.sortedByDescending { it.fattore }
         if (leghe.isNotEmpty()) {
             HorizontalDivider(color = Colori.Bordo)
-            Etichetta("Leghe più prevedibili")
+            Etichetta(tr("Most predictable leagues", "Leghe più prevedibili"))
             leghe.take(6).forEach { l ->
                 Row(Modifier.fillMaxWidth()) {
                     Text(Leghe.nome(l.lega), modifier = Modifier.weight(1.4f))
@@ -196,23 +197,23 @@ fun CartaEsperienza(e: Esperienza, inAttesa: Int) {
 fun CartaVerita(v: com.matchmind.app.dominio.Verita?) {
     val colore = when { v == null -> Colori.Tenue; v.rende -> Colori.Verde; else -> Colori.Rosso }
     Scheda(bordo = colore.copy(alpha = 0.6f)) {
-        Etichetta("La verità sui numeri", colore)
+        Etichetta(tr("The truth in the numbers", "La verità sui numeri"), colore)
         if (v == null) {
-            Text("Compare quando almeno una bolletta è vinta o persa.", color = Colori.Tenue)
+            Text(tr("Appears once at least one betslip is won or lost.", "Compare quando almeno una bolletta è vinta o persa."), color = Colori.Tenue)
         } else {
             RigaValori(
-                Triple("Vinte", v.percentualeVinte.percentuale(), colore),
-                Triple("Per andare in pari", v.percentualePareggio.percentuale(), Colori.Testo),
-                Triple("Quota media", v.quotaMedia.quota(), Colori.Testo),
+                Triple(tr("Won", "Vinte"), v.percentualeVinte.percentuale(), colore),
+                Triple(tr("To break even", "Per andare in pari"), v.percentualePareggio.percentuale(), Colori.Testo),
+                Triple(tr("Average odds", "Quota media"), v.quotaMedia.quota(), Colori.Testo),
             )
-            Text("${v.vinte} vinte su ${v.decise} decise · netto ${v.netto.euroConSegno()}",
+            Text(tr("${v.vinte} won of ${v.decise} settled · net ${v.netto.euroConSegno()}", "${v.vinte} vinte su ${v.decise} decise · netto ${v.netto.euroConSegno()}"),
                 style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = colore)
             Text(
-                (if (v.rende) "Per ora vinci più di quanto serve per andare in pari. Con poche bollette può essere fortuna: guarda se regge nei mesi. "
-                else "Con quota media ${v.quotaMedia.quota()} devi vincere almeno il ${v.percentualePareggio.percentuale()} delle bollette " +
-                    "solo per non perdere: per ora non ci arrivi. ") +
-                    "Per guadagnare ${com.matchmind.app.dominio.Verita.OBIETTIVO_GIORNALIERO.euro()} con una vinta a questa quota " +
-                    "dovresti puntare ${v.puntataPerObiettivo.euro()}, e una persa te li toglierebbe tutti.",
+                (if (v.rende) tr("For now you win more than you need to break even. With few betslips it may be luck: see if it holds over the months. ", "Per ora vinci più di quanto serve per andare in pari. Con poche bollette può essere fortuna: guarda se regge nei mesi. ")
+                else tr("With average odds of ${v.quotaMedia.quota()} you need to win at least ${v.percentualePareggio.percentuale()} of betslips ", "Con quota media ${v.quotaMedia.quota()} devi vincere almeno il ${v.percentualePareggio.percentuale()} delle bollette ") +
+                    tr("just not to lose: for now you're not there. ", "solo per non perdere: per ora non ci arrivi. ")) +
+                    tr("To earn ${com.matchmind.app.dominio.Verita.OBIETTIVO_GIORNALIERO.euro()} with one win at these odds ", "Per guadagnare ${com.matchmind.app.dominio.Verita.OBIETTIVO_GIORNALIERO.euro()} con una vinta a questa quota ") +
+                    tr("you'd have to stake ${v.puntataPerObiettivo.euro()}, and one loss would take it all away.", "dovresti puntare ${v.puntataPerObiettivo.euro()}, e una persa te li toglierebbe tutti."),
                 style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
         }
     }
@@ -225,30 +226,30 @@ fun CartaMotore(vm: MatchMindViewModel) {
     val esperienze by vm.esperienza.collectAsState()
     val imparate = esperienze.values.sumOf { it.osservazioni }
     Scheda(bordo = Colori.Arancio.copy(alpha = 0.6f)) {
-        Etichetta("Il motore gioca da solo", Colori.Arancio)
-        Text("Ogni giorno il motore si gioca la sua Bolletta sicura e la sua Singola 80% con ${com.matchmind.app.dati.Repository.PUNTATA_AUTOMATICA.euro()} " +
-            "di credito finto: il tuo saldo non cambia. Usa la stessa esperienza che usa per le tue bollette.",
+        Etichetta(tr("The engine plays on its own", "Il motore gioca da solo"), Colori.Arancio)
+        Text(tr("Every day the engine plays its own Safe betslip and Single 80% with ${com.matchmind.app.dati.Repository.PUNTATA_AUTOMATICA.euro()} ", "Ogni giorno il motore si gioca la sua Bolletta sicura e la sua Singola 80% con ${com.matchmind.app.dati.Repository.PUNTATA_AUTOMATICA.euro()} ") +
+            tr("of fake credit: your balance doesn't change. It uses the same experience it uses for your betslips.", "di credito finto: il tuo saldo non cambia. Usa la stessa esperienza che usa per le tue bollette."),
             style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
-        Text("Partite da cui ha imparato: $imparate", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+        Text(tr("Matches it has learned from: $imparate", "Partite da cui ha imparato: $imparate"), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
         if (automatiche.isEmpty()) {
-            Text("Nessuna bolletta ancora: premi \"Lancia motore esperienza\" in Home o aspetta il prossimo giro automatico.",
+            Text(tr("No betslips yet: tap \"Run experience engine\" on Home or wait for the next automatic run.", "Nessuna bolletta ancora: premi \"Lancia motore esperienza\" in Home o aspetta il prossimo giro automatico."),
                 style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
         }
         listOf(com.matchmind.app.dominio.Strategia.SICURA, com.matchmind.app.dominio.Strategia.SINGOLA).forEach { tipo ->
             val inCorso = automatiche.count { it.strategia == tipo.name && it.chiusaIl == null }
             val v = Contabilita.verita(vm.chiuseAutomatiche(tipo))
             HorizontalDivider(color = Colori.Bordo)
-            Text(if (tipo == com.matchmind.app.dominio.Strategia.SICURA) "Bolletta sicura" else tipo.etichetta, style = MaterialTheme.typography.titleMedium)
+            Text(if (tipo == com.matchmind.app.dominio.Strategia.SICURA) tr("Safe betslip", "Bolletta sicura") else tipo.etichetta, style = MaterialTheme.typography.titleMedium)
             if (v == null) {
-                Text(if (inCorso > 0) "$inCorso in attesa dei risultati" else "Ancora nessuna giocata", color = Colori.Tenue)
+                Text(if (inCorso > 0) tr("$inCorso awaiting results", "$inCorso in attesa dei risultati") else tr("Nothing played yet", "Ancora nessuna giocata"), color = Colori.Tenue)
             } else {
                 val colore = if (v.rende) Colori.Verde else Colori.Rosso
                 RigaValori(
-                    Triple("Vinte", "${v.vinte}/${v.decise} · ${v.percentualeVinte.percentuale()}", colore),
-                    Triple("Per andare in pari", v.percentualePareggio.percentuale(), Colori.Testo),
-                    Triple("Netto finto", v.netto.euroConSegno(), colore),
+                    Triple(tr("Won", "Vinte"), "${v.vinte}/${v.decise} · ${v.percentualeVinte.percentuale()}", colore),
+                    Triple(tr("To break even", "Per andare in pari"), v.percentualePareggio.percentuale(), Colori.Testo),
+                    Triple(tr("Fake net", "Netto finto"), v.netto.euroConSegno(), colore),
                 )
-                if (inCorso > 0) Text("$inCorso in attesa dei risultati", style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
+                if (inCorso > 0) Text(tr("$inCorso awaiting results", "$inCorso in attesa dei risultati"), style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
             }
         }
     }

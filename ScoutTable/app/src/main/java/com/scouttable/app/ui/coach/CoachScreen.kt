@@ -1,6 +1,8 @@
 // Copyright © Roberto Di Flumeri
 package com.scouttable.app.ui.coach
 
+import com.scouttable.app.i18n.tr
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -76,7 +78,10 @@ private val WinGreen = Color(0xFF2E9E5B)
 private val DrawGrey = Color(0xFF9AA0A6)
 private val LossRed = Color(0xFFD64545)
 
-private enum class CoachSort(val label: String) { VITTORIE("% vittorie"), PARTITE("Partite"), NOME("Nome"), REVISIONE("Prossima revisione") }
+private enum class CoachSort(private val labelF: () -> String) { VITTORIE({ tr("% wins", "% vittorie") }), PARTITE({ tr("Games", "Partite") }), NOME({ tr("Name", "Nome") }), REVISIONE({ tr("Next review", "Prossima revisione") })
+    ;
+    val label: String get() = labelF()
+}
 
 private const val DAY_MILLIS = 24L * 60 * 60 * 1000
 /** Entro questa soglia la revisione è "imminente": indicatore ambra invece che grigio. */
@@ -114,14 +119,14 @@ fun CoachScreen(sport: Sport, padding: PaddingValues) {
             val unchanged = mutableListOf<String>()
             val failed = mutableListOf<String>()
             lines.forEachIndexed { i, line ->
-                progress = "Ricerca ${i + 1}/${lines.size}: ${line.substringAfterLast("/wiki/").replace('_', ' ')}"
+                progress = tr("Searching ${i + 1}/${lines.size}: ${line.substringAfterLast("/wiki/").replace('_', ' ')}", "Ricerca ${i + 1}/${lines.size}: ${line.substringAfterLast("/wiki/").replace('_', ' ')}")
                 fraction = i.toFloat() / lines.size
                 val result = try {
                     CoachLookup.lookup(sport, line, ids[i])
                 } catch (e: kotlinx.coroutines.CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    CoachLookup.Result.NotFound("errore: ${e.message ?: e.javaClass.simpleName}")
+                    CoachLookup.Result.NotFound(tr("error: ${e.message ?: e.javaClass.simpleName}", "errore: ${e.message ?: e.javaClass.simpleName}"))
                 }
                 when (val r = result) {
                     is CoachLookup.Result.Found -> {
@@ -139,10 +144,10 @@ fun CoachScreen(sport: Sport, padding: PaddingValues) {
             }
             busy = false
             message = buildString {
-                if (added.isNotEmpty()) append("Aggiunti: ${added.joinToString(", ")}")
-                if (updated.isNotEmpty()) { if (isNotEmpty()) append("\n"); append("Aggiornati: ${updated.joinToString("; ")}") }
-                if (unchanged.isNotEmpty()) { if (isNotEmpty()) append("\n"); append("Revisionati, nessuna novità: ${unchanged.joinToString(", ")}") }
-                if (failed.isNotEmpty()) { if (isNotEmpty()) append("\n"); append("Non trovati: ${failed.joinToString(", ")}") }
+                if (added.isNotEmpty()) append(tr("Added: ${added.joinToString(", ")}", "Aggiunti: ${added.joinToString(", ")}"))
+                if (updated.isNotEmpty()) { if (isNotEmpty()) append("\n"); append(tr("Updated: ${updated.joinToString("; ")}", "Aggiornati: ${updated.joinToString("; ")}")) }
+                if (unchanged.isNotEmpty()) { if (isNotEmpty()) append("\n"); append(tr("Reviewed, nothing new: ${unchanged.joinToString(", ")}", "Revisionati, nessuna novità: ${unchanged.joinToString(", ")}")) }
+                if (failed.isNotEmpty()) { if (isNotEmpty()) append("\n"); append(tr("Not found: ${failed.joinToString(", ")}", "Non trovati: ${failed.joinToString(", ")}")) }
             }
             if (added.isNotEmpty()) text = ""
         }
@@ -151,14 +156,14 @@ fun CoachScreen(sport: Sport, padding: PaddingValues) {
     toDelete?.let { c ->
         AlertDialog(
             onDismissRequest = { toDelete = null },
-            title = { Text("Eliminare ${c.nome}?") },
-            text = { Text("La scheda dell'allenatore viene tolta dalla lista di ${sport.label}.") },
+            title = { Text(tr("Delete ${c.nome}?", "Eliminare ${c.nome}?")) },
+            text = { Text(tr("The coach card is removed from the ${sport.label} list.", "La scheda dell'allenatore viene tolta dalla lista di ${sport.label}.")) },
             confirmButton = {
                 TextButton(onClick = { scope.launch { repository.delete(c.id) }; toDelete = null }) {
-                    Text("Elimina", color = MaterialTheme.colorScheme.error)
+                    Text(tr("Delete", "Elimina"), color = MaterialTheme.colorScheme.error)
                 }
             },
-            dismissButton = { TextButton(onClick = { toDelete = null }) { Text("Annulla") } },
+            dismissButton = { TextButton(onClick = { toDelete = null }) { Text(tr("Cancel", "Annulla")) } },
         )
     }
 
@@ -186,13 +191,13 @@ fun CoachScreen(sport: Sport, padding: PaddingValues) {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text("Allenatori · ${sport.label}", style = MaterialTheme.typography.titleLarge)
+            Text(tr("Coaches · ${sport.label}", "Allenatori · ${sport.label}"), style = MaterialTheme.typography.titleLarge)
             Text(
-                if (calcio) "Incolla i link it.wikipedia degli allenatori (o i nomi), uno per riga: dalla tabella " +
-                    "\"Statistiche da allenatore\" l'app legge partite allenate, vinte, pareggiate e perse in carriera, club e nazionale."
-                else "Incolla i link Wikipedia degli allenatori (o i nomi), uno per riga: dalla tabella \"Coaching record\" " +
-                    "di en.wikipedia l'app legge vittorie e sconfitte in NBA (stagione regolare e playoff), Eurolega, campionati, " +
-                    "nazionale e college; se manca usa la tabella \"Statistiche\" di it.wikipedia.",
+                if (calcio) tr("Paste the coaches' it.wikipedia links (or names), one per line: from the ", "Incolla i link it.wikipedia degli allenatori (o i nomi), uno per riga: dalla tabella ") +
+                    tr("\"Statistiche da allenatore\" table the app reads games coached, won, drawn and lost in their career, club and national team.", "\"Statistiche da allenatore\" l'app legge partite allenate, vinte, pareggiate e perse in carriera, club e nazionale.")
+                else tr("Paste the coaches' Wikipedia links (or names), one per line: from the \"Coaching record\" table ", "Incolla i link Wikipedia degli allenatori (o i nomi), uno per riga: dalla tabella \"Coaching record\" ") +
+                    tr("of en.wikipedia the app reads wins and losses in the NBA (regular season and playoffs), EuroLeague, leagues, ", "di en.wikipedia l'app legge vittorie e sconfitte in NBA (stagione regolare e playoff), Eurolega, campionati, ") +
+                    tr("national team and college; if missing it uses the it.wikipedia \"Statistiche\" table.", "nazionale e college; se manca usa la tabella \"Statistiche\" di it.wikipedia."),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 4.dp, bottom = 8.dp),
@@ -200,7 +205,7 @@ fun CoachScreen(sport: Sport, padding: PaddingValues) {
             OutlinedTextField(
                 value = text,
                 onValueChange = { text = it },
-                label = { Text("Link Wikipedia o nomi, uno per riga") },
+                label = { Text(tr("Wikipedia links or names, one per line", "Link Wikipedia o nomi, uno per riga")) },
                 placeholder = {
                     Text(if (calcio) "https://it.wikipedia.org/wiki/Carlo_Ancelotti" else "https://en.wikipedia.org/wiki/Gregg_Popovich")
                 },
@@ -211,7 +216,7 @@ fun CoachScreen(sport: Sport, padding: PaddingValues) {
                 onClick = { run(text.lines().map { it.trim() }.filter { it.isNotBlank() }.distinct()) },
                 enabled = !busy && text.isNotBlank(),
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-            ) { Text("Aggiungi allenatori") }
+            ) { Text(tr("Add coaches", "Aggiungi allenatori")) }
             if (busy) LoadingBar(label = progress, progress = fraction, modifier = Modifier.padding(top = 12.dp))
             message?.let { Text(it, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 12.dp)) }
         }
@@ -224,7 +229,7 @@ fun CoachScreen(sport: Sport, padding: PaddingValues) {
                 ) {
                     Column(Modifier.padding(14.dp)) {
                         Text(
-                            "${due.size} allenator${if (due.size == 1) "e" else "i"} da revisionare",
+                            tr("${due.size} coach${if (due.size == 1) "" else "es"} to review", "${due.size} allenator${if (due.size == 1) "e" else "i"} da revisionare"),
                             style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onErrorContainer,
                         )
@@ -238,7 +243,7 @@ fun CoachScreen(sport: Sport, padding: PaddingValues) {
                             onClick = { run(due.map { it.sourceUrl }, due.map { it.id }) },
                             enabled = !busy,
                             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                        ) { Text("Revisiona (${due.size})") }
+                        ) { Text(tr("Review (${due.size})", "Revisiona (${due.size})")) }
                     }
                 }
             }
@@ -246,7 +251,7 @@ fun CoachScreen(sport: Sport, padding: PaddingValues) {
 
         if (coaches.isNotEmpty()) {
             item {
-                Text("${coaches.size} allenatori · ordina:", style = MaterialTheme.typography.labelMedium)
+                Text(tr("${coaches.size} coaches · sort:", "${coaches.size} allenatori · ordina:"), style = MaterialTheme.typography.labelMedium)
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -259,11 +264,11 @@ fun CoachScreen(sport: Sport, padding: PaddingValues) {
                 OutlinedTextField(
                     value = query,
                     onValueChange = { query = it },
-                    label = { Text("Cerca allenatore (nome, squadra, nazione)") },
+                    label = { Text(tr("Search coach (name, team, country)", "Cerca allenatore (nome, squadra, nazione)")) },
                     leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                     trailingIcon = {
                         if (query.isNotEmpty()) IconButton(onClick = { query = "" }) {
-                            Icon(Icons.Default.Clear, contentDescription = "Cancella ricerca")
+                            Icon(Icons.Default.Clear, contentDescription = tr("Clear search", "Cancella ricerca"))
                         }
                     },
                     singleLine = true,
@@ -271,9 +276,9 @@ fun CoachScreen(sport: Sport, padding: PaddingValues) {
                 )
                 if (needle.isNotEmpty()) {
                     Text(
-                        if (shown.isEmpty()) "Nessun allenatore trovato." else
-                            "${shown.size} di ${coaches.size} · posto in classifica per " +
-                                if (sort == CoachSort.PARTITE) "partite" else "% vittorie",
+                        if (shown.isEmpty()) tr("No coach found.", "Nessun allenatore trovato.") else
+                            tr("${shown.size} of ${coaches.size} · ranking position by ", "${shown.size} di ${coaches.size} · posto in classifica per ") +
+                                if (sort == CoachSort.PARTITE) "partite" else tr("% wins", "% vittorie"),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(top = 4.dp),
@@ -296,7 +301,7 @@ fun CoachScreen(sport: Sport, padding: PaddingValues) {
         if (coaches.isEmpty() && !busy) {
             item {
                 Text(
-                    "Nessun allenatore in lista.",
+                    tr("No coaches in the list.", "Nessun allenatore in lista."),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 16.dp),
@@ -332,11 +337,11 @@ private fun CoachCard(
                         maxLines = 1, overflow = TextOverflow.Ellipsis)
                     val info = listOfNotNull(
                         coach.nazione.takeIf { it.isNotBlank() }?.let { "${flagEmojiFor(it)} $it".trim() },
-                        coach.anno.takeIf { it > 0 }?.let { "classe $it" },
+                        coach.anno.takeIf { it > 0 }?.let { tr("born $it", "classe $it") },
                     ).joinToString(" · ")
                     if (info.isNotBlank()) Text(info, style = MaterialTheme.typography.bodySmall)
                     if (coach.squadra.isNotBlank()) {
-                        Text("Squadra: ${coach.squadra}", style = MaterialTheme.typography.bodySmall,
+                        Text(tr("Team: ${coach.squadra}", "Squadra: ${coach.squadra}"), style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                     CoachReviewHint(coach)
@@ -344,17 +349,17 @@ private fun CoachCard(
             }
 
             Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-                Stat("Partite", coach.partite.toString(), MaterialTheme.colorScheme.onSurface)
-                Stat("Vinte", coach.vinte.toString(), WinGreen)
-                if (showDraws) Stat("Pari", coach.pareggiate.toString(), DrawGrey)
-                Stat("Perse", coach.perse.toString(), LossRed)
+                Stat(tr("Games", "Partite"), coach.partite.toString(), MaterialTheme.colorScheme.onSurface)
+                Stat(tr("Won", "Vinte"), coach.vinte.toString(), WinGreen)
+                if (showDraws) Stat(tr("Drawn", "Pari"), coach.pareggiate.toString(), DrawGrey)
+                Stat(tr("Lost", "Perse"), coach.perse.toString(), LossRed)
             }
             ResultBar(coach.vinte, if (showDraws) coach.pareggiate else 0, coach.perse, Modifier.padding(top = 10.dp))
             Text(
                 buildString {
-                    append("Vittorie ${pct(coach.percentualeVinte)}")
-                    if (showDraws) append(" · Pareggi ${pct(coach.percentualePareggi)}")
-                    append(" · Sconfitte ${pct(coach.percentualePerse)}")
+                    append(tr("Wins ${pct(coach.percentualeVinte)}", "Vittorie ${pct(coach.percentualeVinte)}"))
+                    if (showDraws) append(tr(" · Draws ${pct(coach.percentualePareggi)}", " · Pareggi ${pct(coach.percentualePareggi)}"))
+                    append(tr(" · Losses ${pct(coach.percentualePerse)}", " · Sconfitte ${pct(coach.percentualePerse)}"))
                 },
                 style = MaterialTheme.typography.labelMedium,
                 modifier = Modifier.padding(top = 6.dp),
@@ -363,19 +368,19 @@ private fun CoachCard(
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
                 TextButton(onClick = { expanded = !expanded }) {
                     Icon(if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore, contentDescription = null)
-                    Text(if (showDraws) "Per squadra" else "Per competizione")
+                    Text(if (showDraws) tr("By team", "Per squadra") else tr("By competition", "Per competizione"))
                 }
                 Spacer(Modifier.weight(1f))
                 if (coach.sourceUrl.isNotBlank()) {
                     IconButton(onClick = { runCatching { uri.openUri(coach.sourceUrl) } }) {
-                        Icon(Icons.Default.OpenInNew, contentDescription = "Apri la voce Wikipedia")
+                        Icon(Icons.Default.OpenInNew, contentDescription = tr("Open the Wikipedia article", "Apri la voce Wikipedia"))
                     }
                 }
                 IconButton(onClick = onRefresh, enabled = enabled && coach.sourceUrl.isNotBlank()) {
-                    Icon(Icons.Default.Refresh, contentDescription = "Aggiorna da Wikipedia")
+                    Icon(Icons.Default.Refresh, contentDescription = tr("Update from Wikipedia", "Aggiorna da Wikipedia"))
                 }
                 IconButton(onClick = onDelete, enabled = enabled) {
-                    Icon(Icons.Default.Delete, contentDescription = "Elimina allenatore")
+                    Icon(Icons.Default.Delete, contentDescription = tr("Delete coach", "Elimina allenatore"))
                 }
             }
             if (expanded) {
@@ -391,10 +396,10 @@ private fun CoachCard(
 private fun CoachReviewHint(coach: Coach) {
     val days = ((coach.nextReviewAt - System.currentTimeMillis() + DAY_MILLIS - 1) / DAY_MILLIS).toInt()
     val (label, color) = when {
-        days <= 0 -> "Da revisionare" to MaterialTheme.colorScheme.error
-        days == 1 -> "Revisione domani" to ReviewSoonColor
-        days <= REVIEW_HINT_DAYS -> "Revisione tra $days gg" to ReviewSoonColor
-        else -> "Revisione tra $days gg" to MaterialTheme.colorScheme.onSurfaceVariant
+        days <= 0 -> tr("To review", "Da revisionare") to MaterialTheme.colorScheme.error
+        days == 1 -> tr("Review tomorrow", "Revisione domani") to ReviewSoonColor
+        days <= REVIEW_HINT_DAYS -> tr("Review in $days d", "Revisione tra $days gg") to ReviewSoonColor
+        else -> tr("Review in $days d", "Revisione tra $days gg") to MaterialTheme.colorScheme.onSurfaceVariant
     }
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 2.dp)) {
         Box(Modifier.size(8.dp).clip(CircleShape).background(color))
@@ -402,7 +407,7 @@ private fun CoachReviewHint(coach: Coach) {
         Text(label, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = color)
         if (coach.updatedAt > 0) {
             Text(
-                " · letto il ${SimpleDateFormat("dd/MM/yyyy", Locale.ITALIAN).format(Date(coach.updatedAt))}",
+                tr(" · read on ${SimpleDateFormat("dd/MM/yyyy", Locale.ITALIAN).format(Date(coach.updatedAt))}", " · letto il ${SimpleDateFormat("dd/MM/yyyy", Locale.ITALIAN).format(Date(coach.updatedAt))}"),
                 style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
@@ -423,8 +428,8 @@ private fun changeSummary(before: Coach, after: Coach, showDraws: Boolean): Stri
     delta("vinte", before.vinte, after.vinte)
     if (showDraws) delta("pari", before.pareggiate, after.pareggiate)
     delta("perse", before.perse, after.perse)
-    if (before.squadra != after.squadra && after.squadra.isNotBlank()) parts += "squadra ${before.squadra.ifBlank { "-" }}→${after.squadra}"
-    return parts.joinToString(", ").ifEmpty { "dettaglio aggiornato" }
+    if (before.squadra != after.squadra && after.squadra.isNotBlank()) parts += tr("team ${before.squadra.ifBlank { "-" }}→${after.squadra}", "squadra ${before.squadra.ifBlank { "-" }}→${after.squadra}")
+    return parts.joinToString(", ").ifEmpty { tr("details updated", "dettaglio aggiornato") }
 }
 
 @Composable

@@ -28,6 +28,7 @@ import com.example.sentinelai.ui.theme.SentinelTeal
 import com.example.sentinelai.ui.theme.SentinelText
 import com.example.sentinelai.ui.theme.SentinelTextDim
 import com.example.sentinelai.ui.theme.SentinelWarning
+import com.example.sentinelai.i18n.tr
 
 @Composable
 fun StatCard(label: String, value: String, modifier: Modifier = Modifier) {
@@ -76,7 +77,7 @@ fun ShieldStatusCard(protected: Boolean, subtitle: String, modifier: Modifier = 
             Text(if (protected) "🛡" else "⚠", fontSize = 34.sp)
             Column {
                 Text(
-                    if (protected) "Sistema protetto" else "Protezione in tempo reale disattivata",
+                    if (protected) tr("System protected", "Sistema protetto") else tr("Real-time protection disabled", "Protezione in tempo reale disattivata"),
                     color = SentinelText,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold

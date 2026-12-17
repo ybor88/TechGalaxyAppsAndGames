@@ -1,6 +1,8 @@
 // Copyright © Roberto Di Flumeri
 package com.scouttable.app.ui.list
 
+import com.scouttable.app.i18n.tr
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -16,6 +18,12 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.DeleteSweep
+import androidx.compose.material.icons.filled.FileDownload
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import com.scouttable.app.data.importexport.PlayerCsvExport
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingActionButton
@@ -49,7 +57,7 @@ import com.scouttable.app.ui.common.DuplicatePlayersButton
 import com.scouttable.app.ui.common.EditPlayerDialog
 import com.scouttable.app.ui.common.LoadingBar
 import com.scouttable.app.ui.common.PlayerFiltersPanel
-import com.scouttable.app.data.athlete.isFemale
+import com.scouttable.app.data.isFemale
 import com.scouttable.app.ui.common.PlayerRow
 import com.scouttable.app.ui.common.rememberPlayerFilterState
 import com.scouttable.app.ui.ranking.rankPositions
@@ -77,6 +85,25 @@ fun PlayerListScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (String
     var pendingRefresh by remember { mutableStateOf<PendingUpdate?>(null) }
     var refreshMessage by remember { mutableStateOf<String?>(null) }
 
+    // Esporta CSV: l'intera lista dello sport (non solo i giocatori filtrati), nel file scelto dall'utente.
+    val csvLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(PlayerCsvExport.MIME_TYPE)) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            val esito = runCatching {
+                val all = repository.exportPlayers(sport)
+                withContext(Dispatchers.IO) {
+                    context.contentResolver.openOutputStream(uri)?.use { it.write(PlayerCsvExport.build(sport, all).toByteArray(Charsets.UTF_8)) }
+                        ?: error("stream")
+                }
+                all.size
+            }
+            refreshMessage = esito.fold(
+                { n -> tr("CSV exported: $n ${sport.label} players.", "CSV esportato: $n giocatori di ${sport.label}.") },
+                { tr("CSV export failed, try again.", "Esportazione CSV non riuscita, riprova.") },
+            )
+        }
+    }
+
     /** Rifà la ricerca con il link della fonte salvato (Wikipedia, FBref, Proballers, RealGM,
      *  playbasket...) o, se manca, per nome e anno di nascita. */
     fun refreshPlayer(player: Player) {
@@ -97,7 +124,7 @@ fun PlayerListScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (String
                 pendingRefresh = PendingUpdate(existing ?: player, updated, playerChanges(existing ?: player, updated, sport))
             } else {
                 val reason = (result as? PlayerLookupService.LookupResult.Error)?.message
-                refreshMessage = "${player.nome}: " + (reason ?: if (player.proballersUrl.isNullOrBlank()) "non trovato cercando per nome" else "non trovato dal link salvato") + ", dati invariati."
+                refreshMessage = "${player.nome}: " + (reason ?: if (player.proballersUrl.isNullOrBlank()) tr("not found searching by name", "non trovato cercando per nome") else tr("not found from the saved link", "non trovato dal link salvato")) + tr(", data unchanged.", ", dati invariati.")
             }
         }
     }
@@ -115,17 +142,17 @@ fun PlayerListScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (String
                     // Nuova posizione in classifica (basket e calcio), poi la scheda aggiornata.
                     val rankText = rankChangeMessage(sport, player, playersBefore, saved, repository.exportPlayers(sport))
                     Toast.makeText(context, rankText, Toast.LENGTH_LONG).show()
-                    val outcome = if (changes.isEmpty()) "${player.nome}: già aggiornato, nessun dato cambiato."
-                    else if (accepted.isEmpty()) "${player.nome}: nessuna modifica accettata, dati invariati."
-                    else "${player.nome} aggiornato (${accepted.size} ${if (accepted.size == 1) "dato cambiato" else "dati cambiati"})."
+                    val outcome = if (changes.isEmpty()) tr("${player.nome}: already up to date, no data changed.", "${player.nome}: già aggiornato, nessun dato cambiato.")
+                    else if (accepted.isEmpty()) tr("${player.nome}: no change accepted, data unchanged.", "${player.nome}: nessuna modifica accettata, dati invariati.")
+                    else tr("${player.nome} updated (${accepted.size} ${if (accepted.size == 1) "field changed" else "fields changed"}).", "${player.nome} aggiornato (${accepted.size} ${if (accepted.size == 1) "dato cambiato" else "dati cambiati"}).")
                     refreshMessage = "$outcome $rankText"
                     onOpenPlayer(saved.id)
                 }
             },
-            titlePrefix = "Aggiorna",
+            titlePrefix = tr("Update", "Aggiorna"),
             onDismiss = {
                 pendingRefresh = null
-                refreshMessage = "${player.nome}: aggiornamento annullato, dati invariati."
+                refreshMessage = tr("${player.nome}: update cancelled, data unchanged.", "${player.nome}: aggiornamento annullato, dati invariati.")
             },
         )
     }
@@ -137,16 +164,16 @@ fun PlayerListScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (String
     if (showClearConfirm) {
         AlertDialog(
             onDismissRequest = { showClearConfirm = false },
-            title = { Text("Svuotare la lista?") },
-            text = { Text("Verranno eliminati tutti i ${players.size} giocatori di ${sport.label}. L'operazione non è reversibile.") },
+            title = { Text(tr("Clear the list?", "Svuotare la lista?")) },
+            text = { Text(tr("All ${players.size} ${sport.label} players will be deleted. This cannot be undone.", "Verranno eliminati tutti i ${players.size} giocatori di ${sport.label}. L'operazione non è reversibile.")) },
             confirmButton = {
                 TextButton(onClick = {
                     scope.launch { repository.deleteAllPlayers(sport) }
                     showClearConfirm = false
-                }) { Text("Svuota") }
+                }) { Text(tr("Clear", "Svuota")) }
             },
             dismissButton = {
-                TextButton(onClick = { showClearConfirm = false }) { Text("Annulla") }
+                TextButton(onClick = { showClearConfirm = false }) { Text(tr("Cancel", "Annulla")) }
             },
         )
     }
@@ -178,11 +205,11 @@ fun PlayerListScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (String
         item(key = "filters") { PlayerFiltersPanel(state = filters, players = players, modifier = Modifier.padding(top = 16.dp)) }
         item(key = "gender") {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp)) {
-                FilterChip(selected = female == null, onClick = { female = null }, label = { Text("Tutti") })
+                FilterChip(selected = female == null, onClick = { female = null }, label = { Text(tr("All", "Tutti")) })
                 Spacer(modifier = Modifier.width(8.dp))
-                FilterChip(selected = female == false, onClick = { female = false }, label = { Text("♂ Maschile") })
+                FilterChip(selected = female == false, onClick = { female = false }, label = { Text(tr("♂ Men", "♂ Maschile")) })
                 Spacer(modifier = Modifier.width(8.dp))
-                FilterChip(selected = female == true, onClick = { female = true }, label = { Text("♀ Femminile") })
+                FilterChip(selected = female == true, onClick = { female = true }, label = { Text(tr("♀ Women", "♀ Femminile")) })
             }
         }
 
@@ -192,8 +219,8 @@ fun PlayerListScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (String
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    "${filtered.size} giocatori · ordinati per ${if (byNextReview) "prossima revisione" else "nome"} · " +
-                        "tocca un giocatore per aprirlo",
+                    tr("${filtered.size} players · sorted by ${if (byNextReview) "next review" else "name"} · ", "${filtered.size} giocatori · ordinati per ${if (byNextReview) "prossima revisione" else "nome"} · ") +
+                        tr("tap a player to open it", "tocca un giocatore per aprirlo"),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f),
@@ -202,10 +229,13 @@ fun PlayerListScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (String
                     DuplicatePlayersButton(sport = sport, onResult = { refreshMessage = it })
                 }
                 if (players.isNotEmpty()) {
+                    IconButton(onClick = { csvLauncher.launch(PlayerCsvExport.fileName(sport)) }) {
+                        Icon(Icons.Default.FileDownload, contentDescription = tr("Export CSV", "Esporta CSV"))
+                    }
                     IconButton(onClick = { showClearConfirm = true }) {
                         Icon(
                             Icons.Default.DeleteSweep,
-                            contentDescription = "Svuota lista",
+                            contentDescription = tr("Clear list", "Svuota lista"),
                             tint = MaterialTheme.colorScheme.error,
                         )
                     }
@@ -215,10 +245,10 @@ fun PlayerListScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (String
 
         item(key = "sort") {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Ordina:", style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(end = 8.dp))
-                FilterChip(selected = !byNextReview, onClick = { byNextReview = false }, label = { Text("Nome") })
+                Text(tr("Sort:", "Ordina:"), style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(end = 8.dp))
+                FilterChip(selected = !byNextReview, onClick = { byNextReview = false }, label = { Text(tr("Name", "Nome")) })
                 Spacer(modifier = Modifier.width(8.dp))
-                FilterChip(selected = byNextReview, onClick = { byNextReview = true }, label = { Text("Prossima revisione") })
+                FilterChip(selected = byNextReview, onClick = { byNextReview = true }, label = { Text(tr("Next review", "Prossima revisione")) })
             }
         }
 
@@ -230,12 +260,12 @@ fun PlayerListScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (String
 
         if (loading) {
             item(key = "loading") {
-                LoadingBar(label = "Caricamento lista di ${sport.label}…", modifier = Modifier.padding(top = 16.dp))
+                LoadingBar(label = tr("Loading ${sport.label} list…", "Caricamento lista di ${sport.label}…"), modifier = Modifier.padding(top = 16.dp))
             }
         } else if (filtered.isEmpty()) {
             item(key = "empty") {
                 Text(
-                    "Nessun giocatore. Usa \"Genera\" per importare una lista.",
+                    tr("No players. Use \"Generate\" to import a list.", "Nessun giocatore. Usa \"Genera\" per importare una lista."),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().padding(top = 32.dp),
@@ -265,7 +295,7 @@ fun PlayerListScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (String
             onClick = { showAddDialog = true },
             modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
         ) {
-            Icon(Icons.Default.Add, contentDescription = "Aggiungi giocatore")
+            Icon(Icons.Default.Add, contentDescription = tr("Add player", "Aggiungi giocatore"))
         }
     }
 }

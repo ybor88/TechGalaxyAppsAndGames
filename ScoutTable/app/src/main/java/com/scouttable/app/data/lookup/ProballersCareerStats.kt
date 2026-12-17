@@ -289,7 +289,7 @@ object ProballersCareerStats {
             if (cells.size < 7) continue
 
             val teamCell = cells[1]
-            val teamName = teamCell.selectFirst("a")?.text()?.trim()?.ifBlank { null }
+            val teamName = teamCell.selectFirst("a")?.text()?.let { ClubNames.clean(it) }?.ifBlank { null }
             val leagueName = baseLeague(
                 cells[2].selectFirst("a")?.attr("title")?.ifBlank { null } ?: cells[2].text().trim()
             )

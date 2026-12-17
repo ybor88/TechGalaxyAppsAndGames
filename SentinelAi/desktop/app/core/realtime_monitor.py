@@ -8,6 +8,7 @@ from watchdog.events import FileSystemEventHandler
 from watchdog.observers import Observer
 
 from . import database, quarantine, scanner
+from ..i18n import tr
 
 SETTLE_DELAY_SECONDS = 1.5
 
@@ -51,18 +52,18 @@ class RealtimeMonitor(QObject):
                 self._observer.schedule(handler, folder, recursive=False)
                 started_any = True
             except (FileNotFoundError, OSError) as exc:
-                self.error.emit(f"Impossibile monitorare {folder}: {exc}")
+                self.error.emit(tr(f"Cannot watch {folder}: {exc}", f"Impossibile monitorare {folder}: {exc}"))
         if started_any:
             self._observer.start()
             self._watched_paths = list(folders)
-            database.log_event("info", f"Protezione in tempo reale avviata su {len(folders)} cartelle")
+            database.log_event("info", tr(f"Real-time protection started on {len(folders)} folders", f"Protezione in tempo reale avviata su {len(folders)} cartelle"))
 
     def stop(self):
         if self._observer is not None:
             self._observer.stop()
             self._observer.join(timeout=3)
             self._observer = None
-            database.log_event("info", "Protezione in tempo reale disattivata")
+            database.log_event("info", tr("Real-time protection off", "Protezione in tempo reale disattivata"))
 
     def _handle_file_event(self, path):
         time.sleep(SETTLE_DELAY_SECONDS)  # let the writer finish before reading
@@ -84,4 +85,4 @@ class RealtimeMonitor(QObject):
                     quarantine.quarantine_file(result.path, result.threat_name, result.risk_score)
                     self.threat_blocked.emit(result, result.path)
                 except (OSError, PermissionError) as exc:
-                    self.error.emit(f"Quarantena non riuscita per {path}: {exc}")
+                    self.error.emit(tr(f"Quarantine failed for {path}: {exc}", f"Quarantena non riuscita per {path}: {exc}"))

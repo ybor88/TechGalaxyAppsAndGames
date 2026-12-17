@@ -1,6 +1,8 @@
 // Copyright © Roberto Di Flumeri
 package com.scouttable.app.ui.trend
 
+import com.scouttable.app.i18n.tr
+
 import androidx.compose.runtime.setValue
 import com.scouttable.app.ui.common.GenderTabs
 import com.scouttable.app.ui.common.ofGender
@@ -94,41 +96,41 @@ fun BasketTrendScreen(padding: PaddingValues, sport: Sport = Sport.BASKET) {
         GenderTabs(female, { female = it }, modifier = Modifier.padding(bottom = 8.dp))
         ArrowTrendSection(sport, players)
         Spacer(modifier = Modifier.height(28.dp))
-        Text("Andamento storico", style = MaterialTheme.typography.titleMedium)
+        Text(tr("Historical trend", "Andamento storico"), style = MaterialTheme.typography.titleMedium)
         Text(
-            "Distribuzione dei giocatori per decennio di nascita e per fascia di efficienza media (Eff).",
+            tr("Distribution of players by decade of birth and average efficiency band (Eff).", "Distribuzione dei giocatori per decennio di nascita e per fascia di efficienza media (Eff)."),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 4.dp, bottom = 16.dp),
         )
         if (validPlayers.size < 2) {
             Text(
-                "Servono almeno due giocatori con anno di nascita ed Eff (impostati incollando " +
-                    "l'URL Proballers) per costruire i grafici.",
+                tr("At least two players with year of birth and Eff (set by pasting ", "Servono almeno due giocatori con anno di nascita ed Eff (impostati incollando ") +
+                    tr("the Proballers URL) are needed to build the charts.", "l'URL Proballers) per costruire i grafici."),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         } else {
-            TrendPieCard("Per decennio di nascita", decadeSlices(validPlayers))
+            TrendPieCard(tr("By decade of birth", "Per decennio di nascita"), decadeSlices(validPlayers))
             Spacer(modifier = Modifier.height(20.dp))
-            TrendPieCard("Per fascia di efficienza (Eff)", effSlices(validPlayers))
+            TrendPieCard(tr("By efficiency band (Eff)", "Per fascia di efficienza (Eff)"), effSlices(validPlayers))
 
             Spacer(modifier = Modifier.height(28.dp))
-            Text("Solo preferiti ⭐", style = MaterialTheme.typography.titleMedium)
+            Text(tr("Favourites only ⭐", "Solo preferiti ⭐"), style = MaterialTheme.typography.titleMedium)
             Text(
-                "Stessa distribuzione, limitata ai giocatori segnati come preferiti.",
+                tr("Same distribution, limited to players marked as favourites.", "Stessa distribuzione, limitata ai giocatori segnati come preferiti."),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 4.dp, bottom = 16.dp),
             )
             if (starPlayers.size < 2) {
                 Text(
-                    "Servono almeno due preferiti con anno di nascita ed Eff per costruire i grafici.",
+                    tr("At least two favourites with year of birth and Eff are needed to build the charts.", "Servono almeno due preferiti con anno di nascita ed Eff per costruire i grafici."),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             } else {
-                TrendPieCard("Per decennio di nascita", decadeSlices(starPlayers))
+                TrendPieCard(tr("By decade of birth", "Per decennio di nascita"), decadeSlices(starPlayers))
                 Spacer(modifier = Modifier.height(20.dp))
-                TrendPieCard("Per fascia di efficienza (Eff)", effSlices(starPlayers))
+                TrendPieCard(tr("By efficiency band (Eff)", "Per fascia di efficienza (Eff)"), effSlices(starPlayers))
             }
         }
     }
@@ -209,7 +211,7 @@ internal fun TrendPieCard(title: String, slices: List<Slice>) {
                             modifier = Modifier.width(56.dp).padding(start = 8.dp),
                         )
                         Text(
-                            "${slice.count} giocatori",
+                            tr("${slice.count} players", "${slice.count} giocatori"),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.weight(1f),

@@ -1,6 +1,8 @@
 // Copyright © Roberto Di Flumeri
 package com.scouttable.app.ui.common
 
+import com.scouttable.app.i18n.tr
+
 import android.content.Context
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -116,7 +118,7 @@ fun EditPlayerDialog(
     var minutiCarriera by remember { mutableStateOf(player?.minutiCarriera?.takeIf { it != 0 }?.toString() ?: "") }
     val isPortiereCalcio = sport == Sport.CALCIO && isPortiere(ruolo)
 
-    val puntiLabel = if (sport.isBasket) "Punti totali" else "Gol totali"
+    val puntiLabel = if (sport.isBasket) tr("Total points", "Punti totali") else tr("Total goals", "Gol totali")
 
     // Foto/stemma scelti dal dispositivo (galleria), non più incollando un URL: il contenuto
     // dell'immagine viene copiato nello storage privato dell'app (le content:// del selettore non
@@ -164,7 +166,7 @@ fun EditPlayerDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(if (isNew) "Nuovo giocatore" else "Modifica giocatore") },
+        title = { Text(if (isNew) tr("New player", "Nuovo giocatore") else tr("Edit player", "Modifica giocatore")) },
         text = {
             Column(
                 // L'ordine conta: height() PRIMA di verticalScroll() nella catena di modifier è
@@ -181,14 +183,14 @@ fun EditPlayerDialog(
                 OutlinedTextField(
                     value = nome,
                     onValueChange = { nome = it },
-                    label = { Text("Giocatore") },
+                    label = { Text(tr("Player", "Giocatore")) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 OutlinedTextField(
                     value = anno,
                     onValueChange = { anno = it.filter(Char::isDigit).take(4) },
-                    label = { Text("Anno") },
+                    label = { Text(tr("Year", "Anno")) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -196,28 +198,28 @@ fun EditPlayerDialog(
                 OutlinedTextField(
                     value = ruolo,
                     onValueChange = { ruolo = it },
-                    label = { Text("Ruolo") },
+                    label = { Text(tr("Position", "Ruolo")) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 )
                 OutlinedTextField(
                     value = carrieraMigliore,
                     onValueChange = { carrieraMigliore = it },
-                    label = { Text("Carriera migliore / club") },
+                    label = { Text(tr("Best career / club", "Carriera migliore / club")) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 )
                 OutlinedTextField(
                     value = competizione,
                     onValueChange = { competizione = it },
-                    label = { Text("Competizione massima") },
+                    label = { Text(tr("Top competition", "Competizione massima")) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 )
                 OutlinedTextField(
                     value = stato,
                     onValueChange = { stato = it },
-                    label = { Text("Stato") },
+                    label = { Text(tr("Status", "Stato")) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 )
@@ -232,7 +234,7 @@ fun EditPlayerDialog(
                 OutlinedTextField(
                     value = nazione,
                     onValueChange = { nazione = it },
-                    label = { Text("Nazione") },
+                    label = { Text(tr("Country", "Nazione")) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 )
@@ -257,18 +259,18 @@ fun EditPlayerDialog(
                 }
                 // Statistiche lette da un'immagine (OCR sul dispositivo): riempiono i campi qui sotto.
                 val ocrTargets: List<Pair<String, (String) -> Unit>> = buildList {
-                    add("Presenze totali" to { v: String -> presenze = v })
+                    add(tr("Total appearances", "Presenze totali") to { v: String -> presenze = v })
                     add(puntiLabel to { v: String -> punteggio = v })
-                    add("Assist totali" to { v: String -> assist = v })
+                    add(tr("Total assists", "Assist totali") to { v: String -> assist = v })
                     if (sport.isBasket) {
-                        add("Rimbalzi totali" to { v: String -> rimbalzi = v })
-                        add("Palle recuperate totali" to { v: String -> palleRecuperate = v })
+                        add(tr("Total rebounds", "Rimbalzi totali") to { v: String -> rimbalzi = v })
+                        add(tr("Total steals", "Palle recuperate totali") to { v: String -> palleRecuperate = v })
                     } else {
-                        add("Gol subiti (portieri)" to { v: String -> golSubiti = v })
-                        add("Tackle (difensori)" to { v: String -> tackle = v })
+                        add(tr("Goals conceded (goalkeepers)", "Gol subiti (portieri)") to { v: String -> golSubiti = v })
+                        add(tr("Tackles (defenders)", "Tackle (difensori)") to { v: String -> tackle = v })
                     }
-                    add("Presenze in Nazionale" to { v: String -> presenzeNazionale = v })
-                    add((if (sport.isBasket) "Punti in Nazionale" else "Gol in Nazionale") to { v: String -> punteggioNazionale = v })
+                    add(tr("National team caps", "Presenze in Nazionale") to { v: String -> presenzeNazionale = v })
+                    add((if (sport.isBasket) tr("National team points", "Punti in Nazionale") else tr("National team goals", "Gol in Nazionale")) to { v: String -> punteggioNazionale = v })
                 }
                 com.scouttable.app.ui.ocr.StatsImageButton(
                     sport = sport,
@@ -280,7 +282,7 @@ fun EditPlayerDialog(
                 OutlinedTextField(
                     value = presenze,
                     onValueChange = { presenze = it.filter(Char::isDigit) },
-                    label = { Text("Presenze totali") },
+                    label = { Text(tr("Total appearances", "Presenze totali")) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -299,7 +301,7 @@ fun EditPlayerDialog(
                     OutlinedTextField(
                         value = assist,
                         onValueChange = { assist = it.filter(Char::isDigit) },
-                        label = { Text("Assist totali") },
+                        label = { Text(tr("Total assists", "Assist totali")) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -309,7 +311,7 @@ fun EditPlayerDialog(
                     OutlinedTextField(
                         value = rimbalzi,
                         onValueChange = { rimbalzi = it.filter(Char::isDigit) },
-                        label = { Text("Rimbalzi totali") },
+                        label = { Text(tr("Total rebounds", "Rimbalzi totali")) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -317,7 +319,7 @@ fun EditPlayerDialog(
                     OutlinedTextField(
                         value = palleRecuperate,
                         onValueChange = { palleRecuperate = it.filter(Char::isDigit) },
-                        label = { Text("Palle recuperate totali") },
+                        label = { Text(tr("Total steals", "Palle recuperate totali")) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -325,7 +327,7 @@ fun EditPlayerDialog(
                     OutlinedTextField(
                         value = percentualeTiriDaDue,
                         onValueChange = { percentualeTiriDaDue = it.filter(Char::isDigit).take(3).capAtCento() },
-                        label = { Text("% al tiro da due") },
+                        label = { Text(tr("2-point %", "% al tiro da due")) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -333,7 +335,7 @@ fun EditPlayerDialog(
                     OutlinedTextField(
                         value = percentualeTiriDaTre,
                         onValueChange = { percentualeTiriDaTre = it.filter(Char::isDigit).take(3).capAtCento() },
-                        label = { Text("% al tiro da tre") },
+                        label = { Text(tr("3-point %", "% al tiro da tre")) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -344,12 +346,12 @@ fun EditPlayerDialog(
                     OutlinedTextField(
                         value = golSubiti,
                         onValueChange = { golSubiti = it.filter(Char::isDigit) },
-                        label = { Text("Gol subiti (portieri)") },
+                        label = { Text(tr("Goals conceded (goalkeepers)", "Gol subiti (portieri)")) },
                         // Ruolo cambiato a mano in Portiere: i gol subiti non arrivano da soli, e a 0
                         // il portiere risulterebbe "imbattuto" in classifica.
                         isError = isPortiereCalcio && (golSubiti.toIntOrNull() ?: 0) == 0 && (presenze.toIntOrNull() ?: 0) >= 10,
                         supportingText = if (isPortiereCalcio && (golSubiti.toIntOrNull() ?: 0) == 0 && (presenze.toIntOrNull() ?: 0) >= 10) {
-                            { Text("Inserisci i gol subiti: a 0 il portiere resta fuori dalla classifica") }
+                            { Text(tr("Enter goals conceded: at 0 the goalkeeper stays out of the ranking", "Inserisci i gol subiti: a 0 il portiere resta fuori dalla classifica")) }
                         } else null,
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
@@ -358,7 +360,7 @@ fun EditPlayerDialog(
                     OutlinedTextField(
                         value = tackle,
                         onValueChange = { tackle = it.filter(Char::isDigit) },
-                        label = { Text("Tackle (difensori)") },
+                        label = { Text(tr("Tackles (defenders)", "Tackle (difensori)")) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -366,21 +368,21 @@ fun EditPlayerDialog(
                     OutlinedTextField(
                         value = golEvitati,
                         onValueChange = { golEvitati = it.filter(Char::isDigit) },
-                        label = { Text("Gol evitati (difensori)") },
+                        label = { Text(tr("Goals prevented (defenders)", "Gol evitati (difensori)")) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                     )
                 }
                 Text(
-                    "Nazionale",
+                    tr("National team", "Nazionale"),
                     style = MaterialTheme.typography.labelLarge,
                     modifier = Modifier.padding(top = 16.dp, bottom = 4.dp),
                 )
                 OutlinedTextField(
                     value = presenzeNazionale,
                     onValueChange = { presenzeNazionale = it.filter(Char::isDigit) },
-                    label = { Text("Presenze in Nazionale") },
+                    label = { Text(tr("National team caps", "Presenze in Nazionale")) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -389,7 +391,7 @@ fun EditPlayerDialog(
                     OutlinedTextField(
                         value = golSubitiNazionale,
                         onValueChange = { golSubitiNazionale = it.filter(Char::isDigit) },
-                        label = { Text("Gol subiti in Nazionale") },
+                        label = { Text(tr("National team goals conceded", "Gol subiti in Nazionale")) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -398,7 +400,7 @@ fun EditPlayerDialog(
                     OutlinedTextField(
                         value = punteggioNazionale,
                         onValueChange = { punteggioNazionale = it.filter(Char::isDigit) },
-                        label = { Text(if (sport.isBasket) "Punti in Nazionale" else "Gol in Nazionale") },
+                        label = { Text(if (sport.isBasket) tr("National team points", "Punti in Nazionale") else tr("National team goals", "Gol in Nazionale")) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -408,7 +410,7 @@ fun EditPlayerDialog(
                     OutlinedTextField(
                         value = assistNazionale,
                         onValueChange = { assistNazionale = it.filter(Char::isDigit) },
-                        label = { Text("Assist in Nazionale") },
+                        label = { Text(tr("National team assists", "Assist in Nazionale")) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -416,7 +418,7 @@ fun EditPlayerDialog(
                     OutlinedTextField(
                         value = rimbalziNazionale,
                         onValueChange = { rimbalziNazionale = it.filter(Char::isDigit) },
-                        label = { Text("Rimbalzi in Nazionale") },
+                        label = { Text(tr("National team rebounds", "Rimbalzi in Nazionale")) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -424,7 +426,7 @@ fun EditPlayerDialog(
                     OutlinedTextField(
                         value = palleRecuperateNazionale,
                         onValueChange = { palleRecuperateNazionale = it.filter(Char::isDigit) },
-                        label = { Text("Palle recuperate in Nazionale") },
+                        label = { Text(tr("National team steals", "Palle recuperate in Nazionale")) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -432,13 +434,13 @@ fun EditPlayerDialog(
                     OutlinedTextField(
                         value = minutiNazionale,
                         onValueChange = { minutiNazionale = it.filter(Char::isDigit) },
-                        label = { Text("Minuti in Nazionale") },
+                        label = { Text(tr("National team minutes", "Minuti in Nazionale")) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                     )
                     Text(
-                        "Statistiche di carriera",
+                        tr("Career statistics", "Statistiche di carriera"),
                         style = MaterialTheme.typography.labelLarge,
                         modifier = Modifier.padding(top = 16.dp, bottom = 4.dp),
                     )
@@ -452,7 +454,7 @@ fun EditPlayerDialog(
                     OutlinedTextField(
                         value = effMedio,
                         onValueChange = { effMedio = it.filter { c -> c.isDigit() || c == '-' } },
-                        label = { Text("Eff medio") },
+                        label = { Text(tr("Average Eff", "Eff medio")) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -460,7 +462,7 @@ fun EditPlayerDialog(
                     OutlinedTextField(
                         value = minutiCarriera,
                         onValueChange = { minutiCarriera = it.filter(Char::isDigit) },
-                        label = { Text("Minuti totali di carriera") },
+                        label = { Text(tr("Total career minutes", "Minuti totali di carriera")) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -468,33 +470,33 @@ fun EditPlayerDialog(
                 }
                 if (sport == Sport.CALCIO) {
                     Text(
-                        "Giovanili",
+                        tr("Youth", "Giovanili"),
                         style = MaterialTheme.typography.labelLarge,
                         modifier = Modifier.padding(top = 16.dp, bottom = 4.dp),
                     )
                     OutlinedTextField(
                         value = giovaniliText,
                         onValueChange = { giovaniliText = it },
-                        label = { Text("Una per riga: Club (anni)") },
+                        label = { Text(tr("One per line: Club (years)", "Una per riga: Club (anni)")) },
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                     )
                 }
                 Text(
-                    "Periodo migliore (secondo logo)",
+                    tr("Best period (second logo)", "Periodo migliore (secondo logo)"),
                     style = MaterialTheme.typography.labelLarge,
                     modifier = Modifier.padding(top = 16.dp, bottom = 4.dp),
                 )
                 OutlinedTextField(
                     value = secondLogoClub,
                     onValueChange = { secondLogoClub = it },
-                    label = { Text("Club/squadra") },
+                    label = { Text(tr("Club/team", "Club/squadra")) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 )
                 OutlinedTextField(
                     value = secondLogoPeriodo,
                     onValueChange = { secondLogoPeriodo = it },
-                    label = { Text("Periodo/stagione") },
+                    label = { Text(tr("Period/season", "Periodo/stagione")) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 )
@@ -502,7 +504,7 @@ fun EditPlayerDialog(
                     OutlinedTextField(
                         value = secondLogoPresenze,
                         onValueChange = { secondLogoPresenze = it.filter(Char::isDigit) },
-                        label = { Text("Presenze in quel periodo") },
+                        label = { Text(tr("Appearances in that period", "Presenze in quel periodo")) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -510,7 +512,7 @@ fun EditPlayerDialog(
                     OutlinedTextField(
                         value = secondLogoGol,
                         onValueChange = { secondLogoGol = it.filter(Char::isDigit) },
-                        label = { Text(if (isPortiereCalcio) "Gol subiti in quel periodo" else "Gol in quel periodo") },
+                        label = { Text(if (isPortiereCalcio) tr("Goals conceded in that period", "Gol subiti in quel periodo") else tr("Goals in that period", "Gol in quel periodo")) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -519,7 +521,7 @@ fun EditPlayerDialog(
                     OutlinedTextField(
                         value = secondLogoEff,
                         onValueChange = { secondLogoEff = it.filter { c -> c.isDigit() || c == '-' } },
-                        label = { Text("Eff in quella stagione") },
+                        label = { Text(tr("Eff in that season", "Eff in quella stagione")) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -541,10 +543,10 @@ fun EditPlayerDialog(
                             )
                         },
                         modifier = Modifier.padding(start = 12.dp),
-                    ) { Text("Scegli foto/logo dal dispositivo") }
+                    ) { Text(tr("Choose photo/logo from device", "Scegli foto/logo dal dispositivo")) }
                 }
                 if (logoPath.isNotBlank()) {
-                    TextButton(onClick = { logoPath = "" }) { Text("Rimuovi foto") }
+                    TextButton(onClick = { logoPath = "" }) { Text(tr("Remove photo", "Rimuovi foto")) }
                 }
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
@@ -562,17 +564,17 @@ fun EditPlayerDialog(
                             )
                         },
                         modifier = Modifier.padding(start = 12.dp),
-                    ) { Text("Scegli logo periodo migliore dal dispositivo") }
+                    ) { Text(tr("Choose best-period logo from device", "Scegli logo periodo migliore dal dispositivo")) }
                 }
                 if (secondLogoPath.isNotBlank()) {
-                    TextButton(onClick = { secondLogoPath = "" }) { Text("Rimuovi logo periodo migliore") }
+                    TextButton(onClick = { secondLogoPath = "" }) { Text(tr("Remove best-period logo", "Rimuovi logo periodo migliore")) }
                 }
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp).clickable { visionato = !visionato },
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Checkbox(checked = visionato, onCheckedChange = { visionato = it })
-                    Text("Visionato dal vivo")
+                    Text(tr("Scouted live", "Visionato dal vivo"))
                 }
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(top = 4.dp).clickable { star = !star },
@@ -580,10 +582,10 @@ fun EditPlayerDialog(
                 ) {
                     Checkbox(checked = star, onCheckedChange = { star = it })
                     Column {
-                        Text("Preferito ⭐")
+                        Text(tr("Favourite ⭐", "Preferito ⭐"))
                         Text(
-                            "Normalmente calcolata in automatico dal rendimento in classifica: il " +
-                                "tocco manuale resta fino al prossimo Genera/Aggiorna lista, che la ricalcola.",
+                            tr("Normally calculated automatically from ranking performance: the ", "Normalmente calcolata in automatico dal rendimento in classifica: il ") +
+                                tr("manual setting stays until the next Generate/Update list, which recalculates it.", "tocco manuale resta fino al prossimo Genera/Aggiorna lista, che la ricalcola."),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -600,7 +602,7 @@ fun EditPlayerDialog(
                     OutlinedTextField(
                         value = proballersUrl,
                         onValueChange = { proballersUrl = it },
-                        label = { Text("URL Proballers, Wikipedia o RealGM") },
+                        label = { Text(tr("Proballers, Wikipedia or RealGM URL", "URL Proballers, Wikipedia o RealGM")) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                     )
@@ -671,7 +673,7 @@ fun EditPlayerDialog(
                         onDismiss()
                     }
                 },
-            ) { Text(if (isNew) "Aggiungi" else "Salva") }
+            ) { Text(if (isNew) tr("Add", "Aggiungi") else tr("Save", "Salva")) }
         },
         dismissButton = {
             TextButton(onClick = {
@@ -684,15 +686,15 @@ fun EditPlayerDialog(
                     // "Svuota lista").
                     showDeleteConfirm = true
                 }
-            }) { Text(if (isNew) "Annulla" else "Elimina") }
+            }) { Text(if (isNew) tr("Cancel", "Annulla") else tr("Delete", "Elimina")) }
         },
     )
 
     if (showDeleteConfirm && player != null) {
         AlertDialog(
             onDismissRequest = { showDeleteConfirm = false },
-            title = { Text("Eliminare ${player.nome}?") },
-            text = { Text("Il giocatore verrà rimosso definitivamente dalla lista.") },
+            title = { Text(tr("Delete ${player.nome}?", "Eliminare ${player.nome}?")) },
+            text = { Text(tr("The player will be permanently removed from the list.", "Il giocatore verrà rimosso definitivamente dalla lista.")) },
             confirmButton = {
                 TextButton(onClick = {
                     scope.launch {
@@ -700,10 +702,10 @@ fun EditPlayerDialog(
                         showDeleteConfirm = false
                         onDismiss()
                     }
-                }) { Text("Elimina") }
+                }) { Text(tr("Delete", "Elimina")) }
             },
             dismissButton = {
-                TextButton(onClick = { showDeleteConfirm = false }) { Text("Annulla") }
+                TextButton(onClick = { showDeleteConfirm = false }) { Text(tr("Cancel", "Annulla")) }
             },
         )
     }

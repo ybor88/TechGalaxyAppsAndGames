@@ -9,6 +9,7 @@ from pathlib import Path
 
 from . import database
 from .paths import QUARANTINE_DIR
+from ..i18n import tr
 
 _XOR_KEY = 0xA5
 
@@ -29,14 +30,14 @@ def quarantine_file(original_path: str, threat_name: str, risk_score: int) -> in
     os.remove(src)
 
     record_id = database.add_quarantine(str(src), str(dest), threat_name, risk_score)
-    database.log_event("warning", f"Messo in quarantena: {src.name} ({threat_name})")
+    database.log_event("warning", tr("Quarantined", "Messo in quarantena") + f": {src.name} ({threat_name})")
     return record_id
 
 
 def restore_file(item_id: int) -> str:
     item = database.get_quarantine_item(item_id)
     if not item:
-        raise ValueError("Elemento in quarantena non trovato")
+        raise ValueError(tr("Quarantine item not found", "Elemento in quarantena non trovato"))
 
     quarantine_path = Path(item["quarantine_path"])
     original_path = Path(item["original_path"])
@@ -53,17 +54,17 @@ def restore_file(item_id: int) -> str:
     os.remove(quarantine_path)
 
     database.mark_quarantine_restored(item_id)
-    database.log_event("info", f"Ripristinato dalla quarantena: {target.name}")
+    database.log_event("info", tr("Restored from quarantine", "Ripristinato dalla quarantena") + f": {target.name}")
     return str(target)
 
 
 def delete_permanently(item_id: int):
     item = database.get_quarantine_item(item_id)
     if not item:
-        raise ValueError("Elemento in quarantena non trovato")
+        raise ValueError(tr("Quarantine item not found", "Elemento in quarantena non trovato"))
 
     quarantine_path = Path(item["quarantine_path"])
     if quarantine_path.exists():
         os.remove(quarantine_path)
     database.delete_quarantine_record(item_id)
-    database.log_event("info", f"Eliminato definitivamente: {Path(item['original_path']).name}")
+    database.log_event("info", tr("Permanently deleted", "Eliminato definitivamente") + f": {Path(item['original_path']).name}")

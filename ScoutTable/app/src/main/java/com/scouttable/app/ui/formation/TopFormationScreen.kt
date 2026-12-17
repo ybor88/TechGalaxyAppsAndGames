@@ -1,6 +1,8 @@
 // Copyright © Roberto Di Flumeri
 package com.scouttable.app.ui.formation
 
+import com.scouttable.app.i18n.tr
+
 import androidx.compose.runtime.setValue
 import com.scouttable.app.ui.common.GenderTabs
 import com.scouttable.app.ui.common.ofGender
@@ -83,17 +85,17 @@ private data class Lineup(val starters: List<Slot>, val bench: List<Slot>)
 
 private data class CalcioReparto(val filtro: CalcioRuoloFiltro, val label: String, val short: String, val positions: List<Pair<Float, Float>>)
 
-private val calcioReparti = listOf(
-    CalcioReparto(CalcioRuoloFiltro.PORTIERI, "Portiere", "POR", listOf(0.5f to 0.9f)),
+private val calcioReparti get() = listOf(
+    CalcioReparto(CalcioRuoloFiltro.PORTIERI, tr("Goalkeeper", "Portiere"), "POR", listOf(0.5f to 0.9f)),
     CalcioReparto(
-        CalcioRuoloFiltro.DIFENSORI, "Difensore", "DIF",
+        CalcioRuoloFiltro.DIFENSORI, tr("Defender", "Difensore"), "DIF",
         listOf(0.1f to 0.66f, 0.36f to 0.71f, 0.64f to 0.71f, 0.9f to 0.66f),
     ),
     CalcioReparto(
-        CalcioRuoloFiltro.CENTROCAMPISTI, "Centrocampista", "CEN",
+        CalcioRuoloFiltro.CENTROCAMPISTI, tr("Midfielder", "Centrocampista"), "CEN",
         listOf(0.1f to 0.4f, 0.36f to 0.45f, 0.64f to 0.45f, 0.9f to 0.4f),
     ),
-    CalcioReparto(CalcioRuoloFiltro.ATTACCANTI, "Attaccante", "ATT", listOf(0.32f to 0.14f, 0.68f to 0.14f)),
+    CalcioReparto(CalcioRuoloFiltro.ATTACCANTI, tr("Forward", "Attaccante"), "ATT", listOf(0.32f to 0.14f, 0.68f to 0.14f)),
 )
 
 /** Stesse classifiche per ruolo della tab "Classifica" (vedi [com.scouttable.app.ui.ranking.CalcioRankingScreen]):
@@ -104,7 +106,7 @@ private fun calcioLineup(players: List<Player>): Lineup {
     calcioReparti.forEach { reparto ->
         val ranked = players.filter { it.presenze > 0 && matchesRuolo(reparto.filtro, it.ruolo) }
             .sortedByDescending { scoreFor(reparto.filtro, it) }
-        fun line(p: Player?) = p?.let { "Rating ${scoreFor(reparto.filtro, it)}" }.orEmpty()
+        fun line(p: Player?) = p?.let { tr("Rating ${scoreFor(reparto.filtro, it)}", "Rating ${scoreFor(reparto.filtro, it)}") }.orEmpty()
         val n = reparto.positions.size
         reparto.positions.forEachIndexed { i, (x, y) ->
             val p = ranked.getOrNull(i)
@@ -120,11 +122,11 @@ private fun calcioLineup(players: List<Player>): Lineup {
 
 private data class BasketSpot(val role: BasketRole, val label: String, val short: String, val x: Float, val y: Float)
 
-private val basketSpots = listOf(
-    BasketSpot(BasketRole.CENTRO, "Centro", "C", 0.5f, 0.17f),
-    BasketSpot(BasketRole.ALA_GRANDE, "Ala grande", "AG", 0.18f, 0.3f),
-    BasketSpot(BasketRole.ALA_PICCOLA, "Ala piccola", "AP", 0.82f, 0.3f),
-    BasketSpot(BasketRole.GUARDIA, "Guardia", "G", 0.2f, 0.56f),
+private val basketSpots get() = listOf(
+    BasketSpot(BasketRole.CENTRO, tr("Center", "Centro"), "C", 0.5f, 0.17f),
+    BasketSpot(BasketRole.ALA_GRANDE, tr("Power forward", "Ala grande"), "AG", 0.18f, 0.3f),
+    BasketSpot(BasketRole.ALA_PICCOLA, tr("Small forward", "Ala piccola"), "AP", 0.82f, 0.3f),
+    BasketSpot(BasketRole.GUARDIA, tr("Guard", "Guardia"), "G", 0.2f, 0.56f),
     BasketSpot(BasketRole.PLAYMAKER, "Playmaker", "PM", 0.62f, 0.62f),
 )
 
@@ -169,14 +171,14 @@ fun TopFormationScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (Stri
             .padding(16.dp),
     ) {
         Text(
-            if (sport.isBasket) "Quintetto top" else "Formazione top · 4-4-2",
+            if (sport.isBasket) tr("Top starting five", "Quintetto top") else tr("Top line-up · 4-4-2", "Formazione top · 4-4-2"),
             style = MaterialTheme.typography.titleMedium,
         )
         Text(
             if (sport.isBasket) {
-                "Il miglior giocatore per ruolo secondo il rating della classifica (Eff medio + bonus NBA/WNBA)."
+                tr("The best player per position by ranking rating (average Eff + NBA/WNBA bonus).", "Il miglior giocatore per ruolo secondo il rating della classifica (Eff medio + bonus NBA/WNBA).")
             } else {
-                "I migliori per ruolo secondo il rating delle classifiche per ruolo (portieri, difensori, centrocampisti, attaccanti)."
+                tr("The best per position by the position rankings rating (goalkeepers, defenders, midfielders, forwards).", "I migliori per ruolo secondo il rating delle classifiche per ruolo (portieri, difensori, centrocampisti, attaccanti).")
             },
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -185,7 +187,7 @@ fun TopFormationScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (Stri
         GenderTabs(female, { female = it }, modifier = Modifier.padding(bottom = 8.dp))
 
         if (loadedPlayers == null) {
-            LoadingBar(label = "Caricamento formazione…")
+            LoadingBar(label = tr("Loading line-up…", "Caricamento formazione…"))
         } else {
             Box {
                 Field(sport = sport, slots = lineup.starters, onOpenPlayer = onOpenPlayer)
@@ -193,7 +195,7 @@ fun TopFormationScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (Stri
             }
 
             Text(
-                "Panchina",
+                tr("Bench", "Panchina"),
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(top = 20.dp, bottom = 8.dp),
             )
@@ -201,7 +203,7 @@ fun TopFormationScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (Stri
         }
 
         Text(
-            "Rating nazionali",
+            tr("National team ratings", "Rating nazionali"),
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.padding(top = 20.dp, bottom = 8.dp),
         )
@@ -271,7 +273,7 @@ private fun FieldPlayer(slot: Slot, onOpenPlayer: (String) -> Unit, modifier: Mo
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
-                player?.nome ?: "Nessuno",
+                player?.nome ?: tr("None", "Nessuno"),
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
@@ -317,7 +319,7 @@ private fun BenchRow(slot: Slot, onOpenPlayer: (String) -> Unit) {
             }
             Column(modifier = Modifier.weight(1f).padding(start = if (player != null) 12.dp else 0.dp)) {
                 Text(
-                    player?.nome ?: "Nessun cambio disponibile",
+                    player?.nome ?: tr("No substitute available", "Nessun cambio disponibile"),
                     fontWeight = if (player != null) FontWeight.Bold else FontWeight.Normal,
                     color = if (player != null) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -341,11 +343,11 @@ private fun BenchRow(slot: Slot, onOpenPlayer: (String) -> Unit) {
 // Solo i ranking dello sport corrente: FIBA per il basket, FIFA per il calcio.
 private data class RankingLink(val sport: Sport, val title: String, val subtitle: String, val url: String)
 
-private val nationalRankingLinks = listOf(
-    RankingLink(Sport.BASKET, "FIBA · Maschile", "Ranking mondiale basket nazionali maschili", "https://www.fiba.basketball/en/ranking/men"),
-    RankingLink(Sport.BASKET, "FIBA · Femminile", "Ranking mondiale basket nazionali femminili", "https://www.fiba.basketball/en/ranking/women"),
-    RankingLink(Sport.CALCIO, "FIFA · Maschile", "Ranking mondiale calcio nazionali maschili", "https://inside.fifa.com/fifa-world-ranking/men"),
-    RankingLink(Sport.CALCIO, "FIFA · Femminile", "Ranking mondiale calcio nazionali femminili", "https://inside.fifa.com/fifa-world-ranking/women"),
+private val nationalRankingLinks get() = listOf(
+    RankingLink(Sport.BASKET, tr("FIBA · Men", "FIBA · Maschile"), tr("Men's national basketball world ranking", "Ranking mondiale basket nazionali maschili"), "https://www.fiba.basketball/en/ranking/men"),
+    RankingLink(Sport.BASKET, tr("FIBA · Women", "FIBA · Femminile"), tr("Women's national basketball world ranking", "Ranking mondiale basket nazionali femminili"), "https://www.fiba.basketball/en/ranking/women"),
+    RankingLink(Sport.CALCIO, tr("FIFA · Men", "FIFA · Maschile"), tr("Men's national football world ranking", "Ranking mondiale calcio nazionali maschili"), "https://inside.fifa.com/fifa-world-ranking/men"),
+    RankingLink(Sport.CALCIO, tr("FIFA · Women", "FIFA · Femminile"), tr("Women's national football world ranking", "Ranking mondiale calcio nazionali femminili"), "https://inside.fifa.com/fifa-world-ranking/women"),
 )
 
 @Composable
@@ -367,7 +369,7 @@ private fun RankingLinkRow(link: RankingLink) {
                 Text(link.subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Spacer(modifier = Modifier.width(8.dp))
-            Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = "Apri", tint = MaterialTheme.colorScheme.primary)
+            Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = tr("Open", "Apri"), tint = MaterialTheme.colorScheme.primary)
         }
     }
 }

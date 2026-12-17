@@ -1,6 +1,8 @@
 // Copyright © Roberto Di Flumeri
 package com.scouttable.app.ui.ranking
 
+import com.scouttable.app.i18n.tr
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -102,7 +104,7 @@ fun PodiumRankingScreen(
                     Column {
                         PlayerFiltersPanel(state = filters, players = ranked, modifier = Modifier.padding(top = 8.dp))
                         if (filters.activeCount > 0) {
-                            TextButton(onClick = { filters.clear() }, modifier = Modifier.align(Alignment.End)) { Text("Azzera filtri") }
+                            TextButton(onClick = { filters.clear() }, modifier = Modifier.align(Alignment.End)) { Text(tr("Reset filters", "Azzera filtri")) }
                         }
                     }
                 }
@@ -117,14 +119,14 @@ fun PodiumRankingScreen(
             }
 
             if (loading) {
-                item(key = "loading") { LoadingBar(label = "Caricamento classifica…") }
+                item(key = "loading") { LoadingBar(label = tr("Loading ranking…", "Caricamento classifica…")) }
                 return@LazyColumn
             }
 
             if (filtered.isEmpty()) {
                 item(key = "empty") {
                     Text(
-                        if (ranked.isEmpty()) emptyMessage else "Nessun giocatore in classifica corrisponde ai filtri.",
+                        if (ranked.isEmpty()) emptyMessage else tr("No ranked player matches the filters.", "Nessun giocatore in classifica corrisponde ai filtri."),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -160,7 +162,7 @@ private fun FilterToggleButton(activeCount: Int, expanded: Boolean, onClick: () 
         BadgedBox(badge = { if (activeCount > 0) Badge { Text("$activeCount") } }) {
             Icon(
                 Icons.Default.FilterList,
-                contentDescription = if (expanded) "Nascondi filtri" else "Mostra filtri",
+                contentDescription = if (expanded) tr("Hide filters", "Nascondi filtri") else tr("Show filters", "Mostra filtri"),
                 tint = if (activeCount > 0 || expanded) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
@@ -248,7 +250,6 @@ private fun PodiumColumn(
         )
         Row(verticalAlignment = Alignment.CenterVertically) {
             // MotoGP/F1: logo della scuderia sul rating (niente per gli altri sport).
-            com.scouttable.app.ui.athlete.TeamLogo(player, 18.dp)
             Text(primaryLine, style = MaterialTheme.typography.labelSmall, color = ScoutGreen)
         }
         if (bonusLine != null) {
@@ -305,7 +306,6 @@ private fun RankingRow(rank: Int, player: Player, primaryLine: String, bonusLine
             // Larghezza massima: il valore non deve schiacciare la colonna del nome.
             Column(horizontalAlignment = Alignment.End, modifier = Modifier.widthIn(max = 120.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    com.scouttable.app.ui.athlete.TeamLogo(player, 22.dp)
                     Text(primaryLine, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = ScoutGreen)
                 }
                 if (bonusLine != null) {
@@ -321,7 +321,7 @@ private fun RankingRow(rank: Int, player: Player, primaryLine: String, bonusLine
 @Composable
 internal fun TotalCountBadge(count: Int, total: Int = count) {
     Text(
-        if (count == total) "Totale: $count" else "Totale: $count / $total",
+        if (count == total) tr("Total: $count", "Totale: $count") else tr("Total: $count / $total", "Totale: $count / $total"),
         style = MaterialTheme.typography.labelMedium,
         fontWeight = FontWeight.Bold,
         color = MaterialTheme.colorScheme.onPrimaryContainer,

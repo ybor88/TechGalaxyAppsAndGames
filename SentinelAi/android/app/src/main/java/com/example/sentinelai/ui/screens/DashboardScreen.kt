@@ -28,16 +28,17 @@ import com.example.sentinelai.ui.components.StatCard
 import com.example.sentinelai.ui.theme.SentinelBlue
 import com.example.sentinelai.ui.theme.SentinelTextDim
 import com.example.sentinelai.viewmodel.SentinelViewModel
+import com.example.sentinelai.i18n.tr
 
 private data class Tile(val icon: String, val title: String, val subtitle: String, val route: String)
 
-private val TILES = listOf(
-    Tile("🧠", "Rilevamento AI Avanzato", "Analisi euristica con punteggio di rischio", "scan"),
-    Tile("⚡", "Protezione in Tempo Reale", "Monitoraggio live della cartella protetta", "realtime"),
-    Tile("🎯", "Difesa Predittiva", "Blocco automatico oltre la soglia di rischio", "settings"),
-    Tile("👁", "Privacy e Controllo", "Audit permessi delle app installate", "privacy"),
-    Tile("☁", "Protezione Cloud e Offline", "Firme locali sempre attive, verifica cloud opzionale", "cloud"),
-    Tile("📱", "Sicurezza Multipiattaforma", "Sincronizza impostazioni con il desktop", "settings")
+private val TILES get() = listOf(
+    Tile("🧠", tr("Advanced AI Detection", "Rilevamento AI Avanzato"), tr("Heuristic analysis with risk score", "Analisi euristica con punteggio di rischio"), "scan"),
+    Tile("⚡", tr("Real-Time Protection", "Protezione in Tempo Reale"), tr("Live monitoring of the protected folder", "Monitoraggio live della cartella protetta"), "realtime"),
+    Tile("🎯", tr("Predictive Defense", "Difesa Predittiva"), tr("Automatic blocking above the risk threshold", "Blocco automatico oltre la soglia di rischio"), "settings"),
+    Tile("👁", tr("Privacy & Control", "Privacy e Controllo"), tr("Permission audit of installed apps", "Audit permessi delle app installate"), "privacy"),
+    Tile("☁", tr("Cloud & Offline Protection", "Protezione Cloud e Offline"), tr("Local signatures always on, optional cloud check", "Firme locali sempre attive, verifica cloud opzionale"), "cloud"),
+    Tile("📱", tr("Cross-Platform Security", "Sicurezza Multipiattaforma"), tr("Sync settings with the desktop", "Sincronizza impostazioni con il desktop"), "settings")
 )
 
 @Composable
@@ -49,30 +50,30 @@ fun DashboardScreen(viewModel: SentinelViewModel, onNavigate: (String) -> Unit) 
         contentPadding = PaddingValues(20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        item { ScreenHeader("Dashboard", "Panoramica dello stato di protezione del sistema") }
+        item { ScreenHeader("Dashboard", tr("Overview of the system protection status", "Panoramica dello stato di protezione del sistema")) }
 
         item {
             ShieldStatusCard(
                 protected = dashboard.realtimeActive,
-                subtitle = if (dashboard.realtimeActive) "Protezione in tempo reale attiva"
-                else "Attiva la protezione in tempo reale nella sezione dedicata"
+                subtitle = if (dashboard.realtimeActive) tr("Real-time protection active", "Protezione in tempo reale attiva")
+                else tr("Turn on real-time protection in its section", "Attiva la protezione in tempo reale nella sezione dedicata")
             )
         }
 
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                StatCard("File scansionati oggi", dashboard.filesScannedToday.toString(), Modifier.weight(1f))
-                StatCard("Minacce oggi", dashboard.threatsToday.toString(), Modifier.weight(1f))
+                StatCard(tr("Files scanned today", "File scansionati oggi"), dashboard.filesScannedToday.toString(), Modifier.weight(1f))
+                StatCard(tr("Threats today", "Minacce oggi"), dashboard.threatsToday.toString(), Modifier.weight(1f))
             }
         }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                StatCard("In quarantena", dashboard.quarantineCount.toString(), Modifier.weight(1f))
-                StatCard("Versione DB", dashboard.signatureVersion, Modifier.weight(1f))
+                StatCard(tr("Quarantined", "In quarantena"), dashboard.quarantineCount.toString(), Modifier.weight(1f))
+                StatCard(tr("DB version", "Versione DB"), dashboard.signatureVersion, Modifier.weight(1f))
             }
         }
 
-        item { SectionTitle("Funzionalità di protezione") }
+        item { SectionTitle(tr("Protection features", "Funzionalità di protezione")) }
 
         items(TILES.chunked(2)) { rowTiles ->
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
@@ -97,7 +98,7 @@ fun DashboardScreen(viewModel: SentinelViewModel, onNavigate: (String) -> Unit) 
                 colors = ButtonDefaults.buttonColors(containerColor = SentinelBlue),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Scansione rapida")
+                Text(tr("Quick scan", "Scansione rapida"))
             }
         }
 

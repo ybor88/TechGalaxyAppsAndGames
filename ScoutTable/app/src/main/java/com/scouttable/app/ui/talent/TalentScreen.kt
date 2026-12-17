@@ -1,6 +1,8 @@
 // Copyright © Roberto Di Flumeri
 package com.scouttable.app.ui.talent
 
+import com.scouttable.app.i18n.tr
+
 import android.content.res.Configuration
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -106,9 +108,9 @@ fun TalentScreen(sport: Sport, padding: PaddingValues) {
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e // paese o sport cambiato mentre cercava: ci pensa la nuova ricerca
         } catch (e: TalentSearch.BusyException) {
-            TalentState.Error("Wikidata sta limitando le richieste (succede quando è molto carico): riprova tra un minuto.")
+            TalentState.Error(tr("Wikidata is rate-limiting requests (it happens when it's very busy): try again in a minute.", "Wikidata sta limitando le richieste (succede quando è molto carico): riprova tra un minuto."))
         } catch (e: Exception) {
-            TalentState.Error("Ricerca non riuscita: controlla la connessione e riprova.")
+            TalentState.Error(tr("Search failed: check the connection and try again.", "Ricerca non riuscita: controlla la connessione e riprova."))
         }
     }
 
@@ -149,20 +151,20 @@ private fun LazyListScope.talentContent(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Default.TravelExplore, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     Text(
-                        "Ruota il globo e tocca un paese (o cercalo per nome) per vedere i giovani talenti di ${sport.label.lowercase()}.",
+                        tr("Spin the globe and tap a country (or search it by name) to see young ${sport.label.lowercase()} talents.", "Ruota il globo e tocca un paese (o cercalo per nome) per vedere i giovani talenti di ${sport.label.lowercase()}."),
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.padding(start = 8.dp),
                     )
                 }
             } else {
                 Text(
-                    "${flagOf(selected)} Presunti talenti · ${countryNameIt(selected)}",
+                    tr("${flagOf(selected)} Potential talents · ${countryNameIt(selected)}", "${flagOf(selected)} Presunti talenti · ${countryNameIt(selected)}"),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                 )
                 Text(
-                    "${sport.label} · al massimo ${TalentSearch.MAX_ETA} anni al ${today.format(DATE)} · " +
-                        "cercati in rete su Wikidata per nazionalità, i più noti prima (voci Wikipedia nel mondo).",
+                    tr("${sport.label} · at most ${TalentSearch.MAX_ETA} years old on ${today.format(DATE)} · ", "${sport.label} · al massimo ${TalentSearch.MAX_ETA} anni al ${today.format(DATE)} · ") +
+                        tr("searched online on Wikidata by nationality, best known first (Wikipedia articles worldwide).", "cercati in rete su Wikidata per nazionalità, i più noti prima (voci Wikipedia nel mondo)."),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -175,7 +177,7 @@ private fun LazyListScope.talentContent(
             Row(modifier = Modifier.fillMaxWidth().padding(24.dp), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
                 CircularProgressIndicator(modifier = Modifier.size(24.dp))
                 Text(
-                    if (state.waitSeconds > 0) "Wikidata è occupato: nuovo tentativo tra ${state.waitSeconds} s…" else "Ricerca dei talenti in corso…",
+                    if (state.waitSeconds > 0) tr("Wikidata is busy: retrying in ${state.waitSeconds} s…", "Wikidata è occupato: nuovo tentativo tra ${state.waitSeconds} s…") else tr("Searching for talents…", "Ricerca dei talenti in corso…"),
                     modifier = Modifier.padding(start = 12.dp),
                     style = MaterialTheme.typography.bodyMedium,
                 )
@@ -184,14 +186,14 @@ private fun LazyListScope.talentContent(
         is TalentState.Error -> item {
             Column(modifier = Modifier.fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(state.message, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium)
-                OutlinedButton(onClick = onRetry, modifier = Modifier.padding(top = 8.dp)) { Text("Riprova") }
+                OutlinedButton(onClick = onRetry, modifier = Modifier.padding(top = 8.dp)) { Text(tr("Retry", "Riprova")) }
             }
         }
         is TalentState.Done -> if (state.talents.isEmpty()) {
             item {
                 Text(
-                    "Nessun giovane talento trovato per questo paese: su Wikidata non ci sono atleti di ${sport.label.lowercase()} " +
-                        "di questa nazionalità sotto i ${TalentSearch.MAX_ETA + 1} anni.",
+                    tr("No young talent found for this country: Wikidata has no ${sport.label.lowercase()} athletes ", "Nessun giovane talento trovato per questo paese: su Wikidata non ci sono atleti di ${sport.label.lowercase()} ") +
+                        tr("of this nationality under ${TalentSearch.MAX_ETA + 1}.", "di questa nazionalità sotto i ${TalentSearch.MAX_ETA + 1} anni."),
                     modifier = Modifier.fillMaxWidth().padding(24.dp),
                     textAlign = TextAlign.Center,
                     style = MaterialTheme.typography.bodyMedium,
@@ -217,7 +219,7 @@ private fun CountrySearch(onChoose: (String) -> Unit) {
         OutlinedTextField(
             value = text,
             onValueChange = { text = it },
-            label = { Text("Cerca un paese") },
+            label = { Text(tr("Search a country", "Cerca un paese")) },
             leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
@@ -254,7 +256,7 @@ private fun TalentRow(rank: Int, t: Talent) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(t.nome, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                 Text(
-                    "${t.eta} anni · nascita ${t.nascita.format(DATE)}",
+                    tr("${t.eta} years · born ${t.nascita.format(DATE)}", "${t.eta} anni · nascita ${t.nascita.format(DATE)}"),
                     style = MaterialTheme.typography.bodySmall,
                 )
                 val info = listOf(t.ruolo, t.squadra).filter { it.isNotBlank() }.joinToString(" · ")
@@ -263,7 +265,7 @@ private fun TalentRow(rank: Int, t: Talent) {
                 }
             }
             Text(
-                "${t.notorieta}\nvoci",
+                tr("${t.notorieta}\narticles", "${t.notorieta}\nvoci"),
                 style = MaterialTheme.typography.labelSmall,
                 textAlign = TextAlign.Center,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,

@@ -28,6 +28,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.example.sentinelai.i18n.tr
 
 data class DashboardState(
     val filesScannedToday: Int = 0,
@@ -76,10 +77,10 @@ class SentinelViewModel(application: Application) : AndroidViewModel(application
     private val _privacyApps = MutableStateFlow<List<AppAuditEntry>>(emptyList())
     val privacyApps: StateFlow<List<AppAuditEntry>> = _privacyApps.asStateFlow()
 
-    private val _screenLockStatus = MutableStateFlow("verifica…")
+    private val _screenLockStatus = MutableStateFlow(tr("checking…", "verifica…"))
     val screenLockStatus: StateFlow<String> = _screenLockStatus.asStateFlow()
 
-    private val _playProtectStatus = MutableStateFlow("verifica…")
+    private val _playProtectStatus = MutableStateFlow(tr("checking…", "verifica…"))
     val playProtectStatus: StateFlow<String> = _playProtectStatus.asStateFlow()
 
     private val _cloudState = MutableStateFlow(CloudState())
@@ -109,7 +110,7 @@ class SentinelViewModel(application: Application) : AndroidViewModel(application
                     }
                     is RealtimeEvent.ThreatBlocked -> {
                         val name = event.result.path.substringAfterLast('/')
-                        appendFeed("🛑 Bloccato e messo in quarantena: $name")
+                        appendFeed(tr("🛑 Blocked and quarantined: $name", "🛑 Bloccato e messo in quarantena: $name"))
                         refreshDashboard()
                         refreshQuarantine()
                     }
@@ -123,9 +124,9 @@ class SentinelViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun verdictLabel(verdict: String): String = when (verdict) {
-        "malicious" -> "Minaccia rilevata"
-        "suspicious" -> "Sospetto"
-        else -> "Pulito"
+        "malicious" -> tr("Threat detected", "Minaccia rilevata")
+        "suspicious" -> tr("Suspicious", "Sospetto")
+        else -> tr("Clean", "Pulito")
     }
 
     fun refreshDashboard() {
@@ -147,7 +148,7 @@ class SentinelViewModel(application: Application) : AndroidViewModel(application
     fun scanTree(treeUri: Uri) {
         viewModelScope.launch {
             _lastScanTreeUri.value = treeUri
-            _scanState.value = ScanState(isScanning = true, statusText = "Scansione in corso…")
+            _scanState.value = ScanState(isScanning = true, statusText = tr("Scanning…", "Scansione in corso…"))
             val context = getApplication<Application>()
             val root = DocumentFile.fromTreeUri(context, treeUri)
             val files = mutableListOf<DocumentFile>()
@@ -172,14 +173,14 @@ class SentinelViewModel(application: Application) : AndroidViewModel(application
                 }
                 _scanState.value = _scanState.value.copy(
                     filesScanned = scanned,
-                    statusText = "File analizzati: $scanned",
+                    statusText = tr("Files analysed: $scanned", "File analizzati: $scanned"),
                     results = results.toList()
                 )
             }
             db.recordScan(scanned)
             _scanState.value = _scanState.value.copy(
                 isScanning = false,
-                statusText = "Scansione completata: $scanned file analizzati, ${results.size} minacce rilevate"
+                statusText = tr("Scan complete: $scanned files analysed, ${results.size} threats detected", "Scansione completata: $scanned file analizzati, ${results.size} minacce rilevate")
             )
             refreshDashboard()
         }
@@ -209,7 +210,7 @@ class SentinelViewModel(application: Application) : AndroidViewModel(application
     fun scanEntireDevice() {
         viewModelScope.launch {
             _lastScanTreeUri.value = null
-            _scanState.value = ScanState(isScanning = true, statusText = "Scansione completa del dispositivo in corso…")
+            _scanState.value = ScanState(isScanning = true, statusText = tr("Full device scan in progress…", "Scansione completa del dispositivo in corso…"))
 
             val root = android.os.Environment.getExternalStorageDirectory()
             // Android/data and Android/obb are other apps' private sandboxes:
@@ -247,7 +248,7 @@ class SentinelViewModel(application: Application) : AndroidViewModel(application
                         if (scanned % 25 == 0) {
                             _scanState.value = _scanState.value.copy(
                                 filesScanned = scanned,
-                                statusText = "File analizzati: $scanned",
+                                statusText = tr("Files analysed: $scanned", "File analizzati: $scanned"),
                                 results = results.toList()
                             )
                         }
@@ -259,7 +260,7 @@ class SentinelViewModel(application: Application) : AndroidViewModel(application
                 isScanning = false,
                 filesScanned = scanned,
                 results = results.toList(),
-                statusText = "Scansione completa terminata: $scanned file analizzati, ${results.size} minacce rilevate"
+                statusText = tr("Full scan finished: $scanned files analysed, ${results.size} threats detected", "Scansione completa terminata: $scanned file analizzati, ${results.size} minacce rilevate")
             )
             refreshDashboard()
         }
@@ -275,7 +276,7 @@ class SentinelViewModel(application: Application) : AndroidViewModel(application
     fun quickScanProtectedFolder() {
         viewModelScope.launch {
             _lastScanTreeUri.value = null
-            _scanState.value = ScanState(isScanning = true, statusText = "Scansione rapida in corso…")
+            _scanState.value = ScanState(isScanning = true, statusText = tr("Quick scan in progress…", "Scansione rapida in corso…"))
             val dir = RealtimeMonitorService.protectedDir(getApplication())
             val files = dir.walkTopDown().filter { it.isFile }.toList()
 
@@ -296,7 +297,7 @@ class SentinelViewModel(application: Application) : AndroidViewModel(application
                 }
                 _scanState.value = _scanState.value.copy(
                     filesScanned = scanned,
-                    statusText = "File analizzati: $scanned",
+                    statusText = tr("Files analysed: $scanned", "File analizzati: $scanned"),
                     results = results.toList()
                 )
             }
@@ -304,9 +305,9 @@ class SentinelViewModel(application: Application) : AndroidViewModel(application
             _scanState.value = _scanState.value.copy(
                 isScanning = false,
                 statusText = if (scanned == 0)
-                    "Cartella protetta vuota. Aggiungi file da Tempo Reale, oppure usa \"Scegli cartella\" per scansionarne un'altra."
+                    tr("Protected folder is empty. Add files from Real-Time, or use \"Choose folder\" to scan another one.", "Cartella protetta vuota. Aggiungi file da Tempo Reale, oppure usa \"Scegli cartella\" per scansionarne un'altra.")
                 else
-                    "Scansione rapida completata: $scanned file analizzati, ${results.size} minacce rilevate"
+                    tr("Quick scan complete: $scanned files analysed, ${results.size} threats detected", "Scansione rapida completata: $scanned file analizzati, ${results.size} minacce rilevate")
             )
             refreshDashboard()
         }
@@ -449,20 +450,20 @@ class SentinelViewModel(application: Application) : AndroidViewModel(application
         viewModelScope.launch {
             val key = _cloudState.value.apiKey
             if (key.isBlank()) {
-                _cloudState.value = _cloudState.value.copy(testResult = "Inserisci e salva una chiave API prima di continuare.")
+                _cloudState.value = _cloudState.value.copy(testResult = tr("Enter and save an API key before continuing.", "Inserisci e salva una chiave API prima di continuare."))
                 return@launch
             }
-            _cloudState.value = _cloudState.value.copy(testResult = "Verifica in corso…")
+            _cloudState.value = _cloudState.value.copy(testResult = tr("Checking…", "Verifica in corso…"))
             try {
                 val result: CloudResult = CloudLookup.lookupHash(sha256, key)
                 val text = if (!result.known) {
-                    "Nessun risultato: file sconosciuto a VirusTotal."
+                    tr("No result: file unknown to VirusTotal.", "Nessun risultato: file sconosciuto a VirusTotal.")
                 } else {
-                    "Rilevamenti: ${result.malicious} motori malevoli, ${result.suspicious} sospetti, ${result.harmless} puliti."
+                    tr("Detections: ${result.malicious} malicious engines, ${result.suspicious} suspicious, ${result.harmless} clean.", "Rilevamenti: ${result.malicious} motori malevoli, ${result.suspicious} sospetti, ${result.harmless} puliti.")
                 }
                 _cloudState.value = _cloudState.value.copy(testResult = text)
             } catch (exc: Exception) {
-                _cloudState.value = _cloudState.value.copy(testResult = "Errore: ${exc.message}")
+                _cloudState.value = _cloudState.value.copy(testResult = tr("Error: ${exc.message}", "Errore: ${exc.message}"))
             }
         }
     }

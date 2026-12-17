@@ -1,5 +1,7 @@
 package com.scouttable.app.ui.common
 
+import com.scouttable.app.i18n.tr
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material3.DropdownMenuItem
@@ -32,7 +34,7 @@ fun DropdownFilter(
     ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }, modifier = modifier) {
         OutlinedTextField(
             readOnly = true,
-            value = selected ?: "Tutti",
+            value = selected ?: tr("All", "Tutti"),
             onValueChange = {},
             label = { Text(label) },
             trailingIcon = { Icon(Icons.Default.ArrowDropDown, contentDescription = null) },
@@ -41,7 +43,7 @@ fun DropdownFilter(
             modifier = Modifier.menuAnchor(),
         )
         ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            DropdownMenuItem(text = { Text("Tutti") }, onClick = { onSelected(null); expanded = false })
+            DropdownMenuItem(text = { Text(tr("All", "Tutti")) }, onClick = { onSelected(null); expanded = false })
             options.forEach { option ->
                 DropdownMenuItem(
                     text = { Text(option, maxLines = 1, overflow = TextOverflow.Ellipsis) },

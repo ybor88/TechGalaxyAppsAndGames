@@ -2,8 +2,8 @@
 package com.scouttable.app.data.coach
 
 import com.scouttable.app.data.Sport
-import com.scouttable.app.data.athlete.WikiTemplates
-import com.scouttable.app.data.athlete.WikipediaAthleteStats
+import com.scouttable.app.data.lookup.WikiTemplates
+import com.scouttable.app.data.lookup.WikiPeople
 import com.scouttable.app.data.lookup.WikipediaItCareerStats
 import com.scouttable.app.data.lookup.countryFromCode
 import com.scouttable.app.data.lookup.countryFromDemonym
@@ -80,7 +80,7 @@ object CoachLookup {
             anno = bio.anno,
             nazione = bio.nazione,
             squadra = bio.squadra.ifBlank { parsed.records.lastOrNull { !it.label.startsWith("Nazionale") && !it.label.startsWith("NBA") && it.label != "Eurolega" }?.label.orEmpty() },
-            fotoUrl = WikipediaAthleteStats.photoUrl(pageTitle, null, lang),
+            fotoUrl = WikiPeople.photoUrl(pageTitle, null, lang),
             partite = total.partite,
             vinte = total.vinte,
             pareggiate = total.pareggiate,
@@ -104,7 +104,7 @@ object CoachLookup {
             ?: WikiTemplates.clean(squadraRaw)
         val nome = WikiTemplates.clean(sportivo["nome"].orEmpty())
         val anno = Regex("""\d{4}""").find(bio["annonascita"].orEmpty())?.value?.toIntOrNull() ?: 0
-        val naz = WikipediaAthleteStats.countryFromItalianDemonym(WikiTemplates.clean(bio["nazionalità"] ?: bio["nazionalita"] ?: "").lowercase())
+        val naz = WikiPeople.countryFromItalianDemonym(WikiTemplates.clean(bio["nazionalità"] ?: bio["nazionalita"] ?: "").lowercase())
         return Bio(nome, anno, naz, squadra)
     }
 

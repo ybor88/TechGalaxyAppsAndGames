@@ -52,6 +52,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        com.example.sentinelai.i18n.L10n.init(this)
         setContent {
             SentinelAITheme {
                 SentinelApp()

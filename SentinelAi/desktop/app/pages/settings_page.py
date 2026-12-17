@@ -7,6 +7,7 @@ from PySide6.QtWidgets import (
 
 from ..core import database, startup, sync
 from ..widgets import make_pill_button
+from ..i18n import tr
 
 
 class SettingsPage(QWidget):
@@ -29,21 +30,24 @@ class SettingsPage(QWidget):
         layout.setContentsMargins(32, 28, 32, 28)
         layout.setSpacing(18)
 
-        title = QLabel("Impostazioni")
+        title = QLabel(tr("Settings", "Impostazioni"))
         title.setObjectName("pageTitle")
-        subtitle = QLabel("Difesa Predittiva, avvio automatico e sincronizzazione multipiattaforma")
+        subtitle = QLabel(tr("Predictive Defense, automatic start and cross-platform sync", "Difesa Predittiva, avvio automatico e sincronizzazione multipiattaforma"))
         subtitle.setObjectName("pageSubtitle")
         layout.addWidget(title)
         layout.addWidget(subtitle)
 
-        predictive_title = QLabel("Difesa Predittiva")
+        predictive_title = QLabel(tr("Predictive Defense", "Difesa Predittiva"))
         predictive_title.setObjectName("sectionTitle")
         layout.addWidget(predictive_title)
 
         predictive_note = QLabel(
+            tr("Files with a risk score equal to or above the chosen threshold are "
+            "quarantined automatically by real-time protection, even before "
+            "a cloud confirmation.",
             "I file con un punteggio di rischio pari o superiore alla soglia scelta vengono "
             "messi in quarantena automaticamente dalla protezione in tempo reale, prima ancora "
-            "di una conferma cloud."
+            "di una conferma cloud.")
         )
         predictive_note.setObjectName("muted")
         predictive_note.setWordWrap(True)
@@ -59,38 +63,40 @@ class SettingsPage(QWidget):
         slider_row.addWidget(self.threshold_value_label)
         layout.addLayout(slider_row)
 
-        startup_title = QLabel("Avvio")
+        startup_title = QLabel(tr("Startup", "Avvio"))
         startup_title.setObjectName("sectionTitle")
         layout.addWidget(startup_title)
 
-        self.startup_checkbox = QCheckBox("Avvia SentinelAI all'accesso a Windows")
+        self.startup_checkbox = QCheckBox(tr("Start SentinelAI when signing in to Windows", "Avvia SentinelAI all'accesso a Windows"))
         self.startup_checkbox.setChecked(startup.is_enabled())
         self.startup_checkbox.stateChanged.connect(self._on_startup_changed)
         layout.addWidget(self.startup_checkbox)
 
-        sync_title = QLabel("📱 Sicurezza Multipiattaforma")
+        sync_title = QLabel("📱 " + tr("Cross-Platform Security", "Sicurezza Multipiattaforma"))
         sync_title.setObjectName("sectionTitle")
         layout.addWidget(sync_title)
 
         sync_note = QLabel(
+            tr("Export your protection profile to reuse it on another SentinelAI "
+            "installation (desktop or, in the future, the Android app).",
             "Esporta il tuo profilo di protezione per riutilizzarlo su un'altra installazione "
-            "di SentinelAI (desktop o, in futuro, l'app Android)."
+            "di SentinelAI (desktop o, in futuro, l'app Android).")
         )
         sync_note.setObjectName("muted")
         sync_note.setWordWrap(True)
         layout.addWidget(sync_note)
 
         sync_row = QHBoxLayout()
-        export_btn = make_pill_button("Esporta profilo", "secondary")
+        export_btn = make_pill_button(tr("Export profile", "Esporta profilo"), "secondary")
         export_btn.clicked.connect(self._export_profile)
-        import_btn = make_pill_button("Importa profilo", "secondary")
+        import_btn = make_pill_button(tr("Import profile", "Importa profilo"), "secondary")
         import_btn.clicked.connect(self._import_profile)
         sync_row.addWidget(export_btn)
         sync_row.addWidget(import_btn)
         sync_row.addStretch()
         layout.addLayout(sync_row)
 
-        about_title = QLabel("Informazioni")
+        about_title = QLabel(tr("About", "Informazioni"))
         about_title.setObjectName("sectionTitle")
         layout.addWidget(about_title)
 
@@ -111,24 +117,24 @@ class SettingsPage(QWidget):
             startup.set_enabled(enabled)
             database.set_setting("start_on_login", "1" if enabled else "0")
         except OSError as exc:
-            QMessageBox.warning(self, "Operazione non riuscita", str(exc))
+            QMessageBox.warning(self, tr("Operation failed", "Operazione non riuscita"), str(exc))
 
     def _export_profile(self):
-        path, _ = QFileDialog.getSaveFileName(self, "Esporta profilo", "sentinelai_profile.json", "JSON (*.json)")
+        path, _ = QFileDialog.getSaveFileName(self, tr("Export profile", "Esporta profilo"), "sentinelai_profile.json", "JSON (*.json)")
         if not path:
             return
         with open(path, "w", encoding="utf-8") as f:
             f.write(sync.export_profile_json())
-        QMessageBox.information(self, "Esportato", "Profilo esportato correttamente.")
+        QMessageBox.information(self, tr("Exported", "Esportato"), tr("Profile exported successfully.", "Profilo esportato correttamente."))
 
     def _import_profile(self):
-        path, _ = QFileDialog.getOpenFileName(self, "Importa profilo", "", "JSON (*.json)")
+        path, _ = QFileDialog.getOpenFileName(self, tr("Import profile", "Importa profilo"), "", "JSON (*.json)")
         if not path:
             return
         try:
             with open(path, "r", encoding="utf-8") as f:
                 sync.import_profile_json(f.read())
             self.threshold_slider.setValue(int(database.get_setting("auto_quarantine_threshold", "70")))
-            QMessageBox.information(self, "Importato", "Profilo importato correttamente.")
+            QMessageBox.information(self, tr("Imported", "Importato"), tr("Profile imported successfully.", "Profilo importato correttamente."))
         except (OSError, ValueError) as exc:
-            QMessageBox.warning(self, "Importazione non riuscita", str(exc))
+            QMessageBox.warning(self, tr("Import failed", "Importazione non riuscita"), str(exc))

@@ -20,6 +20,7 @@ import com.lifehub.ai.ui.AppViewModel
 import com.lifehub.ai.ui.C
 import com.lifehub.ai.ui.componenti.*
 import java.time.LocalDate
+import com.lifehub.ai.i18n.tr
 
 fun coloreStato(s: StatoScadenza) = when (s) {
     StatoScadenza.SCADUTO -> C.Rosso; StatoScadenza.IN_SCADENZA -> C.Arancio; StatoScadenza.VALIDO -> C.Verde; StatoScadenza.SENZA_SCADENZA -> C.Tenue
@@ -42,27 +43,27 @@ fun DocumentiSchermata(vm: AppViewModel, indietro: () -> Unit) {
 
     Box(Modifier.fillMaxSize()) {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 90.dp)) {
-            item { BarraTitolo("Documenti e scadenze", "${documenti.size} documenti · promemoria automatici", indietro) }
+            item { BarraTitolo(tr("Documents and deadlines", "Documenti e scadenze"), tr("${documenti.size} documents · automatic reminders", "${documenti.size} documenti · promemoria automatici"), indietro) }
             item {
                 Column(Modifier.padding(horizontal = 16.dp)) {
-                    if (documenti.isEmpty()) Vuoto(Icons.Filled.Description, "Aggiungi carta d'identità, SPID, patente, assicurazione, revisione o bollette: ti avviso prima che scadano.")
+                    if (documenti.isEmpty()) Vuoto(Icons.Filled.Description, tr("Add your ID card, SPID, driving licence, insurance, car inspection or bills: I'll warn you before they expire.", "Aggiungi carta d'identità, SPID, patente, assicurazione, revisione o bollette: ti avviso prima che scadano."))
                     else {
                         val scaduti = urgenti.count { Scadenze.stato(it, oggi) == StatoScadenza.SCADUTO }
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            Contatore("Scaduti", scaduti, C.Rosso, Modifier.weight(1f))
-                            Contatore("In scadenza", urgenti.size - scaduti, C.Arancio, Modifier.weight(1f))
-                            Contatore("In regola", documenti.count { Scadenze.stato(it, oggi) == StatoScadenza.VALIDO }, C.Verde, Modifier.weight(1f))
+                            Contatore(tr("Expired", "Scaduti"), scaduti, C.Rosso, Modifier.weight(1f))
+                            Contatore(tr("Expiring", "In scadenza"), urgenti.size - scaduti, C.Arancio, Modifier.weight(1f))
+                            Contatore(tr("Up to date", "In regola"), documenti.count { Scadenze.stato(it, oggi) == StatoScadenza.VALIDO }, C.Verde, Modifier.weight(1f))
                         }
                     }
-                    if (urgenti.isNotEmpty()) Sezione("Da gestire", Icons.Filled.Warning)
+                    if (urgenti.isNotEmpty()) Sezione(tr("To handle", "Da gestire"), Icons.Filled.Warning)
                 }
             }
             items(urgenti, key = { it.id }) { d -> RigaDocumento(d, oggi) { modifica = d } }
-            if (altri.isNotEmpty()) item { Box(Modifier.padding(horizontal = 16.dp)) { Sezione("Tutti i documenti", Icons.Filled.Folder) } }
+            if (altri.isNotEmpty()) item { Box(Modifier.padding(horizontal = 16.dp)) { Sezione(tr("All documents", "Tutti i documenti"), Icons.Filled.Folder) } }
             items(altri, key = { it.id }) { d -> RigaDocumento(d, oggi) { modifica = d } }
         }
         FloatingActionButton({ modifica = Documento(nome = "", tipo = TipoDocumento.CIE) }, Modifier.align(Alignment.BottomEnd).padding(18.dp),
-            containerColor = C.Indaco, contentColor = Color.White) { Icon(Icons.Filled.Add, "Nuovo documento") }
+            containerColor = C.Indaco, contentColor = Color.White) { Icon(Icons.Filled.Add, tr("New document", "Nuovo documento")) }
     }
     modifica?.let { d ->
         ModuloDocumento(d, onSalva = { vm.salva(it); modifica = null }, onChiudi = { modifica = null }, onElimina = if (d.id != 0L) ({ vm.elimina(d); modifica = null }) else null)
@@ -107,22 +108,22 @@ private fun ModuloDocumento(iniziale: Documento, onSalva: (Documento) -> Unit, o
     var numero by remember { mutableStateOf(iniziale.numero ?: "") }
     var importo by remember { mutableStateOf(testoImporto(iniziale.importoCent)) }
     var note by remember { mutableStateOf(iniziale.note ?: "") }
-    Modulo(if (iniziale.id == 0L) "Nuovo documento" else "Modifica documento", salvabile = nome.isNotBlank() || iniziale.id == 0L, onChiudi = onChiudi, onElimina = onElimina, onSalva = {
+    Modulo(if (iniziale.id == 0L) tr("New document", "Nuovo documento") else tr("Edit document", "Modifica documento"), salvabile = nome.isNotBlank() || iniziale.id == 0L, onChiudi = onChiudi, onElimina = onElimina, onSalva = {
         onSalva(iniziale.copy(nome = nome.trim().ifBlank { tipo.etichetta }, tipo = tipo, scadenza = scadenza?.toEpochDay(),
             preavvisoGiorni = preavviso.toIntOrNull()?.coerceIn(0, 365) ?: tipo.preavvisoTipico, numero = numero.trim().ifBlank { null },
             importoCent = centesimiDa(importo), note = note.trim().ifBlank { null }))
     }) {
-        Selettore("Tipo", TipoDocumento.entries, tipo, { it.etichetta }) {
+        Selettore(tr("Type", "Tipo"), TipoDocumento.entries, tipo, { it.etichetta }) {
             if (preavviso == tipo.preavvisoTipico.toString()) preavviso = it.preavvisoTipico.toString()
             tipo = it
         }
-        Campo(nome, { nome = it }, "Nome", segnaposto = tipo.etichetta)
-        CampoData("Scadenza", scadenza, { scadenza = it }, facoltativa = true)
-        Campo(preavviso, { preavviso = it.filter(Char::isDigit).take(3) }, "Avvisami giorni prima", numerico = true)
-        Campo(numero, { numero = it }, "Numero / codice (facoltativo)")
+        Campo(nome, { nome = it }, tr("Name", "Nome"), segnaposto = tipo.etichetta)
+        CampoData(tr("Due date", "Scadenza"), scadenza, { scadenza = it }, facoltativa = true)
+        Campo(preavviso, { preavviso = it.filter(Char::isDigit).take(3) }, tr("Warn me days before", "Avvisami giorni prima"), numerico = true)
+        Campo(numero, { numero = it }, tr("Number / code (optional)", "Numero / codice (facoltativo)"))
         if (tipo == TipoDocumento.BOLLETTA || tipo == TipoDocumento.ASSICURAZIONE || tipo == TipoDocumento.BOLLO || tipo == TipoDocumento.CONTRATTO || tipo == TipoDocumento.ALTRO)
-            Campo(importo, { importo = it }, "Importo (€)", numerico = true)
-        Campo(note, { note = it }, "Note", righe = 2)
-        Text("Riceverai una notifica nel riepilogo del mattino quando il documento entra nel periodo di preavviso.", fontSize = 12.sp, color = C.Tenue)
+            Campo(importo, { importo = it }, tr("Amount (€)", "Importo (€)"), numerico = true)
+        Campo(note, { note = it }, tr("Notes", "Note"), righe = 2)
+        Text(tr("You'll get a notification in the morning summary when the document enters its notice period.", "Riceverai una notifica nel riepilogo del mattino quando il documento entra nel periodo di preavviso."), fontSize = 12.sp, color = C.Tenue)
     }
 }

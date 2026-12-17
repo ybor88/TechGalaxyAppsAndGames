@@ -20,6 +20,7 @@ import com.lifehub.ai.ui.AppViewModel
 import com.lifehub.ai.ui.C
 import com.lifehub.ai.ui.componenti.*
 import java.time.LocalDate
+import com.lifehub.ai.i18n.tr
 
 private fun iconaAbitudine(t: TipoAbitudine) = when (t) {
     TipoAbitudine.ACQUA -> Icons.Filled.WaterDrop; TipoAbitudine.PASSI -> Icons.Filled.DirectionsWalk; TipoAbitudine.SONNO -> Icons.Filled.Bedtime
@@ -47,7 +48,7 @@ fun SaluteSchermata(vm: AppViewModel, indietro: () -> Unit) {
     val kcal = allenamenti.filter { it.giorno > oggi.minusDays(7).toEpochDay() }.sumOf { it.kcal }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        BarraTitolo("Salute e benessere", "Abitudini e allenamenti", indietro)
+        BarraTitolo(tr("Health and wellbeing", "Salute e benessere"), tr("Habits and workouts", "Abitudini e allenamenti"), indietro)
         Column(Modifier.padding(horizontal = 16.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Scheda(Modifier.weight(1f), padding = 12) {
@@ -57,17 +58,17 @@ fun SaluteSchermata(vm: AppViewModel, indietro: () -> Unit) {
                             Text("$settimana%", fontSize = 12.sp, fontWeight = FontWeight.Bold)
                         }
                         Spacer(Modifier.width(10.dp))
-                        Text("Abitudini\nultimi 7 giorni", fontSize = 12.sp, color = C.Tenue, lineHeight = 15.sp)
+                        Text(tr("Habits\nlast 7 days", "Abitudini\nultimi 7 giorni"), fontSize = 12.sp, color = C.Tenue, lineHeight = 15.sp)
                     }
                 }
                 Scheda(Modifier.weight(1f), padding = 12) {
                     Text("$minuti min", fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, color = C.Verde)
-                    Text("di allenamento in 7 giorni · ~$kcal kcal", fontSize = 12.sp, color = C.Tenue, lineHeight = 15.sp)
+                    Text(tr("of exercise in 7 days · ~$kcal kcal", "di allenamento in 7 giorni · ~$kcal kcal"), fontSize = 12.sp, color = C.Tenue, lineHeight = 15.sp)
                 }
             }
 
-            Sezione("Abitudini di oggi", Icons.Filled.Favorite, "+ Aggiungi") { modAbitudine = Abitudine(nome = "", tipo = TipoAbitudine.ACQUA, obiettivo = TipoAbitudine.ACQUA.obiettivoTipico) }
-            if (abitudini.isEmpty()) Vuoto(Icons.Filled.Favorite, "Aggiungi un'abitudine: acqua, passi, sonno, meditazione…")
+            Sezione(tr("Today's habits", "Abitudini di oggi"), Icons.Filled.Favorite, tr("+ Add", "+ Aggiungi")) { modAbitudine = Abitudine(nome = "", tipo = TipoAbitudine.ACQUA, obiettivo = TipoAbitudine.ACQUA.obiettivoTipico) }
+            if (abitudini.isEmpty()) Vuoto(Icons.Filled.Favorite, tr("Add a habit: water, steps, sleep, meditation…", "Aggiungi un'abitudine: acqua, passi, sonno, meditazione…"))
             abitudini.forEach { a ->
                 val v = Abitudini.valore(registro, a.id, oggi)
                 val serie = Abitudini.serie(a, registro, oggi)
@@ -81,16 +82,16 @@ fun SaluteSchermata(vm: AppViewModel, indietro: () -> Unit) {
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
                             Text(a.nome, fontWeight = FontWeight.Medium)
-                            Text("$v / ${a.obiettivo} ${a.unita}" + if (serie > 1) " · 🔥 $serie giorni" else "", fontSize = 12.sp, color = if (v >= a.obiettivo) col else C.Tenue)
+                            Text("$v / ${a.obiettivo} ${a.unita}" + if (serie > 1) tr(" · 🔥 $serie days", " · 🔥 $serie giorni") else "", fontSize = 12.sp, color = if (v >= a.obiettivo) col else C.Tenue)
                         }
-                        IconButton({ vm.registra(a, oggi, v - passo(a)) }, enabled = v > 0) { Icon(Icons.Filled.Remove, "Meno") }
+                        IconButton({ vm.registra(a, oggi, v - passo(a)) }, enabled = v > 0) { Icon(Icons.Filled.Remove, tr("Less", "Meno")) }
                         Text(v.toString(), fontWeight = FontWeight.Bold, modifier = Modifier.clickableNumero { valoreDa = a })
-                        IconButton({ vm.registra(a, oggi, v + passo(a)) }) { Icon(Icons.Filled.Add, "Più", tint = col) }
+                        IconButton({ vm.registra(a, oggi, v + passo(a)) }) { Icon(Icons.Filled.Add, tr("More", "Più"), tint = col) }
                     }
                 }
             }
 
-            Sezione("Allenamenti", Icons.Filled.FitnessCenter, "+ Aggiungi") { modAllenamento = Allenamento(tipo = TipoAllenamento.CAMMINATA, minuti = 30, giorno = oggi.toEpochDay()) }
+            Sezione(tr("Workouts", "Allenamenti"), Icons.Filled.FitnessCenter, tr("+ Add", "+ Aggiungi")) { modAllenamento = Allenamento(tipo = TipoAllenamento.CAMMINATA, minuti = 30, giorno = oggi.toEpochDay()) }
             // minuti per giorno, ultimi 7 giorni
             val giorni = (6 downTo 0).map { oggi.minusDays(it.toLong()) }
             Scheda {
@@ -98,7 +99,7 @@ fun SaluteSchermata(vm: AppViewModel, indietro: () -> Unit) {
                     giorni.map { Formati.giorniBrevi[it.dayOfWeek.value - 1] }, C.Verde, evidenzia = 6)
             }
             Spacer(Modifier.height(8.dp))
-            if (allenamenti.isEmpty()) Vuoto(Icons.Filled.FitnessCenter, "Nessun allenamento registrato.")
+            if (allenamenti.isEmpty()) Vuoto(Icons.Filled.FitnessCenter, tr("No workouts recorded.", "Nessun allenamento registrato."))
             allenamenti.take(15).forEach { a ->
                 Scheda(Modifier.padding(bottom = 6.dp), padding = 12, onClick = { modAllenamento = a }) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -121,16 +122,16 @@ fun SaluteSchermata(vm: AppViewModel, indietro: () -> Unit) {
         var nome by remember(a) { mutableStateOf(a.nome) }
         var obiettivo by remember(a) { mutableStateOf(a.obiettivo.toString()) }
         var unita by remember(a) { mutableStateOf(a.unita) }
-        Modulo(if (a.id == 0L) "Nuova abitudine" else "Modifica abitudine", salvabile = (obiettivo.toIntOrNull() ?: 0) > 0, onChiudi = { modAbitudine = null },
+        Modulo(if (a.id == 0L) tr("New habit", "Nuova abitudine") else tr("Edit habit", "Modifica abitudine"), salvabile = (obiettivo.toIntOrNull() ?: 0) > 0, onChiudi = { modAbitudine = null },
             onElimina = if (a.id != 0L) ({ vm.elimina(a); modAbitudine = null }) else null,
             onSalva = { vm.salva(a.copy(tipo = tipo, nome = nome.trim().ifBlank { tipo.etichetta }, obiettivo = obiettivo.toInt(), unita = unita.trim().ifBlank { tipo.unita })); modAbitudine = null }) {
-            Selettore("Tipo", TipoAbitudine.entries, tipo, { it.etichetta }) {
+            Selettore(tr("Type", "Tipo"), TipoAbitudine.entries, tipo, { it.etichetta }) {
                 tipo = it; obiettivo = it.obiettivoTipico.toString(); unita = it.unita
                 if (nome.isBlank() || TipoAbitudine.entries.any { t -> t.etichetta == nome }) nome = it.etichetta
             }
-            Campo(nome, { nome = it }, "Nome", segnaposto = tipo.etichetta)
-            Campo(obiettivo, { obiettivo = it.filter(Char::isDigit).take(6) }, "Obiettivo giornaliero", numerico = true)
-            Campo(unita, { unita = it }, "Unità")
+            Campo(nome, { nome = it }, tr("Name", "Nome"), segnaposto = tipo.etichetta)
+            Campo(obiettivo, { obiettivo = it.filter(Char::isDigit).take(6) }, tr("Daily target", "Obiettivo giornaliero"), numerico = true)
+            Campo(unita, { unita = it }, tr("Unit", "Unità"))
         }
     }
     modAllenamento?.let { a ->
@@ -138,20 +139,20 @@ fun SaluteSchermata(vm: AppViewModel, indietro: () -> Unit) {
         var min by remember(a) { mutableStateOf(a.minuti.toString()) }
         var giorno by remember(a) { mutableStateOf(LocalDate.ofEpochDay(a.giorno)) }
         var note by remember(a) { mutableStateOf(a.note ?: "") }
-        Modulo(if (a.id == 0L) "Nuovo allenamento" else "Modifica allenamento", salvabile = (min.toIntOrNull() ?: 0) > 0, onChiudi = { modAllenamento = null },
+        Modulo(if (a.id == 0L) tr("New workout", "Nuovo allenamento") else tr("Edit workout", "Modifica allenamento"), salvabile = (min.toIntOrNull() ?: 0) > 0, onChiudi = { modAllenamento = null },
             onElimina = if (a.id != 0L) ({ vm.elimina(a); modAllenamento = null }) else null,
             onSalva = { vm.salva(a.copy(tipo = tipo, minuti = min.toInt(), giorno = giorno.toEpochDay(), note = note.trim().ifBlank { null })); modAllenamento = null }) {
-            Selettore("Attività", TipoAllenamento.entries, tipo, { it.etichetta }) { tipo = it }
-            Campo(min, { min = it.filter(Char::isDigit).take(4) }, "Durata (minuti)", numerico = true)
-            CampoData("Giorno", giorno, { if (it != null) giorno = it })
-            Campo(note, { note = it }, "Note (es. 5 km)")
-            Text("Calorie stimate: ~${(min.toIntOrNull() ?: 0) * tipo.kcalMinuto} kcal", fontSize = 12.sp, color = C.Tenue)
+            Selettore(tr("Activity", "Attività"), TipoAllenamento.entries, tipo, { it.etichetta }) { tipo = it }
+            Campo(min, { min = it.filter(Char::isDigit).take(4) }, tr("Duration (minutes)", "Durata (minuti)"), numerico = true)
+            CampoData(tr("Day", "Giorno"), giorno, { if (it != null) giorno = it })
+            Campo(note, { note = it }, tr("Notes (e.g. 5 km)", "Note (es. 5 km)"))
+            Text(tr("Estimated calories: ~${(min.toIntOrNull() ?: 0) * tipo.kcalMinuto} kcal", "Calorie stimate: ~${(min.toIntOrNull() ?: 0) * tipo.kcalMinuto} kcal"), fontSize = 12.sp, color = C.Tenue)
         }
     }
     valoreDa?.let { a ->
         var testo by remember(a) { mutableStateOf(Abitudini.valore(registro, a.id, oggi).toString()) }
         Modulo(a.nome, onChiudi = { valoreDa = null }, onSalva = { vm.registra(a, oggi, testo.toIntOrNull() ?: 0); valoreDa = null }) {
-            Campo(testo, { testo = it.filter(Char::isDigit).take(6) }, "Valore di oggi (${a.unita})", numerico = true)
+            Campo(testo, { testo = it.filter(Char::isDigit).take(6) }, tr("Today's value (${a.unita})", "Valore di oggi (${a.unita})"), numerico = true)
         }
     }
 }

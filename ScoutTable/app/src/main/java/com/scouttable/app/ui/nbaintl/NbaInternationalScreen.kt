@@ -1,6 +1,8 @@
 // Copyright © Roberto Di Flumeri
 package com.scouttable.app.ui.nbaintl
 
+import com.scouttable.app.i18n.tr
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -93,7 +95,7 @@ fun NbaInternationalScreen(padding: PaddingValues) {
         scope.launch {
             val fresh = runCatching { repository.refresh() }.getOrNull()
             busy = false
-            if (fresh == null) message = "Aggiornamento non riuscito (Wikipedia non raggiungibile): restano i dati salvati."
+            if (fresh == null) message = tr("Update failed (Wikipedia unreachable): saved data is kept.", "Aggiornamento non riuscito (Wikipedia non raggiungibile): restano i dati salvati.")
             else snapshot = fresh
         }
     }
@@ -121,12 +123,12 @@ fun NbaInternationalScreen(padding: PaddingValues) {
             Column(modifier = Modifier.padding(top = 16.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("NBA vs squadre internazionali", style = MaterialTheme.typography.titleMedium)
+                        Text(tr("NBA vs international teams", "NBA vs squadre internazionali"), style = MaterialTheme.typography.titleMedium)
                         val current = snapshot
                         Text(
-                            if (current == null) "Download dei dati da Wikipedia in corso…"
-                            else "Aggiornato il ${SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.ITALIAN).format(Date(current.updatedAt))} · " +
-                                "${current.matches.size} partite",
+                            if (current == null) tr("Downloading data from Wikipedia…", "Download dei dati da Wikipedia in corso…")
+                            else tr("Updated on ${SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.ITALIAN).format(Date(current.updatedAt))} · ", "Aggiornato il ${SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.ITALIAN).format(Date(current.updatedAt))} · ") +
+                                tr("${current.matches.size} games", "${current.matches.size} partite"),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -134,10 +136,10 @@ fun NbaInternationalScreen(padding: PaddingValues) {
                     Button(enabled = !busy, onClick = { refresh() }) {
                         Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Aggiorna")
+                        Text(tr("Update", "Aggiorna"))
                     }
                 }
-                if (busy) LoadingBar(label = "Lettura partite e stemmi da Wikipedia…", modifier = Modifier.padding(top = 12.dp))
+                if (busy) LoadingBar(label = tr("Reading games and crests from Wikipedia…", "Lettura partite e stemmi da Wikipedia…"), modifier = Modifier.padding(top = 12.dp))
                 message?.let {
                     Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
                 }
@@ -145,17 +147,17 @@ fun NbaInternationalScreen(padding: PaddingValues) {
         }
 
         if (!loaded) {
-            item(key = "loading") { LoadingBar(label = "Caricamento…", modifier = Modifier.padding(top = 16.dp)) }
+            item(key = "loading") { LoadingBar(label = tr("Loading…", "Caricamento…"), modifier = Modifier.padding(top = 16.dp)) }
             return@LazyColumn
         }
 
         if (topNba != null || topIntl != null) {
             item(key = "records") {
                 Column(modifier = Modifier.padding(top = 12.dp)) {
-                    Text("Record di vittorie", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                    Text(tr("Wins record", "Record di vittorie"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
                     if (matches.isNotEmpty()) NbaVsWorldCard(nbaWins, matches.size - nbaWins)
-                    topNba?.let { RecordHolderCard("Squadra NBA con più vittorie", it) }
-                    topIntl?.let { RecordHolderCard("Squadra internazionale con più vittorie contro la NBA", it) }
+                    topNba?.let { RecordHolderCard(tr("NBA team with the most wins", "Squadra NBA con più vittorie"), it) }
+                    topIntl?.let { RecordHolderCard(tr("International team with the most wins against the NBA", "Squadra internazionale con più vittorie contro la NBA"), it) }
                 }
             }
         }
@@ -163,20 +165,20 @@ fun NbaInternationalScreen(padding: PaddingValues) {
         item(key = "filters") {
             Column(modifier = Modifier.padding(top = 12.dp)) {
                 Row {
-                    FilterChip(selected = !showNba, onClick = { showNba = false; expanded = null }, label = { Text("Squadre internazionali") })
+                    FilterChip(selected = !showNba, onClick = { showNba = false; expanded = null }, label = { Text(tr("International teams", "Squadre internazionali")) })
                     Spacer(modifier = Modifier.width(8.dp))
-                    FilterChip(selected = showNba, onClick = { showNba = true; expanded = null }, label = { Text("Squadre NBA") })
+                    FilterChip(selected = showNba, onClick = { showNba = true; expanded = null }, label = { Text(tr("NBA teams", "Squadre NBA")) })
                 }
                 OutlinedTextField(
                     value = query,
                     onValueChange = { query = it },
-                    label = { Text("Cerca squadra") },
+                    label = { Text(tr("Search team", "Cerca squadra")) },
                     singleLine = true,
                     leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 )
                 Text(
-                    "Tocca una squadra per vedere l'albo d'oro delle sue partite.",
+                    tr("Tap a team to see the record of its games.", "Tocca una squadra per vedere l'albo d'oro delle sue partite."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 8.dp, bottom = 4.dp),
@@ -201,7 +203,7 @@ fun NbaInternationalScreen(padding: PaddingValues) {
         if (snapshot != null && visible.isEmpty()) {
             item(key = "empty") {
                 Text(
-                    "Nessuna squadra corrisponde alla ricerca.",
+                    tr("No team matches the search.", "Nessuna squadra corrisponde alla ricerca."),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().padding(top = 24.dp),
@@ -210,7 +212,7 @@ fun NbaInternationalScreen(padding: PaddingValues) {
         }
         item(key = "footer") {
             Text(
-                "Fonte: en.wikipedia.org · ${NbaInternationalRepository.PAGE_TITLE} · © Roberto Di Flumeri",
+                tr("Source: en.wikipedia.org · ${NbaInternationalRepository.PAGE_TITLE} · © Roberto Di Flumeri", "Fonte: en.wikipedia.org · ${NbaInternationalRepository.PAGE_TITLE} · © Roberto Di Flumeri"),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -243,18 +245,18 @@ private fun NbaVsWorldCard(nbaWins: Int, worldWins: Int) {
                 .background(Brush.linearGradient(listOf(Color(0xFF1D428A), Color(0xFF7C2D12))))
                 .padding(12.dp),
         ) {
-            Text("NBA vs Mondo · $total partite", style = MaterialTheme.typography.labelSmall, color = Color.White.copy(alpha = 0.8f))
+            Text(tr("NBA vs World · $total games", "NBA vs Mondo · $total partite"), style = MaterialTheme.typography.labelSmall, color = Color.White.copy(alpha = 0.8f))
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text("NBA", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = Color.White)
-                    Text("$nbaPct% vittorie", style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.8f))
+                    Text(tr("$nbaPct% wins", "$nbaPct% vittorie"), style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.8f))
                 }
                 Text("$nbaWins", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = ScoutGreen)
                 Text(" – ", style = MaterialTheme.typography.headlineSmall, color = Color.White)
                 Text("$worldWins", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = Color(0xFFFFB300))
                 Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.End) {
-                    Text("🌍 Mondo", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = Color.White)
-                    Text("$worldPct% vittorie", style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.8f))
+                    Text(tr("🌍 World", "🌍 Mondo"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = Color.White)
+                    Text(tr("$worldPct% wins", "$worldPct% vittorie"), style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.8f))
                 }
             }
             Row(modifier = Modifier.fillMaxWidth().padding(top = 8.dp).height(8.dp).clip(RoundedCornerShape(4.dp))) {
@@ -283,7 +285,7 @@ private fun RecordHolderCard(title: String, record: IntlTeamRecord) {
             Column(modifier = Modifier.weight(1f).padding(start = 12.dp)) {
                 Text(title, style = MaterialTheme.typography.labelSmall, color = Color.White.copy(alpha = 0.8f))
                 Text(teamTitle(record.team, record.isNba), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = Color.White)
-                Text("${record.games} partite · ${record.losses} sconfitte", style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.8f))
+                Text(tr("${record.games} games · ${record.losses} losses", "${record.games} partite · ${record.losses} sconfitte"), style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.8f))
             }
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("${record.wins}", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = ScoutGreen)
@@ -320,7 +322,7 @@ private fun TeamRecordCard(position: Int, record: IntlTeamRecord, expanded: Bool
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        "${record.games} partite · ${record.wins} V – ${record.losses} S",
+                        tr("${record.games} games · ${record.wins} W – ${record.losses} L", "${record.games} partite · ${record.wins} V – ${record.losses} S"),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -331,15 +333,15 @@ private fun TeamRecordCard(position: Int, record: IntlTeamRecord, expanded: Bool
                 }
                 Icon(
                     if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                    contentDescription = if (expanded) "Chiudi albo d'oro" else "Apri albo d'oro",
+                    contentDescription = if (expanded) tr("Close record", "Chiudi albo d'oro") else tr("Open record", "Apri albo d'oro"),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             AnimatedVisibility(visible = expanded) {
                 Column(modifier = Modifier.padding(top = 8.dp)) {
-                    Text("Albo d'oro", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                    Text(tr("Roll of honour", "Albo d'oro"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
                     if (matches.isEmpty()) {
-                        Text("Partite non disponibili.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(tr("Games not available.", "Partite non disponibili."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     matches.forEach { MatchLine(it, record.isNba) }
                 }
@@ -384,7 +386,7 @@ private fun MatchLine(match: IntlMatch, forNba: Boolean) {
             )
         }
         Text(
-            "$own–$other" + if (match.overtime) " dts" else "",
+            "$own–$other" + if (match.overtime) tr(" OT", " dts") else "",
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.Bold,
             color = if (won) ScoutGreen else LossRed,

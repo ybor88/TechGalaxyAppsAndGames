@@ -68,15 +68,6 @@ object AwardCatalog {
             Sport.CALCIO, "fifa-world-player-women", "FIFA World Player of the Year femminile", "it",
             "FIFA World Player of the Year", women = true, tableIndex = 1,
         ),
-        // Sport individuali: albo d'oro dei campioni del mondo (Detentori di Lotta, MotoGP, F1).
-        AwardDef(Sport.FORMULA1, "f1-campioni", "Campioni del mondo piloti", "it", "Campionato mondiale piloti di Formula 1", women = false),
-        // Albo d'oro del motomondiale: una tabella piloti per classe; la 14ª è la MotoGP (dal 2002),
-        // la 6ª la Classe 500 (1949-2001), la classe regina prima della MotoGP.
-        AwardDef(Sport.MOTOGP, "motogp-campioni", "Campioni MotoGP (dal 2002)", "it", "Albo d'oro del motomondiale", women = false, tableIndex = 13),
-        AwardDef(Sport.MOTOGP, "classe500-campioni", "Campioni Classe 500 (1949-2001)", "it", "Albo d'oro del motomondiale", women = false, tableIndex = 5),
-        AwardDef(Sport.PUGILATO, "pesi-massimi-campioni", "Campioni del mondo pesi massimi", "it", "Campioni del mondo dei pesi massimi di pugilato", women = false),
-        // it.wikipedia non ha un albo d'oro MMA: solo i campioni in carica per organizzazione (UFC, Bellator...).
-        AwardDef(Sport.MMA, "mma-pesi-massimi-campioni", "Campioni in carica pesi massimi (UFC, Bellator…)", "it", "Pesi massimi (MMA)", women = false),
     )
 
     fun forSport(sport: Sport): List<AwardDef> = all.filter { it.sport == sport }

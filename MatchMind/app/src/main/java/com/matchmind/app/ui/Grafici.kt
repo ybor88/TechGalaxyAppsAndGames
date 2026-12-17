@@ -34,10 +34,11 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.max
+import com.matchmind.app.i18n.tr
 
 // Grafici disegnati con Canvas: andamento mensile e saldo nel tempo. © Roberto Di Flumeri
 
-private val formatoMese = DateTimeFormatter.ofPattern("MMM yy", Locale.ITALY)
+private val formatoMese get() = DateTimeFormatter.ofPattern("MMM yy", linguaDate)
 
 private fun compatto(v: Double): String = when {
     abs(v) >= 10_000 -> String.format(Locale.ITALY, "%.0fk", v / 1000)
@@ -64,9 +65,9 @@ fun GraficoMensile(mesi: List<Mese>, modifier: Modifier = Modifier) {
     val ultimi = mesi.takeLast(12)
     val misura = rememberTextMeasurer()
     val stileAsse = TextStyle(color = Colori.Tenue, fontSize = 10.sp)
-    val descrizione = ultimi.joinToString("; ") { "${it.mese.format(formatoMese)}: incassati ${it.incassato.euro()}, persi ${it.perso.euro()}" }
+    val descrizione = ultimi.joinToString("; ") { tr("${it.mese.format(formatoMese)}: collected ${it.incassato.euro()}, lost ${it.perso.euro()}", "${it.mese.format(formatoMese)}: incassati ${it.incassato.euro()}, persi ${it.perso.euro()}") }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Canvas(Modifier.fillMaxWidth().height(220.dp).semantics { contentDescription = "Andamento mensile. $descrizione" }) {
+        Canvas(Modifier.fillMaxWidth().height(220.dp).semantics { contentDescription = tr("Monthly trend. $descrizione", "Andamento mensile. $descrizione") }) {
             val margineSx = 40.dp.toPx()
             val margineBasso = 22.dp.toPx()
             val altezza = size.height - margineBasso
@@ -99,7 +100,7 @@ fun GraficoMensile(mesi: List<Mese>, modifier: Modifier = Modifier) {
                 drawText(testo, topLeft = Offset(centro - testo.size.width / 2, altezza + 4.dp.toPx()))
             }
         }
-        Legenda("Incassato" to Colori.Verde, "Perso" to Colori.Rosso, "Netto" to Colori.Testo)
+        Legenda(tr("Collected", "Incassato") to Colori.Verde, tr("Lost", "Perso") to Colori.Rosso, tr("Net", "Netto") to Colori.Testo)
     }
 }
 
@@ -110,7 +111,7 @@ fun GraficoSaldo(punti: List<Pair<Long, Double>>, modifier: Modifier = Modifier)
     val stileAsse = TextStyle(color = Colori.Tenue, fontSize = 10.sp)
     val finale = punti.lastOrNull()?.second ?: 0.0
     val colore = if (finale >= 0) Colori.Verde else Colori.Rosso
-    Canvas(modifier.fillMaxWidth().height(180.dp).semantics { contentDescription = "Andamento del saldo: ora ${finale.euro()}" }) {
+    Canvas(modifier.fillMaxWidth().height(180.dp).semantics { contentDescription = tr("Balance trend: now ${finale.euro()}", "Andamento del saldo: ora ${finale.euro()}") }) {
         if (punti.size < 2) return@Canvas
         val margineSx = 40.dp.toPx()
         val valori = punti.map { it.second }

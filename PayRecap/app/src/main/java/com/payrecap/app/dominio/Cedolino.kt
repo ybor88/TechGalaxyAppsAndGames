@@ -107,10 +107,13 @@ fun nomeMese(mese: Int): String = MESI.getOrElse(mese - 1) { tr("Month $mese", "
 
 fun nomeMeseBreve(mese: Int): String = nomeMese(mese).take(3)
 
-/** Indice 1..12 del mese a partire dal nome italiano (anche abbreviato), null se non riconosciuto. */
+/**
+ * Indice 1..12 del mese a partire dal nome italiano (anche abbreviato), null se non riconosciuto.
+ * I cedolini sono in italiano qualunque sia la lingua dell'app: si cerca sempre nei nomi italiani.
+ */
 fun meseDaNome(testo: String): Int? {
     val t = testo.lowercase().trim().trimEnd('.')
     if (t.length < 3) return null
-    val idx = MESI.indexOfFirst { it.lowercase().startsWith(t) }
+    val idx = MESI_IT.indexOfFirst { it.lowercase().startsWith(t) }
     return if (idx >= 0) idx + 1 else null
 }

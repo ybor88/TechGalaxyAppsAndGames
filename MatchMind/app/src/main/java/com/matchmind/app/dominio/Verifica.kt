@@ -3,6 +3,7 @@ package com.matchmind.app.dominio
 import java.time.Instant
 import java.time.YearMonth
 import java.time.ZoneId
+import com.matchmind.app.i18n.tr
 
 /**
  * Verifica delle schedine sui risultati reali e contabilità del credito virtuale.
@@ -16,10 +17,13 @@ import java.time.ZoneId
  */
 enum class EsitoSelezione { IN_ATTESA, VINTA, PERSA, NULLA }
 
-enum class StatoSchedina(val etichetta: String) {
-    IN_CORSO("In attesa"), VINTA("Vinta"), PERSA("Persa"), RIMBORSATA("Rimborsata"),
+enum class StatoSchedina(private val etichettaF: () -> String) {
+    IN_CORSO({ tr("Pending", "In attesa") }), VINTA({ tr("Won", "Vinta") }), PERSA({ tr("Lost", "Persa") }), RIMBORSATA({ tr("Refunded", "Rimborsata") }),
     /** Chiusa in anticipo con il cashout (solo bollette vecchie: la funzione non esiste più). */
-    CASHOUT("Cashout"),
+    CASHOUT({ "Cashout" }),
+    ;
+    val etichetta: String get() = etichettaF()
+
 }
 
 object Verifica {
@@ -70,9 +74,12 @@ object Verifica {
 
 // ── Contabilità ───────────────────────────────────────────────────────────────
 
-enum class TipoMovimento(val etichetta: String) {
-    RICARICA("Ricarica"), AZZERAMENTO("Azzeramento"), PUNTATA("Puntata"), VINCITA("Vincita"), RIMBORSO("Rimborso"),
-    CASHOUT("Cashout"),
+enum class TipoMovimento(private val etichettaF: () -> String) {
+    RICARICA({ tr("Top up", "Ricarica") }), AZZERAMENTO({ tr("Reset", "Azzeramento") }), PUNTATA({ tr("Stake", "Puntata") }), VINCITA({ tr("Win", "Vincita") }), RIMBORSO({ tr("Refund", "Rimborso") }),
+    CASHOUT({ "Cashout" }),
+    ;
+    val etichetta: String get() = etichettaF()
+
 }
 
 data class Movimento(val data: Long, val tipo: TipoMovimento, val importo: Double, val schedinaId: Long? = null)

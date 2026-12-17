@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import signatures
+from ..i18n import tr
 
 EXECUTABLE_EXTENSIONS = {
     ".exe", ".dll", ".scr", ".bat", ".cmd", ".vbs", ".js", ".ps1",
@@ -93,7 +94,7 @@ def scan_file(file_path) -> DetectionResult:
 
     try:
         if not path.is_file():
-            result.error = "File non trovato"
+            result.error = tr("File not found", "File non trovato")
             return result
 
         stat = path.stat()
@@ -103,14 +104,14 @@ def scan_file(file_path) -> DetectionResult:
         try:
             result.sha256 = sha256_of(path)
         except (PermissionError, OSError) as exc:
-            result.error = f"Impossibile leggere il file: {exc}"
+            result.error = tr("Cannot read the file", "Impossibile leggere il file") + f": {exc}"
             return result
 
         known = signatures.lookup_hash(result.sha256)
         if known:
             result.risk_score = 100
             result.threat_name = known
-            result.reasons.append("Hash corrispondente a firma nota nel database offline")
+            result.reasons.append(tr("Hash matches a known signature in the offline database", "Hash corrispondente a firma nota nel database offline"))
             result.verdict = "malicious"
             return result
 
@@ -119,16 +120,16 @@ def scan_file(file_path) -> DetectionResult:
 
         if name.lower() in AUTORUN_NAMES:
             score += 20
-            reasons.append("File autorun.inf rilevato")
+            reasons.append(tr("autorun.inf file detected", "File autorun.inf rilevato"))
 
         if _has_double_extension(name):
             score += 35
-            reasons.append("Doppia estensione sospetta (es. .pdf.exe)")
+            reasons.append(tr("Suspicious double extension (e.g. .pdf.exe)", "Doppia estensione sospetta (es. .pdf.exe)"))
 
         lowered = name.lower()
         if any(k in lowered for k in SUSPICIOUS_KEYWORDS) and ext in EXECUTABLE_EXTENSIONS:
             score += 15
-            reasons.append("Nome file contiene termini associati a software pirata/malevolo")
+            reasons.append(tr("File name contains terms linked to pirated/malicious software", "Nome file contiene termini associati a software pirata/malevolo"))
 
         if ext in EXECUTABLE_EXTENSIONS and stat.st_size > 0:
             try:
@@ -137,18 +138,18 @@ def scan_file(file_path) -> DetectionResult:
                 entropy = _shannon_entropy(sample)
                 if entropy >= 7.5:
                     score += 25
-                    reasons.append(f"Entropia elevata ({entropy:.2f}/8.0): possibile file impacchettato/offuscato")
+                    reasons.append(tr(f"High entropy ({entropy:.2f}/8.0): possibly packed/obfuscated file", f"Entropia elevata ({entropy:.2f}/8.0): possibile file impacchettato/offuscato"))
             except (PermissionError, OSError):
                 pass
 
         if ext in EXECUTABLE_EXTENSIONS and stat.st_size == 0:
             score += 10
-            reasons.append("Eseguibile di dimensione zero (anomalo)")
+            reasons.append(tr("Zero-size executable (anomalous)", "Eseguibile di dimensione zero (anomalo)"))
 
         parent_parts = {p.lower() for p in path.parts}
         if ext in EXECUTABLE_EXTENSIONS and ({"temp", "tmp"} & parent_parts):
             score += 10
-            reasons.append("Eseguibile in esecuzione da una cartella temporanea")
+            reasons.append(tr("Executable running from a temporary folder", "Eseguibile in esecuzione da una cartella temporanea"))
 
         score = min(score, 99)  # 100 reserved for confirmed signature matches
         result.risk_score = score

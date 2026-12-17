@@ -22,6 +22,7 @@ import com.lifehub.ai.ui.AppViewModel
 import com.lifehub.ai.ui.C
 import com.lifehub.ai.ui.componenti.*
 import java.time.YearMonth
+import com.lifehub.ai.i18n.tr
 
 @Composable
 fun ReportSchermata(vm: AppViewModel) {
@@ -38,30 +39,30 @@ fun ReportSchermata(vm: AppViewModel) {
         BarraTitolo("Report", Formati.meseAnno(oggi))
         Column(Modifier.padding(horizontal = 16.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Kpi("Saldo mese", Formati.euro(tot.saldoCent, true), if (tot.saldoCent >= 0) C.Verde else C.Rosso, Modifier.weight(1f))
-                Kpi("Attività fatte", "${fatte.sum()} in settimana", C.Blu, Modifier.weight(1f))
+                Kpi(tr("Month balance", "Saldo mese"), Formati.euro(tot.saldoCent, true), if (tot.saldoCent >= 0) C.Verde else C.Rosso, Modifier.weight(1f))
+                Kpi(tr("Tasks done", "Attività fatte"), tr("${fatte.sum()} this week", "${fatte.sum()} in settimana"), C.Blu, Modifier.weight(1f))
             }
             Spacer(Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Kpi("Abitudini", "${Abitudini.completamentoSettimana(s.abitudini, s.registro, oggi)}% in 7 gg", C.Rosa, Modifier.weight(1f))
-                Kpi("Allenamento", "${Report.minutiAllenamentoSettimana(s.allenamenti, oggi)} min in 7 gg", C.Teal, Modifier.weight(1f))
+                Kpi(tr("Habits", "Abitudini"), tr("${Abitudini.completamentoSettimana(s.abitudini, s.registro, oggi)}% in 7 days", "${Abitudini.completamentoSettimana(s.abitudini, s.registro, oggi)}% in 7 gg"), C.Rosa, Modifier.weight(1f))
+                Kpi(tr("Workout", "Allenamento"), tr("${Report.minutiAllenamentoSettimana(s.allenamenti, oggi)} min in 7 days", "${Report.minutiAllenamentoSettimana(s.allenamenti, oggi)} min in 7 gg"), C.Teal, Modifier.weight(1f))
             }
 
-            Sezione("Entrate e uscite (6 mesi)", Icons.Filled.ShowChart)
+            Sezione(tr("Income and expenses (6 months)", "Entrate e uscite (6 mesi)"), Icons.Filled.ShowChart)
             Scheda {
                 GraficoEntrateUscite(andamento.map { it.entrateCent / 100f }, andamento.map { it.usciteCent / 100f },
                     andamento.map { Formati.mesiBrevi[it.mese.monthValue - 1] })
                 Spacer(Modifier.height(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Punto(C.Verde); Text(" Entrate   ", fontSize = 12.sp, color = C.Tenue); Punto(C.Rosa); Text(" Uscite", fontSize = 12.sp, color = C.Tenue)
+                    Punto(C.Verde); Text(tr(" Income   ", " Entrate   "), fontSize = 12.sp, color = C.Tenue); Punto(C.Rosa); Text(tr(" Expenses", " Uscite"), fontSize = 12.sp, color = C.Tenue)
                     Spacer(Modifier.weight(1f))
                     val medio = andamento.filter { it.entrateCent > 0 }.map { it.risparmioPerc }.average().takeIf { !it.isNaN() }?.toInt()
-                    if (medio != null) Text("Risparmio medio $medio%", fontSize = 12.sp, color = C.Tenue)
+                    if (medio != null) Text(tr("Average savings $medio%", "Risparmio medio $medio%"), fontSize = 12.sp, color = C.Tenue)
                 }
             }
 
-            Sezione("Spese di ${Formati.mesi[oggi.monthValue - 1]}", Icons.Filled.PieChart)
-            if (cat.isEmpty()) Vuoto(Icons.Filled.PieChart, "Nessuna spesa registrata questo mese.")
+            Sezione(tr("${Formati.mesi[oggi.monthValue - 1].replaceFirstChar { it.uppercase() }} spending", "Spese di ${Formati.mesi[oggi.monthValue - 1]}"), Icons.Filled.PieChart)
+            if (cat.isEmpty()) Vuoto(Icons.Filled.PieChart, tr("No expenses recorded this month.", "Nessuna spesa registrata questo mese."))
             else Scheda {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(130.dp), contentAlignment = Alignment.Center) {
@@ -80,14 +81,14 @@ fun ReportSchermata(vm: AppViewModel) {
                     }
                 }
                 Spacer(Modifier.height(6.dp))
-                Text("Proiezione a fine mese: ${Formati.euro(Report.proiezioneUscite(s.movimenti, oggi), true)}", fontSize = 12.sp, color = C.Tenue)
+                Text(tr("Month-end projection: ${Formati.euro(Report.proiezioneUscite(s.movimenti, oggi), true)}", "Proiezione a fine mese: ${Formati.euro(Report.proiezioneUscite(s.movimenti, oggi), true)}"), fontSize = 12.sp, color = C.Tenue)
             }
 
-            Sezione("Attività completate questa settimana", Icons.Filled.TaskAlt)
+            Sezione(tr("Tasks completed this week", "Attività completate questa settimana"), Icons.Filled.TaskAlt)
             Scheda { GraficoBarre(fatte.map { it.toFloat() }, Formati.giorniBrevi, C.Blu, evidenzia = oggi.dayOfWeek.value - 1) }
 
-            Sezione("Consigli dell'assistente", Icons.Filled.Lightbulb)
-            if (consigli.isEmpty()) Vuoto(Icons.Filled.Lightbulb, "Tutto sotto controllo: nessun consiglio per ora.")
+            Sezione(tr("Assistant's tips", "Consigli dell'assistente"), Icons.Filled.Lightbulb)
+            if (consigli.isEmpty()) Vuoto(Icons.Filled.Lightbulb, tr("All under control: no tips for now.", "Tutto sotto controllo: nessun consiglio per ora."))
             consigli.forEach { c ->
                 val col = C.suggerimento(c.area)
                 Scheda(Modifier.padding(bottom = 8.dp), padding = 12, bordo = col.copy(alpha = .4f)) {

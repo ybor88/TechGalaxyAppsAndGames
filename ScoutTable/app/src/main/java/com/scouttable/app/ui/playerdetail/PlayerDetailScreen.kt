@@ -1,6 +1,8 @@
 // Copyright (c) Roberto Di Flumeri
 package com.scouttable.app.ui.playerdetail
 
+import com.scouttable.app.i18n.tr
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -82,15 +84,15 @@ fun PlayerDetailScreen(sport: Sport, playerId: String, onBack: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(current?.nome ?: "Giocatore") },
+                title = { Text(current?.nome ?: tr("Player", "Giocatore")) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Indietro")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Back", "Indietro"))
                     }
                 },
                 actions = {
                     IconButton(onClick = { showEditDialog = true }, enabled = current != null) {
-                        Icon(Icons.Default.Edit, contentDescription = "Modifica")
+                        Icon(Icons.Default.Edit, contentDescription = tr("Edit", "Modifica"))
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -142,7 +144,7 @@ private fun Header(player: Player, sport: Sport, rank: RankPosition?) {
                     Spacer(modifier = Modifier.padding(start = 6.dp))
                     Icon(
                         Icons.Default.Visibility,
-                        contentDescription = "Visionato dal vivo",
+                        contentDescription = tr("Scouted live", "Visionato dal vivo"),
                         tint = ScoutGreen,
                         modifier = Modifier.size(20.dp),
                     )
@@ -170,7 +172,7 @@ private fun Header(player: Player, sport: Sport, rank: RankPosition?) {
             // Posizione nella classifica dello sport (calcio: quella del ruolo) sul totale.
             if (rank != null) {
                 Text(
-                    "Classifica ${rank.label}: ${rank.position}/${rank.total}",
+                    tr("${rank.label} ranking: ${rank.position}/${rank.total}", "Classifica ${rank.label}: ${rank.position}/${rank.total}"),
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary,
@@ -201,14 +203,14 @@ private fun TwoLogoCard(player: Player, sport: Sport) {
             LogoColumn(
                 club = player.carrieraMigliore,
                 logoPath = player.logoPath ?: player.secondLogoPath.takeIf { sameClub },
-                title = if (sameClub) "Carriera e periodo migliore" else "Carriera migliore",
+                title = if (sameClub) tr("Career and best period", "Carriera e periodo migliore") else tr("Best career", "Carriera migliore"),
                 subtitle = if (sameClub) secondLogoSubtitle(player, sport) else null,
             )
             if (player.secondLogoClub.isNotBlank() && !sameClub) {
                 LogoColumn(
                     club = player.secondLogoClub,
                     logoPath = player.secondLogoPath,
-                    title = "Periodo migliore",
+                    title = tr("Best period", "Periodo migliore"),
                     subtitle = secondLogoSubtitle(player, sport),
                 )
             }
@@ -223,10 +225,10 @@ private fun secondLogoSubtitle(player: Player, sport: Sport): String {
             .joinToString(" · ")
     }
     val isPortiereCalcio = isPortiere(player.ruolo)
-    val golLabel = if (isPortiereCalcio) "gol subiti" else "gol"
+    val golLabel = if (isPortiereCalcio) tr("goals conceded", "gol subiti") else "gol"
     return listOf(
         player.secondLogoPeriodo,
-        "${player.secondLogoPresenze} presenze, ${player.secondLogoGol} $golLabel",
+        tr("${player.secondLogoPresenze} apps, ${player.secondLogoGol} $golLabel", "${player.secondLogoPresenze} presenze, ${player.secondLogoGol} $golLabel"),
     ).filter { it.isNotBlank() }.joinToString(" · ")
 }
 
@@ -253,7 +255,7 @@ private fun RowScope.LogoColumn(club: String, logoPath: String?, title: String, 
 
 @Composable
 private fun YouthClubsCard(giovanili: List<YouthClub>) {
-    SectionCard(title = "Giovanili") {
+    SectionCard(title = tr("Youth", "Giovanili")) {
         giovanili.forEach { club ->
             Text(
                 "${club.club} (${club.anni})",
@@ -267,15 +269,15 @@ private fun YouthClubsCard(giovanili: List<YouthClub>) {
 @Composable
 private fun NazionaleCalcioCard(player: Player) {
     val isPortiereCalcio = isPortiere(player.ruolo)
-    SectionCard(title = "Nazionale") {
+    SectionCard(title = tr("National team", "Nazionale")) {
         if (player.presenzeNazionale <= 0) {
-            Text("Nessun dato", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(tr("No data", "Nessun dato"), color = MaterialTheme.colorScheme.onSurfaceVariant)
         } else {
-            StatLine("Presenze", "${player.presenzeNazionale}")
+            StatLine(tr("Appearances", "Presenze"), "${player.presenzeNazionale}")
             if (isPortiereCalcio) {
-                StatLine("Gol subiti", "${player.golSubitiNazionale}")
+                StatLine(tr("Goals conceded", "Gol subiti"), "${player.golSubitiNazionale}")
             } else {
-                StatLine("Gol", "${player.punteggioNazionale}")
+                StatLine(tr("Goals", "Gol"), "${player.punteggioNazionale}")
             }
         }
     }
@@ -283,14 +285,14 @@ private fun NazionaleCalcioCard(player: Player) {
 
 @Composable
 private fun BasketStatsCard(player: Player) {
-    SectionCard(title = "Statistiche di carriera") {
-        if (player.effMedio > 0) StatLine("Eff medio", "${player.effMedio}")
+    SectionCard(title = tr("Career statistics", "Statistiche di carriera")) {
+        if (player.effMedio > 0) StatLine(tr("Average Eff", "Eff medio"), "${player.effMedio}")
         if (player.presenze > 0) {
             val mediaPunti = round(player.punteggio.toDouble() / player.presenze * 10) / 10
-            StatLine("Media punti", "$mediaPunti")
+            StatLine(tr("Points average", "Media punti"), "$mediaPunti")
             if (player.minutiCarriera > 0) {
                 val mediaMinuti = round(player.minutiCarriera.toDouble() / player.presenze * 10) / 10
-                StatLine("Media minuti", "$mediaMinuti")
+                StatLine(tr("Minutes average", "Media minuti"), "$mediaMinuti")
             }
         }
         if (player.college.isNotBlank()) StatLine("College", player.college)
@@ -299,16 +301,16 @@ private fun BasketStatsCard(player: Player) {
 
 @Composable
 private fun NazionaleBasketCard(player: Player) {
-    SectionCard(title = "Nazionale") {
+    SectionCard(title = tr("National team", "Nazionale")) {
         if (player.presenzeNazionale <= 0) {
-            Text("Nessun dato", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(tr("No data", "Nessun dato"), color = MaterialTheme.colorScheme.onSurfaceVariant)
         } else {
-            StatLine("Presenze", "${player.presenzeNazionale}")
+            StatLine(tr("Appearances", "Presenze"), "${player.presenzeNazionale}")
             val mediaPunti = round(player.punteggioNazionale.toDouble() / player.presenzeNazionale * 10) / 10
-            StatLine("Media punti", "$mediaPunti")
+            StatLine(tr("Points average", "Media punti"), "$mediaPunti")
             if (player.minutiNazionale > 0) {
                 val mediaMinuti = round(player.minutiNazionale.toDouble() / player.presenzeNazionale * 10) / 10
-                StatLine("Media minuti", "$mediaMinuti")
+                StatLine(tr("Minutes average", "Media minuti"), "$mediaMinuti")
             }
         }
     }

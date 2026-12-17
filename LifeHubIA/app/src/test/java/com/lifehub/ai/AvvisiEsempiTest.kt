@@ -5,11 +5,15 @@ import com.lifehub.ai.dominio.*
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 import java.time.LocalDate
 import java.time.LocalDateTime
 
 class AvvisiEsempiTest {
+
+    /** I testi attesi sono quelli italiani. */
+    @Before fun lingua() { com.lifehub.ai.i18n.L10n.lang = "it" }
     private val oggi = LocalDate.of(2026, 12, 4)
 
     @Test fun promemoriaQuindiciMinutiPrima() {

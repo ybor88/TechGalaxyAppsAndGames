@@ -4,13 +4,18 @@ package com.lifehub.ai.dominio
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import java.time.LocalDate
+import com.lifehub.ai.i18n.tr
 
-enum class CategoriaImpegno(val etichetta: String) {
-    LAVORO("Lavoro"), PERSONALE("Personale"), SALUTE("Salute"), FAMIGLIA("Famiglia"), STUDIO("Studio"), ALTRO("Altro")
+enum class CategoriaImpegno(private val etichettaF: () -> String) {
+    LAVORO({ tr("Work", "Lavoro") }), PERSONALE({ tr("Personal", "Personale") }), SALUTE({ tr("Health", "Salute") }), FAMIGLIA({ tr("Family", "Famiglia") }), STUDIO({ tr("Study", "Studio") }), ALTRO({ tr("Other", "Altro") })
+    ;
+    val etichetta: String get() = etichettaF()
 }
 
-enum class Ricorrenza(val etichetta: String) {
-    NESSUNA("Mai"), GIORNALIERA("Ogni giorno"), SETTIMANALE("Ogni settimana"), MENSILE("Ogni mese"), ANNUALE("Ogni anno")
+enum class Ricorrenza(private val etichettaF: () -> String) {
+    NESSUNA({ tr("Never", "Mai") }), GIORNALIERA({ tr("Every day", "Ogni giorno") }), SETTIMANALE({ tr("Every week", "Ogni settimana") }), MENSILE({ tr("Every month", "Ogni mese") }), ANNUALE({ tr("Every year", "Ogni anno") })
+    ;
+    val etichetta: String get() = etichettaF()
 }
 
 /** Impegno in agenda: riunione, appuntamento, promemoria. minuti = null → tutto il giorno. */
@@ -35,7 +40,10 @@ data class Impegno(
     fun completatoIl(g: Long) = completato && (ricorrenza == Ricorrenza.NESSUNA || giornoCompletato == g)
 }
 
-enum class Priorita(val etichetta: String, val peso: Int) { BASSA("Bassa", 1), MEDIA("Media", 2), ALTA("Alta", 3) }
+enum class Priorita(private val etichettaF: () -> String, val peso: Int) { BASSA({ tr("Low", "Bassa") }, 1), MEDIA({ tr("Medium", "Media") }, 2), ALTA({ tr("High", "Alta") }, 3)
+    ;
+    val etichetta: String get() = etichettaF()
+}
 
 /** Attività (to-do) con progetto facoltativo. */
 @Entity(tableName = "attivita")
@@ -53,11 +61,14 @@ data class Attivita(
 
 enum class TipoMovimento { ENTRATA, USCITA }
 
-enum class CategoriaSpesa(val etichetta: String, val essenziale: Boolean) {
-    CASA("Casa", true), SPESA("Spesa alimentare", true), BOLLETTE("Bollette", true), TRASPORTI("Trasporti", true),
-    SALUTE("Salute", true), ABBONAMENTI("Abbonamenti", false), RISTORANTI("Ristoranti e bar", false),
-    SVAGO("Svago", false), SHOPPING("Shopping", false), ISTRUZIONE("Istruzione", true), ALTRO("Altro", false),
-    STIPENDIO("Stipendio", true), ENTRATE_EXTRA("Altre entrate", true);
+enum class CategoriaSpesa(private val etichettaF: () -> String, val essenziale: Boolean) {
+    CASA({ tr("Home", "Casa") }, true), SPESA({ tr("Groceries", "Spesa alimentare") }, true), BOLLETTE({ tr("Bills", "Bollette") }, true), TRASPORTI({ tr("Transport", "Trasporti") }, true),
+    SALUTE({ tr("Health", "Salute") }, true), ABBONAMENTI({ tr("Subscriptions", "Abbonamenti") }, false), RISTORANTI({ tr("Restaurants and bars", "Ristoranti e bar") }, false),
+    SVAGO({ tr("Leisure", "Svago") }, false), SHOPPING({ tr("Shopping", "Shopping") }, false), ISTRUZIONE({ tr("Education", "Istruzione") }, true), ALTRO({ tr("Other", "Altro") }, false),
+    STIPENDIO({ tr("Salary", "Stipendio") }, true), ENTRATE_EXTRA({ tr("Other income", "Altre entrate") }, true)
+    ;
+    val etichetta: String get() = etichettaF()
+
 
     companion object {
         val uscite = entries.filter { it != STIPENDIO && it != ENTRATE_EXTRA }
@@ -84,10 +95,12 @@ data class Budget(
     val limiteCent: Long,
 )
 
-enum class TipoDocumento(val etichetta: String, val preavvisoTipico: Int) {
-    CIE("Carta d'identità", 60), PATENTE("Patente", 60), PASSAPORTO("Passaporto", 90), SPID("SPID", 30),
-    TESSERA_SANITARIA("Tessera sanitaria", 30), BOLLETTA("Bolletta", 7), ASSICURAZIONE("Assicurazione", 30),
-    REVISIONE("Revisione auto", 30), BOLLO("Bollo auto", 15), CONTRATTO("Contratto", 30), ALTRO("Altro", 15)
+enum class TipoDocumento(private val etichettaF: () -> String, val preavvisoTipico: Int) {
+    CIE({ tr("ID card", "Carta d'identità") }, 60), PATENTE({ tr("Driving licence", "Patente") }, 60), PASSAPORTO({ tr("Passport", "Passaporto") }, 90), SPID({ "SPID" }, 30),
+    TESSERA_SANITARIA({ tr("Health card", "Tessera sanitaria") }, 30), BOLLETTA({ tr("Bill", "Bolletta") }, 7), ASSICURAZIONE({ tr("Insurance", "Assicurazione") }, 30),
+    REVISIONE({ tr("Car inspection", "Revisione auto") }, 30), BOLLO({ tr("Car tax", "Bollo auto") }, 15), CONTRATTO({ tr("Contract", "Contratto") }, 30), ALTRO({ tr("Other", "Altro") }, 15)
+    ;
+    val etichetta: String get() = etichettaF()
 }
 
 /** Documento importante con scadenza e giorni di preavviso. */
@@ -103,10 +116,13 @@ data class Documento(
     val note: String? = null,
 )
 
-enum class TipoAbitudine(val etichetta: String, val unita: String, val obiettivoTipico: Int) {
-    ACQUA("Bere acqua", "bicchieri", 8), PASSI("Passi", "passi", 8000), SONNO("Sonno", "ore", 8),
-    MEDITAZIONE("Meditazione", "minuti", 10), LETTURA("Lettura", "pagine", 20), FRUTTA("Frutta e verdura", "porzioni", 5),
-    PERSONALIZZATA("Abitudine", "volte", 1)
+enum class TipoAbitudine(private val etichettaF: () -> String, private val unitaF: () -> String, val obiettivoTipico: Int) {
+    ACQUA({ tr("Drink water", "Bere acqua") }, { tr("glasses", "bicchieri") }, 8), PASSI({ tr("Steps", "Passi") }, { tr("steps", "passi") }, 8000), SONNO({ tr("Sleep", "Sonno") }, { tr("hours", "ore") }, 8),
+    MEDITAZIONE({ tr("Meditation", "Meditazione") }, { tr("minutes", "minuti") }, 10), LETTURA({ tr("Reading", "Lettura") }, { tr("pages", "pagine") }, 20), FRUTTA({ tr("Fruit and veg", "Frutta e verdura") }, { tr("portions", "porzioni") }, 5),
+    PERSONALIZZATA({ tr("Habit", "Abitudine") }, { tr("times", "volte") }, 1)
+    ;
+    val etichetta: String get() = etichettaF()
+    val unita: String get() = unitaF()
 }
 
 /** Abitudine quotidiana con obiettivo (es. 8 bicchieri d'acqua). */
@@ -123,8 +139,10 @@ data class Abitudine(
 @Entity(tableName = "registro_abitudini", primaryKeys = ["abitudineId", "giorno"])
 data class RegistroAbitudine(val abitudineId: Long, val giorno: Long, val valore: Int)
 
-enum class TipoAllenamento(val etichetta: String, val kcalMinuto: Int) {
-    CAMMINATA("Camminata", 4), CORSA("Corsa", 10), PALESTRA("Palestra", 7), BICI("Bici", 8), NUOTO("Nuoto", 9), YOGA("Yoga", 3), ALTRO("Altro", 5)
+enum class TipoAllenamento(private val etichettaF: () -> String, val kcalMinuto: Int) {
+    CAMMINATA({ tr("Walk", "Camminata") }, 4), CORSA({ tr("Run", "Corsa") }, 10), PALESTRA({ tr("Gym", "Palestra") }, 7), BICI({ tr("Bike", "Bici") }, 8), NUOTO({ tr("Swimming", "Nuoto") }, 9), YOGA({ "Yoga" }, 3), ALTRO({ tr("Other", "Altro") }, 5)
+    ;
+    val etichetta: String get() = etichettaF()
 }
 
 @Entity(tableName = "allenamenti")
@@ -138,7 +156,10 @@ data class Allenamento(
     val kcal get() = minuti * tipo.kcalMinuto
 }
 
-enum class AreaObiettivo(val etichetta: String) { FINANZE("Finanze"), SALUTE("Salute"), CARRIERA("Carriera"), STUDIO("Studio"), PERSONALE("Personale") }
+enum class AreaObiettivo(private val etichettaF: () -> String) { FINANZE({ tr("Finances", "Finanze") }), SALUTE({ tr("Health", "Salute") }), CARRIERA({ tr("Career", "Carriera") }), STUDIO({ tr("Study", "Studio") }), PERSONALE({ tr("Personal", "Personale") })
+    ;
+    val etichetta: String get() = etichettaF()
+}
 
 /** Obiettivo misurabile (es. risparmiare 1.000 €, correre 100 km). */
 @Entity(tableName = "obiettivi")

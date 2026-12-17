@@ -31,6 +31,7 @@ import com.example.sentinelai.ui.theme.SentinelText
 import com.example.sentinelai.ui.theme.SentinelTextDim
 import com.example.sentinelai.ui.theme.SentinelWarning
 import com.example.sentinelai.viewmodel.SentinelViewModel
+import com.example.sentinelai.i18n.tr
 
 @Composable
 fun PrivacyScreen(viewModel: SentinelViewModel) {
@@ -46,17 +47,17 @@ fun PrivacyScreen(viewModel: SentinelViewModel) {
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-            ScreenHeader("Privacy e Controllo", "Stato di sicurezza del dispositivo e audit dei permessi")
+            ScreenHeader(tr("Privacy & Control", "Privacy e Controllo"), tr("Device security status and permission audit", "Stato di sicurezza del dispositivo e audit dei permessi"))
         }
 
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                StatusCard("Blocco schermo", screenLock, Modifier.weight(1f))
+                StatusCard(tr("Screen lock", "Blocco schermo"), screenLock, Modifier.weight(1f))
                 StatusCard("Play Protect", playProtect, Modifier.weight(1f))
             }
         }
 
-        item { SectionTitle("App installate — permessi sensibili") }
+        item { SectionTitle(tr("Installed apps — sensitive permissions", "App installate — permessi sensibili")) }
 
         items(apps) { app ->
             Card(
@@ -75,12 +76,12 @@ fun PrivacyScreen(viewModel: SentinelViewModel) {
                             modifier = Modifier.padding(top = 4.dp)
                         )
                     } else {
-                        Text("Nessun permesso sensibile", color = SentinelOk, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
+                        Text(tr("No sensitive permissions", "Nessun permesso sensibile"), color = SentinelOk, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
                     }
                     OutlinedButton(
                         onClick = { viewModel.openAppDetails(app.packageName) },
                         modifier = Modifier.padding(top = 8.dp)
-                    ) { Text("Dettagli app") }
+                    ) { Text(tr("App details", "Dettagli app")) }
                 }
             }
         }
@@ -101,7 +102,13 @@ private fun StatusCard(label: String, status: String, modifier: Modifier = Modif
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
             Text(label, color = SentinelTextDim, fontSize = 12.sp)
-            Text(status.replaceFirstChar { it.uppercase() }, color = color, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            Text(
+                when (status) {
+                    "attivo" -> tr("Active", "Attivo")
+                    "disattivato" -> tr("Off", "Disattivato")
+                    "non disponibile" -> tr("Not available", "Non disponibile")
+                    else -> tr("Unknown", "Sconosciuto")
+                }, color = color, fontSize = 15.sp, fontWeight = FontWeight.Bold)
         }
     }
 }

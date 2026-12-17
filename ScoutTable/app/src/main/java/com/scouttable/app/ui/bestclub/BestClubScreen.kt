@@ -1,6 +1,8 @@
 // Copyright © Roberto Di Flumeri
 package com.scouttable.app.ui.bestclub
 
+import com.scouttable.app.i18n.tr
+
 import com.scouttable.app.ui.common.GenderTabs
 import com.scouttable.app.ui.common.ofGender
 import androidx.compose.foundation.background
@@ -79,7 +81,7 @@ fun BestClubScreen(sport: Sport, padding: PaddingValues) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                "Classifica per carriera migliore / club",
+                tr("Ranking by best career / club", "Classifica per carriera migliore / club"),
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.weight(1f),
             )
@@ -92,13 +94,13 @@ fun BestClubScreen(sport: Sport, padding: PaddingValues) {
             item(key = "intro") {
                 Column(modifier = Modifier.padding(bottom = 12.dp)) {
                     Text(
-                        "${clubs.size} club, ${players.size} giocatori in totale",
+                        tr("${clubs.size} clubs, ${players.size} players in total", "${clubs.size} club, ${players.size} giocatori in totale"),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Text(
-                        if (sport.isBasket) "Solo giocatori con la stella o con Eff medio di almeno ${minEff(sport)}."
-                        else "Solo giocatori con la stella.",
+                        if (sport.isBasket) tr("Only starred players or with an average Eff of at least ${minEff(sport)}.", "Solo giocatori con la stella o con Eff medio di almeno ${minEff(sport)}.")
+                        else tr("Only starred players.", "Solo giocatori con la stella."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -107,8 +109,8 @@ fun BestClubScreen(sport: Sport, padding: PaddingValues) {
             if (clubs.isEmpty()) {
                 item(key = "empty") {
                     Text(
-                        if (sport.isBasket) "Nessun giocatore con la stella o con Eff medio di almeno ${minEff(sport)}."
-                        else "Nessun giocatore con la stella: aggiungine qualcuno per vedere la classifica dei club.",
+                        if (sport.isBasket) tr("No starred player or with an average Eff of at least ${minEff(sport)}.", "Nessun giocatore con la stella o con Eff medio di almeno ${minEff(sport)}.")
+                        else tr("No starred players: add some to see the club ranking.", "Nessun giocatore con la stella: aggiungine qualcuno per vedere la classifica dei club."),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -136,12 +138,12 @@ fun BestClubScreen(sport: Sport, padding: PaddingValues) {
                                     PlayerAvatar(name = clubCount.club, logoPath = clubLogo, size = 28.dp)
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text(
-                                        clubCount.club.ifBlank { "(non specificato)" },
+                                        clubCount.club.ifBlank { tr("(not specified)", "(non specificato)") },
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.onSurface,
                                     )
                                 }
-                                Text("${clubCount.count} giocatori", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(tr("${clubCount.count} players", "${clubCount.count} giocatori"), color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             Box(
                                 modifier = Modifier

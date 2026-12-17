@@ -3,3 +3,4 @@ __pycache__/
 data/sentinel.db
 data/quarantine/
 virustotal
+data/language.txt

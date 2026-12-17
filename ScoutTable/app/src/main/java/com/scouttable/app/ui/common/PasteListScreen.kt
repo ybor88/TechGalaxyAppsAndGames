@@ -1,6 +1,8 @@
 // Copyright © Roberto Di Flumeri
 package com.scouttable.app.ui.common
 
+import com.scouttable.app.i18n.tr
+
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -71,16 +73,6 @@ private fun parseLine(line: String): ParsedLine {
         // (calciatore 2002)" letto come il Kristensen del 1983).
         return ParsedLine(if (year != null) "$name $year" else name, line.trim())
     }
-    Regex("""profightdb\.com/[a-z-]+/([a-z0-9-]+)-\d+\.html""", RegexOption.IGNORE_CASE).find(line)?.let { m ->
-        // Wrestling (riserva): "hulk-hogan-19" -> "Hulk Hogan".
-        val name = m.groupValues[1].split('-').filter { it.isNotBlank() }.joinToString(" ") { p -> p.replaceFirstChar { it.uppercase() } }
-        return ParsedLine(name, line.trim())
-    }
-    if (line.contains("cagematch.net", ignoreCase = true)) {
-        // Wrestling: nessun nome nell'URL (solo il numero): il nome arriva dalla pagina stessa.
-        val nr = Regex("""[?&]nr=(\d+)""").find(line)?.groupValues?.get(1)
-        return ParsedLine(if (nr != null) "Wrestler cagematch $nr" else "Wrestler cagematch", line.trim())
-    }
     val proballers = Regex("""proballers\.com/(?:[a-z]{2}/)?[^/]+/[^/]+/\d+/([^/?#\s]+)""", RegexOption.IGNORE_CASE)
         .find(line)
     if (proballers != null) {
@@ -117,175 +109,53 @@ private fun parseLine(line: String): ParsedLine {
  *  comunque riconosciuta dal suo URL (vedi [parseLine]), quindi una lista può mescolare le fonti. */
 private enum class LinkSource(
     val sport: Sport,
-    val label: String,
-    val description: String,
-    val fieldLabel: String,
+    private val labelF: () -> String,
+    private val descriptionF: () -> String,
+    private val fieldLabelF: () -> String,
     val example: String,
 ) {
     WIKIPEDIA_CALCIO(
-        Sport.CALCIO, "Wikipedia (italiano o inglese)",
-        "Consigliato: club e presenze per ogni periodo, giovanili, Nazionale.",
-        "Un link Wikipedia per riga", "https://it.wikipedia.org/wiki/Francesco_Totti",
+        Sport.CALCIO, { tr("Wikipedia (Italian or English)", "Wikipedia (italiano o inglese)") },
+        { tr("Recommended: clubs and appearances for each period, youth, national team.", "Consigliato: club e presenze per ogni periodo, giovanili, Nazionale.") },
+        { tr("One Wikipedia link per line", "Un link Wikipedia per riga") }, "https://it.wikipedia.org/wiki/Francesco_Totti",
     ),
     FBREF(
-        Sport.CALCIO, "FBref",
-        "Alternativa: presenze, gol, assist e minuti di campionato stagione per stagione; completa i dati di Wikipedia.",
-        "Un link FBref per riga", "https://fbref.com/en/players/ed75b6c7/Francesco-Totti",
+        Sport.CALCIO, { "FBref" },
+        { tr("Alternative: league appearances, goals, assists and minutes season by season; completes the Wikipedia data.", "Alternativa: presenze, gol, assist e minuti di campionato stagione per stagione; completa i dati di Wikipedia.") },
+        { tr("One FBref link per line", "Un link FBref per riga") }, "https://fbref.com/en/players/ed75b6c7/Francesco-Totti",
     ),
     PROBALLERS(
-        Sport.BASKET, "Proballers",
-        "Consigliato: statistiche stagione per stagione, Eff, minuti e secondo logo.",
-        "Un link Proballers per riga", "https://www.proballers.com/basketball/player/2765/michael-jordan",
+        Sport.BASKET, { "Proballers" },
+        { tr("Recommended: season-by-season statistics, Eff, minutes and second logo.", "Consigliato: statistiche stagione per stagione, Eff, minuti e secondo logo.") },
+        { tr("One Proballers link per line", "Un link Proballers per riga") }, "https://www.proballers.com/basketball/player/2765/michael-jordan",
     ),
     WIKIPEDIA_PROBALLERS(
-        Sport.BASKET, "Wikipedia + Proballers",
-        "Incolli solo il link Wikipedia: l'app trova da sola la pagina Proballers del giocatore (link in fondo alla voce o Wikidata). " +
-            "Poi genera come da Proballers (Eff, minuti, secondo logo); se la voce non porta a Proballers, usa Wikipedia.",
-        "Un link Wikipedia per riga", "https://it.wikipedia.org/wiki/Gianmarco_Pozzecco",
+        Sport.BASKET, { "Wikipedia + Proballers" },
+        { tr("Paste just the Wikipedia link: the app finds the player's Proballers page by itself (link at the bottom of the article or Wikidata). ", "Incolli solo il link Wikipedia: l'app trova da sola la pagina Proballers del giocatore (link in fondo alla voce o Wikidata). ") +
+            tr("Then it generates as from Proballers (Eff, minutes, second logo); if the article doesn't lead to Proballers, it uses Wikipedia.", "Poi genera come da Proballers (Eff, minuti, secondo logo); se la voce non porta a Proballers, usa Wikipedia.") },
+        { tr("One Wikipedia link per line", "Un link Wikipedia per riga") }, "https://it.wikipedia.org/wiki/Gianmarco_Pozzecco",
     ),
     WIKIPEDIA_BASKET(
-        Sport.BASKET, "Wikipedia (italiano o inglese)",
-        "Piano B se il giocatore non è su Proballers: totali di carriera da Wikipedia inglese e italiana.",
-        "Un link Wikipedia per riga", "https://it.wikipedia.org/wiki/Gianmarco_Pozzecco",
+        Sport.BASKET, { tr("Wikipedia (Italian or English)", "Wikipedia (italiano o inglese)") },
+        { tr("Plan B if the player isn't on Proballers: career totals from English and Italian Wikipedia.", "Piano B se il giocatore non è su Proballers: totali di carriera da Wikipedia inglese e italiana.") },
+        { tr("One Wikipedia link per line", "Un link Wikipedia per riga") }, "https://it.wikipedia.org/wiki/Gianmarco_Pozzecco",
     ),
     REALGM(
-        Sport.BASKET, "RealGM",
-        "Terza opzione: totali stagione per stagione, palle recuperate e percentuali al tiro, ma spesso senza le stagioni più vecchie.",
-        "Un link RealGM per riga", "https://basketball.realgm.com/player/Andrea-Meneghin/Summary/3051",
+        Sport.BASKET, { "RealGM" },
+        { tr("Third option: season-by-season totals, steals and shooting percentages, but often without the oldest seasons.", "Terza opzione: totali stagione per stagione, palle recuperate e percentuali al tiro, ma spesso senza le stagioni più vecchie.") },
+        { tr("One RealGM link per line", "Un link RealGM per riga") }, "https://basketball.realgm.com/player/Andrea-Meneghin/Summary/3051",
     ),
     PLAYBASKET(
-        Sport.BASKET_REGIONALE, "playbasket.it",
-        "Leghe minori italiane: squadra, campionato, ruolo, età, punti e presenze di tutte le stagioni registrate.",
-        "Un link playbasket per riga",
+        Sport.BASKET_REGIONALE, { "playbasket.it" },
+        { tr("Italian minor leagues: team, league, position, age, points and appearances for every recorded season.", "Leghe minori italiane: squadra, campionato, ruolo, età, punti e presenze di tutte le stagioni registrate.") },
+        { tr("One playbasket link per line", "Un link playbasket per riga") },
         "https://www.playbasket.it/campania/profile.php?season=2027&subj=1&exteid=4&extobj=14632&obj=204567&action=view&eid=5",
     ),
-    WIKIPEDIA_PUGILATO(
-        Sport.PUGILATO, "Wikipedia italiano",
-        "Disciplina, incontri disputati, vinti (KO), persi (KO), pareggi, titoli mondiali, categoria, nazione e sesso.",
-        "Un link Wikipedia per riga", "https://it.wikipedia.org/wiki/Mike_Tyson",
-    ),
-    WIKIPEDIA_EN_PUGILATO(
-        Sport.PUGILATO, "Wikipedia inglese",
-        "Per chi non ha la voce italiana: anagrafica, record (vittorie, KO, sconfitte, pareggi) e titoli dall'infobox inglese.",
-        "Un link en.wikipedia per riga", "https://en.wikipedia.org/wiki/Mike_Tyson",
-    ),
-    WIKIPEDIA_MMA(
-        Sport.MMA, "Wikipedia italiano",
-        "Disciplina, totale incontri, vittorie (KO), sconfitte (KO), pareggi, categoria, nazione e sesso.",
-        "Un link Wikipedia per riga", "https://it.wikipedia.org/wiki/Chabib_Nurmagomedov",
-    ),
-    WIKIPEDIA_EN_MMA(
-        Sport.MMA, "Wikipedia inglese",
-        "Per chi non ha la voce italiana: anagrafica, record (vittorie, KO, sconfitte, pareggi) e titoli dall'infobox inglese.",
-        "Un link en.wikipedia per riga", "https://en.wikipedia.org/wiki/Khabib_Nurmagomedov",
-    ),
-    WIKIPEDIA_KICKBOXING(
-        Sport.KICKBOXING, "Wikipedia italiano",
-        "Disciplina (kickboxing, muay thai, K-1), incontri, vinti (KO), persi (KO), pareggi, categoria, nazione e sesso.",
-        "Un link Wikipedia per riga", "https://it.wikipedia.org/wiki/Giorgio_Petrosyan",
-    ),
-    WIKIPEDIA_EN_KICKBOXING(
-        Sport.KICKBOXING, "Wikipedia inglese",
-        "Per chi non ha la voce italiana: anagrafica, record (vittorie, KO, sconfitte, pareggi) e titoli dall'infobox inglese.",
-        "Un link en.wikipedia per riga", "https://en.wikipedia.org/wiki/Giorgio_Petrosyan",
-    ),
-    WIKIPEDIA_SUMO(
-        Sport.SUMO, "Wikipedia italiano",
-        "Incontri disputati, vinti e persi, rango (es. makuuchi), nazione e sesso.",
-        "Un link Wikipedia per riga", "https://it.wikipedia.org/wiki/Hakuh%C5%8D_Sh%C5%8D",
-    ),
-    WIKIPEDIA_EN_SUMO(
-        Sport.SUMO, "Wikipedia inglese",
-        "Per chi non ha la voce italiana: anagrafica, record (vittorie, KO, sconfitte, pareggi) e titoli dall'infobox inglese.",
-        "Un link en.wikipedia per riga", "https://en.wikipedia.org/wiki/Hakuh%C5%8D_Sh%C5%8D",
-    ),
-    CAGEMATCH_WRESTLING(
-        Sport.WRESTLING, "cagematch.net",
-        "Consigliato: incontri totali, vittorie, sconfitte e pareggi dalla pagina del wrestler; nazione, anno e foto da Wikipedia.",
-        "Un link cagematch per riga", "https://www.cagematch.net/?id=2&nr=504",
-    ),
-    PROFIGHTDB_WRESTLING(
-        Sport.WRESTLING, "profightdb.com",
-        "Riserva se cagematch non si apre: vittorie, sconfitte e pareggi (soprattutto incontri in TV e PPV, totali più bassi).",
-        "Un link profightdb per riga", "http://www.profightdb.com/wrestlers/hulk-hogan-19.html",
-    ),
-    WIKIPEDIA_WRESTLING(
-        Sport.WRESTLING, "Wikipedia italiano",
-        "Anagrafica dalla voce; il record degli incontri dal link cagematch citato nella voce, se presente.",
-        "Un link Wikipedia per riga", "https://it.wikipedia.org/wiki/Hulk_Hogan",
-    ),
-    WIKIPEDIA_EN_WRESTLING(
-        Sport.WRESTLING, "Wikipedia inglese",
-        "Per chi non ha la voce italiana: anagrafica dalla voce inglese, record dal link cagematch citato nella voce.",
-        "Un link en.wikipedia per riga", "https://en.wikipedia.org/wiki/Hulk_Hogan",
-    ),
-    WIKIPEDIA_MOTOGP(
-        Sport.MOTOGP, "Wikipedia italiano",
-        "Solo le statistiche del Motomondiale: mondiali vinti, gare, vittorie, podi, punti, pole e giri veloci.",
-        "Un link Wikipedia per riga", "https://it.wikipedia.org/wiki/Valentino_Rossi",
-    ),
-    WIKIPEDIA_F1(
-        Sport.FORMULA1, "Wikipedia italiano",
-        "Solo le statistiche di Formula 1: mondiali vinti, GP disputati e vinti, podi, punti, pole, giri veloci e scuderie.",
-        "Un link Wikipedia per riga", "https://it.wikipedia.org/wiki/Michael_Schumacher",
-    ),
-    WIKIPEDIA_FOOTBALL(
-        Sport.FOOTBALL, "Wikipedia (italiano + inglese)",
-        "Ruolo, squadre e stagioni, Super Bowl, Pro Bowl, All-Pro e MVP da it.wikipedia; yard, touchdown, tackle, sack " +
-            "e intercetti di carriera dall'infobox della voce inglese.",
-        "Un link Wikipedia per riga", "https://it.wikipedia.org/wiki/Tom_Brady",
-    ),
-    WIKIPEDIA_RUGBY(
-        Sport.RUGBY, "Wikipedia italiano",
-        "Ruolo, presenze e punti per ogni club, presenze e punti in Nazionale, squadra principale, nazione e anni di carriera.",
-        "Un link Wikipedia per riga", "https://it.wikipedia.org/wiki/Sergio_Parisse",
-    ),
-    WIKIPEDIA_HOCKEY_IT_EN(
-        Sport.HOCKEY, "Wikipedia italiano + inglese",
-        "Incolla sulla stessa riga il link italiano e quello inglese, separati da \" | \" (anche uno solo: l'altro lo trova l'app). " +
-            "Entrambi i link vengono memorizzati sul giocatore; dalla voce inglese stagione migliore e, se manca la voce italiana, " +
-            "squadre, partite, gol e assist.",
-        "Link it.wikipedia | en.wikipedia, uno per riga",
-        "https://it.wikipedia.org/wiki/Wayne_Gretzky | https://en.wikipedia.org/wiki/Wayne_Gretzky",
-    ),
-    WIKIPEDIA_HOCKEY(
-        Sport.HOCKEY, "Wikipedia italiano",
-        "Ruolo, partite, gol e assist per ogni squadra e in Nazionale maggiore, titoli (Stanley Cup, ori olimpici e mondiali).",
-        "Un link Wikipedia per riga", "https://it.wikipedia.org/wiki/Wayne_Gretzky",
-    ),
-    WIKIPEDIA_BASEBALL(
-        Sport.BASEBALL, "Wikipedia (italiano + inglese)",
-        "Ruolo, squadre e stagioni da it.wikipedia; fuoricampo, RBI, valide, vittorie, strikeout, All-Star e World Series " +
-            "dall'infobox della voce inglese (anche il solo link inglese).",
-        "Un link Wikipedia per riga", "https://en.wikipedia.org/wiki/Derek_Jeter",
-    ),
-    WIKIPEDIA_CALCIO_A_5(
-        Sport.CALCIO_A_5, "Wikipedia italiano",
-        "Ruolo, presenze e gol per ogni club e in Nazionale maggiore, titoli, squadra principale e periodo migliore.",
-        "Un link Wikipedia per riga", "https://it.wikipedia.org/wiki/Adriano_Foglia",
-    ),
-    WIKIPEDIA_BASKET_3X3(
-        Sport.BASKET_3X3, "Wikipedia italiano",
-        "Ruolo, presenze e punti per ogni squadra e in Nazionale, titoli, squadra principale e periodo migliore.",
-        "Un link Wikipedia per riga", "https://it.wikipedia.org/wiki/Marco_Ceron",
-    ),
-    WIKIPEDIA_BEACH_SOCCER(
-        Sport.BEACH_SOCCER, "Wikipedia italiano",
-        "Ruolo, presenze e gol per ogni club e in Nazionale maggiore, titoli, squadra principale e periodo migliore.",
-        "Un link Wikipedia per riga", "https://it.wikipedia.org/wiki/Jo%C3%A3o_V%C3%ADctor_Saraiva",
-    ),
-    WIKIPEDIA_PALLAVOLO(
-        Sport.PALLAVOLO, "Wikipedia italiano",
-        "Ruolo, squadre e stagioni, Nazionale, titoli di club (scudetti, coppe) e medaglie d'oro. I punti non sono su " +
-            "Wikipedia: aggiungili a mano o da un'immagine.",
-        "Un link Wikipedia per riga", "https://it.wikipedia.org/wiki/Ivan_Zaytsev",
-    ),
-    WIKIPEDIA_CICLISMO(
-        Sport.CICLISMO, "Wikipedia italiano",
-        "Squadre e stagioni da professionista, vittorie (Palmarès), tappe e Grandi Giri vinti, classiche monumento e mondiali.",
-        "Un link Wikipedia per riga", "https://it.wikipedia.org/wiki/Vincenzo_Nibali",
-    ),
     ;
+    val label: String get() = labelF()
+    val description: String get() = descriptionF()
+    val fieldLabel: String get() = fieldLabelF()
+
 
     companion object {
         fun forSport(sport: Sport) = entries.filter { it.sport == sport }
@@ -383,7 +253,7 @@ fun PasteListScreen(
     if (showSourceDialog) {
         AlertDialog(
             onDismissRequest = { showSourceDialog = false },
-            title = { Text("Fonte dei link (${sport.label})") },
+            title = { Text(tr("Link source (${sport.label})", "Fonte dei link (${sport.label})")) },
             text = {
                 Column {
                     LinkSource.forSport(sport).forEach { option ->
@@ -407,7 +277,7 @@ fun PasteListScreen(
                     }
                 }
             },
-            confirmButton = { TextButton(onClick = { showSourceDialog = false }) { Text("Chiudi") } },
+            confirmButton = { TextButton(onClick = { showSourceDialog = false }) { Text(tr("Close", "Chiudi")) } },
         )
     }
 
@@ -431,15 +301,15 @@ fun PasteListScreen(
             enabled = !busy,
             modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
         ) {
-            Text("Fonte link: ${linkSource.label}")
+            Text(tr("Link source: ${linkSource.label}", "Fonte link: ${linkSource.label}"))
         }
 
         Text(
-            "Settore dei nuovi ${if (sport.isAthlete) "atleti" else "giocatori"} (se la fonte non lo indica)",
+            tr("Division of new players (if the source doesn't say)", "Settore dei nuovi giocatori (se la fonte non lo indica)"),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        com.scouttable.app.ui.athlete.GenderSelector(newAreFemale, { if (!busy) newAreFemale = it }, modifier = Modifier.padding(bottom = 8.dp))
+        GenderSelector(newAreFemale, { if (!busy) newAreFemale = it }, modifier = Modifier.padding(bottom = 8.dp))
 
         OutlinedTextField(
             value = text,
@@ -449,7 +319,7 @@ fun PasteListScreen(
             modifier = Modifier.fillMaxWidth().height(180.dp),
         )
         Text(
-            "Incolla l'URL della pagina ${linkSource.label.substringBefore(" (").substringBefore(" +")} di ogni giocatore, es: ${linkSource.example}",
+            tr("Paste the ${linkSource.label.substringBefore(" (").substringBefore(" +")} page URL of each player, e.g.: ${linkSource.example}", "Incolla l'URL della pagina ${linkSource.label.substringBefore(" (").substringBefore(" +")} di ogni giocatore, es: ${linkSource.example}"),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 4.dp),
@@ -471,11 +341,11 @@ fun PasteListScreen(
                     progressDetail = null
                     lines.forEachIndexed { index, line ->
                         val (name, sourceUrl) = parseLine(line)
-                        progress = "Ricerca ${index + 1}/${lines.size}: $name"
+                        progress = tr("Searching ${index + 1}/${lines.size}: $name", "Ricerca ${index + 1}/${lines.size}: $name")
                         // FBref si usa solo se scelto apposta come fonte: con Wikipedia selezionata
                         // un link FBref non deve cambiare silenziosamente la ricerca.
                         if (sourceUrl?.contains("fbref.com", ignoreCase = true) == true && linkSource != LinkSource.FBREF) {
-                            errors.add("$name (link FBref: scegli \"FBref\" come fonte link)")
+                            errors.add(tr("$name (FBref link: choose \"FBref\" as link source)", "$name (link FBref: scegli \"FBref\" come fonte link)"))
                             progressFraction = (index + 1f) / lines.size
                             return@forEachIndexed
                         }
@@ -506,7 +376,7 @@ fun PasteListScreen(
                                 // vera e propria arriva alla fine, per tutti insieme.
                                 existingPlayer?.let { existing ->
                                     existingFound.add(ExistingMatch(row, existing, previewChanges(row)))
-                                    progress = "Ricerca ${index + 1}/${lines.size}: $name — già presente in lista"
+                                    progress = tr("Searching ${index + 1}/${lines.size}: $name — already in the list", "Ricerca ${index + 1}/${lines.size}: $name — già presente in lista")
                                 }
                             }
                             is PlayerLookupService.LookupResult.NotFound -> notFound.add(name)
@@ -530,13 +400,13 @@ fun PasteListScreen(
                         val done = index + 1
                         progressFraction = done.toFloat() / lines.size
                         val remainingMillis = (System.currentTimeMillis() - startedAt) / done * (lines.size - done)
-                        progressDetail = if (done < lines.size) "Tempo rimanente stimato: ${formatRemaining(remainingMillis)}" else null
+                        progressDetail = if (done < lines.size) tr("Estimated time left: ${formatRemaining(remainingMillis)}", "Tempo rimanente stimato: ${formatRemaining(remainingMillis)}") else null
                     }
                     // Già presenti: si aggiornano solo quelli confermati dall'utente.
                     val updated = mutableListOf<String>()
                     val skipped = mutableListOf<String>()
                     if (existingFound.isNotEmpty()) {
-                        progress = "In attesa di conferma per i giocatori già presenti…"
+                        progress = tr("Waiting for confirmation for players already listed…", "In attesa di conferma per i giocatori già presenti…")
                         val answer = CompletableDeferred<Set<Int>>()
                         pendingExisting = existingFound.toList()
                         existingAnswer = answer
@@ -553,7 +423,7 @@ fun PasteListScreen(
                     // all'utente di caricarlo prima di salvare, una volta per club (vale per tutti
                     // i giocatori della lista con lo stesso club). "Salta" salva senza stemma.
                     if (resolvedLogo != null) {
-                        progress = "Controllo degli stemmi…"
+                        progress = tr("Checking crests…", "Controllo degli stemmi…")
                         fun isCrest(logo: String?) = !logo.isNullOrBlank() && !looksLikePlayerPhoto(logo)
                         // Stemma trovato per un compagno di squadra nella stessa lista: vale anche
                         // per gli altri (prima si guardava solo tra i giocatori già salvati).
@@ -575,7 +445,7 @@ fun PasteListScreen(
                         for ((_, rows) in groups) {
                             if (skipAllLogos) break
                             asked++
-                            progress = "Stemma mancante ($asked/${groups.size}): in attesa del caricamento…"
+                            progress = tr("Missing crest ($asked/${groups.size}): waiting for upload…", "Stemma mancante ($asked/${groups.size}): in attesa del caricamento…")
                             val answer = CompletableDeferred<String?>()
                             pendingLogo = MissingLogo(rows.first().carrieraMigliore, rows.map { it.nome }, asked, groups.size)
                             uploadedLogo = null
@@ -587,22 +457,22 @@ fun PasteListScreen(
                             }
                         }
                     }
-                    progress = "Salvataggio in corso…"
+                    progress = tr("Saving…", "Salvataggio in corso…")
                     onFound(found)
                     busy = false
                     progress = ""
                     progressDetail = null
                     statusMessage = buildString {
                         val newCount = found.size - updated.size
-                        append("Trovati ${found.size + skipped.size} giocatori su ${lines.size}: $newCount nuovi salvati.")
-                        if (updated.isNotEmpty()) append("\nGià presenti, aggiornati: ${updated.joinToString(", ")}")
-                        if (skipped.isNotEmpty()) append("\nGià presenti, NON aggiornati: ${skipped.joinToString(", ")}")
+                        append(tr("Found ${found.size + skipped.size} players out of ${lines.size}: $newCount new saved.", "Trovati ${found.size + skipped.size} giocatori su ${lines.size}: $newCount nuovi salvati."))
+                        if (updated.isNotEmpty()) append(tr("\nAlready listed, updated: ${updated.joinToString(", ")}", "\nGià presenti, aggiornati: ${updated.joinToString(", ")}"))
+                        if (skipped.isNotEmpty()) append(tr("\nAlready listed, NOT updated: ${skipped.joinToString(", ")}", "\nGià presenti, NON aggiornati: ${skipped.joinToString(", ")}"))
                         if (notFound.isNotEmpty()) {
-                            append("\nNon trovati (nome non riconosciuto o sport diverso): ")
+                            append(tr("\nNot found (name not recognised or different sport): ", "\nNon trovati (nome non riconosciuto o sport diverso): "))
                             append(notFound.joinToString(", "))
                         }
                         if (errors.isNotEmpty()) {
-                            append("\nErrori: ")
+                            append(tr("\nErrors: ", "\nErrori: "))
                             append(errors.joinToString(", "))
                         }
                         incompleteDataNote(found, sport)?.let { append("\n\n$it") }
@@ -618,7 +488,7 @@ fun PasteListScreen(
             LoadingBar(
                 label = progress,
                 progress = progressFraction,
-                detail = progressDetail ?: if (progressFraction == 0f) "Calcolo del tempo rimanente…" else null,
+                detail = progressDetail ?: if (progressFraction == 0f) tr("Calculating time left…", "Calcolo del tempo rimanente…") else null,
                 modifier = Modifier.padding(top = 24.dp),
             )
         }
@@ -649,15 +519,15 @@ private fun MissingLogoDialog(
         onDismissRequest = { onDone(null) },
         title = {
             Text(
-                (if (missing.club.isNotBlank()) "Stemma di ${missing.club} non trovato" else "Stemma non trovato") +
+                (if (missing.club.isNotBlank()) tr("${missing.club} crest not found", "Stemma di ${missing.club} non trovato") else tr("Crest not found", "Stemma non trovato")) +
                     if (missing.total > 1) " (${missing.index}/${missing.total})" else "",
             )
         },
         text = {
             Column {
                 Text(
-                    "Non ho trovato lo stemma né tra i giocatori salvati né in rete per: " +
-                        missing.players.joinToString(", ") + ". Caricalo dal dispositivo prima di salvare.",
+                    tr("I couldn't find the crest among saved players or online for: ", "Non ho trovato lo stemma né tra i giocatori salvati né in rete per: ") +
+                        missing.players.joinToString(", ") + tr(". Upload it from the device before saving.", ". Caricalo dal dispositivo prima di salvare."),
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 Row(
@@ -666,21 +536,21 @@ private fun MissingLogoDialog(
                 ) {
                     PlayerAvatar(name = missing.club.ifBlank { missing.players.first() }, logoPath = uploaded, size = 56.dp)
                     OutlinedButton(onClick = onPick, modifier = Modifier.padding(start = 16.dp)) {
-                        Text(if (uploaded == null) "Carica stemma" else "Cambia immagine")
+                        Text(if (uploaded == null) tr("Upload crest", "Carica stemma") else tr("Change image", "Cambia immagine"))
                     }
                 }
                 if (missing.total > 1) {
                     TextButton(onClick = onSkipAll, modifier = Modifier.padding(top = 8.dp)) {
-                        Text("Salta tutti (salva senza stemma)")
+                        Text(tr("Skip all (save without crest)", "Salta tutti (salva senza stemma)"))
                     }
                 }
             }
         },
         confirmButton = {
-            TextButton(onClick = { onDone(uploaded) }, enabled = uploaded != null) { Text("Salva con questo stemma") }
+            TextButton(onClick = { onDone(uploaded) }, enabled = uploaded != null) { Text(tr("Save with this crest", "Salva con questo stemma")) }
         },
         dismissButton = {
-            TextButton(onClick = { onDone(null) }) { Text("Salta") }
+            TextButton(onClick = { onDone(null) }) { Text(tr("Skip", "Salta")) }
         },
     )
 }
@@ -703,13 +573,13 @@ private fun ExistingPlayersDialog(
     AlertDialog(
         onDismissRequest = { onConfirm(emptySet()) },
         title = {
-            Text(if (single) "${existing.first().existing.nome} esiste già" else "${existing.size} giocatori esistono già")
+            Text(if (single) tr("${existing.first().existing.nome} already exists", "${existing.first().existing.nome} esiste già") else tr("${existing.size} players already exist", "${existing.size} giocatori esistono già"))
         },
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 Text(
-                    if (single) "Questo giocatore è già nella tua lista. Vuoi aggiornarlo con i dati appena trovati?"
-                    else "Questi giocatori sono già nella tua lista. Seleziona quelli da aggiornare con i dati appena trovati:",
+                    if (single) tr("This player is already in your list. Update them with the data just found?", "Questo giocatore è già nella tua lista. Vuoi aggiornarlo con i dati appena trovati?")
+                    else tr("These players are already in your list. Select the ones to update with the data just found:", "Questi giocatori sono già nella tua lista. Seleziona quelli da aggiornare con i dati appena trovati:"),
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 existing.forEachIndexed { i, match ->
@@ -740,7 +610,7 @@ private fun ExistingPlayersDialog(
                     }
                     if (match.changes.isEmpty()) {
                         Text(
-                            "Nessun dato cambierebbe: i dati trovati sono uguali a quelli salvati.",
+                            tr("No data would change: the data found matches what is saved.", "Nessun dato cambierebbe: i dati trovati sono uguali a quelli salvati."),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -757,16 +627,16 @@ private fun ExistingPlayersDialog(
         },
         confirmButton = {
             TextButton(onClick = { onConfirm(if (single) setOf(0) else selected) }, enabled = single || selected.isNotEmpty()) {
-                Text(if (single) "Sì, aggiorna" else "Aggiorna selezionati (${selected.size})")
+                Text(if (single) tr("Yes, update", "Sì, aggiorna") else tr("Update selected (${selected.size})", "Aggiorna selezionati (${selected.size})"))
             }
         },
         dismissButton = {
-            TextButton(onClick = { onConfirm(emptySet()) }) { Text(if (single) "No" else "Non aggiornare nessuno") }
+            TextButton(onClick = { onConfirm(emptySet()) }) { Text(if (single) "No" else tr("Update none", "Non aggiornare nessuno")) }
         },
     )
 }
 
 private fun formatRemaining(millis: Long): String {
     val seconds = (millis / 1000).coerceAtLeast(1)
-    return if (seconds < 60) "circa $seconds s" else "circa ${seconds / 60} min ${seconds % 60} s"
+    return if (seconds < 60) tr("about $seconds s", "circa $seconds s") else tr("about ${seconds / 60} min ${seconds % 60} s", "circa ${seconds / 60} min ${seconds % 60} s")
 }

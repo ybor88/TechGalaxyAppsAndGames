@@ -2,8 +2,10 @@
 // Funziona interamente sul telefono, senza Internet. © Roberto Di Flumeri
 package com.lifehub.ai.dominio
 
+import com.lifehub.ai.i18n.L10n
 import java.time.LocalDate
 import java.time.YearMonth
+import com.lifehub.ai.i18n.tr
 
 sealed interface Intento {
     data class NuovoImpegno(val titolo: String, val giorno: LocalDate, val minuti: Int?) : Intento
@@ -27,7 +29,16 @@ sealed interface Intento {
 
 object Assistente {
 
-    val esempi = listOf(
+    val esempi: List<String> get() = if (!L10n.isIt) listOf(
+        "What do I have today?",
+        "Meeting tomorrow at 10",
+        "I spent 35 euros at the supermarket",
+        "Which documents are expiring?",
+        "How can I save?",
+        "Remind me to pay the bill on Friday",
+        "How much did I spend this month?",
+        "What do I have to do?",
+    ) else listOf(
         "Cosa ho in agenda oggi?",
         "Riunione domani alle 10",
         "Ho speso 35 euro al supermercato",
@@ -41,7 +52,8 @@ object Assistente {
     private fun ha(n: String, vararg parole: String) = parole.any { Regex("\\b$it").containsMatchIn(n) }
 
     fun capisci(testo: String, oggi: LocalDate): Intento {
-        val t = testo.trim()
+        // in inglese le parole chiave diventano quelle che il motore italiano capisce (LinguaggioEn)
+        val t = if (L10n.isIt) testo.trim() else LinguaggioEn.inItaliano(testo.trim())
         val n = LinguaggioIt.normalizza(t).replace(Regex("[?!]+"), " ").trim()
         if (n.isEmpty()) return Intento.Aiuto
         val parole = n.split(Regex("\\s+")).size
@@ -61,6 +73,7 @@ object Assistente {
                 var descr = dt.resto.replace(Regex("(?i)\\b(ho speso|ho pagato|spesi|speso|pagato|ho ricevuto|ricevuto|incassato|ho guadagnato|guadagnato|ho comprato|comprato|aggiungi|una|nuova|spesa di|spesa|entrata di|entrata|uscita di|mi hanno pagato|accredito)\\b"), " ")
                 descr = LinguaggioIt.pulisci(descr.replace(Regex("(?i)^\\s*(per|al|allo|alla|ai|in|da|dal|dalla|di)\\s+"), ""), emptyList())
                     .replace(Regex("(?i)^(per|al|allo|alla|ai|in|da|dal|dalla|di)\\s+"), "").trim()
+                    .replace(LinguaggioEn.preposizioniIniziali, "").trim()
                 val tipo = if (entrata && !speso) TipoMovimento.ENTRATA else TipoMovimento.USCITA
                 val cat = if (tipo == TipoMovimento.ENTRATA) (if (ha(n, "stipendio", "busta paga")) CategoriaSpesa.STIPENDIO else CategoriaSpesa.ENTRATE_EXTRA) else LinguaggioIt.categoriaSpesa(t)
                 val d = descr.ifBlank { cat.etichetta }.replaceFirstChar { it.uppercase() }
@@ -96,7 +109,8 @@ object Assistente {
         // ---- Creazioni ----
         val creaVerbo = Regex("^(?:per favore\\s+)?(aggiungi|crea|segna|segnami|inserisci|metti|programma|fissa|annota|nuov[oa]|ricordami|promemoria|devo|ricorda(?:mi)?)\\b").find(n)
         val dt = LinguaggioIt.estraiDataOra(t, oggi)
-        val parolaImpegno = ha(n, "riunion", "appuntament", "impegno", "evento", "visita", "cena", "pranzo", "incontro", "call", "meeting", "colloquio", "dentista", "medico", "palestra", "allenamento", "lezione", "festa", "compleanno", "volo", "treno")
+        val parolaImpegno = ha(n, "riunion", "appuntament", "impegno", "evento", "visita", "cena", "pranzo", "incontro", "call", "meeting", "colloquio", "dentista", "medico", "palestra", "allenamento", "lezione", "festa", "compleanno", "volo", "treno",
+            "appointment", "dinner", "lunch", "visit", "party", "birthday", "flight", "train", "class", "lesson", "doctor", "dentist", "gym", "workout", "interview", "conference")
         val parolaAttivita = ha(n, "attivita", "task", "to-do", "todo", "da fare", "compito")
         if (creaVerbo != null || dt.giorno != null || dt.minuti != null || parolaImpegno || parolaAttivita) {
             var titolo = dt.resto
@@ -105,6 +119,8 @@ object Assistente {
             titolo = titolo.replace(Regex("(?i)^(attivita|attività|task|to-?do|impegno|evento|promemoria)\\s*(:|di|per)?\\s*"), "")
             titolo = titolo.replace(Regex("(?i)\\s+(in agenda|nel calendario|tra le attivit[aà]|alle attivit[aà])$"), "")
             titolo = LinguaggioIt.pulisci(titolo, emptyList())
+            titolo = titolo.replace(LinguaggioEn.preposizioniIniziali, "")
+                .replace(Regex("(?i)\\s+(on|at|by|for|the|to|in)$"), "").trim()
             val prio = when {
                 ha(n, "urgente", "importante", "priorita alta", "subito", "assolutamente") -> Priorita.ALTA
                 ha(n, "quando (puoi|posso|riesco)", "priorita bassa", "con calma", "prima o poi") -> Priorita.BASSA
@@ -125,15 +141,15 @@ object Assistente {
     fun rispondi(i: Intento, s: Istantanea): String {
         val oggi = s.oggi
         return when (i) {
-            is Intento.Saluto -> "${Formati.saluto(java.time.LocalTime.now().hour)}${if (s.nome.isNotBlank()) " ${s.nome}" else ""}! Come posso aiutarti oggi? Posso dirti cosa hai in agenda, segnare una spesa o ricordarti una scadenza."
-            is Intento.Grazie -> "Figurati! Sono qui quando ti serve. 😊"
-            is Intento.Aiuto -> "Ecco cosa posso fare:\n" +
-                "• Agenda: \"Riunione domani alle 10\", \"Cosa ho venerdì?\"\n" +
-                "• Attività: \"Ricordami di chiamare il commercialista\", \"Cosa devo fare?\"\n" +
-                "• Finanze: \"Ho speso 25 euro di benzina\", \"Quanto ho speso questo mese?\", \"Come posso risparmiare?\"\n" +
-                "• Documenti: \"Quali documenti scadono?\"\n" +
-                "• Salute e obiettivi: \"Come va la salute?\", \"A che punto sono i miei obiettivi?\"\n" +
-                "Tutto resta sul tuo telefono."
+            is Intento.Saluto -> "${Formati.saluto(java.time.LocalTime.now().hour)}${if (s.nome.isNotBlank()) " ${s.nome}" else ""}! " + tr("How can I help you today? I can tell you what's on your agenda, record an expense or remind you of a deadline.", "Come posso aiutarti oggi? Posso dirti cosa hai in agenda, segnare una spesa o ricordarti una scadenza.")
+            is Intento.Grazie -> tr("You're welcome! I'm here whenever you need me. 😊", "Figurati! Sono qui quando ti serve. 😊")
+            is Intento.Aiuto -> tr("Here's what I can do:\n", "Ecco cosa posso fare:\n") +
+                tr("• Agenda: \"Meeting tomorrow at 10\", \"What do I have on Friday?\"\n", "• Agenda: \"Riunione domani alle 10\", \"Cosa ho venerdì?\"\n") +
+                tr("• Tasks: \"Remind me to call the accountant\", \"What do I have to do?\"\n", "• Attività: \"Ricordami di chiamare il commercialista\", \"Cosa devo fare?\"\n") +
+                tr("• Finances: \"I spent 25 euros on fuel\", \"How much did I spend this month?\", \"How can I save?\"\n", "• Finanze: \"Ho speso 25 euro di benzina\", \"Quanto ho speso questo mese?\", \"Come posso risparmiare?\"\n") +
+                tr("• Documents: \"Which documents are expiring?\"\n", "• Documenti: \"Quali documenti scadono?\"\n") +
+                tr("• Health and goals: \"How is my health?\", \"How are my goals going?\"\n", "• Salute e obiettivi: \"Come va la salute?\", \"A che punto sono i miei obiettivi?\"\n") +
+                tr("Everything stays on your phone.", "Tutto resta sul tuo telefono.")
             is Intento.Agenda -> agenda(i.giorno, s)
             is Intento.AgendaSettimana -> {
                 val righe = (0..6).mapNotNull { d ->
@@ -141,75 +157,75 @@ object Assistente {
                     val l = Ricorrenze.delGiorno(s.impegni, g)
                     if (l.isEmpty()) null else "• ${Formati.relativo(g, oggi).replaceFirstChar { it.uppercase() }}: " + l.joinToString(", ") { (if (it.minuti != null) Formati.ora(it.minuti) + " " else "") + it.titolo }
                 }
-                if (righe.isEmpty()) "Nei prossimi 7 giorni non hai impegni in agenda. Settimana libera! 🎉" else "I tuoi prossimi 7 giorni:\n" + righe.joinToString("\n")
+                if (righe.isEmpty()) tr("You have nothing scheduled in the next 7 days. A free week! 🎉", "Nei prossimi 7 giorni non hai impegni in agenda. Settimana libera! 🎉") else tr("Your next 7 days:\n", "I tuoi prossimi 7 giorni:\n") + righe.joinToString("\n")
             }
             is Intento.Scadenze -> {
                 val l = Scadenze.daGestire(s.documenti, oggi)
                 val prossimi = s.documenti.filter { Scadenze.stato(it, oggi) == StatoScadenza.VALIDO }.sortedBy { it.scadenza }.take(2)
                 when {
-                    l.isNotEmpty() -> "Documenti da gestire:\n" + l.joinToString("\n") { "• ${it.nome}: ${Scadenze.descrizione(it, oggi)}" } +
-                        if (prossimi.isNotEmpty()) "\nPiù avanti: " + prossimi.joinToString(", ") { "${it.nome} (${Formati.relativo(LocalDate.ofEpochDay(it.scadenza!!), oggi)})" } else ""
-                    s.documenti.isEmpty() -> "Non hai ancora inserito documenti. Aggiungi carta d'identità, patente, assicurazione e bollette dalla sezione Documenti: ti avviserò prima che scadano."
-                    else -> "Nessun documento in scadenza. 👍" + if (prossimi.isNotEmpty()) " Il prossimo è ${prossimi.first().nome}, ${Scadenze.descrizione(prossimi.first(), oggi)}." else ""
+                    l.isNotEmpty() -> tr("Documents to handle:\n", "Documenti da gestire:\n") + l.joinToString("\n") { "• ${it.nome}: ${Scadenze.descrizione(it, oggi)}" } +
+                        if (prossimi.isNotEmpty()) tr("\nLater on: ", "\nPiù avanti: ") + prossimi.joinToString(", ") { "${it.nome} (${Formati.relativo(LocalDate.ofEpochDay(it.scadenza!!), oggi)})" } else ""
+                    s.documenti.isEmpty() -> tr("You haven't added any documents yet. Add your ID card, driving licence, insurance and bills from the Documents section: I'll warn you before they expire.", "Non hai ancora inserito documenti. Aggiungi carta d'identità, patente, assicurazione e bollette dalla sezione Documenti: ti avviserò prima che scadano.")
+                    else -> tr("No documents expiring. 👍", "Nessun documento in scadenza. 👍") + if (prossimi.isNotEmpty()) tr(" The next one is ${prossimi.first().nome}, ${Scadenze.descrizione(prossimi.first(), oggi)}.", " Il prossimo è ${prossimi.first().nome}, ${Scadenze.descrizione(prossimi.first(), oggi)}.") else ""
                 }
             }
             is Intento.Spese -> {
-                val nomeMese = if (i.mese == YearMonth.from(oggi)) "questo mese" else "a ${Formati.mesi[i.mese.monthValue - 1]}"
+                val nomeMese = if (i.mese == YearMonth.from(oggi)) tr("this month", "questo mese") else tr("in ${Formati.mesi[i.mese.monthValue - 1]}", "a ${Formati.mesi[i.mese.monthValue - 1]}")
                 if (i.categoria != null) {
                     val tot = Report.spesoCategoria(s.movimenti, i.mese, i.categoria)
                     val b = s.budget.firstOrNull { it.categoria == i.categoria }
-                    "Per ${i.categoria.etichetta.lowercase()} hai speso ${Formati.euro(tot)} $nomeMese." + if (b != null) " Il budget è ${Formati.euro(b.limiteCent, true)}: " + (if (tot > b.limiteCent) "l'hai superato." else "ti restano ${Formati.euro(b.limiteCent - tot)}.") else ""
+                    tr("On ${i.categoria.etichetta.lowercase()} you spent ${Formati.euro(tot)} $nomeMese.", "Per ${i.categoria.etichetta.lowercase()} hai speso ${Formati.euro(tot)} $nomeMese.") + if (b != null) tr(" The budget is ${Formati.euro(b.limiteCent, true)}: ", " Il budget è ${Formati.euro(b.limiteCent, true)}: ") + (if (tot > b.limiteCent) tr("you've gone over it.", "l'hai superato.") else tr("you have ${Formati.euro(b.limiteCent - tot)} left.", "ti restano ${Formati.euro(b.limiteCent - tot)}.")) else ""
                 } else {
                     val tot = Report.totali(s.movimenti, i.mese)
                     val cat = Report.spesePerCategoria(s.movimenti, i.mese).take(3)
-                    if (tot.usciteCent == 0L) "Non hai registrato spese $nomeMese. Dimmi per esempio \"ho speso 20 euro di benzina\"."
-                    else "$nomeMese hai speso ${Formati.euro(tot.usciteCent)}.".replaceFirstChar { it.uppercase() } +
-                        "\nLe voci principali: " + cat.joinToString(", ") { "${it.first.etichetta} ${Formati.euro(it.second, true)}" } + "."
+                    if (tot.usciteCent == 0L) tr("You haven't recorded any expenses $nomeMese. Tell me for example \"I spent 20 euros on fuel\".", "Non hai registrato spese $nomeMese. Dimmi per esempio \"ho speso 20 euro di benzina\".")
+                    else tr("$nomeMese you spent ${Formati.euro(tot.usciteCent)}.", "$nomeMese hai speso ${Formati.euro(tot.usciteCent)}.").replaceFirstChar { it.uppercase() } +
+                        tr("\nMain items: ", "\nLe voci principali: ") + cat.joinToString(", ") { "${it.first.etichetta} ${Formati.euro(it.second, true)}" } + "."
                 }
             }
             is Intento.Saldo -> {
                 val t = Report.totali(s.movimenti, YearMonth.from(oggi))
-                if (t.entrateCent == 0L && t.usciteCent == 0L) "Questo mese non ci sono ancora movimenti."
-                else "Questo mese: entrate ${Formati.euro(t.entrateCent)}, uscite ${Formati.euro(t.usciteCent)}, saldo ${Formati.euro(t.saldoCent)}." +
-                    if (t.entrateCent > 0) " Stai mettendo da parte il ${t.risparmioPerc}% delle entrate." + (if (t.risparmioPerc >= 20) " Ottimo! 💪" else " Un buon obiettivo è il 20%.") else ""
+                if (t.entrateCent == 0L && t.usciteCent == 0L) tr("No transactions this month yet.", "Questo mese non ci sono ancora movimenti.")
+                else tr("This month: income ${Formati.euro(t.entrateCent)}, expenses ${Formati.euro(t.usciteCent)}, balance ${Formati.euro(t.saldoCent)}.", "Questo mese: entrate ${Formati.euro(t.entrateCent)}, uscite ${Formati.euro(t.usciteCent)}, saldo ${Formati.euro(t.saldoCent)}.") +
+                    if (t.entrateCent > 0) tr(" You're putting aside ${t.risparmioPerc}% of your income.", " Stai mettendo da parte il ${t.risparmioPerc}% delle entrate.") + (if (t.risparmioPerc >= 20) tr(" Great! 💪", " Ottimo! 💪") else tr(" A good target is 20%.", " Un buon obiettivo è il 20%.")) else ""
             }
             is Intento.DaFare -> {
                 val l = Report.daFare(s.attivita, oggi)
-                if (l.isEmpty()) "Non hai attività da fare. Tutto completato! ✅"
-                else "Hai ${l.size} ${if (l.size == 1) "attività" else "attività"} da fare:\n" + l.take(6).joinToString("\n") { a ->
-                    "• ${a.titolo}" + (a.scadenza?.let { val d = LocalDate.ofEpochDay(it); if (d.isBefore(oggi)) " (in ritardo, era ${Formati.relativo(d, oggi)})" else " (${Formati.relativo(d, oggi)})" } ?: "") + if (a.priorita == Priorita.ALTA) " ❗" else ""
-                } + if (l.size > 6) "\n…e altre ${l.size - 6}." else ""
+                if (l.isEmpty()) tr("You have no tasks to do. All done! ✅", "Non hai attività da fare. Tutto completato! ✅")
+                else tr("You have ${l.size} ${if (l.size == 1) "task" else "tasks"} to do:\n", "Hai ${l.size} ${if (l.size == 1) "attività" else "attività"} da fare:\n") + l.take(6).joinToString("\n") { a ->
+                    "• ${a.titolo}" + (a.scadenza?.let { val d = LocalDate.ofEpochDay(it); if (d.isBefore(oggi)) tr(" (overdue, was ${Formati.relativo(d, oggi)})", " (in ritardo, era ${Formati.relativo(d, oggi)})") else " (${Formati.relativo(d, oggi)})" } ?: "") + if (a.priorita == Priorita.ALTA) " ❗" else ""
+                } + if (l.size > 6) tr("\n…and ${l.size - 6} more.", "\n…e altre ${l.size - 6}.") else ""
             }
             is Intento.Consigli -> {
                 val l = Suggerimenti.tutti(s).take(3)
-                "Ecco i miei consigli:\n" + l.joinToString("\n") { "• ${it.titolo}: ${it.testo}" }
+                tr("Here are my tips:\n", "Ecco i miei consigli:\n") + l.joinToString("\n") { "• ${it.titolo}: ${it.testo}" }
             }
             is Intento.Salute -> {
                 val min = Report.minutiAllenamentoSettimana(s.allenamenti, oggi)
-                val ab = s.abitudini.joinToString("\n") { a -> "• ${a.nome}: ${Abitudini.valore(s.registro, a.id, oggi)}/${a.obiettivo} ${a.unita} oggi" + Abitudini.serie(a, s.registro, oggi).let { if (it >= 2) " (🔥 $it giorni di fila)" else "" } }
-                "Attività fisica negli ultimi 7 giorni: $min minuti su 150 consigliati." + (if (ab.isNotEmpty()) "\nAbitudini:\n$ab" else "\nAggiungi qualche abitudine (acqua, passi, sonno) dalla sezione Salute.")
+                val ab = s.abitudini.joinToString("\n") { a -> tr("• ${a.nome}: ${Abitudini.valore(s.registro, a.id, oggi)}/${a.obiettivo} ${a.unita} today", "• ${a.nome}: ${Abitudini.valore(s.registro, a.id, oggi)}/${a.obiettivo} ${a.unita} oggi") + Abitudini.serie(a, s.registro, oggi).let { if (it >= 2) tr(" (🔥 $it days in a row)", " (🔥 $it giorni di fila)") else "" } }
+                tr("Physical activity in the last 7 days: $min minutes out of the recommended 150.", "Attività fisica negli ultimi 7 giorni: $min minuti su 150 consigliati.") + (if (ab.isNotEmpty()) tr("\nHabits:\n$ab", "\nAbitudini:\n$ab") else tr("\nAdd a few habits (water, steps, sleep) from the Health section.", "\nAggiungi qualche abitudine (acqua, passi, sonno) dalla sezione Salute."))
             }
-            is Intento.Obiettivi -> if (s.obiettivi.isEmpty()) "Non hai ancora obiettivi. Creane uno nella sezione Obiettivi, per esempio \"Risparmiare 1.000 €\"."
-                else "I tuoi obiettivi:\n" + s.obiettivi.joinToString("\n") { "• ${it.titolo}: ${it.percentuale}%" + if (it.raggiunto) " ✅" else "" }
+            is Intento.Obiettivi -> if (s.obiettivi.isEmpty()) tr("You don't have any goals yet. Create one in the Goals section, for example \"Save €1,000\".", "Non hai ancora obiettivi. Creane uno nella sezione Obiettivi, per esempio \"Risparmiare 1.000 €\".")
+                else tr("Your goals:\n", "I tuoi obiettivi:\n") + s.obiettivi.joinToString("\n") { "• ${it.titolo}: ${it.percentuale}%" + if (it.raggiunto) " ✅" else "" }
             is Intento.Riepilogo -> riepilogo(s)
-            is Intento.NuovoImpegno -> "Fatto! Ho aggiunto \"${i.titolo}\" ${Formati.relativo(i.giorno, oggi)}" + (if (i.minuti != null) " alle ${Formati.ora(i.minuti)}" else "") + ". Ti avviserò prima. 📅"
-            is Intento.NuovaAttivita -> "Ho aggiunto l'attività \"${i.titolo}\"" + (i.scadenza?.let { " con scadenza ${Formati.relativo(it, oggi)}" } ?: "") + (if (i.priorita == Priorita.ALTA) " con priorità alta" else "") + ". ✅"
+            is Intento.NuovoImpegno -> tr("Done! I added \"${i.titolo}\" ${Formati.relativo(i.giorno, oggi)}", "Fatto! Ho aggiunto \"${i.titolo}\" ${Formati.relativo(i.giorno, oggi)}") + (if (i.minuti != null) tr(" at ${Formati.ora(i.minuti)}", " alle ${Formati.ora(i.minuti)}") else "") + tr(". I'll remind you beforehand. 📅", ". Ti avviserò prima. 📅")
+            is Intento.NuovaAttivita -> tr("I added the task \"${i.titolo}\"", "Ho aggiunto l'attività \"${i.titolo}\"") + (i.scadenza?.let { tr(" due ${Formati.relativo(it, oggi)}", " con scadenza ${Formati.relativo(it, oggi)}") } ?: "") + (if (i.priorita == Priorita.ALTA) tr(" with high priority", " con priorità alta") else "") + ". ✅"
             is Intento.NuovoMovimento -> if (i.tipo == TipoMovimento.USCITA) {
                 val mese = YearMonth.from(i.giorno)
                 val speso = Report.spesoCategoria(s.movimenti, mese, i.categoria) + i.cent
                 val b = s.budget.firstOrNull { it.categoria == i.categoria }
-                "Registrata una spesa di ${Formati.euro(i.cent)} (${i.categoria.etichetta}: ${i.descrizione})." +
-                    if (b != null) " Budget ${i.categoria.etichetta.lowercase()}: ${Formati.euro(speso, true)} su ${Formati.euro(b.limiteCent, true)}" + (if (speso > b.limiteCent) " ⚠️ superato." else ".") else ""
-            } else "Registrata un'entrata di ${Formati.euro(i.cent)} (${i.descrizione}). 💰"
-            is Intento.NonCapito -> "Non sono sicuro di aver capito \"${i.testo.take(60)}\". Prova per esempio: \"Riunione domani alle 10\", \"Ho speso 20 euro di benzina\" oppure \"Cosa devo fare?\". Scrivi \"aiuto\" per vedere tutto quello che so fare."
+                tr("Recorded an expense of ${Formati.euro(i.cent)} (${i.categoria.etichetta}: ${i.descrizione}).", "Registrata una spesa di ${Formati.euro(i.cent)} (${i.categoria.etichetta}: ${i.descrizione}).") +
+                    if (b != null) tr(" ${i.categoria.etichetta} budget: ${Formati.euro(speso, true)} of ${Formati.euro(b.limiteCent, true)}", " Budget ${i.categoria.etichetta.lowercase()}: ${Formati.euro(speso, true)} su ${Formati.euro(b.limiteCent, true)}") + (if (speso > b.limiteCent) tr(" ⚠️ exceeded.", " ⚠️ superato.") else ".") else ""
+            } else tr("Recorded income of ${Formati.euro(i.cent)} (${i.descrizione}). 💰", "Registrata un'entrata di ${Formati.euro(i.cent)} (${i.descrizione}). 💰")
+            is Intento.NonCapito -> tr("I'm not sure I understood \"${i.testo.take(60)}\". Try for example: \"Meeting tomorrow at 10\", \"I spent 20 euros on fuel\" or \"What do I have to do?\". Type \"help\" to see everything I can do.", "Non sono sicuro di aver capito \"${i.testo.take(60)}\". Prova per esempio: \"Riunione domani alle 10\", \"Ho speso 20 euro di benzina\" oppure \"Cosa devo fare?\". Scrivi \"aiuto\" per vedere tutto quello che so fare.")
         }
     }
 
     private fun agenda(g: LocalDate, s: Istantanea): String {
         val l = Ricorrenze.delGiorno(s.impegni, g)
         val quando = Formati.relativo(g, s.oggi)
-        if (l.isEmpty()) return "${quando.replaceFirstChar { it.uppercase() }} non hai impegni in agenda. 🎉"
-        return "${quando.replaceFirstChar { it.uppercase() }} hai ${l.size} ${if (l.size == 1) "impegno" else "impegni"}:\n" +
+        if (l.isEmpty()) return tr("${quando.replaceFirstChar { it.uppercase() }} you have nothing scheduled. 🎉", "${quando.replaceFirstChar { it.uppercase() }} non hai impegni in agenda. 🎉")
+        return tr("${quando.replaceFirstChar { it.uppercase() }} you have ${l.size} ${if (l.size == 1) "event" else "events"}:\n", "${quando.replaceFirstChar { it.uppercase() }} hai ${l.size} ${if (l.size == 1) "impegno" else "impegni"}:\n") +
             l.joinToString("\n") { "• ${Formati.ora(it.minuti)} — ${it.titolo}" + (it.luogo?.let { l -> " ($l)" } ?: "") + if (it.completatoIl(g.toEpochDay())) " ✓" else "" }
     }
 
@@ -219,11 +235,11 @@ object Assistente {
         val da = Report.daFare(s.attivita, oggi)
         val scad = Scadenze.daGestire(s.documenti, oggi)
         val t = Report.totali(s.movimenti, YearMonth.from(oggi))
-        val sb = StringBuilder("Ecco la tua giornata:\n")
-        sb.append("• Agenda: ").append(if (imp.isEmpty()) "nessun impegno" else "${imp.size} impegni, il primo alle ${Formati.ora(imp.first().minuti)} (${imp.first().titolo})").append('\n')
-        sb.append("• Attività da fare: ${da.size}").append(Report.inRitardo(s.attivita, oggi).size.let { if (it > 0) ", di cui $it in ritardo" else "" }).append('\n')
-        sb.append("• Documenti: ").append(if (scad.isEmpty()) "nessuna scadenza vicina" else scad.joinToString(", ") { "${it.nome} (${Scadenze.descrizione(it, oggi)})" }).append('\n')
-        sb.append("• Spese del mese: ${Formati.euro(t.usciteCent, true)}")
+        val sb = StringBuilder(tr("Here's your day:\n", "Ecco la tua giornata:\n"))
+        sb.append(tr("• Agenda: ", "• Agenda: ")).append(if (imp.isEmpty()) tr("no events", "nessun impegno") else tr("${imp.size} events, the first at ${Formati.ora(imp.first().minuti)} (${imp.first().titolo})", "${imp.size} impegni, il primo alle ${Formati.ora(imp.first().minuti)} (${imp.first().titolo})")).append('\n')
+        sb.append(tr("• Tasks to do: ${da.size}", "• Attività da fare: ${da.size}")).append(Report.inRitardo(s.attivita, oggi).size.let { if (it > 0) tr(", $it of them overdue", ", di cui $it in ritardo") else "" }).append('\n')
+        sb.append(tr("• Documents: ", "• Documenti: ")).append(if (scad.isEmpty()) tr("nothing expiring soon", "nessuna scadenza vicina") else scad.joinToString(", ") { "${it.nome} (${Scadenze.descrizione(it, oggi)})" }).append('\n')
+        sb.append(tr("• This month's spending: ${Formati.euro(t.usciteCent, true)}", "• Spese del mese: ${Formati.euro(t.usciteCent, true)}"))
         val sug = Suggerimenti.delGiorno(s)
         sb.append("\n💡 ${sug.titolo}")
         return sb.toString()

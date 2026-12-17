@@ -37,30 +37,6 @@ object WikipediaClubLogo {
                 ?.let { fetchWith("Pallacanestro $it", basketDescriptionRegex) }
             ?: clubArticleFromTemplate("Basket", clubName)?.let { fetchWith(it, null) }
 
-    private val motorDescriptionRegex = Regex("""scuderia|squadra|team|automobil|motocicl|costruttore|formula|motomondiale""", RegexOption.IGNORE_CASE)
-
-    /**
-     * Logo di una scuderia (Formula 1 / MotoGP), per il rating di piloti e moto: la voce viene dal
-     * template dello stemmino ("Template:Automobilismo Ferrari" -> voce "Scuderia Ferrari"),
-     * altrimenti dalla voce omonima se la descrizione parla di una scuderia.
-     */
-    fun fetchMotorTeam(teamName: String, motorbike: Boolean): String? {
-        if (teamName.isBlank()) return null
-        val prefix = if (motorbike) "Motociclismo" else "Automobilismo"
-        val voce = clubArticleFromTemplate(prefix, teamName) ?: teamName
-        // 1. Campo "logo" dell'infobox della voce (es. "Scuderia Ferrari HP.png", anche JPEG come
-        //    "Oracle Red Bull Racing 2026.jpg"). Campo presente ma vuoto (es. Brabham): nessun
-        //    logo su Wikipedia, e l'immagine principale sarebbe una foto della vettura.
-        when (val field = infoboxLogo(voce)) {
-            is LogoField.Found -> return field.url
-            LogoField.Empty -> return null
-            LogoField.NoInfobox -> Unit
-        }
-        // 2. Voci senza infobox: immagine principale, ma solo se non è una foto JPEG.
-        return fetchWith(voce, null)?.takeIf(::isLogoImage)
-            ?: fetchWith(teamName, motorDescriptionRegex)?.takeIf(::isLogoImage)
-    }
-
     /**
      * Logo di una squadra di football americano, rugby o hockey: dalla voce collegata nella carriera
      * del giocatore ([link]), dal template dello stemmino ("Template:Hockey su ghiaccio Edmonton" ->

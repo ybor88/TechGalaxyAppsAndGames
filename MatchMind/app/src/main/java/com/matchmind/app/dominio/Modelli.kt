@@ -1,10 +1,15 @@
 package com.matchmind.app.dominio
 
+import com.matchmind.app.i18n.tr
+
 // Modelli del dominio: sport, leghe, partite, quote, pronostici. © Roberto Di Flumeri
 
-enum class Sport(val percorso: String, val etichetta: String) {
-    CALCIO("soccer", "Calcio"),
-    BASKET("basketball", "Basket"),
+enum class Sport(val percorso: String, private val etichettaF: () -> String) {
+    CALCIO("soccer", { tr("Football", "Calcio") }),
+    BASKET("basketball", { tr("Basketball", "Basket") }),
+    ;
+    val etichetta: String get() = etichettaF()
+
 }
 
 data class Lega(val sport: Sport, val codice: String, val nome: String)
@@ -45,12 +50,16 @@ object Leghe {
 enum class Esito(val simbolo: String) { CASA("1"), PAREGGIO("X"), OSPITE("2") }
 
 /** Tipi di pronostico. VINCENTE è sempre attivo; gli altri si possono escludere dalle impostazioni. */
-enum class Mercato(val etichetta: String, val descrizione: String) {
-    VINCENTE("Vincente", "1 o 2: vince la squadra di casa o quella ospite"),
-    PAREGGIO("Pareggio", "X: la partita finisce in parità"),
-    DOPPIA_CHANCE("Doppia chance", "1X, X2 o 12: due risultati su tre"),
-    GOAL("Goal / NoGoal", "GG: segnano entrambe · NG: almeno una non segna"),
-    UNDER_OVER("Under / Over 2,5", "Over: almeno 3 gol · Under: al massimo 2 gol"),
+enum class Mercato(private val etichettaF: () -> String, private val descrizioneF: () -> String) {
+    VINCENTE({ tr("Winner", "Vincente") }, { tr("1 or 2: the home or the away team wins", "1 o 2: vince la squadra di casa o quella ospite") }),
+    PAREGGIO({ tr("Draw", "Pareggio") }, { tr("X: the match ends in a draw", "X: la partita finisce in parità") }),
+    DOPPIA_CHANCE({ tr("Double chance", "Doppia chance") }, { tr("1X, X2 or 12: two outcomes out of three", "1X, X2 o 12: due risultati su tre") }),
+    GOAL({ "Goal / NoGoal" }, { tr("GG: both teams score · NG: at least one doesn't", "GG: segnano entrambe · NG: almeno una non segna") }),
+    UNDER_OVER({ "Under / Over 2,5" }, { tr("Over: at least 3 goals · Under: at most 2 goals", "Over: almeno 3 gol · Under: al massimo 2 gol") }),
+    ;
+    val etichetta: String get() = etichettaF()
+    val descrizione: String get() = descrizioneF()
+
 }
 
 /** Pronostico giocabile. Nel basket esistono solo 1 e 2. */
@@ -81,16 +90,16 @@ enum class Scommessa(val simbolo: String, val mercato: Mercato) {
     }
 
     fun descrivi(casaNome: String, ospiteNome: String): String = when (this) {
-        CASA -> "1 · vince $casaNome"
-        OSPITE -> "2 · vince $ospiteNome"
-        PAREGGIO -> "X · pareggio"
-        CASA_O_PAREGGIO -> "1X · $casaNome o pareggio"
-        PAREGGIO_O_OSPITE -> "X2 · pareggio o $ospiteNome"
-        CASA_O_OSPITE -> "12 · non finisce in parità"
-        GOAL -> "GG · segnano entrambe"
-        NO_GOAL -> "NG · almeno una non segna"
-        OVER -> "Over 2,5 · almeno 3 gol"
-        UNDER -> "Under 2,5 · al massimo 2 gol"
+        CASA -> tr("1 · $casaNome win", "1 · vince $casaNome")
+        OSPITE -> tr("2 · $ospiteNome win", "2 · vince $ospiteNome")
+        PAREGGIO -> tr("X · draw", "X · pareggio")
+        CASA_O_PAREGGIO -> tr("1X · $casaNome or draw", "1X · $casaNome o pareggio")
+        PAREGGIO_O_OSPITE -> tr("X2 · draw or $ospiteNome", "X2 · pareggio o $ospiteNome")
+        CASA_O_OSPITE -> tr("12 · no draw", "12 · non finisce in parità")
+        GOAL -> tr("GG · both teams score", "GG · segnano entrambe")
+        NO_GOAL -> tr("NG · at least one doesn't score", "NG · almeno una non segna")
+        OVER -> tr("Over 2.5 · at least 3 goals", "Over 2,5 · almeno 3 gol")
+        UNDER -> tr("Under 2.5 · at most 2 goals", "Under 2,5 · al massimo 2 gol")
     }
 
     companion object {
@@ -200,10 +209,14 @@ data class Analisi(
     val affidabilitaOspite: Double = 1.0,
 )
 
-enum class Strategia(val etichetta: String, val descrizione: String) {
-    SICURA("Sicura", "Sceglie i pronostici con la probabilità più alta, corretta dall'esperienza."),
-    VALORE("Valore", "Tra i pronostici probabili, preferisce quelli con quota superiore al loro rischio."),
-    SINGOLA("Singola 80%", "Una sola partita con probabilità almeno dell'80%: vinci più spesso, ma la quota è bassa."),
+enum class Strategia(private val etichettaF: () -> String, private val descrizioneF: () -> String) {
+    SICURA({ tr("Safe", "Sicura") }, { tr("Picks the most likely outcomes, corrected by experience.", "Sceglie i pronostici con la probabilità più alta, corretta dall'esperienza.") }),
+    VALORE({ tr("Value", "Valore") }, { tr("Among likely picks, prefers those with odds above their risk.", "Tra i pronostici probabili, preferisce quelli con quota superiore al loro rischio.") }),
+    SINGOLA({ tr("Single 80%", "Singola 80%") }, { tr("A single match with at least 80% probability: you win more often, but the odds are low.", "Una sola partita con probabilità almeno dell'80%: vinci più spesso, ma la quota è bassa.") }),
+    ;
+    val etichetta: String get() = etichettaF()
+    val descrizione: String get() = descrizioneF()
+
 }
 
 data class Pronostico(
@@ -226,7 +239,7 @@ const val SPORT_MISTO = "MISTO"
 /** Lo sport salvato, o null per una bolletta mista (o un valore sconosciuto). */
 fun sportDi(nome: String): Sport? = Sport.entries.firstOrNull { it.name == nome }
 
-fun etichettaSport(sport: Sport?): String = sport?.etichetta ?: "Calcio + Basket"
+fun etichettaSport(sport: Sport?): String = sport?.etichetta ?: tr("Football + Basketball", "Calcio + Basket")
 
 data class Schedina(
     /** Null se la bolletta mescola calcio e basket. */

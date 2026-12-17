@@ -1,6 +1,8 @@
 // Copyright © Roberto Di Flumeri
 package com.scouttable.app.work
 
+import com.scouttable.app.i18n.tr
+
 import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -27,10 +29,12 @@ object SeasonEndNotifier {
 
     /** Fine stagione per sport: calcio dopo le finali di coppa di fine maggio/inizio giugno, basket
      *  dopo le Finals NBA di metà giugno. */
-    private enum class SeasonEnd(val label: String, val day: MonthDay, val notificationId: Int) {
-        CALCIO("Calcio", MonthDay.of(6, 10), 2000),
-        BASKET("Basket", MonthDay.of(7, 1), 2001),
-    }
+    private enum class SeasonEnd(private val labelF: () -> String, val day: MonthDay, val notificationId: Int) {
+        CALCIO({ tr("Football", "Calcio") }, MonthDay.of(6, 10), 2000),
+        BASKET({ tr("Basketball", "Basket") }, MonthDay.of(7, 1), 2001),
+    ;
+    val label: String get() = labelF()
+}
 
     private const val CHANNEL_ID = "season_end"
     /** Oltre questi giorni dalla fine stagione non si avvisa più (es. app installata a novembre). */
@@ -53,12 +57,12 @@ object SeasonEndNotifier {
             PackageManager.PERMISSION_GRANTED
         ) return false
 
-        val channel = NotificationChannel(CHANNEL_ID, "Fine stagione", NotificationManager.IMPORTANCE_DEFAULT)
-            .apply { description = "Promemoria di fine anno sportivo per aggiornare Bacheca, Detentori e Game" }
+        val channel = NotificationChannel(CHANNEL_ID, tr("End of season", "Fine stagione"), NotificationManager.IMPORTANCE_DEFAULT)
+            .apply { description = tr("End-of-season reminder to update Trophy case, Holders and Game", "Promemoria di fine anno sportivo per aggiornare Bacheca, Detentori e Game") }
         context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
 
-        val title = "${season.label}: stagione ${year - 1}-${year % 100} terminata"
-        val text = "Aggiorna Bacheca, Detentori e Game con i risultati della stagione appena conclusa."
+        val title = tr("${season.label}: ${year - 1}-${year % 100} season over", "${season.label}: stagione ${year - 1}-${year % 100} terminata")
+        val text = tr("Update Trophy case, Holders and Game with the results of the season just ended.", "Aggiorna Bacheca, Detentori e Game con i risultati della stagione appena conclusa.")
         val openApp = PendingIntent.getActivity(
             context,
             season.notificationId,

@@ -7,11 +7,15 @@ import com.matchmind.app.dominio.Sport
 import com.matchmind.app.dominio.StatoSchedina
 import com.matchmind.app.dominio.TipoMovimento
 import org.junit.Assert.assertEquals
+import org.junit.Before
 import org.junit.Test
 import java.time.ZoneOffset
 
 // Il cashout non esiste più, ma le bollette vecchie chiuse così restano nel saldo e nelle statistiche. © Roberto Di Flumeri
 class StoricoCashoutTest {
+
+    /** I testi attesi sono quelli italiani. */
+    @Before fun lingua() { com.matchmind.app.i18n.L10n.lang = "it" }
 
     @Test fun cashoutEntraNellIncassato() {
         val mov = listOf(Movimento(0, TipoMovimento.RICARICA, 100.0), Movimento(1, TipoMovimento.PUNTATA, -10.0, 1),

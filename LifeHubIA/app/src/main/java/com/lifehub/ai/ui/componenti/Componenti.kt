@@ -26,6 +26,7 @@ import com.lifehub.ai.ui.C
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
+import com.lifehub.ai.i18n.tr
 
 @Composable
 fun Scheda(modifier: Modifier = Modifier, brush: Brush? = null, bordo: Color = C.Bordo, onClick: (() -> Unit)? = null, padding: Int = 16, content: @Composable ColumnScope.() -> Unit) {
@@ -44,7 +45,7 @@ fun Scheda(modifier: Modifier = Modifier, brush: Brush? = null, bordo: Color = C
 @Composable
 fun BarraTitolo(titolo: String, sottotitolo: String? = null, indietro: (() -> Unit)? = null, azioni: @Composable RowScope.() -> Unit = {}) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        if (indietro != null) IconButton(indietro) { Icon(Icons.Default.ArrowBack, "Indietro", tint = C.Testo) } else Spacer(Modifier.width(8.dp))
+        if (indietro != null) IconButton(indietro) { Icon(Icons.Default.ArrowBack, tr("Back", "Indietro"), tint = C.Testo) } else Spacer(Modifier.width(8.dp))
         Column(Modifier.weight(1f)) {
             Text(titolo, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (sottotitolo != null) Text(sottotitolo, style = MaterialTheme.typography.bodySmall)
@@ -163,20 +164,20 @@ fun CampoData(etichetta: String, data: LocalDate?, onCambia: (LocalDate?) -> Uni
     Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.weight(1f)) {
             OutlinedTextField(
-                value = data?.let { Formati.dataLunga(it) } ?: "Nessuna", onValueChange = {}, readOnly = true, label = { Text(etichetta) },
+                value = data?.let { Formati.dataLunga(it) } ?: tr("None", "Nessuna"), onValueChange = {}, readOnly = true, label = { Text(etichetta) },
                 leadingIcon = { Icon(Icons.Default.Event, null) }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp),
                 colors = OutlinedTextFieldDefaults.colors(unfocusedBorderColor = C.Bordo2),
             )
             Box(Modifier.matchParentSize().clickable { aperto = true })
         }
-        if (facoltativa && data != null) IconButton({ onCambia(null) }) { Icon(Icons.Default.Close, "Togli data", tint = C.Tenue) }
+        if (facoltativa && data != null) IconButton({ onCambia(null) }) { Icon(Icons.Default.Close, tr("Remove date", "Togli data"), tint = C.Tenue) }
     }
     if (aperto) {
         val stato = rememberDatePickerState(initialSelectedDateMillis = (data ?: LocalDate.now()).atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli())
         DatePickerDialog(
             onDismissRequest = { aperto = false },
             confirmButton = { TextButton({ stato.selectedDateMillis?.let { onCambia(Instant.ofEpochMilli(it).atZone(ZoneOffset.UTC).toLocalDate()) }; aperto = false }) { Text("OK") } },
-            dismissButton = { TextButton({ aperto = false }) { Text("Annulla") } },
+            dismissButton = { TextButton({ aperto = false }) { Text(tr("Cancel", "Annulla")) } },
         ) { DatePicker(stato) }
     }
 }
@@ -188,20 +189,20 @@ fun CampoOra(minuti: Int?, onCambia: (Int?) -> Unit) {
     Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.weight(1f)) {
             OutlinedTextField(
-                value = Formati.ora(minuti), onValueChange = {}, readOnly = true, label = { Text("Ora") },
+                value = Formati.ora(minuti), onValueChange = {}, readOnly = true, label = { Text(tr("Time", "Ora")) },
                 leadingIcon = { Icon(Icons.Default.Schedule, null) }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp),
                 colors = OutlinedTextFieldDefaults.colors(unfocusedBorderColor = C.Bordo2),
             )
             Box(Modifier.matchParentSize().clickable { aperto = true })
         }
-        if (minuti != null) IconButton({ onCambia(null) }) { Icon(Icons.Default.Close, "Tutto il giorno", tint = C.Tenue) }
+        if (minuti != null) IconButton({ onCambia(null) }) { Icon(Icons.Default.Close, tr("All day", "Tutto il giorno"), tint = C.Tenue) }
     }
     if (aperto) {
         val stato = rememberTimePickerState(initialHour = (minuti ?: 9 * 60) / 60, initialMinute = (minuti ?: 0) % 60, is24Hour = true)
         AlertDialog(
             onDismissRequest = { aperto = false },
             confirmButton = { TextButton({ onCambia(stato.hour * 60 + stato.minute); aperto = false }) { Text("OK") } },
-            dismissButton = { TextButton({ aperto = false }) { Text("Annulla") } },
+            dismissButton = { TextButton({ aperto = false }) { Text(tr("Cancel", "Annulla")) } },
             text = { TimePicker(stato) },
             containerColor = C.Card,
         )
@@ -215,11 +216,11 @@ fun Modulo(titolo: String, onSalva: () -> Unit, onChiudi: () -> Unit, onElimina:
         onDismissRequest = onChiudi,
         title = { Text(titolo, style = MaterialTheme.typography.titleLarge) },
         text = { Column(Modifier.verticalScroll(rememberScrollState()), content = content) },
-        confirmButton = { TextButton(onSalva, enabled = salvabile) { Text("Salva", fontWeight = FontWeight.Bold, color = if (salvabile) C.Ciano else C.Tenue) } },
+        confirmButton = { TextButton(onSalva, enabled = salvabile) { Text(tr("Save", "Salva"), fontWeight = FontWeight.Bold, color = if (salvabile) C.Ciano else C.Tenue) } },
         dismissButton = {
             Row {
-                if (onElimina != null) TextButton(onElimina) { Text("Elimina", color = C.Rosso) }
-                TextButton(onChiudi) { Text("Annulla", color = C.Tenue) }
+                if (onElimina != null) TextButton(onElimina) { Text(tr("Delete", "Elimina"), color = C.Rosso) }
+                TextButton(onChiudi) { Text(tr("Cancel", "Annulla"), color = C.Tenue) }
             }
         },
         containerColor = C.Card,
@@ -243,5 +244,5 @@ fun SpuntaTonda(fatto: Boolean, colore: Color = C.Verde, onClick: () -> Unit) {
     Box(
         Modifier.size(26.dp).clip(CircleShape).then(if (fatto) Modifier.background(colore) else Modifier.border(2.dp, C.Tenue.copy(alpha = .6f), CircleShape)).clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
-    ) { if (fatto) Icon(Icons.Default.Check, "Fatto", tint = Color.White, modifier = Modifier.size(17.dp)) }
+    ) { if (fatto) Icon(Icons.Default.Check, tr("Done", "Fatto"), tint = Color.White, modifier = Modifier.size(17.dp)) }
 }

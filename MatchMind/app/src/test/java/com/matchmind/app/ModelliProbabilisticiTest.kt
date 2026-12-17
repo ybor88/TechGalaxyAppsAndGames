@@ -7,10 +7,14 @@ import com.matchmind.app.dominio.StatSquadra
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 
 // Quote, modelli statistici e combinazione. © Roberto Di Flumeri
 class ModelliProbabilisticiTest {
+
+    /** I testi attesi sono quelli italiani. */
+    @Before fun lingua() { com.matchmind.app.i18n.L10n.lang = "it" }
 
     private fun squadra(id: String, partite: Int, fatti: Double, subiti: Double) =
         StatSquadra(id, id, partite, 0, 0, 0, fatti, subiti)
