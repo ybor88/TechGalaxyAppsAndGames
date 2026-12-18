@@ -1,12 +1,12 @@
 @echo off
 rem GuastoRadar - build + emulatore + avvio app. (c) Roberto Di Flumeri
-rem In debug le ricerche vanno al portale AIForge sul PC: lo script avvia anche il server PHP (porta 8099).
+rem L'APK creato qui e' l'app vera: cerca sul sito online aiforge-community.it, come quella pubblicata.
 setlocal EnableExtensions EnableDelayedExpansion
 
 set "PROJECT_DIR=%~dp0"
 set "PROJECT_DIR=%PROJECT_DIR:~0,-1%"
 cd /d "%PROJECT_DIR%"
-rem Gradle/Android vogliono un JDK 17-21: usa quello di Android Studio se c'è (Java 26 di sistema fa fallire la build).
+rem Gradle/Android vogliono un JDK 17-21: usa quello di Android Studio se c'e' (Java 26 di sistema fa fallire la build).
 if exist "C:\Program Files\Android\Android Studio\jbr\bin\java.exe" set "JAVA_HOME=C:\Program Files\Android\Android Studio\jbr"
 set "APP_ID=com.guastoradar.app"
 set "MAIN_ACTIVITY=com.guastoradar.app.MainActivity"
@@ -153,18 +153,21 @@ if "%DRY_RUN%"=="1" (
   echo [INFO] Installo APK sul device...
   "%ADB_EXE%" -s "%DEVICE_SERIAL%" install -r "%APK_PATH%"
   if errorlevel 1 (
-    echo [ERROR] Install APK fallita.
-    exit /b 1
+    rem Una versione firmata con un'altra chiave (vecchio APK di prova) non si aggiorna: la tolgo e reinstallo.
+    echo [INFO] Tolgo la versione precedente di GuastoRadar e reinstallo...
+    "%ADB_EXE%" -s "%DEVICE_SERIAL%" uninstall "%APP_ID%" >nul 2>nul
+    "%ADB_EXE%" -s "%DEVICE_SERIAL%" install "%APK_PATH%"
+    if errorlevel 1 (
+      echo [ERROR] Install APK fallita.
+      exit /b 1
+    )
   )
 )
 
-echo [INFO] Server AIForge locale per le ricerche (debug)...
-if "%DRY_RUN%"=="1" (
-  echo [DRY-RUN] php -S 0.0.0.0:8099 index.php in "%PROJECT_DIR%\..\AIForge"
-) else (
-  call :start_server
-  rem Posizione di prova nell'emulatore: Napoli. Per cambiarla: adb emu geo fix LON LAT
-  "%ADB_EXE%" -s "%DEVICE_SERIAL%" emu geo fix 14.26812 40.85184 >nul 2>nul
+rem Posizione di prova nell'emulatore: Napoli (sul telefono vero l'app usa il GPS). Per cambiarla: adb emu geo fix LON LAT
+if not "%DRY_RUN%"=="1" (
+  echo %DEVICE_SERIAL% | findstr /B "emulator-" >nul
+  if not errorlevel 1 "%ADB_EXE%" -s "%DEVICE_SERIAL%" emu geo fix 14.26812 40.85184 >nul 2>nul
 )
 
 echo [INFO] Lancio app...
@@ -183,28 +186,6 @@ if "%DRY_RUN%"=="1" (
 )
 
 echo [OK] Completato.
-exit /b 0
-
-:start_server
-set "AIFORGE=%PROJECT_DIR%\..\AIForge"
-if not exist "%AIFORGE%\index.php" (
-  echo [AVVISO] Portale AIForge non trovato: le ricerche in debug non funzioneranno.
-  exit /b 0
-)
-netstat -ano | findstr /R /C:":8099 .*LISTENING" >nul
-if not errorlevel 1 (
-  echo [INFO] Server AIForge gia' attivo sulla porta 8099.
-  exit /b 0
-)
-set "PHP=php"
-where php >nul 2>nul || set "PHP=C:\php83\php.exe"
-set "CA=C:\Program Files\Git\mingw64\etc\ssl\certs\ca-bundle.crt"
-if exist "%CA%" (
-  start "GuastoRadar server" /D "%AIFORGE%" "%PHP%" -d "curl.cainfo=%CA%" -S 0.0.0.0:8099 index.php
-) else (
-  start "GuastoRadar server" /D "%AIFORGE%" "%PHP%" -S 0.0.0.0:8099 index.php
-)
-echo [OK] Server AIForge avviato (finestra "GuastoRadar server").
 exit /b 0
 
 :wait_for_boot

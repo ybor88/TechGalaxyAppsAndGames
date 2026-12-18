@@ -125,23 +125,33 @@ class MainActivity : ComponentActivity() {
         ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
             ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
 
-    /** Gira la richiesta al server AIForge (gira su un thread di WebView, non su quello principale). */
+    /**
+     * Gira la richiesta al server AIForge (gira su un thread di WebView, non su quello principale).
+     * Se il server indicato non risponde (es. l'APK di debug, pensato per il PC di sviluppo, installato sul telefono)
+     * riprova sul sito online, così l'app trova comunque i risultati.
+     */
     private fun proxy(url: Uri): WebResourceResponse {
-        val target = apiBase.trimEnd('/') + url.path + (url.encodedQuery?.let { "?$it" } ?: "")
-        return try {
-            val conn = (URL(target).openConnection() as HttpURLConnection).apply {
-                connectTimeout = 15000
-                readTimeout = 45000
-                setRequestProperty("Accept", "application/json")
-                setRequestProperty("User-Agent", "GuastoRadarAndroid")
+        val path = url.path + (url.encodedQuery?.let { "?$it" } ?: "")
+        val bases = listOf(apiBase.trimEnd('/'), ONLINE).distinct()
+        for (base in bases) {
+            try {
+                val conn = (URL(base + path).openConnection() as HttpURLConnection).apply {
+                    connectTimeout = if (base == ONLINE) 15000 else 4000
+                    readTimeout = 45000
+                    setRequestProperty("Accept", "application/json")
+                    setRequestProperty("User-Agent", "GuastoRadarAndroid")
+                }
+                val code = conn.responseCode
+                val body = (if (code >= 400) conn.errorStream else conn.inputStream)?.use { it.readBytes() } ?: ByteArray(0)
+                conn.disconnect()
+                // Una pagina HTML (es. 404 di un server senza GuastoRadar) non è una risposta valida: si prova il prossimo.
+                if (code == 404 && base != ONLINE) continue
+                return json(code, body)
+            } catch (e: Exception) {
+                // server non raggiungibile: si passa al prossimo
             }
-            val code = conn.responseCode
-            val body = (if (code >= 400) conn.errorStream else conn.inputStream)?.use { it.readBytes() } ?: ByteArray(0)
-            conn.disconnect()
-            json(code, body)
-        } catch (e: Exception) {
-            json(503, """{"ok":false,"error":"network"}""".toByteArray())
         }
+        return json(503, """{"ok":false,"error":"network"}""".toByteArray())
     }
 
     private fun json(code: Int, body: ByteArray) = WebResourceResponse(
@@ -177,6 +187,7 @@ class MainActivity : ComponentActivity() {
 
     companion object {
         private const val HOST = "appassets.androidplatform.net"
+        private const val ONLINE = "https://www.aiforge-community.it"
         private const val START_URL = "https://$HOST/assets/web/index.html"
     }
 }

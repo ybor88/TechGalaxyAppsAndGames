@@ -4,7 +4,7 @@
 
 ![GuastoRadar](logoGuastoRadar.png)
 
-GuastoRadar è una web app (PWA) per chi ha un guasto all'auto. Con il GPS del telefono trova entro **5 km**
+GuastoRadar è una web app (PWA) per chi ha un guasto all'auto. Con il GPS del telefono trova, entro la distanza scelta (**2, 5, 10, 20 o 50 km**, predefinita 5),
 officine, gommisti, soccorso stradale, distributori, colonnine di ricarica ed elettrauto, ordinati per distanza,
 con orari, telefono e navigazione verso la destinazione.
 
@@ -15,7 +15,7 @@ Online: https://www.aiforge-community.it/pwa/GuastoRadar/ · Scheda: https://www
 - **GPS in alta precisione** (Geolocation API): il permesso viene chiesto all'apertura o al tocco di una categoria.
   Senza GPS si può cercare una città o un indirizzo.
 - **6 categorie**: Officina, Gommista, Soccorso stradale, Carburante, Ricarica elettrica, Elettrauto.
-- **Risultati entro 5 km ordinati per distanza**: nome, distanza, indirizzo, telefono e orari di apertura
+- **Distanza a scelta** (2–50 km, ricordata sul telefono) e **risultati ordinati per distanza**: nome, distanza, indirizzo, telefono e orari di apertura
   (aperto/chiuso adesso, orario di chiusura, tabella della settimana) e filtro "Aperti ora".
 - **Portami lì**: apre Google Maps con
   `https://www.google.com/maps/dir/?api=1&origin=LAT,LON&destination=LAT,LON&travelmode=driving&dir_action=navigate`.
@@ -38,7 +38,7 @@ sempre uguali:
   `https://appassets.androidplatform.net` (origine sicura: il GPS del browser funziona);
 - permesso di posizione nativo all'apertura, GPS in alta precisione;
 - le ricerche `/api/guastoradar/...` vengono girate al server AIForge (stringa `api_base` in `app/build.gradle.kts`): in release
-  `https://www.aiforge-community.it`, in debug il PC di sviluppo `http://10.0.2.2:8099` (si cambia con
+  `https://www.aiforge-community.it`, in debug il PC di sviluppo `http://10.0.2.2:8099`, e se non risponde il sito online (si cambia con
   `GUASTORADAR_API` in `local.properties`);
 - "Portami lì" apre Google Maps, "Chiama" il telefono, "Invia la mia posizione" la condivisione di Android;
 - il tasto Indietro torna alla home, dalla home chiude l'app.
@@ -58,7 +58,7 @@ Build di release: `./gradlew assembleRelease`, poi copia `app/build/outputs/apk/
 
 - `app/` – progetto Android (`MainActivity.kt`)
 - `../AIForge/pwa/GuastoRadar/` – la web app (index.html, core.js, app.js, app.css, manifest, service worker, icone)
-- `../AIForge/src/Controllers/Api/GuastoRadarApi.php` – le API sul server AIForge: `GET /api/guastoradar/nearby?cat=&lat=&lon=&src=tomtom|osm`
+- `../AIForge/src/Controllers/Api/GuastoRadarApi.php` – le API sul server AIForge: `GET /api/guastoradar/nearby?cat=&lat=&lon=&km=&src=tomtom|osm`
   e `GET /api/guastoradar/geocode?q=`. Tiene la chiave TomTom sul server, mette in cache le ricerche (6 ore,
   coordinate arrotondate a ~100 m) e limita le richieste per IP.
 

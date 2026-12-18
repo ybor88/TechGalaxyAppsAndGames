@@ -31,8 +31,8 @@ android {
         applicationId = "com.guastoradar.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
         resValue("string", "api_base", "https://www.aiforge-community.it")
     }
 
@@ -49,10 +49,11 @@ android {
 
     buildTypes {
         debug {
-            // In debug le ricerche vanno al portale AIForge sul PC (start.bat avvia il server PHP):
-            // 10.0.2.2 è il PC visto dall'emulatore. Si cambia con GUASTORADAR_API in local.properties.
-            val api = local.getProperty("GUASTORADAR_API", "http://10.0.2.2:8099")
-            resValue("string", "api_base", api)
+            // Anche l'APK di start.bat è l'app vera: cerca sul sito online ed è firmato con la stessa chiave della
+            // release, così si installano uno sopra l'altro. Solo per sviluppare il server in locale si può mettere
+            // GUASTORADAR_API=http://10.0.2.2:8099 in local.properties (se non risponde, l'app usa comunque il sito online).
+            local.getProperty("GUASTORADAR_API")?.let { resValue("string", "api_base", it) }
+            if (keystore.containsKey("storeFile")) signingConfig = signingConfigs.getByName("release")
         }
         release {
             isMinifyEnabled = false
