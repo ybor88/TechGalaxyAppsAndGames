@@ -37,9 +37,9 @@ sempre uguali:
 - le pagine arrivano da `AIForge/pwa/GuastoRadar` (copiate nell'APK a ogni build, task `syncWeb`) e sono servite da
   `https://appassets.androidplatform.net` (origine sicura: il GPS del browser funziona);
 - permesso di posizione nativo all'apertura, GPS in alta precisione;
-- le ricerche `/api/guastoradar/...` vengono girate al server AIForge (stringa `api_base` in `app/build.gradle.kts`): in release
-  `https://www.aiforge-community.it`, in debug il PC di sviluppo `http://10.0.2.2:8099`, e se non risponde il sito online (si cambia con
-  `GUASTORADAR_API` in `local.properties`);
+- le ricerche `/api/guastoradar/...` vengono girate al sito online `https://www.aiforge-community.it`, sia in release sia
+  nell'APK di `start.bat` (per sviluppare il server in locale: `GUASTORADAR_API=http://10.0.2.2:8099` in `local.properties`;
+  se non risponde, l'app usa comunque il sito online);
 - "Portami lì" apre Google Maps, "Chiama" il telefono, "Invia la mia posizione" la condivisione di Android;
 - il tasto Indietro torna alla home, dalla home chiude l'app.
 
@@ -47,9 +47,9 @@ La release è firmata con la chiave di AIForge (`../AIForgeApp/keystore.properti
 
 ## Avvio in locale
 
-`start.bat` (da PowerShell: `./start.bat`, opzionale il nome dell'emulatore): compila l'APK di debug, avvia l'emulatore,
-avvia il server PHP di AIForge sulla porta 8099 per le ricerche, imposta la posizione di prova (Napoli) e apre l'app.
-Serve la chiave TomTom in `AIForge/config/tomtom.key`.
+`start.bat` (da PowerShell: `./start.bat`, opzionale il nome dell'emulatore): compila l'APK, avvia l'emulatore, imposta la
+posizione di prova (Napoli) e apre l'app. L'APK è l'app vera, uguale a quella pubblicata: cerca sul sito online ed è firmato
+con la chiave di AIForge, quindi va bene anche da installare sul telefono (`GuastoRadar.apk`).
 
 Build di release: `./gradlew assembleRelease`, poi copia `app/build/outputs/apk/release/app-release.apk` in
 `release/GuastoRadar.apk` e aggiorna la dimensione in `AIForge/downloads/apk/github.json`.
