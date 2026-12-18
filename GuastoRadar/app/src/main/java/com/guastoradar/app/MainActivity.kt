@@ -1,7 +1,7 @@
 // GuastoRadar Android — © Roberto Di Flumeri
 // Guscio nativo della web app GuastoRadar: le pagine (AIForge/pwa/GuastoRadar) sono dentro l'APK e vengono
 // servite da https://appassets.androidplatform.net (origine sicura, quindi il GPS del browser funziona).
-// Le ricerche /api/guastoradar/... vengono girate al server AIForge (BuildConfig.API_BASE), che tiene la chiave TomTom.
+// Le ricerche /api/guastoradar/... vengono girate al server AIForge (stringa api_base, da build.gradle), che tiene la chiave TomTom.
 package com.guastoradar.app
 
 import android.Manifest
@@ -36,6 +36,7 @@ import java.net.URL
 class MainActivity : ComponentActivity() {
 
     private lateinit var web: WebView
+    private val apiBase by lazy { getString(R.string.api_base) }
     private var pendingGeo: Pair<String, GeolocationPermissions.Callback>? = null
 
     private val askLocation = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { res ->
@@ -126,13 +127,13 @@ class MainActivity : ComponentActivity() {
 
     /** Gira la richiesta al server AIForge (gira su un thread di WebView, non su quello principale). */
     private fun proxy(url: Uri): WebResourceResponse {
-        val target = BuildConfig.API_BASE.trimEnd('/') + url.path + (url.encodedQuery?.let { "?$it" } ?: "")
+        val target = apiBase.trimEnd('/') + url.path + (url.encodedQuery?.let { "?$it" } ?: "")
         return try {
             val conn = (URL(target).openConnection() as HttpURLConnection).apply {
                 connectTimeout = 15000
                 readTimeout = 45000
                 setRequestProperty("Accept", "application/json")
-                setRequestProperty("User-Agent", "GuastoRadarAndroid/${BuildConfig.VERSION_NAME}")
+                setRequestProperty("User-Agent", "GuastoRadarAndroid")
             }
             val code = conn.responseCode
             val body = (if (code >= 400) conn.errorStream else conn.inputStream)?.use { it.readBytes() } ?: ByteArray(0)

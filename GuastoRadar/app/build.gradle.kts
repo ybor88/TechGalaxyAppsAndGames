@@ -33,7 +33,7 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
-        buildConfigField("String", "API_BASE", "\"https://www.aiforge-community.it\"")
+        resValue("string", "api_base", "https://www.aiforge-community.it")
     }
 
     signingConfigs {
@@ -52,7 +52,7 @@ android {
             // In debug le ricerche vanno al portale AIForge sul PC (start.bat avvia il server PHP):
             // 10.0.2.2 è il PC visto dall'emulatore. Si cambia con GUASTORADAR_API in local.properties.
             val api = local.getProperty("GUASTORADAR_API", "http://10.0.2.2:8099")
-            buildConfigField("String", "API_BASE", "\"$api\"")
+            resValue("string", "api_base", api)
         }
         release {
             isMinifyEnabled = false
@@ -68,7 +68,7 @@ android {
     }
 
     buildFeatures {
-        buildConfig = true
+        resValues = true
     }
 }
 

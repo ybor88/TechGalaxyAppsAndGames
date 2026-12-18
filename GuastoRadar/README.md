@@ -37,7 +37,7 @@ sempre uguali:
 - le pagine arrivano da `AIForge/pwa/GuastoRadar` (copiate nell'APK a ogni build, task `syncWeb`) e sono servite da
   `https://appassets.androidplatform.net` (origine sicura: il GPS del browser funziona);
 - permesso di posizione nativo all'apertura, GPS in alta precisione;
-- le ricerche `/api/guastoradar/...` vengono girate al server AIForge (`BuildConfig.API_BASE`): in release
+- le ricerche `/api/guastoradar/...` vengono girate al server AIForge (stringa `api_base` in `app/build.gradle.kts`): in release
   `https://www.aiforge-community.it`, in debug il PC di sviluppo `http://10.0.2.2:8099` (si cambia con
   `GUASTORADAR_API` in `local.properties`);
 - "Portami lì" apre Google Maps, "Chiama" il telefono, "Invia la mia posizione" la condivisione di Android;

@@ -6,6 +6,8 @@ setlocal EnableExtensions EnableDelayedExpansion
 set "PROJECT_DIR=%~dp0"
 set "PROJECT_DIR=%PROJECT_DIR:~0,-1%"
 cd /d "%PROJECT_DIR%"
+rem Gradle/Android vogliono un JDK 17-21: usa quello di Android Studio se c'è (Java 26 di sistema fa fallire la build).
+if exist "C:\Program Files\Android\Android Studio\jbr\bin\java.exe" set "JAVA_HOME=C:\Program Files\Android\Android Studio\jbr"
 set "APP_ID=com.guastoradar.app"
 set "MAIN_ACTIVITY=com.guastoradar.app.MainActivity"
 set "GRADLEW=%PROJECT_DIR%\gradlew.bat"
