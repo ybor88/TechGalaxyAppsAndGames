@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scovalook. © Roberto Di Flumeri -->
+<resources>
+    <color name="page_bg">#FFF6FA</color>
+    <color name="icon_bg">#FFF6FA</color>
+    <style name="Theme.Scovalook" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/page_bg</item>
+        <item name="android:colorAccent">#D6156C</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>
