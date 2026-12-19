@@ -31,8 +31,8 @@ android {
         applicationId = "com.scovalook.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 4
+        versionName = "1.3"
         resValue("string", "api_base", "https://www.aiforge-community.it")
     }
 
