@@ -4,50 +4,32 @@
 
 ![Scovalook](logoScovalook.png)
 
-Scovalook è una web app (PWA) e un'app Android per chi cerca moda e trucchi da donna al prezzo più basso. Scrivi un
-prodotto ("gonna plissettata", "sneakers bianche", "rossetto rosso") o scegli una categoria e Scovalook mette in cima
-l'offerta più economica, spedizione compresa, poi apre la stessa ricerca su tutti i negozi già ordinata dal prezzo più basso.
+Scovalook è una web app (PWA) e un'app Android per chi cerca moda e trucchi da donna al prezzo più basso. Funziona in
+due passi: **1)** scrivi il prodotto nella barra di ricerca ("gonna plissettata", "sneakers bianche", "rossetto rosso");
+**2)** tocca uno dei negozi e la ricerca si apre lì, già ordinata dal prezzo più basso.
 
 Online: https://www.aiforge-community.it/pwa/Scovalook/ · Scheda: https://www.aiforge-community.it/project/scovalook
 
 ## Funzionalità
 
-- **Ricerca libera** e **12 categorie**: Maglie, T-shirt, Gonne, Vestiti, Jeans e pantaloni, Intimo e notte, Scarpe,
-  Borse, Trucchi, Mare, Accessori, Sport, ognuna con le ricerche più popolari.
-- **Prezzo più basso in evidenza** (prezzo + spedizione) dai risultati di **Google Shopping**, poi tutte le offerte in
-  ordine di prezzo con il nome del negozio, filtro per prezzo massimo e per negozio.
-- **Vedi tutto su Google Shopping**: la ricerca completa ordinata dal prezzo più basso. Nell'APK si apre in una schermata
-  interna (Indietro o "← Scovalook" tornano ai risultati); i prodotti si aprono nel negozio o nella sua app.
-- **Confronta su tutti i negozi**: Amazon, SHEIN, AliExpress, Temu, eBay, Zalando, ASOS, Vinted (usato).
-- **Preferiti** con il prezzo visto e "Ricontrolla i prezzi"; **ricerche recenti**; scelta dei negozi; italiano e inglese.
+- **Passo 1 – barra di ricerca** e **12 categorie** (Maglie, T-shirt, Gonne, Vestiti, Jeans e pantaloni, Intimo e notte,
+  Scarpe, Borse, Trucchi, Mare, Accessori, Sport), ognuna con le ricerche più popolari; la categoria aggiunge le parole
+  giuste alla ricerca ("michael kors" in Borse → "michael kors borsa donna").
+- **Passo 2 – negozi**: Google Shopping, Amazon, SHEIN, AliExpress, Temu, eBay, Zalando, ASOS, Vinted (usato). I pulsanti
+  restano grigi finché non si scrive il prodotto; poi ognuno apre la ricerca già ordinata dal prezzo più basso. Nell'APK
+  Google Shopping si apre in una schermata interna, gli altri negozi nelle loro app o nel browser.
+- **Ricerche recenti**, scelta dei negozi da mostrare, italiano e inglese.
 
-## Da dove arrivano i prezzi (solo servizi gratuiti)
-
-Google non permette ai programmi di leggere direttamente le sue pagine (captcha e divieto nei termini d'uso), quindi i
-risultati di Google Shopping arrivano da servizi che li forniscono in JSON, usati **solo nei piani gratuiti**, senza carta di credito:
-
-| Chiave | Servizio | Gratis |
-|---|---|---|
-| `serpapi_key` | https://serpapi.com (piano Free) | 250 ricerche al mese, per sempre |
-| `serper_key` | https://serper.dev | 2.500 ricerche all'iscrizione |
-
-Si usa prima SerpApi, poi Serper. Quando una quota finisce la fonte riposa un'ora e si passa all'altra; finite entrambe
-l'app mostra "Vedi tutto su Google Shopping", che è gratis e senza limiti. Ogni ricerca resta in cache 2 ore.
-Facoltative, anch'esse gratuite: eBay Browse API (`ebay_client_id`, `ebay_client_secret`) e AliExpress Affiliate API.
-
-Le chiavi vanno in `AIForge/config/config.php` sotto `'scovalook' => [...]` oppure nel file `AIForge/config/scovalook.json`
-(modello: `config/scovalook.example.json`; la cartella `config/` non è raggiungibile dal web e il file non va su GitHub).
-Senza chiavi l'app funziona con Google Shopping e i link ai negozi.
+Nessun servizio a pagamento né chiavi API: l'app non usa più SerpApi/Serper e non chiama il server per cercare.
 
 ## Privacy
 
-Nessuna registrazione. Ricerche, preferiti e impostazioni restano nel `localStorage` del telefono.
+Nessuna registrazione. Ricerche recenti e impostazioni restano nel `localStorage` del telefono.
 
 ## App Android (APK)
 
 Guscio nativo (Kotlin, WebView) con dentro le pagine di `AIForge/pwa/Scovalook` (copiate a ogni build, task `syncWeb`),
-servite da `https://appassets.androidplatform.net`. Le ricerche `/api/scovalook/...` vanno al sito online
-`https://www.aiforge-community.it` (per un server locale: `SCOVALOOK_API=http://10.0.2.2:8099` in `local.properties`).
+servite da `https://appassets.androidplatform.net`.
 I link dei negozi si aprono nelle app del telefono; il tasto Indietro torna alla home.
 
 La release è firmata con la chiave di AIForge (`../AIForgeApp/keystore.properties`) ed è in `release/Scovalook.apk`.
@@ -60,5 +42,5 @@ La release è firmata con la chiave di AIForge (`../AIForgeApp/keystore.properti
 
 - `app/` – progetto Android (`MainActivity.kt`)
 - `../AIForge/pwa/Scovalook/` – la web app (index.html, core.js, app.js, app.css, manifest, service worker, icone)
-- `../AIForge/src/Controllers/Api/ScovalookApi.php` – `GET /api/scovalook/search?q=&cat=`
 - `../AIForge/database/migrations/2026-12-19_scovalook.sql` – scheda del progetto su AIForge con screenshot
+- `../AIForge/database/migrations/2026-12-19_scovalook_due_passi.sql` – scheda aggiornata alla versione in due passi
