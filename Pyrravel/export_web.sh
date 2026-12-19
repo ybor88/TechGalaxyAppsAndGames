@@ -5,7 +5,7 @@
 set -e
 cd "$(dirname "$0")"
 GODOT="${GODOT:-/c/Users/rober/Godot/Godot_v4.8-stable_win64_console.exe}"
-VER="${1:-1}"
+VER="${1:-2}"
 mkdir -p build_web && touch build_web/.gdignore
 "$GODOT" --headless --path . --export-release "Web" build_web/index.html
 sed -i 's/<html lang="en">/<html lang="it">/' build_web/index.html
@@ -38,11 +38,27 @@ open('build_web/manifest.webmanifest', 'w', encoding='utf-8').write(json.dumps(m
 files = ['./', 'index.html', 'index.js', 'index.wasm', 'index.pck', 'index.png', 'index.icon.png',
          'index.apple-touch-icon.png', 'index.audio.worklet.js', 'index.audio.position.worklet.js',
          'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png']
+import os
+sizes = {f: os.path.getsize('build_web/' + f) for f in files if f != './'}
 sw = """// Pyrravel — service worker: il gioco resta giocabile anche offline dopo il primo avvio. © Roberto Di Flumeri
+// Salva un file solo se è arrivato intero (dimensione esatta): un caricamento FTP ancora in corso
+// non resta mai in cache. Cambiando VERSION le copie vecchie vengono cancellate.
 const VERSION = 'pyrravel-v%s';
-const FILES = %s;
+const SIZES = %s;
+const BASE = new URL('./', self.location).href;
+async function fetchWhole(name) {
+  const res = await fetch(BASE + name, {cache: 'reload'});
+  if (!res.ok) throw new Error(name + ' ' + res.status);
+  const blob = await res.blob();
+  if (blob.size !== SIZES[name]) throw new Error(name + ' incompleto: ' + blob.size + '/' + SIZES[name]);
+  return new Response(blob, {headers: {'Content-Type': res.headers.get('Content-Type') || 'application/octet-stream'}});
+}
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil((async () => {
+    const c = await caches.open(VERSION);
+    for (const name of Object.keys(SIZES)) await c.put(BASE + name, await fetchWhole(name));
+    await self.skipWaiting();
+  })());
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
@@ -50,9 +66,14 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(caches.match(e.request, {ignoreSearch: true}).then(r => r || fetch(e.request)));
+  const url = new URL(e.request.url);
+  let name = url.href.startsWith(BASE) ? url.pathname.slice(new URL(BASE).pathname.length) : null;
+  if (name === '') name = 'index.html';
+  if (!name || !(name in SIZES)) return;
+  // cache solo se completa e della versione attuale, altrimenti rete
+  e.respondWith(caches.open(VERSION).then(c => c.match(BASE + name)).then(r => r || fetch(e.request)));
 });
-""" % (v, json.dumps(files))
+""" % (v, json.dumps(sizes))
 open('build_web/sw.js', 'w', encoding='utf-8').write(sw)
 PY
 cat > build_web/.htaccess <<'HT'
