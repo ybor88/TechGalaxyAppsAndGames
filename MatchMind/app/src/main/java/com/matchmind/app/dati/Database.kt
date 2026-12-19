@@ -134,6 +134,9 @@ interface SchedineDao {
     @Query("SELECT * FROM schedine WHERE stato = 'IN_CORSO'")
     fun inCorso(): List<SchedinaCompleta>
 
+    @Query("SELECT COUNT(*) FROM schedine WHERE stato = 'IN_CORSO' AND automatica = 0")
+    fun numeroTueInCorso(): Int
+
     @Transaction
     @Query("SELECT * FROM schedine WHERE id = :id")
     fun perId(id: Long): SchedinaCompleta?

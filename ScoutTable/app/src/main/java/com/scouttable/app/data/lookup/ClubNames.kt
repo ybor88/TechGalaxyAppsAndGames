@@ -69,24 +69,24 @@ object ClubNames {
         return aliases[stripped] ?: stripped
     }
 
-    // Sigla in maiuscolo attaccata in fondo al nome ("Esposito Gennaro EG", "Real Madrid (RM)"):
-    // alcune pagine delle fonti mettono nome lungo e sigla nello stesso link. Si toglie SOLO se
-    // ogni lettera della sigla è, nell'ordine, l'iniziale delle parole del nome: "Esposito Gennaro
-    // EG" diventa "Esposito Gennaro", "Esposito Gennaro HT" resta così com'è.
-    private val trailingCode = Regex("""^(.*\p{Ll}.*?)[\s\u00A0]+\(?(\p{Lu}{2,5})\)?$""")
+    // Sigla di 3 lettere maiuscole attaccata in fondo al nome dopo l'aggiornamento delle squadre:
+    // la fonte la ricava dalle PRIME TRE LETTERE del nome ("Fenerbahce FEN", "Olimpia Milano OLI").
+    // Si toglie SOLO in quel caso; se le tre lettere non sono l'inizio del nome sono parte del nome
+    // vero e restano ("Chicago BNJ" resta così: altrimenti sarebbe "CHI").
+    private val trailingCode = Regex("""^(.*\p{Ll}.*?)[\s\u00A0]+\(?(\p{Lu}{3})\)?$""")
 
-    /** Iniziali delle parole del nome (es. "Esposito Gennaro" -> "EG"), senza accenti. */
-    private fun initials(name: String): String =
-        name.split(Regex("""[\s\u00A0\-/.']+""")).filter { it.isNotBlank() }
-            .map { java.text.Normalizer.normalize(it.take(1), java.text.Normalizer.Form.NFD).take(1).uppercase() }
-            .joinToString("")
+    /** Prime [n] lettere del nome in maiuscolo, senza accenti, spazi e segni (es. "Fenerbahçe" -> "FEN"). */
+    private fun firstLetters(name: String, n: Int): String =
+        Normalizer.normalize(name, Normalizer.Form.NFD).replace(diacritics, "")
+            .filter { it.isLetter() }.take(n).uppercase()
 
-    /** Nome del club senza la sigla finale fatta delle iniziali del nome (vedi [trailingCode]). */
+    /** Nome del club senza la sigla finale fatta dalle prime tre lettere del nome (vedi [trailingCode]). */
     fun clean(name: String?): String {
         val t = name?.trim().orEmpty()
         val m = trailingCode.matchEntire(t) ?: return t
         val base = m.groupValues[1].trim()
-        return if (base.isNotBlank() && initials(base) == m.groupValues[2]) base else t
+        val code = m.groupValues[2]
+        return if (base.isNotBlank() && firstLetters(base, code.length) == code) base else t
     }
 
     /** Stessa squadra scritta in modo diverso (vedi [key]). */

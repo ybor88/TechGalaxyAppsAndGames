@@ -39,7 +39,12 @@ import com.matchmind.app.i18n.tr
  *
  * © Roberto Di Flumeri
  */
-class Repository(private val db: MatchMindDb, private val espn: EspnClient) {
+class Repository(
+    private val db: MatchMindDb,
+    private val espn: EspnClient,
+    /** Chiamata dopo ogni verifica che ha chiuso tue bollette, con il saldo aggiornato (notifica verde/rossa). */
+    private val dopoChiusura: (List<BollettaChiusa>, Double) -> Unit = { _, _ -> },
+) {
 
     companion object {
         /** Oltre questa media di partite giocate la stagione in corso basta da sola. */
@@ -68,7 +73,15 @@ class Repository(private val db: MatchMindDb, private val espn: EspnClient) {
         val ancoraInCorso: Int,
         val osservazioniChiuse: Int,
         val erroriRete: Int,
+        /** Tue bollette appena chiuse da questa verifica. */
+        val chiuseOra: List<BollettaChiusa> = emptyList(),
     )
+
+    /** Una tua bolletta appena decisa dai risultati reali. */
+    data class BollettaChiusa(val id: Long, val stato: StatoSchedina, val puntata: Double, val vincita: Double, val quota: Double, val partite: Int)
+
+    /** Ci sono tue bollette ancora aperte? (il controllo periodico lavora solo se sì) */
+    suspend fun haBolletteAperte(): Boolean = withContext(Dispatchers.IO) { db.schedine().numeroTueInCorso() > 0 }
 
     /** Verifica, cashout e backup non si accavallano: una operazione alla volta sull'archivio. */
     private val verificaInCorso = Mutex()
@@ -313,6 +326,7 @@ class Repository(private val db: MatchMindDb, private val espn: EspnClient) {
             .awaitAll().flatten().associateBy { it.id }
 
         var vinte = 0; var perse = 0; var rimborsate = 0; var inCorso = 0
+        val chiuseOra = mutableListOf<BollettaChiusa>()
         withContext(Dispatchers.IO) {
             db.runInTransaction {
                 for (s in aperte) {
@@ -337,6 +351,7 @@ class Repository(private val db: MatchMindDb, private val espn: EspnClient) {
                     val quota = Verifica.quotaEffettiva(aggiornate.map { it.quota to EsitoSelezione.valueOf(it.esito) })
                     val vincita = Verifica.vincita(s.schedina.puntata, stato, quota)
                     db.schedine().aggiorna(s.schedina.copy(stato = stato.name, chiusaIl = adesso, vincita = vincita, verificataIl = adesso))
+                    if (!s.schedina.automatica) chiuseOra += BollettaChiusa(s.schedina.id, stato, s.schedina.puntata, vincita, s.schedina.quotaTotale, aggiornate.size)
                     when (stato) {
                         StatoSchedina.VINTA -> {
                             if (!s.schedina.automatica) vinte++
@@ -371,7 +386,11 @@ class Repository(private val db: MatchMindDb, private val espn: EspnClient) {
                 }
             }
         }
-        EsitoVerifica(aperte.count { !it.schedina.automatica }, vinte, perse, rimborsate, inCorso, chiuse, espn.errori)
+        if (chiuseOra.isNotEmpty()) {
+            val saldo = withContext(Dispatchers.IO) { Contabilita.saldo(db.movimenti().elenco().map { it.inDominio() }) }
+            runCatching { dopoChiusura(chiuseOra, saldo) }
+        }
+        EsitoVerifica(aperte.count { !it.schedina.automatica }, vinte, perse, rimborsate, inCorso, chiuse, espn.errori, chiuseOra)
     }
 
     // ── Credito virtuale ─────────────────────────────────────────────────────
