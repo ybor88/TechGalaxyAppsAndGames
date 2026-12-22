@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- StackUp. © Roberto Di Flumeri -->
+<resources>
+    <string name="no_app">No app can open this link</string>
+    <string name="backup_ok">Backup saved</string>
+    <string name="backup_ko">Could not save the backup</string>
+</resources>

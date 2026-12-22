@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- StackUp. © Roberto Di Flumeri -->
+<resources>
+    <color name="page_bg">#0E1124</color>
+    <color name="icon_bg">#FFFFFF</color>
+    <style name="Theme.StackUp" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/page_bg</item>
+        <item name="android:colorAccent">#7B5CFF</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/page_bg</item>
+    </style>
+</resources>
