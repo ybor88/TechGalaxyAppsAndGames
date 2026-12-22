@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ANALISÌ. © Roberto Di Flumeri -->
+<resources>
+    <color name="page_bg">#F3F6FD</color>
+    <color name="icon_bg">#FFFFFF</color>
+    <style name="Theme.Analisi" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/page_bg</item>
+        <item name="android:colorAccent">#2F5EE8</item>
+        <item name="android:colorPrimary">#2F5EE8</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/page_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>
