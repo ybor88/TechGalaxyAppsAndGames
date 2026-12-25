@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SongMaker. © Roberto Di Flumeri -->
+<resources>
+    <string name="app_name">SongMaker</string>
+    <string name="no_app">Nessuna app per aprire questo collegamento</string>
+    <string name="file_ok">File salvato</string>
+    <string name="file_ko">Non sono riuscito a salvare il file</string>
+    <string name="share_title">Condividi la tua canzone</string>
+    <string name="mic_denied">Senza il permesso del microfono non posso registrare la tua voce</string>
+</resources>
