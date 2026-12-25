@@ -111,6 +111,14 @@ object BasketballReferenceStats {
             ?.firstOrNull { it.id() != "necro-birth" && it.text().trim().startsWith("in ", ignoreCase = true) }
             ?.text()?.trim()?.replaceFirst(Regex("""^in\s+""", RegexOption.IGNORE_CASE), "")
             ?.substringAfterLast(',')?.trim()?.ifBlank { null }
+            // Per gli americani B-Ref scrive "in Akron, Ohio": il paese c'è solo nella bandierina
+            // (<span class="f-i f-us">us</span>), quindi lo stato va ricondotto a "United States".
+            ?.let { place ->
+                val flagCode = bornParagraph?.select("span.f-i")?.firstNotNullOfOrNull { span ->
+                    span.classNames().firstOrNull { it.startsWith("f-") && it != "f-i" }?.removePrefix("f-")
+                }
+                normalizeBirthCountry(place, flagCode)
+            }
 
         // Sulle pagine NBA principali (non "/international/") il paragrafo continua con "▪ Shoots:
         // ..." e spesso elenca più ruoli separati da virgola (es. "Small Forward, Power Forward,

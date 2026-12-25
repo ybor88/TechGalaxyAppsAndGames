@@ -14,16 +14,19 @@ class ClubCodesCsvTest {
 
     @Test
     fun siglaFinaleTolta() {
-        // sigla = prime tre lettere del nome: si toglie
+        // 3 maiuscole finali: si tolgono SEMPRE, qualunque siano
         assertEquals("Fenerbahce", ClubNames.clean("Fenerbahce FEN"))
         assertEquals("Fenerbahçe", ClubNames.clean("Fenerbahçe FEN"))
         assertEquals("Olimpia Milano", ClubNames.clean("Olimpia Milano OLI"))
         assertEquals("Real Madrid", ClubNames.clean("Real Madrid (REA)"))
-        // tre lettere che non sono l'inizio del nome: fanno parte del nome e restano
-        assertEquals("Chicago BNJ", ClubNames.clean("Chicago BNJ"))
-        assertEquals("Partizan NIS", ClubNames.clean("Partizan NIS"))
-        assertEquals("Pink Sport Time PST", ClubNames.clean("Pink Sport Time PST"))
+        assertEquals("Chicago", ClubNames.clean("Chicago BNJ"))
+        assertEquals("Partizan", ClubNames.clean("Partizan NIS"))
+        assertEquals("Pink Sport Time", ClubNames.clean("Pink Sport Time PST"))
+        assertEquals("Olimpia Milano", ClubNames.clean("Olimpia MilanoOLI"))
+        // 2 lettere o 4+ maiuscole non sono la sigla: restano
         assertEquals("Esposito Gennaro EG", ClubNames.clean("Esposito Gennaro EG"))
+        assertEquals("Bayern UCAM", ClubNames.clean("Bayern UCAM"))
+        assertEquals("ASVEL", ClubNames.clean("ASVEL"))
         assertEquals("Virtus Bologna", ClubNames.clean("Virtus Bologna"))
         // nomi tutti maiuscoli o sigle vere restano
         assertEquals("AEK", ClubNames.clean("AEK"))

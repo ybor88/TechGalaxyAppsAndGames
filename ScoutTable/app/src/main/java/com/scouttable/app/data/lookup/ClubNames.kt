@@ -69,24 +69,19 @@ object ClubNames {
         return aliases[stripped] ?: stripped
     }
 
-    // Sigla di 3 lettere maiuscole attaccata in fondo al nome dopo l'aggiornamento delle squadre:
-    // la fonte la ricava dalle PRIME TRE LETTERE del nome ("Fenerbahce FEN", "Olimpia Milano OLI").
-    // Si toglie SOLO in quel caso; se le tre lettere non sono l'inizio del nome sono parte del nome
-    // vero e restano ("Chicago BNJ" resta così: altrimenti sarebbe "CHI").
-    private val trailingCode = Regex("""^(.*\p{Ll}.*?)[\s\u00A0]+\(?(\p{Lu}{3})\)?$""")
+    // Sigla di 3 lettere maiuscole in fondo al nome ("Fenerbahce FEN", "Olimpia Milano OLI",
+    // "Chicago BNJ", "Real Madrid (RMA)" o attaccata "Olimpia MilanoOLI"): si toglie SEMPRE.
+    // Il resto del nome deve contenere almeno una minuscola, così le squadre scritte tutte in
+    // maiuscolo ("ASVEL", "CSKA", "UCAM") non vengono troncate.
+    private val trailingCodeSpaced = Regex("""^(.*\p{Ll}.*?)[\s\u00A0]+\(?\p{Lu}{3}\)?$""")
+    private val trailingCodeGlued = Regex("""^(.*\p{Ll})\p{Lu}{3}$""")
 
-    /** Prime [n] lettere del nome in maiuscolo, senza accenti, spazi e segni (es. "Fenerbahçe" -> "FEN"). */
-    private fun firstLetters(name: String, n: Int): String =
-        Normalizer.normalize(name, Normalizer.Form.NFD).replace(diacritics, "")
-            .filter { it.isLetter() }.take(n).uppercase()
-
-    /** Nome del club senza la sigla finale fatta dalle prime tre lettere del nome (vedi [trailingCode]). */
+    /** Nome del club senza la sigla finale di 3 lettere maiuscole (vedi [trailingCodeSpaced]). */
     fun clean(name: String?): String {
         val t = name?.trim().orEmpty()
-        val m = trailingCode.matchEntire(t) ?: return t
-        val base = m.groupValues[1].trim()
-        val code = m.groupValues[2]
-        return if (base.isNotBlank() && firstLetters(base, code.length) == code) base else t
+        val m = trailingCodeSpaced.matchEntire(t) ?: trailingCodeGlued.matchEntire(t) ?: return t
+        val base = m.groupValues[1].trim().trimEnd('-', ',', '·').trim()
+        return base.ifBlank { t }
     }
 
     /** Stessa squadra scritta in modo diverso (vedi [key]). */

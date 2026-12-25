@@ -41,6 +41,33 @@ private val countryByDemonym: Map<String, String> = mapOf(
     "uruguayan" to "Uruguay", "colombian" to "Colombia", "chilean" to "Chile", "mexican" to "Mexico",
 )
 
+// Stati USA (+ DC e territori): Basketball-Reference scrive il luogo di nascita degli americani
+// come "in Akron, Ohio" senza il paese (che è solo nella bandierina), quindi dopo l'ultima virgola
+// resta lo stato e non la nazione.
+private val usStates: Set<String> = setOf(
+    "alabama", "alaska", "arizona", "arkansas", "california", "colorado", "connecticut",
+    "delaware", "florida", "hawaii", "idaho", "illinois", "indiana", "iowa", "kansas",
+    "kentucky", "louisiana", "maine", "maryland", "massachusetts", "michigan", "minnesota",
+    "mississippi", "missouri", "montana", "nebraska", "nevada", "new hampshire", "new jersey",
+    "new mexico", "new york", "north carolina", "north dakota", "ohio", "oklahoma", "oregon",
+    "pennsylvania", "rhode island", "south carolina", "south dakota", "tennessee", "texas", "utah",
+    "vermont", "virginia", "washington", "west virginia", "wisconsin", "wyoming",
+    "district of columbia", "washington, d.c.", "dc", "d.c.", "guam", "u.s. virgin islands",
+    "usa", "us", "u.s.", "u.s.a.", "united states of america",
+)
+
+/**
+ * Normalizza il "paese" letto da un luogo di nascita: uno stato USA (es. "Florida") diventa
+ * "United States". "Georgia" è ambigua (anche nazione): è lo stato USA solo se la bandierina
+ * [countryCode] è "us", altrimenti resta la nazione Georgia.
+ */
+fun normalizeBirthCountry(raw: String, countryCode: String? = null): String {
+    val key = raw.trim().lowercase()
+    val code = countryCode?.trim()?.lowercase()
+    if (code == "us") return "United States"
+    return if (key in usStates) "United States" else raw.trim()
+}
+
 /**
  * "Italian / British" -> "Italy" (sempre la prima nazionalità elencata, separata da "/" o ",").
  * Restituisce null se il gentilizio non è riconosciuto, invece di un dato inventato.
