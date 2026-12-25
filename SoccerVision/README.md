@@ -1,22 +1,33 @@
-# Soccer Vision – Gli occhi di un vero calciatore
+# Soccer Vision – Il calcio delle grandi decisioni
 
 © Roberto Di Flumeri
 
 ![Soccer Vision](logoSoccerVision.png)
 
-Soccer Vision è un gioco di calcio 3D in prima persona (web app PWA + app Android): scegli la nazione, la tua città e
-giochi il Campionato delle Città da attaccante o da portiere, vedendo il campo con gli occhi del calciatore. Squadre,
-maglie e stemmi sono inventati. Gratis, senza account.
+Soccer Vision è un gioco di calcio cartoon a decisioni (web app PWA + app Android): scegli la nazione, la tua città e
+giochi il Campionato delle Città da attaccante o da portiere. Squadre, maglie e stemmi sono inventati. Gratis, senza
+account.
 
 Online: https://www.aiforge-community.it/pwa/SoccerVision/ · Scheda: https://www.aiforge-community.it/project/soccervision
 
-## Giocatori
+## Come funziona (match.js)
 
-Corpi con proporzioni reali (1,71–1,89 m) costruiti in `world.js`: forme morbide al tornio per busto, cosce, polpacci,
-braccia e collo; articolazioni anca, ginocchio, caviglia, spalla e gomito; maglia con colletto, numero sulla schiena e
-stemma; calzettoni con banda, scarpe con suola; volto con naso, orecchie, occhi, sopracciglia e capelli di vari stili.
-Animazioni di corsa (cadenza, piegamento del ginocchio, braccia a 90°, torsione del busto), posizione da fermo,
-portiere pronto al tuffo, tiro di destro e tuffo. In prima persona restano visibili braccia, gambe e scarpe.
+Ogni azione avanza da sola; nei momenti chiave il gioco rallenta (`state = 'decide'`) e `onEvent('choices')` mostra
+le scelte con la probabilità di riuscita, calcolata dalla zona del campo e dalla differenza di forza tra le città.
+
+- **Attaccante**: zone a 30 m, al limite, in area e a tu per tu col portiere (`ZONE_Z`). Scelte: dribbling, uno-due,
+  passaggio al compagno (assist), tiro; davanti al portiere anche pallonetto e dribbling del portiere.
+- **Portiere**: telecamera dietro la porta. Uno contro uno: esci sui piedi o resta in porta; poi il tuffo
+  (sinistra, centro, destra) con la "lettura" del tiratore, giusta circa due volte su tre.
+- Movimenti a obiettivi (`go`), pallone a parabole (`ballTo`), telecamera alle spalle del tuo giocatore (in verticale
+  più alta, così l'azione resta sopra il pannello delle scelte). Divisa di riserva automatica se i colori si somigliano.
+
+## Giocatori cartoon (world.js)
+
+Testa grande con occhioni, pupille e sopracciglia, corpo a capsule morbide, materiali a tre toni (`MeshToonMaterial`)
+e contorno nero (forma gonfiata lungo le normali, vista da dietro). Maglia con numero sulla schiena, capelli di cinque
+stili, scarpe colorate. Animazioni: corsa elastica, posizione da fermo, portiere pronto, tiro, tuffo, esultanza e
+delusione (`pose = 'cheer' | 'sad'`).
 
 ## App Android (APK)
 
