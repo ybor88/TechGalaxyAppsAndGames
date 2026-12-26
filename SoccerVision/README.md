@@ -22,12 +22,25 @@ le scelte con la probabilità di riuscita, calcolata dalla zona del campo e dall
 - Movimenti a obiettivi (`go`), pallone a parabole (`ballTo`), telecamera alle spalle del tuo giocatore (in verticale
   più alta, così l'azione resta sopra il pannello delle scelte). Divisa di riserva automatica se i colori si somigliano.
 
-## Giocatori cartoon (world.js)
 
-Testa grande con occhioni, pupille e sopracciglia, corpo a capsule morbide, materiali a tre toni (`MeshToonMaterial`)
-e contorno nero (forma gonfiata lungo le normali, vista da dietro). Maglia con numero sulla schiena, capelli di cinque
-stili, scarpe colorate. Animazioni: corsa elastica, posizione da fermo, portiere pronto, tiro, tuffo, esultanza e
-delusione (`pose = 'cheer' | 'sad'`).
+## Grafica: calciatori 3D veri e prima persona
+
+- **Prima persona** (`match.js`, `updateCamera` e `placeView`): la telecamera è negli occhi del tuo giocatore.
+  Da attaccante vedi in basso le tue scarpe e il pallone (corpo "vista gambe" agganciato alla telecamera e inclinato
+  verso l'obiettivo); da portiere vedi i tuoi guantoni, portati nel punto giusto dello schermo con la cinematica
+  inversa a due ossa (pronto, tuffo, presa). Nel tuffo la vista scende e si inclina.
+- **Calciatori** (`players.js`): modello umano con scheletro di 65 ossa, viso, capelli e barba, animazioni in motion
+  capture (corsa, scatto, attesa, esultanza, caduta…) mescolate secondo la velocità; tiro, posizione del portiere,
+  tuffo e delusione sono ritocchi procedurali sulle ossa. Le divise sono dipinte sul corpo via codice usando una mappa
+  delle zone (`assets/kitmap.png`: maglia, maniche, pantaloncini, calzettoni, scarpe con le coordinate del corpo):
+  tinta unita, strisce, cerchi, fascia o metà, numero e nome sulla schiena, guanti con polsino. Scarpe lisce generate
+  dal piede del modello.
+- Modelli e animazioni: **Quaternius** (Universal Base Characters, Universal Animation Library 1 e 2), licenza **CC0**
+  (`assets/LICENSE_Quaternius_CC0.txt`). Gli asset sono preparati con uno script (gltf-transform): texture ridotte,
+  animazioni scelte e alleggerite, mappe delle divise. Totale circa 1,9 MB.
+- Stadio serale: tribune piene, fari, cartelloni LED, maxischermo, scia del pallone, coriandoli, neve a dicembre;
+  post-processing fatto in casa (bagliore, ACES, vignettatura). Three.js r170 + GLTFLoader: stesso gioco su Android
+  (APK), iPhone e PC.
 
 ## App Android (APK)
 
