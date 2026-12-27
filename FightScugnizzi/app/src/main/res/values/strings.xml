@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fight Scugnizzi. © Roberto Di Flumeri -->
+<resources>
+    <string name="app_name">Fight Scugnizzi</string>
+    <string name="no_app">Nessuna app per aprire questo collegamento</string>
+</resources>
