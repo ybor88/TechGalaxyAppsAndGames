@@ -137,9 +137,9 @@ class Repository(
     }
 
     /**
-     * Un'unica bolletta sicura, calcio e basket insieme, sulle partite di oggi e dei prossimi giorni
-     * ([Generatore.GIORNI_SICURA]): vincita e numero di partite li decide [Generatore.bollettaSicura].
-     * La schedina è vuota se nessuna partita è abbastanza sicura.
+     * Un'unica bolletta, calcio e basket insieme, sulle partite di oggi e domani
+     * ([Generatore.GIORNI_SICURA]): la ×5 ([Generatore.bollettaCinque]) oppure la Singola 80%.
+     * La schedina è vuota se le partite non bastano.
      */
     suspend fun bollettaSicura(
         mercati: Set<Mercato> = Mercato.entries.toSet(),
@@ -150,7 +150,7 @@ class Repository(
         val finestre = Sport.entries.map { s -> async { leggiFinestra(s, Generatore.GIORNI_SICURA, adesso) } }.awaitAll()
         val analisi = finestre.flatMap { it.analisi }
         Proposta(
-            schedina = Generatore.bollettaSicura(analisi, adesso, mercati, singola),
+            schedina = if (singola) Generatore.bollettaSicura(analisi, adesso, mercati, singola = true) else Generatore.bollettaCinque(analisi, adesso, mercati),
             partiteAnalizzate = analisi.size,
             partiteConQuote = analisi.count { it.mercato != null },
             esperienze = finestre.map { it.esperienza },
@@ -250,7 +250,7 @@ class Repository(
     }
 
     /**
-     * Il motore gioca da solo, una volta al giorno per tipo, la stessa Bolletta sicura e la stessa Singola 80% che
+     * Il motore gioca da solo, una volta al giorno per tipo, la stessa Bolletta ×5 e la stessa Singola 80% che
      * proporrebbe a te (stessa esperienza, stesse regole, stesse partite dei prossimi [Generatore.GIORNI_SICURA]
      * giorni), con [PUNTATA_AUTOMATICA] di credito finto. Verranno validate sui risultati reali come le tue.
      */
@@ -262,9 +262,9 @@ class Repository(
         val vicine = analisi.filter { it.evento.inizioMillis < fine }
         val mercati = Mercato.entries.toSet()
         listOf(false, true).count { singola ->
-            val tipo = if (singola) com.matchmind.app.dominio.Strategia.SINGOLA else com.matchmind.app.dominio.Strategia.SICURA
+            val tipo = if (singola) com.matchmind.app.dominio.Strategia.SINGOLA else com.matchmind.app.dominio.Strategia.CINQUE
             if (tipo.name in giaGiocate) return@count false
-            val s = Generatore.bollettaSicura(vicine, adesso, mercati, singola)
+            val s = if (singola) Generatore.bollettaSicura(vicine, adesso, mercati, singola = true) else Generatore.bollettaCinque(vicine, adesso, mercati)
             if (s.pronostici.isEmpty()) return@count false
             registra(s, PUNTATA_AUTOMATICA, adesso, automatica = true)
             true

@@ -1,3 +1,4 @@
+// © Roberto Di Flumeri
 package com.opticpro.suite.ui.ophthalmology
 
 import androidx.camera.core.CameraSelector
@@ -12,6 +13,6 @@ fun SlitLampPhotographyScreen(onBack: () -> Unit) {
             "del paziente. Usa la torcia per illuminazione supplementare se necessario, poi scatta.",
         onBack = onBack,
         facing = CameraSelector.LENS_FACING_BACK,
-        albumName = "OpticProSuite/SlitLamp"
+        albumName = "Optools/LampadaFessura"
     )
 }

@@ -156,12 +156,12 @@ class MatchMindViewModel(app: Application) : AndroidViewModel(app) {
 
     // ── Bolletta sicura ──────────────────────────────────────────────────────
 
-    /** Bolletta sicura unica, calcio e basket insieme: vincita e numero di partite li decide MatchMind (vedi [Generatore.bollettaSicura]). */
+    /** Bolletta ×5 (1 € → almeno 5 €) su calcio e basket di oggi e domani, oppure Singola 80% (vedi [Generatore.bollettaCinque]). */
     fun bollettaSicura(singola: Boolean = false) {
         val p = preferenze.value ?: Preferenze()
         val nome = tr("football and basketball", "calcio e basket")
-        val soglia = if (singola) Generatore.PROBABILITA_SINGOLA else Generatore.PROBABILITA_BOLLETTA_SICURA
-        esegui(if (singola) tr("Looking for the safest $nome match…", "Cerco la partita più sicura di $nome…") else tr("Looking for the safest $nome matches…", "Cerco le partite più sicure di $nome…")) {
+        val soglia = Generatore.PROBABILITA_SINGOLA
+        esegui(if (singola) tr("Looking for the safest $nome match…", "Cerco la partita più sicura di $nome…") else tr("Building the most likely ×5 betslip…", "Compongo la bolletta ×5 più probabile…")) {
             val proposta = repo.bollettaSicura(p.mercati, singola)
             aggiornaEsperienza()
             _messaggio.value = when {
@@ -169,7 +169,9 @@ class MatchMindViewModel(app: Application) : AndroidViewModel(app) {
                 proposta.erroriRete > 0 && proposta.partiteAnalizzate == 0 ->
                     tr("No connection to the results server: check your network and try again.", "Nessuna connessione con il server dei risultati: controlla la rete e riprova.")
                 proposta.partiteAnalizzate == 0 ->
-                    tr("There are no $nome matches today or in the next few days.", "Oggi e nei prossimi giorni non ci sono partite di $nome.")
+                    tr("There are no $nome matches today or tomorrow.", "Oggi e domani non ci sono partite di $nome.")
+                !singola ->
+                    tr("The ${proposta.partiteAnalizzate} matches of today and tomorrow are not enough to reach odds of 5 with sensible picks. Try again later.", "Le ${proposta.partiteAnalizzate} partite di oggi e domani non bastano per arrivare a quota 5 con pronostici sensati. Riprova più tardi.")
                 else ->
                     tr("Of ${proposta.partiteAnalizzate} $nome matches none is safe enough (at least ", "Su ${proposta.partiteAnalizzate} partite di $nome nessuna è abbastanza sicura (almeno il ") +
                         tr("${soglia.percentuale()}, reliable teams): better not to play today. Try again later.", "${soglia.percentuale()}, squadre affidabili): oggi meglio non giocare. Riprova più tardi.")

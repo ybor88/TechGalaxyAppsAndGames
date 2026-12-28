@@ -117,7 +117,7 @@ fun SchermataStatistiche(vm: MatchMindViewModel) {
                     tr("• Statistics: football with a Poisson model on goals scored and conceded, basketball with point differential; home advantage.\n", "• Statistica: calcio con modello di Poisson sui gol fatti e subiti, basket con la differenza punti; vantaggio del campo di casa.\n") +
                     tr("• Goals: draw, double chance, Goal/NoGoal and Under/Over come from expected goals consistent with the odds.\n", "• Gol: dai gol attesi coerenti con le quote si ricavano pareggio, doppia chance, Goal/NoGoal e Under/Over.\n") +
                     tr("• Experience: every analysed match is compared with the real result. The model learns how much to weigh market and statistics, corrects the probabilities of each pick type and rewards the most predictable leagues.\n", "• Esperienza: ogni partita analizzata viene confrontata con il risultato reale. Il modello impara quanto pesare mercato e statistica, corregge le probabilità di ogni tipo di pronostico e premia le leghe più prevedibili.\n") +
-                    tr("• Betslip: no fixed number of matches; safe picks are added as long as the chance of winning stays above the chosen threshold.\n", "• Schedina: niente numero fisso di partite; si aggiungono pronostici sicuri finché la probabilità di vincerla resta sopra la soglia scelta.\n") +
+                    tr("• ×5 betslip: only matches of today and tomorrow; among all combinations with total odds between 5 and 6 it picks the most likely one.\n", "• Bolletta ×5: solo partite di oggi e domani; tra tutte le combinazioni con quota totale tra 5 e 6 sceglie la più probabile.\n") +
                     tr("• A multiple betslip only wins if every pick is right, and the bookmaker's margin multiplies on each match. The chart honestly shows whether the method creates credit or debt over time.", "• Una schedina multipla vince solo se tutti i pronostici sono giusti, e il margine del bookmaker si moltiplica su ogni partita. Il grafico mostra onestamente se nel tempo il metodo crea credito o debito."),
                     style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
             }
@@ -227,7 +227,7 @@ fun CartaMotore(vm: MatchMindViewModel) {
     val imparate = esperienze.values.sumOf { it.osservazioni }
     Scheda(bordo = Colori.Arancio.copy(alpha = 0.6f)) {
         Etichetta(tr("The engine plays on its own", "Il motore gioca da solo"), Colori.Arancio)
-        Text(tr("Every day the engine plays its own Safe betslip and Single 80% with ${com.matchmind.app.dati.Repository.PUNTATA_AUTOMATICA.euro()} ", "Ogni giorno il motore si gioca la sua Bolletta sicura e la sua Singola 80% con ${com.matchmind.app.dati.Repository.PUNTATA_AUTOMATICA.euro()} ") +
+        Text(tr("Every day the engine plays its own ×5 betslip and Single 80% with ${com.matchmind.app.dati.Repository.PUNTATA_AUTOMATICA.euro()} ", "Ogni giorno il motore si gioca la sua Bolletta ×5 e la sua Singola 80% con ${com.matchmind.app.dati.Repository.PUNTATA_AUTOMATICA.euro()} ") +
             tr("of fake credit: your balance doesn't change. It uses the same experience it uses for your betslips.", "di credito finto: il tuo saldo non cambia. Usa la stessa esperienza che usa per le tue bollette."),
             style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
         Text(tr("Matches it has learned from: $imparate", "Partite da cui ha imparato: $imparate"), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
@@ -235,11 +235,17 @@ fun CartaMotore(vm: MatchMindViewModel) {
             Text(tr("No betslips yet: tap \"Run experience engine\" on Home or wait for the next automatic run.", "Nessuna bolletta ancora: premi \"Lancia motore esperienza\" in Home o aspetta il prossimo giro automatico."),
                 style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
         }
-        listOf(com.matchmind.app.dominio.Strategia.SICURA, com.matchmind.app.dominio.Strategia.SINGOLA).forEach { tipo ->
+        listOfNotNull(com.matchmind.app.dominio.Strategia.CINQUE, com.matchmind.app.dominio.Strategia.SINGOLA,
+            // le vecchie Bollette sicure restano nello storico
+            com.matchmind.app.dominio.Strategia.SICURA.takeIf { t -> automatiche.any { it.strategia == t.name } }).forEach { tipo ->
             val inCorso = automatiche.count { it.strategia == tipo.name && it.chiusaIl == null }
             val v = Contabilita.verita(vm.chiuseAutomatiche(tipo))
             HorizontalDivider(color = Colori.Bordo)
-            Text(if (tipo == com.matchmind.app.dominio.Strategia.SICURA) tr("Safe betslip", "Bolletta sicura") else tipo.etichetta, style = MaterialTheme.typography.titleMedium)
+            Text(when (tipo) {
+                com.matchmind.app.dominio.Strategia.SICURA -> tr("Safe betslip", "Bolletta sicura")
+                com.matchmind.app.dominio.Strategia.CINQUE -> tr("×5 betslip", "Bolletta ×5")
+                else -> tipo.etichetta
+            }, style = MaterialTheme.typography.titleMedium)
             if (v == null) {
                 Text(if (inCorso > 0) tr("$inCorso awaiting results", "$inCorso in attesa dei risultati") else tr("Nothing played yet", "Ancora nessuna giocata"), color = Colori.Tenue)
             } else {

@@ -1,3 +1,4 @@
+// © Roberto Di Flumeri
 package com.opticpro.suite.ui.neurology
 
 import androidx.camera.core.CameraSelector
@@ -9,10 +10,10 @@ import com.opticpro.suite.ui.common.CameraCaptureScreen
 fun PenlightScreen(onBack: () -> Unit) {
     CameraCaptureScreen(
         title = "Penlight",
-        instructions = "Attiva la torcia (icona flash) per usarla come penlight durante l'esame pupillare (riflesso " +
+        instructions = "Attiva la torcia per usarla come penlight durante l'esame pupillare (riflesso " +
             "fotomotore diretto/consensuale, swinging flashlight test). Usa lo scatto per documentare l'esame.",
         onBack = onBack,
         facing = CameraSelector.LENS_FACING_BACK,
-        albumName = "OpticProSuite/Penlight"
+        albumName = "Optools/Penlight"
     )
 }

@@ -1,16 +1,8 @@
 // Copyright (c) Roberto Di Flumeri
 package com.opticpro.suite.ui.home
 
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -51,14 +43,6 @@ fun HomeScreen(onCategoryClick: (String) -> Unit) {
 
 @Composable
 private fun HeroHeader() {
-    val infinite = rememberInfiniteTransition(label = "logoGlow")
-    val glow by infinite.animateFloat(
-        initialValue = 0.55f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(1800, easing = LinearEasing), RepeatMode.Reverse),
-        label = "glow"
-    )
-
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -76,7 +60,7 @@ private fun HeroHeader() {
                     Modifier
                         .size(96.dp)
                         .background(
-                            MaterialTheme.colorScheme.onBackground.copy(alpha = 0.08f * glow),
+                            MaterialTheme.colorScheme.onBackground.copy(alpha = 0.07f),
                             CircleShape
                         )
                 )
@@ -110,10 +94,8 @@ private fun HeroHeader() {
 @Composable
 private fun CategoryCard(category: ToolCategory, onClick: () -> Unit) {
     Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 6.dp)
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick),
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
@@ -157,6 +139,12 @@ private fun FooterCredit() {
         Modifier.fillMaxWidth().padding(top = 24.dp, bottom = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        Text(
+            "Strumento di supporto per professionisti: non è un dispositivo medico certificato e non sostituisce il giudizio clinico.",
+            style = MaterialTheme.typography.labelSmall, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f), modifier = Modifier.padding(horizontal = 32.dp)
+        )
+        Spacer(Modifier.height(14.dp))
         Text(
             "Ideato da Antonio Di Somma",
             style = MaterialTheme.typography.labelMedium,

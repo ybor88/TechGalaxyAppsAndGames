@@ -1,48 +1,39 @@
-# Optools (Android)
+# Optools (Android + PWA)
 
-App nativa Android (Kotlin + Jetpack Compose) ispirata a "My Call Bag: Eye & Neurology", pensata per un uso professionale in negozio di ottica. Ideata da Antonio Di Somma.
+Strumenti per ottica, oftalmologia e neurologia. Ideata da Antonio Di Somma. © Roberto Di Flumeri
 
-## Stato del progetto
+- **Android**: app nativa Kotlin + Jetpack Compose (questa cartella), versione 1.0.0, Android 8.0 o superiore.
+- **iPhone, iPad, PC**: web app in `AIForge/pwa/MyCallBagEyeNeurology/`, con gli stessi 37 strumenti, usabile offline.
 
-Scaffold completo con navigazione a 5 reparti (Optometria, Oftalmologia, Neurologia, Medicina d'urgenza, Calcolatori clinici).
-Strumenti **già funzionanti**:
+## Strumenti
 
-- Tabella acuità visiva (Snellen/Tumbling E, scalata in base alla distanza di test)
-- Misurazione PD (metodo "carta di calibrazione" con fotocamera frontale)
-- Amsler Grid, Duochrome Test, Contrast Sensitivity Chart, Worth 4 Dot, Anisometropia
-- Lensometro (metodo di neutralizzazione manuale, **beta**, non una vera misura automatica da immagine)
-- Astigmatism Dial, Test colori pseudoisocromatico (tavole generate, non le tavole Ishihara originali coperte da copyright)
-- Clock Drawing Test, NIH Stroke Scale
-- Calibro pupillare
-- Calcolatori: BMI, CHA₂DS₂-VASc, Glasgow Coma Scale, QTc (Bazett), Cockcroft-Gault
+- **Optometria**: acuità visiva, distanza interpupillare, Amsler, duochrome, contrasto, Worth 4 dot, anisometropia, crowding bars, punto prossimo.
+- **Oftalmologia**: lensometro (beta), quadrante astigmatico, test colori, Placido, esoftalmometro, refrazione al comodino, fundus, lampada a fessura, asse IOL toriche, Hirschberg.
+- **Neurologia**: clock drawing, NIHSS, VOMS, penlight, OKN, dermatomeri.
+- **Urgenza**: calibro pupillare, luce blu, vein finder, goniometro.
+- **Calcolatori**: BMI, CHA2DS2-VASc, GCS, QTc, Cockcroft-Gault, CKD-EPI, Wells TVP, Wells EP.
 
-Tutti gli altri strumenti elencati nel catalogo (`ToolsCatalog.kt`) sono presenti in navigazione ma mostrano una schermata "in sviluppo" (`ComingSoonScreen`) finché non vengono implementati.
+## Compilare
 
-## Come aprire il progetto
+```
+./gradlew assembleRelease
+```
 
-1. Installa **Android Studio** (Koala o successivo).
-2. Apri questa cartella come progetto esistente (File > Open).
-3. Al primo avvio, Android Studio proporrà di creare il Gradle Wrapper mancante: accetta (serve una connessione internet per scaricare Gradle 8.x).
-4. Lascia sincronizzare il progetto (Gradle Sync).
-5. Esegui su un dispositivo/emulatore con Android 8.0 (API 26) o superiore.
+L'APK esce in `app/build/outputs/apk/release/app-release.apk`. La firma è la stessa di AIForgeApp.
+Chi aveva installato la vecchia versione di prova (firma debug) deve disinstallarla prima di installare questa.
 
-## Note tecniche importanti
+Dopo ogni nuova versione copiare l'APK in `release/MyCallBagEyeNeurology.apk` e in `AIForge/downloads/apk/optools.apk`,
+da cui lo scarica il portale. Se cambia la PWA, aumentare la versione della cache in `sw.js`.
 
-- **Fotocamera/AI**: PD measurement e Lensometro usano CameraX. Il Lensometro *non* è una misura ottica automatica reale: per una lensometria accurata servirebbe un banco ottico o un collimatore dedicato; qui è implementato il metodo classico di "neutralizzazione" con inserimento manuale della distanza al punto neutro.
-- **Test colori**: le tavole Ishihara originali sono protette da copyright e non sono incluse. Ho generato tavole pseudoisocromatiche procedurali equivalenti nello scopo ma non validate clinicamente come le originali.
-- **Precisione strumenti "a schermo" (Amsler, calibro pupillare, acuità visiva)**: dipende dalla densità di pixel reale del dispositivo; la conversione usata è approssimata (160dpi baseline Android). Per un uso clinico affidabile è consigliata una calibrazione per singolo modello di dispositivo.
+## Note tecniche
 
-## ⚠️ Avvertenza regolatoria
+- **Dimensioni reali**: gli strumenti a schermo usano la calibrazione con una tessera (85,6 mm). Senza calibrazione la misura è stimata e l'app lo segnala.
+- **Distanza interpupillare**: si blocca l'immagine e si posizionano i marker; prima di spostarli non c'è risultato.
+- **Test colori**: tavole generate dall'app, non quelle originali di Ishihara e non validate clinicamente.
+- **Lensometro**: metodo di neutralizzazione con lettura manuale, non una misura automatica.
 
-Un'app che fornisce misure cliniche (acuità visiva, PD, potere lenti, screening neurologico) può rientrare nella definizione di **dispositivo medico software** secondo il Regolamento UE 2017/745 (MDR) o normative equivalenti (FDA negli USA), a seconda dell'uso previsto dichiarato. Prima di un uso commerciale o clinico:
+## Avvertenza regolatoria
 
-- valuta con un consulente regolatorio se l'app richiede marcatura CE come dispositivo medico o rientra in un'eccezione;
-- mantieni sempre un disclaimer chiaro ("strumento educativo/di supporto, non sostituisce apparecchiature certificate né una diagnosi professionale");
-- non raccogliere dati sanitari dei pazienti senza una gestione conforme al GDPR (minimizzazione dati, conservazione locale se possibile, informativa privacy).
-
-## Prossimi passi suggeriti
-
-1. Implementare gli strumenti rimanenti in `ToolsCatalog.kt` uno alla volta (partendo da quelli senza fotocamera).
-2. Aggiungere test di calibrazione per-dispositivo (fisico, es. inquadrando un righello) invece della stima a 160dpi.
-3. Aggiungere persistenza locale (Room) per salvare le misurazioni per paziente/cliente.
-4. Valutare un vero modulo di lensometria automatica solo se si dispone di hardware di supporto (adattatore ottico per lo smartphone).
+Un'app che fornisce misure cliniche può rientrare tra i dispositivi medici software (Regolamento UE 2017/745, MDR), secondo l'uso previsto dichiarato.
+Optools è presentata come strumento di supporto e studio, non certificato. Prima di un uso commerciale o clinico va sentito un consulente regolatorio.
+Foto e misure restano sul dispositivo.

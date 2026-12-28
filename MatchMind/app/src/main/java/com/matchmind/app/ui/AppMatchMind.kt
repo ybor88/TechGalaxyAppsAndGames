@@ -203,12 +203,12 @@ fun Cruscotto(vm: MatchMindViewModel, apri: (Long) -> Unit, vaiASchedine: () -> 
         }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                PulsanteSicura(tr("Safe betslip\nFootball + Basketball", "Bolletta sicura\nCalcio + Basket"), Icons.Filled.SportsSoccer, Colori.Verde, Modifier.weight(1f)) { vm.bollettaSicura() }
+                PulsanteSicura(tr("×5 betslip\n1 € → 5 €", "Bolletta ×5\n1 € → 5 €"), Icons.Filled.SportsSoccer, Colori.Verde, Modifier.weight(1f)) { vm.bollettaSicura() }
                 PulsanteSicura(tr("Single 80%\nOne match", "Singola 80%\nUna partita"), Icons.Filled.SportsSoccer, Colori.Arancio, Modifier.weight(1f)) { vm.bollettaSicura(singola = true) }
             }
         }
         item {
-            Text(tr("Safe betslip: up to 3 matches. Single 80%: one very likely match, you win more often but at low odds. ", "Bolletta sicura: fino a 3 partite. Singola 80%: una sola partita molto probabile, vinci più spesso ma con quota bassa. ") +
+            Text(tr("×5 betslip: matches of today and tomorrow, 1 € pays at least 5 €; it is the most likely of all those combinations, but you win about one in five or six. Single 80%: one very likely match, you win more often but at low odds. ", "Bolletta ×5: partite di oggi e domani, 1 € ne paga almeno 5; è la più probabile tra tutte le combinazioni così, ma se ne vince circa una su cinque o sei. Singola 80%: una sola partita molto probabile, vinci più spesso ma con quota bassa. ") +
                 tr("Neither beats the bookmaker's margin: check Statistics to see whether the method really pays off.", "Nessuna delle due batte il margine del bookmaker: in Statistiche vedi se il metodo rende davvero."),
                 style = MaterialTheme.typography.bodySmall, color = Colori.Tenue)
         }
@@ -228,7 +228,7 @@ fun Cruscotto(vm: MatchMindViewModel, apri: (Long) -> Unit, vaiASchedine: () -> 
                 return if (v == null) tr("$nome: pending", "$nome: in attesa") else "$nome ${v.vinte}/${v.decise} (${v.percentualeVinte.percentuale()})"
             }
             if (automatiche.isNotEmpty())
-                Text(tr("Engine on its own · ", "Il motore da solo · ") + riga(com.matchmind.app.dominio.Strategia.SICURA, tr("Safe", "Sicura")) + " · " +
+                Text(tr("Engine on its own · ", "Il motore da solo · ") + riga(com.matchmind.app.dominio.Strategia.CINQUE, "×5") + " · " +
                     riga(com.matchmind.app.dominio.Strategia.SINGOLA, tr("Single", "Singola")) + tr(" · details in Statistics", " · dettagli in Statistiche"),
                     style = MaterialTheme.typography.bodySmall, color = Colori.Arancio)
         }
@@ -252,7 +252,7 @@ fun Cruscotto(vm: MatchMindViewModel, apri: (Long) -> Unit, vaiASchedine: () -> 
             item {
                 Scheda {
                     Text(tr("How it works", "Come funziona"), style = MaterialTheme.typography.titleMedium)
-                    Text(tr("1. Tap Safe betslip: MatchMind reads football and basketball together, real matches and odds, and picks only the most likely outcomes on reliable teams.\n", "1. Premi Bolletta sicura: MatchMind legge calcio e basket insieme, partite e quote reali e sceglie solo i pronostici più probabili su squadre affidabili.\n") +
+                    Text(tr("1. Tap ×5 betslip: MatchMind reads real football and basketball matches and odds of today and tomorrow and finds the most likely combination that pays 5 times the stake.\n", "1. Premi Bolletta ×5: MatchMind legge partite e quote reali di calcio e basket di oggi e domani e trova la combinazione più probabile che paga 5 volte la puntata.\n") +
                         tr("2. Play with virtual credit.\n3. After the matches tap Check: the betslip turns green if you got them all right, red otherwise.\n", "2. Gioca con il credito virtuale.\n3. Dopo le partite premi Verifica: la bolletta diventa verde se le hai indovinate tutte, rossa altrimenti.\n") +
                         tr("4. Every result teaches the model something: later betslips improve with experience.", "4. Ogni risultato insegna qualcosa al modello: le schedine successive migliorano con l'esperienza."),
                         style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)

@@ -1,3 +1,4 @@
+// © Roberto Di Flumeri
 package com.opticpro.suite.ui.neurology
 
 import androidx.compose.foundation.layout.*
@@ -8,6 +9,8 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import kotlin.math.roundToInt
+import com.opticpro.suite.ui.common.*
 import androidx.compose.ui.unit.dp
 
 private data class VomsItem(val label: String)
@@ -29,14 +32,9 @@ fun VomsScreen(onBack: () -> Unit) {
     val scores = remember { mutableStateListOf(*IntArray(vomsComponents.size).toTypedArray()) }
     var npcCm by remember { mutableStateOf("") }
     val total = scores.sum()
-    val npc = npcCm.toDoubleOrNull()
+    val npc = npcCm.num()
 
-    Scaffold(topBar = {
-        TopAppBar(
-            title = { Text("VOMS") },
-            navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) } }
-        )
-    }) { padding ->
+    ToolScaffold("VOMS", onBack) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             LazyColumn(Modifier.weight(1f)) {
                 items(vomsComponents.indices.toList()) { i ->
@@ -44,7 +42,7 @@ fun VomsScreen(onBack: () -> Unit) {
                         Text("${vomsComponents[i].label}  (sintomi: ${scores[i]}/10)")
                         Slider(
                             value = scores[i].toFloat(),
-                            onValueChange = { scores[i] = it.toInt() },
+                            onValueChange = { scores[i] = it.roundToInt() },
                             valueRange = 0f..10f,
                             steps = 9
                         )
@@ -52,11 +50,7 @@ fun VomsScreen(onBack: () -> Unit) {
                 }
                 item {
                     Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                        OutlinedTextField(
-                            npcCm, { npcCm = it },
-                            label = { Text("Near Point of Convergence (cm)") },
-                            modifier = Modifier.fillMaxWidth()
-                        )
+                        NumField(npcCm, { npcCm = it }, "Near Point of Convergence (cm)")
                         if (npc != null && npc > 5.0) {
                             Text("NPC >5cm: anomalo", color = MaterialTheme.colorScheme.error)
                         }

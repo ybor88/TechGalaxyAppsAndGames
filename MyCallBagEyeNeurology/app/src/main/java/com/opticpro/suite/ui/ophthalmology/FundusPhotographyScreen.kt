@@ -1,3 +1,4 @@
+// © Roberto Di Flumeri
 package com.opticpro.suite.ui.ophthalmology
 
 import androidx.camera.core.CameraSelector
@@ -12,6 +13,6 @@ fun FundusPhotographyScreen(onBack: () -> Unit) {
             "posteriore per fotografare il riflesso del fondo. Attiva la torcia come sorgente luminosa se necessario.",
         onBack = onBack,
         facing = CameraSelector.LENS_FACING_BACK,
-        albumName = "OpticProSuite/Funduscopia"
+        albumName = "Optools/Funduscopia"
     )
 }

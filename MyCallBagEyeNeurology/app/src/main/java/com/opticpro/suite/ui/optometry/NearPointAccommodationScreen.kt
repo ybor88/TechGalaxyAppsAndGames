@@ -1,3 +1,4 @@
+// © Roberto Di Flumeri
 package com.opticpro.suite.ui.optometry
 
 import androidx.compose.foundation.layout.*
@@ -6,6 +7,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import com.opticpro.suite.ui.common.*
 import androidx.compose.ui.unit.dp
 
 /**
@@ -19,13 +21,8 @@ fun NearPointAccommodationScreen(onBack: () -> Unit) {
     var distanceCm by remember { mutableStateOf(10f) }
     val amplitudeD = 100f / distanceCm
 
-    Scaffold(topBar = {
-        TopAppBar(
-            title = { Text("Near point of accommodation") },
-            navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) } }
-        )
-    }) { padding ->
-        Column(Modifier.fillMaxSize().padding(padding).padding(16.dp)) {
+    ToolScaffold("Near point of accommodation", onBack) { padding ->
+        FormColumn(padding) {
             Text("Avvicina il testo/target verso il paziente. Quando riferisce sfocatura persistente, imposta la distanza misurata.")
             Spacer(Modifier.height(16.dp))
             Card(Modifier.fillMaxWidth().padding(vertical = 16.dp)) {
@@ -37,7 +34,7 @@ fun NearPointAccommodationScreen(onBack: () -> Unit) {
             Text("Distanza punto prossimo: ${distanceCm.toInt()} cm")
             Slider(value = distanceCm, onValueChange = { distanceCm = it }, valueRange = 5f..50f)
             Spacer(Modifier.height(24.dp))
-            Text("Ampiezza di accomodazione: %.1f D".format(amplitudeD), style = MaterialTheme.typography.headlineSmall)
+            Text("Ampiezza di accomodazione: ${amplitudeD.toDouble().it(1)} D", style = MaterialTheme.typography.headlineSmall)
         }
     }
 }

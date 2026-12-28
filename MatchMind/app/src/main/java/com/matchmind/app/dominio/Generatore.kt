@@ -108,8 +108,8 @@ object Generatore {
     const val STORICO_MINIMO_SICURA = 0.50
     const val AFFIDABILITA_MINIMA = 0.95
     const val MAX_PARTITE_SICURA = 3
-    /** Si guardano solo le partite di oggi e dei prossimi 2 giorni: quote e notizie più fresche. */
-    const val GIORNI_SICURA = 3
+    /** Al massimo 2 giorni: solo le partite di oggi e di domani. */
+    const val GIORNI_SICURA = 2
 
     /**
      * Singola ad alta probabilità: una sola partita, probabilità prudente almeno [PROBABILITA_SINGOLA].
@@ -117,6 +117,20 @@ object Generatore {
      * (il margine del bookmaker resta). Serve a vedere sui risultati reali quanto rende davvero.
      */
     const val PROBABILITA_SINGOLA = 0.80
+
+    /**
+     * Bolletta ×5: 1 € puntato ne paga almeno [QUOTA_CINQUE] (e non più di [QUOTA_CINQUE_MAX], per non inseguire quote
+     * improbabili). Tra tutte le combinazioni possibili si prende quella con la probabilità più alta di essere vinta.
+     */
+    const val QUOTA_CINQUE = 5.0
+    const val QUOTA_CINQUE_MAX = 6.0
+    const val MAX_PARTITE_CINQUE = 8
+
+    /** Quanto essere severi con i pronostici: probabilità, fonti, partite giocate, storico della squadra. */
+    private class Regole(val soglia: Double, val fonte: Double, val partite: Int, val storico: Double)
+    private val REGOLE_SICURE = Regole(PROBABILITA_BOLLETTA_SICURA, FONTE_MINIMA_SICURA, PARTITE_MINIME_SQUADRA, STORICO_MINIMO_SICURA)
+    /** Per la ×5 si parte dalle regole severe; solo se con quelle non si arriva a quota 5 si allarga un po'. */
+    private val REGOLE_CINQUE = listOf(REGOLE_SICURE, Regole(0.40, 0.38, 3, 0.33), Regole(0.33, 0.30, 3, 0.0))
 
     /** Una giocata che ha passato tutte le regole, con la probabilità corretta per l'affidabilità. */
     private class Candidato(val analisi: Analisi, val opzione: Opzione, val probabilita: Double, val storico: String?) {
@@ -153,17 +167,17 @@ object Generatore {
     }
 
     /** Il pronostico rispetta le regole 1, 2 e 3 (null se no). */
-    private fun valuta(a: Analisi, o: Opzione, mercati: Set<Mercato>, soglia: Double = PROBABILITA_BOLLETTA_SICURA): Candidato? {
+    private fun valuta(a: Analisi, o: Opzione, mercati: Set<Mercato>, soglia: Double = PROBABILITA_BOLLETTA_SICURA, r: Regole = REGOLE_SICURE): Candidato? {
         if (o.scommessa.mercato != Mercato.VINCENTE && o.scommessa.mercato !in mercati) return null
         if (o.quota < QUOTA_MINIMA_SICURA || o.tipoQuota == TipoQuota.STIMATA || o.probabilita >= 1.0) return null
         // regola 2: mercato e statistica d'accordo, ognuno da solo
-        if ((o.pMercato ?: 0.0) < FONTE_MINIMA_SICURA || (o.pModello ?: 0.0) < FONTE_MINIMA_SICURA) return null
+        if ((o.pMercato ?: 0.0) < r.fonte || (o.pModello ?: 0.0) < r.fonte) return null
         // regola 3: squadre con abbastanza partite, storico coerente, nessuna delusione passata
         val c = a.statCasa ?: return null
         val os = a.statOspite ?: return null
-        if (c.partite < PARTITE_MINIME_SQUADRA || os.partite < PARTITE_MINIME_SQUADRA) return null
+        if (c.partite < r.partite || os.partite < r.partite) return null
         val st = storico(a, o.scommessa)
-        if (st != null && st.first < STORICO_MINIMO_SICURA) return null
+        if (st != null && st.first < r.storico) return null
         val squadra = affidabilitaGiocata(a, o.scommessa)
         if (squadra < AFFIDABILITA_MINIMA || a.affidabilita < AFFIDABILITA_MINIMA) return null
         // regola 1: mai più ottimista della fonte più prudente (la calibrazione può alzare la stima sopra
@@ -212,6 +226,51 @@ object Generatore {
             val o = c.opzione
             Pronostico(c.analisi.evento, o.scommessa, o.quota, o.tipoQuota, c.probabilita, o.pMercato, o.pModello, c.storico)
         }, if (singola) Strategia.SINGOLA else Strategia.SICURA)
+    }
+
+    // ── Bolletta ×5 ──────────────────────────────────────────────────────────
+
+    /** Combinazione parziale: il pronostico aggiunto per ultimo e quelli prima. */
+    private class Nodo(val prima: Nodo?, val scelto: Candidato, val lnP: Double, val quota: Double)
+
+    /**
+     * La bolletta che trasforma 1 € in almeno 5 €: una giocata per partita, al massimo [MAX_PARTITE_CINQUE] partite,
+     * quota totale tra [QUOTA_CINQUE] e [QUOTA_CINQUE_MAX]; tra tutte vince la più probabile. Si trova con il
+     * metodo dello zaino (programmazione dinamica) sul logaritmo delle quote. Vuota se non si arriva a quota 5.
+     */
+    fun bollettaCinque(analisi: List<Analisi>, adesso: Long, mercati: Set<Mercato> = Mercato.entries.toSet()): Schedina {
+        val partite = analisi.filter { giocabile(it.evento, adesso) }.distinctBy { it.evento.id }
+        for (r in REGOLE_CINQUE) {
+            val gruppi = partite.map { a -> a.opzioni.mapNotNull { valuta(a, it, mercati, r.soglia, r) } }.filter { it.isNotEmpty() }
+                .sortedBy { g -> g.minOf { it.costo } }.take(60)
+            val migliore = combina(gruppi) ?: continue
+            val scelte = generateSequence(migliore) { it.prima }.map { it.scelto }.toList()
+            return Schedina(scelte.map { it.analisi.evento.sport }.distinct().singleOrNull(),
+                scelte.sortedBy { it.analisi.evento.inizioMillis }.map { c ->
+                    Pronostico(c.analisi.evento, c.opzione.scommessa, c.opzione.quota, c.opzione.tipoQuota, c.probabilita, c.opzione.pMercato, c.opzione.pModello, c.storico)
+                }, Strategia.CINQUE)
+        }
+        return Schedina(null, emptyList(), Strategia.CINQUE)
+    }
+
+    private fun combina(gruppi: List<List<Candidato>>): Nodo? {
+        val passo = 0.004
+        val fine = (ln(QUOTA_CINQUE_MAX) / passo).toInt()
+        // tabella[k][w]: la combinazione più probabile di k partite con ln(quota) nella fascia w
+        val tabella = Array(MAX_PARTITE_CINQUE + 1) { arrayOfNulls<Nodo>(fine + 1) }
+        for (g in gruppi) for (k in MAX_PARTITE_CINQUE - 1 downTo 0) for (w in fine downTo 0) {
+            val base = tabella[k][w]
+            if (base == null && (k > 0 || w > 0)) continue
+            for (c in g) {
+                val quota = (base?.quota ?: 1.0) * c.opzione.quota
+                val nw = (ln(quota) / passo).toInt()
+                if (quota > QUOTA_CINQUE_MAX || nw > fine) continue
+                val lnP = (base?.lnP ?: 0.0) + ln(c.probabilita)
+                val prima = tabella[k + 1][nw]
+                if (prima == null || lnP > prima.lnP) tabella[k + 1][nw] = Nodo(base, c, lnP, quota)
+            }
+        }
+        return tabella.asSequence().flatMap { it.asSequence() }.filterNotNull().filter { it.quota >= QUOTA_CINQUE - 1e-9 }.maxByOrNull { it.lnP }
     }
 
     // ── Puntata consigliata ──────────────────────────────────────────────────

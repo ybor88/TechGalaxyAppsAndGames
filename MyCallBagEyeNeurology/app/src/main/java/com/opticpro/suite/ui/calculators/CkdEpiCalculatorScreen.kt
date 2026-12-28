@@ -1,3 +1,4 @@
+// © Roberto Di Flumeri
 package com.opticpro.suite.ui.calculators
 
 import androidx.compose.foundation.layout.*
@@ -6,6 +7,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import com.opticpro.suite.ui.common.*
 import androidx.compose.ui.unit.dp
 import kotlin.math.min
 import kotlin.math.pow
@@ -18,8 +20,8 @@ fun CkdEpiCalculatorScreen(onBack: () -> Unit) {
     var creatinineStr by remember { mutableStateOf("") } // mg/dL
     var isFemale by remember { mutableStateOf(false) }
 
-    val age = ageStr.toDoubleOrNull()
-    val scr = creatinineStr.toDoubleOrNull()
+    val age = ageStr.num()
+    val scr = creatinineStr.num()
 
     val egfr = if (age != null && scr != null && age > 0 && scr > 0) {
         val kappa = if (isFemale) 0.7 else 0.9
@@ -30,23 +32,18 @@ fun CkdEpiCalculatorScreen(onBack: () -> Unit) {
         142 * minRatio.pow(alpha) * maxRatio.pow(-1.200) * 0.9938.pow(age) * sexFactor
     } else null
 
-    Scaffold(topBar = {
-        TopAppBar(
-            title = { Text("CKD-EPI 2021") },
-            navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) } }
-        )
-    }) { padding ->
-        Column(Modifier.fillMaxSize().padding(padding).padding(16.dp)) {
-            OutlinedTextField(ageStr, { ageStr = it }, label = { Text("Età (anni)") }, modifier = Modifier.fillMaxWidth())
+    ToolScaffold("CKD-EPI 2021", onBack) { padding ->
+        FormColumn(padding) {
+            NumField(ageStr, { ageStr = it }, "Età (anni)")
             Spacer(Modifier.height(8.dp))
-            OutlinedTextField(creatinineStr, { creatinineStr = it }, label = { Text("Creatinina sierica (mg/dL)") }, modifier = Modifier.fillMaxWidth())
+            NumField(creatinineStr, { creatinineStr = it }, "Creatinina sierica (mg/dL)")
             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                 Checkbox(checked = isFemale, onCheckedChange = { isFemale = it })
                 Text("Sesso femminile")
             }
             Spacer(Modifier.height(24.dp))
             egfr?.let {
-                Text("eGFR: %.0f mL/min/1.73m²".format(it), style = MaterialTheme.typography.headlineSmall)
+                Text("eGFR: ${it.toDouble().it(0)} mL/min/1.73m²", style = MaterialTheme.typography.headlineSmall)
                 val stage = when {
                     it >= 90 -> "G1 - Normale"
                     it >= 60 -> "G2 - Lievemente ridotto"

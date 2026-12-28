@@ -1,3 +1,4 @@
+// © Roberto Di Flumeri
 package com.opticpro.suite.ui.ophthalmology
 
 import androidx.camera.core.CameraSelector
@@ -7,8 +8,8 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import com.opticpro.suite.ui.common.*
 import androidx.compose.ui.unit.dp
-import com.opticpro.suite.ui.common.CameraPreview
 
 /**
  * Metodo di "neutralizzazione" (principio dello skiascopio manuale): la lente in esame
@@ -27,12 +28,7 @@ fun LensometerAiScreen(onBack: () -> Unit) {
     val powerD = 100f / distanceCm
     val signedPower = if (movesSameDirection) -powerD else powerD
 
-    Scaffold(topBar = {
-        TopAppBar(
-            title = { Text("Lensometro (metodo di neutralizzazione)") },
-            navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) } }
-        )
-    }) { padding ->
+    ToolScaffold("Lensometro (metodo di neutralizzazione)", onBack) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             Column(Modifier.padding(16.dp)) {
                 Text(
@@ -43,14 +39,15 @@ fun LensometerAiScreen(onBack: () -> Unit) {
                 )
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    "1) Interponi la lente tra fotocamera e questo schermo (guardando il target attraverso la lente). " +
-                        "2) Muovi lateralmente il dispositivo: se l'immagine oltre la lente si muove nella stessa " +
-                        "direzione del movimento, la lente è negativa; se in direzione opposta, è positiva. " +
-                        "3) Trova la distanza lente-occhio a cui l'immagine non si muove (punto neutro) e impostala sotto."
+                    "1) Inquadra attraverso la lente un target lontano con linee nette. " +
+                        "2) Muovi la lente di lato: se l'immagine si muove nella stessa direzione la lente è negativa, " +
+                        "se va in direzione opposta è positiva. " +
+                        "3) Trova la distanza a cui l'immagine non si muove più (punto neutro) e impostala sotto.",
+                    style = MaterialTheme.typography.bodySmall
                 )
             }
             Box(Modifier.weight(1f).fillMaxWidth()) {
-                CameraPreview(modifier = Modifier.fillMaxSize(), facing = CameraSelector.LENS_FACING_BACK)
+                CameraCapturePreview(modifier = Modifier.fillMaxSize(), facing = CameraSelector.LENS_FACING_BACK)
             }
             Column(Modifier.padding(16.dp)) {
                 Text("Distanza al punto neutro: ${distanceCm.toInt()} cm")
@@ -60,7 +57,7 @@ fun LensometerAiScreen(onBack: () -> Unit) {
                     Text("Il movimento apparente è nella STESSA direzione (lente negativa)")
                 }
                 Spacer(Modifier.height(8.dp))
-                Text("Potere stimato: %.2f D".format(signedPower), style = MaterialTheme.typography.headlineSmall)
+                Text("Potere stimato: ${signedPower.toDouble().it(2)} D", style = MaterialTheme.typography.headlineSmall)
             }
         }
     }

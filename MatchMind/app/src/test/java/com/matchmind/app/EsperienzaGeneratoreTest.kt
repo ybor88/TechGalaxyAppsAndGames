@@ -198,6 +198,39 @@ class EsperienzaGeneratoreTest {
         assertEquals(Sport.CALCIO, sicura(calcio).sport)
     }
 
+    // ── Bolletta ×5 ──────────────────────────────────────────────────────────
+
+    @Test fun bollettaCinquePagaAlmenoCinqueVolte() {
+        val s = Generatore.bollettaCinque((1..12).map { analisi("$it", opS(0.60 + it * 0.01, 1.62 - it * 0.02), tra = it * ora) }, adesso)
+        assertTrue("quota ${s.quotaTotale}", s.quotaTotale in Generatore.QUOTA_CINQUE..Generatore.QUOTA_CINQUE_MAX)
+        assertEquals(s.pronostici.size, s.pronostici.map { it.evento.id }.distinct().size)
+        assertEquals(com.matchmind.app.dominio.Strategia.CINQUE, s.strategia)
+    }
+
+    @Test fun bollettaCinqueSceglieLaPiuProbabile() {
+        // confronto con la ricerca di tutte le combinazioni possibili
+        val caso = kotlin.random.Random(7)
+        repeat(25) {
+            val a = (1..9).map { i -> val p = 0.5 + caso.nextDouble() * 0.35; analisi("$i", opS(p, 1.0 / p * (0.9 + caso.nextDouble() * 0.12))) }
+            var ottima = 0.0
+            for (m in 1 until (1 shl a.size)) {
+                if (Integer.bitCount(m) > Generatore.MAX_PARTITE_CINQUE) continue
+                var q = 1.0; var p = 1.0
+                for (i in a.indices) if (m shr i and 1 == 1) { q *= a[i].opzioni[0].quota; p *= a[i].opzioni[0].probabilita }
+                if (q >= 5.0 && q <= 6.0 && a.indices.all { i -> m shr i and 1 == 0 || a[i].opzioni[0].quota >= Generatore.QUOTA_MINIMA_SICURA }) ottima = maxOf(ottima, p)
+            }
+            val s = Generatore.bollettaCinque(a, adesso)
+            assertEquals(ottima, if (s.pronostici.isEmpty()) 0.0 else s.probabilita, ottima * 0.02 + 1e-9)
+        }
+    }
+
+    @Test fun bollettaCinqueVuotaSeNonSiArrivaACinque() {
+        assertTrue(Generatore.bollettaCinque(listOf(analisi("a", opS(0.8, 1.2)), analisi("b", opS(0.7, 1.4))), adesso).pronostici.isEmpty())
+        assertTrue(Generatore.bollettaCinque((1..9).map { analisi("$it", opS(0.6, 1.6), stato = StatoEvento.CONCLUSO) }, adesso).pronostici.isEmpty())
+    }
+
+    @Test fun dueGiorniSonoOggiEDomani() = assertEquals(2, Generatore.GIORNI_SICURA)
+
     @Test fun numeroDiPartiteDecisoPerVincerne1Su2() {
         // 0,75² = 56,25% ≥ 50%, 0,75³ = 42% no: due partite
         val s = sicura(*(1..6).map { analisi("$it", opS(0.75, 1.06), tra = (24 + it) * ora) }.toTypedArray())

@@ -1,3 +1,4 @@
+// © Roberto Di Flumeri
 package com.opticpro.suite.ui.optometry
 
 import androidx.compose.foundation.Canvas
@@ -7,6 +8,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import com.opticpro.suite.ui.common.*
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import kotlin.math.sin
@@ -17,12 +19,7 @@ fun ContrastSensitivityScreen(onBack: () -> Unit) {
     var contrastPercent by remember { mutableStateOf(50f) }
     var spatialFrequency by remember { mutableStateOf(6f) } // cicli per larghezza schermo
 
-    Scaffold(topBar = {
-        TopAppBar(
-            title = { Text("Contrast Sensitivity Chart") },
-            navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) } }
-        )
-    }) { padding ->
+    ToolScaffold("Contrast Sensitivity Chart", onBack) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).padding(16.dp)) {
             Text("Contrasto: ${contrastPercent.toInt()}%")
             Slider(value = contrastPercent, onValueChange = { contrastPercent = it }, valueRange = 1f..100f)

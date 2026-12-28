@@ -1,3 +1,4 @@
+// © Roberto Di Flumeri
 package com.opticpro.suite.ui.optometry
 
 import androidx.compose.foundation.background
@@ -8,21 +9,17 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.opticpro.suite.ui.common.*
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DuochromeScreen(onBack: () -> Unit) {
-    Scaffold(topBar = {
-        TopAppBar(
-            title = { Text("Duochrome Test") },
-            navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) } }
-        )
-    }) { padding ->
+    ToolScaffold("Duochrome Test", onBack) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             Text(
-                "Chiedi al paziente su quale sfondo le lettere appaiono più nitide (rosso = miopizzare, verde = ipermetropizzare).",
+                "Chiedi al paziente su quale sfondo le lettere appaiono più nitide (rosso = aggiungi −0,25 D, verde = aggiungi +0,25 D, uguali = correzione bilanciata).",
                 modifier = Modifier.padding(16.dp),
                 style = MaterialTheme.typography.bodyMedium
             )

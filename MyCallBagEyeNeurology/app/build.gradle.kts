@@ -1,3 +1,9 @@
+import java.util.Properties
+
+// Firma di release: la stessa chiave dell'app AIForge (AIForgeApp/keystore.properties), niente segreti copiati qui. © Roberto Di Flumeri
+val keystoreDir = rootProject.file("../AIForgeApp")
+val keystore = Properties().apply { val f = File(keystoreDir, "keystore.properties"); if (f.exists()) f.inputStream().use { load(it) } }
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -11,8 +17,8 @@ android {
         applicationId = "com.opticpro.suite"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "1.0.0"
     }
 
     buildFeatures {
@@ -30,9 +36,23 @@ android {
         jvmTarget = "17"
     }
 
+    signingConfigs {
+        create("release") {
+            if (keystore.containsKey("storeFile")) {
+                storeFile = File(keystoreDir, keystore["storeFile"] as String)
+                storePassword = keystore["storePassword"] as String
+                keyAlias = keystore["keyAlias"] as String
+                keyPassword = keystore["keyPassword"] as String
+            }
+        }
+    }
+
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // R8 toglie le icone e le librerie non usate: l'APK passa da 57 MB a pochi MB
+            isMinifyEnabled = true
+            isShrinkResources = true
+            signingConfig = signingConfigs.getByName("release")
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
@@ -55,7 +75,6 @@ dependencies {
     implementation("androidx.camera:camera-camera2:1.3.4")
     implementation("androidx.camera:camera-lifecycle:1.3.4")
     implementation("androidx.camera:camera-view:1.3.4")
-    implementation("com.google.mlkit:face-detection:16.1.7")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
 }

@@ -1,3 +1,4 @@
+// © Roberto Di Flumeri
 package com.opticpro.suite.ui.neurology
 
 import androidx.compose.foundation.layout.*
@@ -8,6 +9,8 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import kotlin.math.roundToInt
+import com.opticpro.suite.ui.common.*
 import androidx.compose.ui.unit.dp
 
 private data class NihsItem(val label: String, val maxScore: Int)
@@ -36,20 +39,15 @@ fun NihStrokeScaleScreen(onBack: () -> Unit) {
     val scores = remember { mutableStateListOf(*IntArray(items.size).toTypedArray()) }
     val total = scores.sum()
 
-    Scaffold(topBar = {
-        TopAppBar(
-            title = { Text("NIH Stroke Scale") },
-            navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) } }
-        )
-    }) { padding ->
+    ToolScaffold("NIH Stroke Scale", onBack) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             LazyColumn(Modifier.weight(1f)) {
                 items(items.indices.toList()) { i ->
                     Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                        Text("${items[i].label}  (score: ${scores[i]})")
+                        Text("${items[i].label}  (${scores[i]}/${items[i].maxScore})")
                         Slider(
                             value = scores[i].toFloat(),
-                            onValueChange = { scores[i] = it.toInt() },
+                            onValueChange = { scores[i] = it.roundToInt() },
                             valueRange = 0f..items[i].maxScore.toFloat(),
                             steps = items[i].maxScore - 1
                         )
@@ -58,7 +56,7 @@ fun NihStrokeScaleScreen(onBack: () -> Unit) {
             }
             HorizontalDivider()
             Text(
-                "Punteggio totale NIHSS: $total",
+                "NIHSS: $total/42 · " + when { total == 0 -> "nessun deficit"; total <= 4 -> "ictus lieve"; total <= 15 -> "moderato"; total <= 20 -> "moderato-grave"; else -> "grave" },
                 style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier.padding(16.dp)
             )

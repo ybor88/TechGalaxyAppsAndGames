@@ -1,3 +1,4 @@
+// © Roberto Di Flumeri
 package com.opticpro.suite.ui.neurology
 
 import androidx.compose.foundation.layout.*
@@ -8,6 +9,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import com.opticpro.suite.ui.common.*
 import androidx.compose.ui.unit.dp
 
 private data class Dermatome(val level: String, val region: String)
@@ -37,12 +39,7 @@ private val dermatomes = listOf(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DermatomeMapScreen(onBack: () -> Unit) {
-    Scaffold(topBar = {
-        TopAppBar(
-            title = { Text("Mappa dei dermatomeri") },
-            navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) } }
-        )
-    }) { padding ->
+    ToolScaffold("Mappa dei dermatomeri", onBack) { padding ->
         LazyColumn(Modifier.fillMaxSize().padding(padding)) {
             items(dermatomes) { d ->
                 ListItem(

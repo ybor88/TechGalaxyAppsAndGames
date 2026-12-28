@@ -85,7 +85,7 @@ object ToolsCatalog {
         accentColor = Color(0xFFBA68C8),
         headerImage = R.drawable.header_oftalmologia,
         tools = listOf(
-            ToolItem("Lensometro AI (fotocamera)", "lensometer_ai", Icons.Filled.CameraAlt),
+            ToolItem("Lensometro (fotocamera, beta)", "lensometer_ai", Icons.Filled.CameraAlt),
             ToolItem("Astigmatism Dial", "astigmatism_dial", Icons.Filled.Explore),
             ToolItem("Ishihara / Test colori", "color_vision_test", Icons.Filled.Palette),
             ToolItem("Topografia con disco di Placido", "placido_topography", Icons.Filled.TrackChanges),
@@ -94,7 +94,7 @@ object ToolsCatalog {
             ToolItem("Ullman indiretto (funduscopia)", "fundus_photography", Icons.Filled.PhotoCamera),
             ToolItem("Fotografia lampada a fessura", "slit_lamp_photography", Icons.Filled.PhotoCamera),
             ToolItem("Ricercatore asse per IOL toriche", "axis_finder_iol", Icons.Filled.Explore),
-            ToolItem("Test strabismo selfie", "strabismus_selfie", Icons.Filled.Face),
+            ToolItem("Test strabismo (Hirschberg)", "strabismus_selfie", Icons.Filled.Face),
         )
     )
 

@@ -1,3 +1,4 @@
+// © Roberto Di Flumeri
 package com.opticpro.suite.ui.ophthalmology
 
 import androidx.camera.core.CameraSelector
@@ -8,21 +9,16 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import com.opticpro.suite.ui.common.*
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
-import com.opticpro.suite.ui.common.CameraCapturePreview
 
 /** Disco di Placido: anelli concentrici proiettati sullo schermo, osservati per riflesso attraverso la fotocamera frontale per screening di irregolarità corneali (astigmatismo irregolare, cheratocono). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PlacidoTopographyScreen(onBack: () -> Unit) {
-    Scaffold(topBar = {
-        TopAppBar(
-            title = { Text("Topografia con disco di Placido") },
-            navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) } }
-        )
-    }) { padding ->
+    ToolScaffold("Topografia con disco di Placido", onBack) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             Text(
                 "Avvicina l'occhio del paziente allo schermo e osserva, tramite la fotocamera frontale, la regolarità " +

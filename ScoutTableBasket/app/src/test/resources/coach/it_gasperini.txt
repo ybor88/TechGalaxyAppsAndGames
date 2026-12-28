@@ -1,0 +1,401 @@
+{{Sportivo
+|Nome = Gian Piero Gasperini
+|Immagine = Gian Piero Gasperini, 2024.jpg
+|Didascalia = Gasperini nel 2024
+|Sesso = M
+|CodiceNazione = {{ITA}}
+|Altezza = 177
+|Disciplina = Calcio
+|Ruolo = [[Allenatore]] <small>(ex [[centrocampista]]) </small>
+|Squadra = {{Calcio Roma}}
+|TermineCarriera = 1º luglio 1993 - giocatore
+|SquadreGiovanili = {{Carriera sportivo
+ |sport = calcio
+ |1967-1977|Juventus|
+}}
+|Squadre = {{Carriera sportivo
+ |sport = calcio |pos = G
+ |1976-1977|Juventus|0 (0)
+ |1977-1978|→ Reggiana|16 (0)
+ |1978|Juventus|0 (0)
+ |1978-1983|Palermo|128 (11)
+ |1983-1984|Cavese|34 (2)
+ |1984-1985|Pistoiese|34 (4)
+ |1985-1990|Pescara|160 (21)
+ |1990-1991|Salernitana|35 (1)
+ |1991-1993|Vis Pesaro|61 (3) 
+}}
+|Allenatore = {{Carriera sportivo
+ |sport = calcio |pos = A
+ |1994-1998|Juventus|<small>Giovanili</small>
+ |1998-2003|Juventus|<small>Primavera</small>
+ |2003-2004|Crotone|
+ |2005-2006|Crotone|
+ |2006-2010|Genoa|
+ |2011|Inter|
+ |2012-2013|Palermo|
+ |2013|Palermo|
+ |2013-2016|Genoa|
+ |2016-2025|Atalanta|
+ |2025-|Roma|
+}}
+|Aggiornato = 1º luglio 2025
+}}
+{{Bio
+|Nome = Gian Piero
+|Cognome = Gasperini
+|Sesso = M
+|LuogoNascita = Grugliasco
+|GiornoMeseNascita = 26 gennaio
+|AnnoNascita = 1958
+|LuogoMorte = 
+|GiornoMeseMorte = 
+|AnnoMorte = 
+|Epoca = 1900
+|Epoca2 = 2000
+|Attività = allenatore di calcio
+|Attività2 = ex calciatore
+|Nazionalità = italiano
+|PostNazionalità = , di ruolo [[centrocampista]], tecnico della {{Calcio Roma|N}}
+}} 
+
+Terminata la carriera da calciatore nel 1993, ha intrapreso quella da allenatore nelle giovanili della {{Calcio Juventus|N}}. Dopo un triennio al {{Calcio Crotone|N}} dal 2003 al 2006, ha guidato il {{Calcio Genoa|N}} dal 2006 al 2010. Nel 2013, dopo due brevi esperienze con l'{{Calcio Inter|N}} e il {{Calcio Palermo|N}}, ha fatto ritorno al Genoa. Tre anni dopo è passato all'{{Calcio Atalanta|N}}, a cui ha legato il suo nome come tecnico, vincendo una [[UEFA Europa League]] nella stagione [[UEFA Europa League 2023-2024|2023-2024]].
+
+A livello personale, è stato nominato due volte [[migliore allenatore AIC]] (2019 e 2020) e ha vinto due [[Panchina d'oro|Panchine d'oro]] (2019 e 2020), una [[Panchina d'oro#Panchina d'argento al miglior allenatore di Serie B|Panchina d'argento]] (2007) e una Panchina d'oro speciale (2025).
+
+== Biografia ==
+Soprannominato ''Gasp'', diminutivo del suo cognome, è sposato ed è padre di due figli.
+
+Nel 2011 è stato insignito dal [[CSEN - Centro Sportivo Educativo Nazionale|CSEN]] del titolo di ''Cavaliere dello Sport''.<ref>{{cita web|autore= Pasquale Sensibile| url= https://www.ilsecoloxix.it/sport/2011/05/28/news/samp-il-nuovo-ds-modella-lo-staff-1.32945780|titolo= Cavalieri dello Sport|editore=IL SECOLO XIX|data=28 maggio 2011|accesso=22 maggio 2023}}</ref>
+
+Il 10 settembre 2019 ha ricevuto la [[cittadinanza onoraria]] di [[Bergamo]];<ref>[https://bergamo.corriere.it/notizie/cronaca/19_settembre_09/gasperini-cittadino-onorario-bergamo-occhi-lucidi-sono-orgoglioso-14481b40-d32a-11e9-b7e8-6cf2f2f7881d.shtml?refresh_ce Gasperini diventa cittadino onorario di Bergamo] Corriere della Sera</ref> il 27 novembre successivo ha ricevuto la cittadinanza onoraria di [[Sauze d'Oulx]], in [[provincia di Torino]].<ref>{{Cita web|url=https://www.ecodibergamo.it/stories/Sport/gasp-unaltra-cittadinanza-onorariadopo-bergamo-anche-sauze-doulx_1334121_11/|titolo=Gasp, un’altra cittadinanza onoraria Dopo Bergamo anche Sauze d’Oulx|accesso=14 gennaio 2020}}</ref>
+
+== Caratteristiche tecniche ==
+=== Allenatore ===
+Riconosciuto come uno dei tecnici più influenti dell'era moderna (dal 2000)<ref>{{Cita web|url=https://www.ilpost.it/2024/05/10/gasperini-atalanta-storia-finale-europa-league-otto-anni/|titolo=Caressa: "Dopo Guardiola, Gasperini è il primo che ha davvero cambiato il calcio"|sito=TuttoAtalanta}}</ref><ref>{{Cita web|url=https://m.linterista.it/avversario/klopp-ha-ragione-guardiola-sull-atalanta-apprezzo-molto-gasperini-120123|titolo=Klopp: "Ha ragione Guardiola sull'Atalanta. Apprezzo molto Gasperini"|sito=L'interista}}</ref><ref>{{Cita web|url=https://m.tuttoatalanta.com/interviste/caressa-dopo-guardiola-gasperini-e-il-primo-che-ha-davvero-cambiato-il-calcio-100840|titolo=La rivoluzione senza fine di Gian Piero Gasperini|sito=Il Post}}</ref><ref>{{Cita web|url=https://www.ultimouomo.com/gasperini-bocchetti-verona-juric-palladino-discepoli/|titolo=Perché i discepoli di Gasperini si stanno prendendo il calcio italiano|sito=Ultimo Uomo}}</ref><ref>{{Cita web|url=https://www.goal.com/it/liste/gasperini-finale-europa-league-guardiola-tuchel-klopp-real-madrid-ci-copiano/blt8b96e69ef3e44002|titolo=L'orgoglio di Gasperini: "Tuchel ha iniziato a giocare a tre col Chelsea dopo averci incontrato"|sito=Goal.com}}</ref>, i moduli di cui fa uso più spesso sono il [[3-4-3]], il [[3-4-2-1]] e il [[3-4-1-2]]; raramente utilizza anche il [[3-5-2]]. Nella stagione [[Serie A 2021-2022|2021-2022]] ha più volte impiegato il [[4-2-3-1]], anche per via dei tanti infortuni nel corso della stagione. Traendo ispirazione dal ''[[calcio totale]]'', il suo gioco è contraddistinto da una grande aggressività in fase di non possesso, con la squadra che, tramite la [[marcatura a uomo]], avanza sui riferimenti avversari anziché muoversi orizzontalmente, caratteristica in grado di mettere in difficoltà anche le squadre più organizzate<ref>{{Cita web|url=https://www.sportmediaset.mediaset.it/calcio/europa-league/atalanta-gasperini-risultato-straordinario-ed-eclatante-a-bergamo-dovremo-ripeterci_80539872-202402k.shtml|titolo=Gian Piero Gasperini è il ritratto della felicità dopo l'impresa di Anfield della sua Atalanta|sito=Sport Mediaset}}</ref><ref>{{Cita web|url=https://www.corrieredellosport.it/news/calcio/champions-league/2020/08/12-72745735/atalanta-psg_1-2_gasp_sfiora_limpresa_pari_al_90_e_beffa_nel_recupero|titolo=Atalanta-Psg 1-2: Gasp sfiora l'impresa, pari al 90' e beffa nel recupero|sito=Corriere dello Sport}}</ref>. In fase di attacco a contraddistinguere le sue squadre sono lo sviluppo del gioco sulle fasce, l'occupazione in massa dell'area (anche da parte dei braccetti difensivi) e l'inserimento dell'ala opposta. Predilige giocatori offensivi abili nel giocare sia sull'esterno che sulla trequarti, abbinati a punte classiche, ma in situazioni d'emergenza è abile nel trovare soluzioni alternative<ref>{{Cita web|url=https://primabergamo.it/atalanta/pasalic-e-koopmeiners-il-rifinitore-che-gioca-da-falso-nueve-e-lultima-trovata-del-gasp/|titolo=Pasalic e Koopmeiners: il rifinitore che gioca da "falso nueve" è l'ultima trovata del Gasp|sito=PrimaBergamo.it}}</ref>. A centrocampo affianca spesso mediani duttili, fisici ed abili in regia a mezzali di corsa in grado di dare equilibrio.
+La prolificità e il gioco di Gasperini permettono di mandare in rete ogni componente della rosa, tanto che sia gli esterni di centrocampo sia i centrali difensivi hanno la possibilità di segnare svariati gol nel corso di una stagione<ref>{{Cita web|url=https://sport.sky.it/calcio/serie-a/atalanta-gasperini-difensori-gol|titolo=Atalanta, difensori bomber con Gasperini: 101 gol segnati dalla Serie A 2016/17 a oggi|sito=Sky Sport}}</ref>. È in grado di applicare i suoi principi di gioco a tutti i componenti delle rose, motivo per cui le sue squadre sono in grado di mantenere un'identità nonostante un alto numero di ricambi schierati, affrontare ottimamente più competizioni nel corso della stagione e al tempo stesso valorizzare al massimo l'organico a disposizione.
+
+== Carriera ==
+=== Giocatore ===
+[[File:Juventus FC 'Primavera' 1976-77.jpg|thumb|left|Un giovane Gasperini (accosciato, secondo da sinistra) con la squadra [[Primavera (calcio)|Primavera]] della Juventus nella stagione 1976-1977]]
+
+Cresciuto nel N.A.G.C. (Nucleo Addestramento Giovani Calciatori), l'allora settore giovanile della {{Calcio Juventus|N}}, sotto la guida di Mario Pedrale,<ref>[http://www.tifobianconero.it/wiki/Giampiero_Gasperini Gli eroi in bianconero: Giampiero Gasperini] {{Webarchive|url=https://web.archive.org/web/20131002163638/http://www.tifobianconero.it/wiki/Giampiero_Gasperini |data=2 ottobre 2013 }} Tifobianconero.it</ref> dall'età di 9 anni<ref>[http://ricerca.repubblica.it/repubblica/archivio/repubblica/2008/11/11/gasperini-le-radici-grugliasco-gasperini-bianconero-doc.html Gasperini e le radici a Grugliasco] ricerca.repubblica.it</ref> segue la trafila delle categorie giovanili fino alla squadra [[Primavera (calcio)|Primavera]], in cui gioca, tra gli altri, assieme a [[Paolo Rossi (calciatore 1956)|Paolo Rossi]], raggiungendo nel 1977 anche il debutto con la prima squadra di [[Giovanni Trapattoni]] in occasione della fase finale di [[Coppa Italia]].<ref>{{cita web|url=https://www.juventus.com/it/news/articoli/black-white-stories-un-esordio-come-rafia|titolo=Black & White Stories: un esordio come Rafia...|data=14 gennaio 2021}}</ref>
+
+Viene quindi ceduto in prestito alla {{Calcio Reggiana|N}}, in [[Serie C]], con la quale disputa il campionato 1977-1978, facendo ritorno a fine stagione a Torino, dove viene di nuovo impiegato come rincalzo nella fase finale di Coppa. Chiusa definitivamente l'esperienza juventina, nell'estate 1978 si trasferisce al {{Calcio Palermo|N}}, in [[Serie B]], dove annovera tra le sue presenze la finale di [[Coppa Italia 1978-1979]], persa proprio contro la Juventus.
+
+Dopo due stagioni giocate con {{Calcio Cavese|N}} ([[Serie B 1983-1984|Serie B]]) e {{Calcio Pistoiese|N}} ([[Serie C1 1984-1985|Serie C1]]), si trasferisce al {{Calcio Pescara|N}}, con cui conquista la promozione in Serie A nel [[Serie B 1986-1987|1987]]. In quegli anni Gasperini è il capitano della squadra biancazzurra.<ref>[http://ilcentro.gelocal.it/sport/2012/09/25/news/palermo-zamparini-vuole-dybala-in-campo-1.5755932 Palermo, Zamparini vuole Dybala in campo] {{webarchive|url=https://web.archive.org/web/20141205112936/http://ilcentro.gelocal.it/sport/2012/09/25/news/palermo-zamparini-vuole-dybala-in-campo-1.5755932 |data=5 dicembre 2014 }} Ilcentro.geolocal.it</ref>
+[[File:Serie A 1987-88 - Pescara vs Inter - Serena, Gasperini, Altobelli.jpg|thumb|Gasperini in azione al Pescara, nel 1988, tra gli interisti [[Aldo Serena|Serena]] e [[Alessandro Altobelli|Altobelli]]]]
+
+Con il Pescara esordisce in Serie A il 20 settembre 1987 in Pescara-{{Calcio Pisa|N}} (2-1), segnando una rete. Alla fine della stagione [[Serie A 1987-1988|1987-1988]] le reti realizzate sono 7 (secondo marcatore della squadra dopo [[Blaž Slišković]]<ref>[http://www.rsssf.com/tablesi/ital88.html Serie A 1987-1988] Rsssf.com</ref>), che contribuiranno a quella che finora è l'unica salvezza raggiunta dagli [[Abruzzo|abruzzesi]] in [[Serie A]]. Nella [[Serie A 1988-1989|seconda stagione in massima serie]] segna 3 reti e i biancazzurri retrocedono in Serie B.
+
+Dopo un'altra stagione al Pescara nei cadetti, nel 1990 è ceduto alla {{Calcio Salernitana|N}}, sempre in B, in un'[[Serie B 1990-1991|annata]] che si chiude con la retrocessione in Serie C1 dopo lo spareggio col {{Calcio Cosenza|N}}. Chiude la carriera nel 1993, a 35 anni, dopo due stagioni alla {{Calcio Vis Pesaro|N}} in [[Serie C1]]. In carriera ha totalizzato complessivamente 59 presenze e 10 reti in [[Serie A]] e 298 presenze e 25 reti in [[Serie B]].
+
+=== Allenatore ===
+==== Esordi: giovanili della Juventus, Crotone ====
+[[File:Juventus FC (Primavera) - Torneo Internazionale Carlin's Boys 1998.jpg|thumb|left|Gasperini (in piedi, primo da sinistra) tecnico della squadra Primavera juventina vittoriosa nell'edizione 1998 del [[Torneo Internazionale Carlin's Boys]]]]
+
+Il passaggio tra il campo e la panchina è simultaneo: nel 1993 è alla [[Sisport]] con una squadra esordienti.<ref>{{cita news|url=http://m.tuttojuve.com/gli-eroi-bianconeri/gli-eroi-in-bianconero-giampiero-gasperini-39724.shtml|titolo=Gli eroi in bianconero: Giampiero GASPERINI|autore=Stefano Bedeschi|pubblicazione=Tutto Juve|data=26 gennaio 2011|urlmorto=sì}}</ref>
+
+Poi nel 1994 entra nello staff del settore giovanile della Juventus: siede sulle panchine delle squadre Giovanissimi per due anni, Allievi per altri due anni e dal 1998 guida la [[Primavera (calcio)|Primavera]], trionfando con quest'ultima nel [[Torneo di Viareggio 2003]].<ref>{{cita news|url=http://archiviostorico.gazzetta.it/2003/febbraio/21/altro_Brighi_spinge_Juve_ga_0_0302213272.shtml|titolo=L'altro Brighi spinge la Juve|autore=Manlio Gasparotto|autore2=Alberto Paoli|pubblicazione=La Gazzetta dello Sport|data=21 febbraio 2003}}</ref>
+
+È poi divenuto l'allenatore del {{Calcio Crotone|N}} nell'estate del 2003, conducendo la società calabrese alla promozione in Serie B nella [[Serie C1 2003-2004]] grazie alla vittoria dei play-off.<ref>{{cita news|url=http://archiviostorico.gazzetta.it/2004/giugno/07/Festa_Crotone_che_fatica_Crotone_ga_10_0406079670.shtml|titolo=Festa Crotone, ma che fatica|autore=Angelo Di Rosa|pubblicazione=La Gazzetta dello Sport|data=7 giugno 2004}}</ref> Esonerato a favore di [[Andrea Agostinelli]] nel dicembre 2004<ref>{{cita news|url=http://archiviostorico.gazzetta.it/2004/dicembre/08/Crotone_spera_con_Agostinelli_ga_10_0412086000.shtml|titolo=Il Crotone spera con Agostinelli|autore=Luigi Saporito|pubblicazione=La Gazzetta dello Sport|data=8 dicembre 2004}}</ref>, viene poi richiamato in sostituzione di quest'ultimo nell'aprile 2005.<ref>{{cita news|url=http://archiviostorico.gazzetta.it/2005/aprile/20/Crotone_non_pace_Agostinelli_dimette_ga_10_0504203996.shtml|titolo=Il Crotone non ha pace|autore=Luigi Saporito|pubblicazione=La Gazzetta dello Sport|data=20 aprile 2005}}</ref> È stato inoltre insegnante al corso della [[Federazione Italiana Giuoco Calcio|FIGC]] per i futuri tecnici.<ref>{{cita web|url=https://www.fcinter1908.it/primo-piano/gasperini-si-racconta-agli-allenatori-di-domani/|titolo=Gasperini si racconta agli allenatori di domani|autore=Simona Castellano|data=16 luglio 2011}}</ref>
+
+==== Genoa ====
+Nell'estate 2006 diviene allenatore del {{Calcio Genoa|N}}<ref>{{cita news|url=https://ricerca.repubblica.it/repubblica/archivio/repubblica/2006/07/13/gasperini-il-sosia-di-baglioni-strada-facendo.html|titolo=Gasperini, il sosia di Baglioni|autore=Gessi Adamoli|pubblicazione=[[la Repubblica (quotidiano)|la Repubblica]]|data=13 luglio 2006|p=17}}</ref>, squadra che guida alla promozione in Serie A nel giugno 2007.<ref>{{cita web|url=https://www.repubblica.it/2007/06/sezioni/sport/calcio/serie_b/genoa-napoli/genoa-napoli/genoa-napoli.html|titolo=Genoa e Napoli ritorno in paradiso|data=10 giugno 2007}}</ref> Ad inizio 2008 riceve la Panchina d'argento, premio riservato ai tecnici che nella stagione precedente militavano in serie cadetta.<ref>{{cita web|url=https://www.gazzetta.it/Calcio/SerieA/Squadre/Fiorentina/Primo_Piano/2008/02_Febbraio/04/prandelli.shtml|titolo=Panchina d'Oro a Prandelli|data=4 febbraio 2008}}</ref>
+
+Il [[Serie A 2007-2008|campionato 2007-08]] vede il ''Grifone'' classificarsi al nono posto, dopo aver mantenuto speranze di qualificazione all'Europa sino a primavera.<ref>{{cita web|url=https://www.repubblica.it/2008/04/sezioni/sport/calcio/serie_a/giornata-35-a/genoa-empoli/genoa-empoli.html|titolo=Grinta e cuore, l'Empoli vince|data=27 aprile 2008}}</ref> Nel [[Serie A 2008-2009|torneo seguente]] i rossoblu chiudono invece in quinta posizione – a pari merito con la {{Calcio Fiorentina|N}}, favorita però dagli scontri diretti – accedendo all'[[UEFA Europa League|Europa League]].<ref>{{cita news|url=http://archiviostorico.gazzetta.it//2009/giugno/01/Milito_saluta_Genoa_re_ga_10_090601043.shtml|titolo=Milito saluta il Genoa da re|autore=Filippo Grimaldi|pubblicazione=La Gazzetta dello Sport|data=1º giugno 2009}}</ref> Il 28 novembre 2009 stabilisce un primato, conseguendo la terza vittoria di fila nelle [[Derby di Genova|stracittadine genovesi]].<ref>{{cita web|url=https://www.gazzetta.it/Calcio/SerieA/Genoa/28-11-2009/troppo-genoa-la-samp-602137168031.shtml|titolo=Il Genoa spazza via la Samp, ma quante botte a Marassi!|autore=Giusto Ferronato|data=28 novembre 2009}}</ref> Dopo l'eliminazione nella fase a gironi della coppa europea<ref>{{cita web|url=https://www.gazzetta.it/Calcio/SerieA/Genoa/17-12-2009/genoa-fuori-europa-602353487982.shtml|titolo=Genoa fuori dall'Europa, eliminato dal Valencia: 1-2|autore=Riccardo Pratesi|data=17 dicembre 2009}}</ref>, i liguri terminano il [[Serie A 2009-2010|campionato]] al nono posto.<ref>{{cita news|url=https://ricerca.repubblica.it/repubblica/archivio/repubblica/2010/05/15/genoa-alta-fedelta-gasperini-compra-una-villa.html|titolo=Genoa, alta fedeltà|autore=Luca Palmieri|pubblicazione=la Repubblica|data=15 maggio 2010|p=19}}</ref>
+[[File:Gasperini Gian Piero (1).jpg|thumb|Gasperini sulla panchina del Genoa nel 2008]]
+
+Nel novembre 2010, dopo un avvio di [[Serie A 2009-2010|campionato]] con soli 11 punti in 10 giornate, viene esonerato e sostituito da [[Davide Ballardini]].<ref>{{cita web|url=https://www.repubblica.it/sport/calcio/serie-a/genoa/2010/11/08/news/esonerato_gasperini_arriva_ballardini-8875441/|titolo=Esonerato Gasperini "Una scelta dolorosa"|data=8 novembre 2010}}</ref>
+
+==== Inter ====
+Nell'estate 2011 firma un contratto di due anni con l'[[Football Club Internazionale Milano|Inter]].<ref>{{cita news|url=http://archiviostorico.gazzetta.it/2011/giugno/26/Gasperini_bel_colpo_Ranocchia_garantisce_ga_10_110626017.shtml|titolo=«Gasperini, bel colpo»|autore=Luca Taidelli|pubblicazione=La Gazzetta dello Sport|data=26 giugno 2011}}</ref> Le richieste di mercato avanzate da Gasperini non vengono soddisfatte dalla società nerazzurra,<ref>{{cita news|url=http://archiviostorico.gazzetta.it/2011/agosto/22/Ora_Tevez_non_solo_Gasperini_ga_10_110822002.shtml|titolo=Ora Tevez. E non solo|autore=Matteo Dalla Vite|pubblicazione=La Gazzetta dello Sport|data=22 agosto 2011}}</ref> cosicché il tecnico si ritrova una [[Football Club Internazionale Milano 2011-2012#Rosa|rosa]] incompleta in diversi ruoli.<ref>{{cita news|url=http://archiviostorico.gazzetta.it/2011/agosto/28/Inter_sciopero_Chievo_tre_ga_10_110828020.shtml|titolo=L'Inter è in sciopero|autore=Andrea Elefante|pubblicazione=La Gazzetta dello Sport|data=28 agosto 2011}}</ref> Battuto dal [[Associazione Calcio Milan|Milan]] nella sfida che mette in palio la [[Supercoppa italiana 2011|Supercoppa italiana]], Gasperini rimedia altre tre sconfitte in quattro uscite;<ref>{{cita news|url=http://archiviostorico.gazzetta.it/2011/settembre/12/MICCOLI_MANGIA_INTER_Difesa_disastrosa_ga_10_1109128053.shtml|titolo=MICCOLI MANGIA INTER|autore=Nicola Cecere|pubblicazione=La Gazzetta dello Sport|data=12 settembre 2011}}</ref><ref>{{cita news|url=http://archiviostorico.gazzetta.it/2011/settembre/15/Gasp_trema_pure_San_Siro_ga_3_110915686.shtml|titolo=Gasp, si trema|autore=Luigi Garlando|pubblicazione=La Gazzetta dello Sport|data=15 settembre 2011}}</ref> il rendimento negativo comporta il suo esonero, tramite rescissione consensuale del contratto,<ref>{{cita news|url=http://archiviostorico.gazzetta.it/2011/settembre/21/Gasperini_siamo_all_addio_caos_ga_10_110921011.shtml|titolo=Gasperini, siamo all'addio|autore=Alberto Cerruti|pubblicazione=La Gazzetta dello Sport|data=21 settembre 2011}}</ref> dopo la battuta d'arresto con il neopromosso [[Novara Calcio|Novara]]; gli subentra [[Claudio Ranieri]].<ref>{{cita news|url=http://archiviostorico.gazzetta.it/2011/settembre/22/Nella_testa_Gasp_Mille_equivoci_ga_10_1109224846.shtml|titolo=Nella testa di Gasp|autore=Luigi Garlando|pubblicazione=La Gazzetta dello Sport|data=22 settembre 2011}}</ref>
+
+Le statistiche in nerazzurro fanno di lui uno dei due allenatori nella storia del club, insieme al «traghettatore» [[Corrado Verdelli]], che nel 2003 guidò la squadra per una sola partita, a non aver riportato alcuna vittoria in partite ufficiali.<ref>{{cita web|url=https://www.ultimouomo.com/inter-gasperini/|titolo=Com'era davvero l'Inter di Gasperini|autore=Francesco Lisanti|data=31 agosto 2018}}</ref>
+
+==== Palermo ====
+Il 16 settembre 2012 diventa l'allenatore del {{Calcio Palermo|N}}, prendendo il posto di [[Giuseppe Sannino]], esonerato a seguito di un solo punto ottenuto nelle prime tre giornate di [[Serie A 2012-2013|campionato 2012-13]],<ref>{{Cita web|url= http://palermocalcio.it/it/1213/news/scheda.php?id=27282|titolo= Esonerato Sannino. Squadra a Gasperini|data= 16 settembre 2012|editore= Palermocalcio.it|accesso= 16 settembre 2012|urlarchivio= https://www.webcitation.org/6B9qneSwI?url=http://palermocalcio.it/it/1213/news/scheda.php?id=27282|dataarchivio= 4 ottobre 2012|urlmorto= sì}}</ref> firmando un contratto annuale con automatico rinnovo in caso di permanenza in massima serie, con 500.000 euro di ingaggio e altri 300.000 in caso di salvezza o anticipato esonero;<ref>[http://www.palermo24.net/?action=read&idnotizia=12580 ''Gazzetta'' - Tutti i numeri del contratto di Gasp] Palermo24.net</ref> per la prima volta in Italia, infatti, nel contratto è stata inserita una clausola anti-esonero – voluta dallo stesso Gasperini – che imporrebbe al presidente rosanero [[Maurizio Zamparini]] (noto per aver esonerato numerosi allenatori nel corso degli anni) di pagare al tecnico torinese un indennizzo economico qualora decidesse di allontanarlo anticipatamente.<ref>[http://www.sportmediaset.mediaset.it/calcio/palermo/articoli/89631/la-prima-mossa-di-gasperini.shtml La prima 'mossa' di Gasperini] sportmediaset.mediaset.it, 18 settembre 2012</ref><ref>[http://www.palermo24.net/?action=read&idnotizia=12598 Zamparini su clausola anti-esonero: "L'ha voluta Gasperini"] Palermo24.net</ref>
+
+Tornato in Sicilia dopo il quinquennio 1978-1983 da calciatore, si avvale della collaborazione di [[Ivan Jurić]] come allenatore in seconda, [[Tullio Gritti]] collaboratore tecnico, Antonio Pintus e Luca Trucchi preparatori atletici, [[Franco Paleari]] preparatore dei portieri.<ref>[http://palermocalcio.it/it/1213/news/scheda.php?id=27288 Lo staff del mister] {{Webarchive|url=https://web.archive.org/web/20120919210017/http://palermocalcio.it/it/1213/news/scheda.php?id=27288 |data=19 settembre 2012 }} Palermocalcio.it</ref> Esordisce in panchina rosanero il 23 settembre seguente all'[[Stadio Atleti Azzurri d'Italia|Atleti Azzurri d'Italia]] di [[Bergamo]] perdendo 1-0 con l'[[Atalanta Bergamasca Calcio|Atalanta]] nella quarta giornata di [[Serie A 2012-2013|campionato]].<ref>{{Cita web|url=https://www.repubblica.it/sport/calcio/serie-a/2012/09/23/news/atalanta_palermo-43107283/|titolo=Lampo di Raimondi. Gasperini subito ko|data=23 settembre 2012|accesso=12 dicembre 2019}}</ref> Il 24 novembre vince il [[Derby Palermo-Catania|derby]] col {{Calcio Catania|N}} 3-1.<ref>{{Cita web|url=https://www.repubblica.it/sport/calcio/serie-a/palermo/2012/11/24/news/palermo_catania-47362292/|titolo=Palermo-Catania 3-1, con Miccoli e Ilicic il derby è rosanero|data=24 novembre 2012|accesso=12 dicembre 2019}}</ref> Tre giorni dopo la squadra rosanero viene eliminata dalla [[Coppa Italia 2012-2013|Coppa Italia]], perdendo 2-1 il quarto turno con il {{Calcio Verona|N}}.<ref>{{Cita web|url=https://www.repubblica.it/sport/calcio/coppe/2012/11/27/news/verona_palermo-47587149/|titolo=Coppa Italia: il Palermo sbaglia tutto, agli ottavi va il Verona|data=27 novembre 2012|accesso=12 dicembre 2019}}</ref>
+
+Il 4 febbraio 2013, dopo la sconfitta interna sempre a opera dell'Atalanta per 1-2 alla 23ª giornata e con la squadra all'ultimo posto in classifica, viene esonerato in favore di [[Alberto Malesani]].<ref>{{cita web|url=http://palermocalcio.it/it/1213/news/scheda.php?id=28017|titolo=Esonerato Gian Piero Gasperini|editore=Palermocalcio.it|data=4 febbraio 2013|accesso=4 febbraio 2013|urlarchivio=https://www.webcitation.org/6EMhvbgX6?url=http://palermocalcio.it/it/1213/news/scheda.php?id=28017|dataarchivio=12 febbraio 2013|urlmorto=sì}}</ref><ref>[http://www.gds.it/gds/sezioni/sport/qui-palermo/articolo/gdsid/239256/ I rosa affondano con l'Atalanta, adesso è ultimo posto] {{Webarchive|url=https://web.archive.org/web/20130205042759/http://www.gds.it/gds/sezioni/sport/qui-palermo/articolo/gdsid/239256/ |data=5 febbraio 2013 }} Gds.it</ref> Il 24 febbraio seguente, dopo tre partite, torna alla guida del Palermo sostituendo Malesani, esonerato a sua volta.<ref>[http://palermocalcio.it/it/1213/news/scheda.php?id=28121 Esonerato Malesani. Richiamato Gasperini] {{Webarchive|url=https://web.archive.org/web/20130227012556/http://palermocalcio.it/it/1213/news/scheda.php?id=28121 |data=27 febbraio 2013 }} Palermocalcio.it</ref> Dopo il pareggio 0-0 col {{Calcio Torino|N}} e la sconfitta casalinga 1-2 col {{Calcio Siena|N}}, l'11 marzo rescinde consensualmente il contratto con la società<ref>[http://palermocalcio.it/it/1213/news/scheda.php?id=28196 Risoluzione consensuale per Gasperini] {{Webarchive|url=https://web.archive.org/web/20180112161012/https://palermocalcio.it/it/1213/news/scheda.php?id=28196 |data=12 gennaio 2018 }} Palermocalcio.it</ref> e viene sostituito successivamente dal suo primo predecessore, ovvero Sannino. Ha ottenuto 17 punti in 22 partite.
+
+==== Ritorno al Genoa ====
+Il 29 settembre 2013 torna al {{Calcio Genoa|N}} a distanza di tre anni, dove firma un contratto triennale sostituendo l'esonerato [[Fabio Liverani]].<ref>[http://genoacfc.it/notizie/ufficiale-ritorno-di-gasperini/ Ufficiale ritorno di Gasperini] {{webarchive|url=https://web.archive.org/web/20131002023647/http://genoacfc.it/notizie/ufficiale-ritorno-di-gasperini/ |data=2 ottobre 2013 }} Genoacfc.it</ref> Lo staff tecnico è completato dal vice allenatore [[Tullio Gritti]], dal preparatore atletico Alessandro Pilati, dal preparatore dei portieri Gianluca Spinelli, dal fisioterapista [[Paolo Barbero]] e dall'assistente tecnico [[Ivan Jurić]].<ref>{{Cita news|autore = Alessio Da Ronch|titolo = Ecco Gasperini: "Torno a casa"|pubblicazione = [[La Gazzetta dello Sport]]|giorno = 30|mese=settembre|anno = 2013|pagina = 19}}</ref>
+
+Arrivato sulla panchina ligure alla 6ª giornata, con la squadra al quartultimo posto, dopo otto partite la porta al settimo posto solitario in classifica. Il 6 gennaio 2014, grazie al successo per 2-0 sul {{Calcio Sassuolo|N}}, porta il Genoa a raggiungiungere 500 vittorie in [[Serie A]] con la formula del girone unico.<ref>{{Cita web|http://www.gazzetta.it/Calcio/Squadre/Genoa/06-01-2014/genoa-sassuolo-2-0-gol-gilardino-rigore-bertolacci-primo-tempo-201995442314.shtml|Genoa-Sassuolo 2-0: gol di Gilardino su rigore e Bertolacci nel primo tempo}}</ref><ref>{{Cita web|url=http://www.footstats.it/Dettaglio.php?id_liv3=1084&WEB=Serie_A_risultati_classifica_e_prossimo_turno_18a_giornata|titolo=Serie A: risultati, classifica e prossimo turno (18ª giornata)}}</ref> Chiude il campionato [[Serie A 2013-2014|2013-2014]] al 13º posto a pari punti con l'Udinese (44 punti, di cui 40 fatti da Gasperini).
+
+Confermato alla guida della squadra per la successiva stagione, alla 14ª giornata batte il {{Calcio Milan|N}} per 1-0 il 7 dicembre 2014, ottenendo il terzo posto solitario in classifica e raggiungendo le 100 vittorie sulla panchina del Genoa<ref>{{Cita web|url=http://www.calcionewstime.com/genoa-gasperini-preziosi-100-vittorie-attenti-a-quei-due/|titolo=GENOA, Gasperini-Preziosi: 100 vittorie… attenti a quei due!|urlarchivio=https://web.archive.org/web/20141211090759/http://www.calcionewstime.com/genoa-gasperini-preziosi-100-vittorie-attenti-a-quei-due/|dataarchivio=11 dicembre 2014}}</ref>. Chiude la stagione con il Genoa raggiungendo il 6º posto in Serie A, ma non partecipa all'Europa League poiché alla società non viene concessa la licenza UEFA. L'8 giugno 2015 Gasperini prolunga il proprio contratto con il Genoa fino al 2017 con allungamento automatico al 2018.<ref>{{Cita web |url=http://www.ilsecoloxix.it/p/sport/2015/06/08/ARkB3siE-gasperini_firma_fino.shtml |titolo=Gasperini firma fino al 2018 |accesso=10 giugno 2015 |dataarchivio=10 giugno 2015 |urlarchivio=https://web.archive.org/web/20150610090102/http://www.ilsecoloxix.it/p/sport/2015/06/08/ARkB3siE-gasperini_firma_fino.shtml |urlmorto=sì }}</ref> L'anno seguente conquista l'11º posto dopo aver raggiunto la salvezza matematica con largo anticipo. Il 5 giugno 2016 risolve il contratto con la società ligure.
+
+==== Atalanta ====
+===== L'inizio del ciclo (2016-2019) =====
+[[File:Atalanta Bergamasca Calcio 2016-17.jpg|thumb|left|L'Atalanta della stagione 2016-2017, quarta classificata in [[Serie A 2016-2017|Serie A]] e primo ''exploit'' del ciclo Gasperini]]
+
+Il 14 giugno 2016 viene ufficializzato come nuovo tecnico dell'{{Calcio Atalanta|N}}<ref>{{Cita web|url=https://www.atalanta.it/site/paginalive/comunicati-dal-club/Stagione-2015-2016/2016-06/14-06-Gasperini-allenatore-Atalanta.html|titolo=Gian Piero Gasperini è l'allenatore dell'Atalanta|accesso=14 giugno 2016|urlarchivio=https://web.archive.org/web/20160815052445/https://www.atalanta.it/site/paginalive/comunicati-dal-club/Stagione-2015-2016/2016-06/14-06-Gasperini-allenatore-Atalanta.html|dataarchivio=15 agosto 2016|urlmorto=sì}}</ref>. La sua nuova avventura inizia il 13 agosto nel terzo turno di [[Coppa Italia 2016-2017|Coppa Italia]] battendo per 3-0 la formazione della {{Calcio Cremonese|N}}. Il 21 agosto fa il suo debutto in campionato perdendo 4-3 in casa contro la {{Calcio Lazio|N}}.<ref>{{Cita web|url=https://www.repubblica.it/sport/calcio/serie-a/2016/08/21/news/atalanta-lazio_3-4_difese_ancora_in_vacanza_la_spuntano_i_biancocelesti-146407586/|titolo=Atalanta-Lazio 3-4: difese in vacanza, la spuntano i biancocelesti|data=21 agosto 2016|accesso=12 dicembre 2019}}</ref> Ottiene la prima vittoria l'11 settembre battendo in rimonta il {{Calcio Torino|N}} per 2-1. Il suo inizio stagione è negativo e dopo una sconfitta casalinga con il Palermo (0-1),<ref>{{Cita web|url=https://www.gazzetta.it/Calcio/Serie-A/Atalanta/21-09-2016/atalanta-palermo-0-1-nestorovski-inguaia-gasperini-de-zerbi-fa-festa-170142732600.shtml|titolo=Atalanta-Palermo 0-1: Nestorovski inguaia Gasperini, De Zerbi fa festa|sito=La Gazzetta dello Sport - Tutto il rosa della vita|lingua=it|accesso=12 dicembre 2019}}</ref> con la squadra al penultimo posto, viene messo in discussione dalla società.<ref>{{Cita web|url=https://www.calcioweb.eu/2016/09/atalanta-crisi-gasperini-rischio-esonero-tutti-dettagli/10032180/|titolo=Atalanta in crisi, Gasperini a rischio esonero: tutti i dettagli!|autore=da Stefano Vitetta|sito=CalcioWeb|data=22 settembre 2016|lingua=it|accesso=12 dicembre 2019}}</ref> Dopo tale partita, tuttavia, la squadra è protagonista di un'inversione di tendenza che la porterà a battere Napoli,<ref>{{Cita web|url=https://www.gazzetta.it/Calcio/Serie-A/Napoli/02-10-2016/atalanta-napoli-1-0-decide-petagna-170280792134.shtml|titolo=Atalanta-Napoli 1-0: decide Petagna|accesso=12 dicembre 2019}}</ref> Inter<ref>{{Cita web|url=https://www.gazzetta.it/Calcio/Serie-A/Inter/23-10-2016/atalanta-inter-2-1-decide-rigore-pinilla-due-minuti-fine-170552067589.shtml|titolo=Atalanta-Inter 2-1: decide il rigore di Pinilla a due minuti dalla fine|accesso=12 dicembre 2019}}</ref> e Roma,<ref>{{Cita web|url=https://www.gazzetta.it/Calcio/Serie-A/Atalanta/20-11-2016/atalanta-roma-2-1-perotti-caldara-kessie-gol-170930111952.shtml|titolo=Atalanta-Roma 2-1. Perotti sblocca su rigore, pari di Caldara, Kessie decisivo|accesso=12 dicembre 2019}}</ref> eguagliando la striscia di vittorie consecutive in Serie A (6)<ref>{{Cita web|url=https://www.repubblica.it/sport/calcio/serie-a/atalanta/2016/11/27/news/bologna_atalanta-152953710/|titolo=Bologna-Atalanta 0-2, i nerazzurri non si fermano|data=27 novembre 2016|accesso=12 dicembre 2019}}</ref>, ed a chiudere il girone d'andata a 35 punti al 6º posto.
+
+Il 27 maggio 2017 la ''Dea'' batte per 1-0 il {{Calcio Chievo|N}},<ref name=":0">{{Cita web|url=https://www.ecodibergamo.it/stories/Sport/lazio-sconfitta-latalanta-e-quartaciliegina-nerazzurra-su-unannata-storica_1238162_11/|titolo=Lazio sconfitta, l’Atalanta è quarta Ciliegina nerazzurra su un’annata storica|accesso=12 dicembre 2019}}</ref> e il giorno successivo la {{Calcio Lazio|N}} perde per 3-1 in casa del {{Calcio Crotone|N}};<ref name=":0" /> in virtù di ciò gli orobici sorpassano i biancocelesti, conquistando così il 4º posto, valido per la qualificazione ai gironi della [[UEFA Europa League 2017-2018]],<ref name=":0" /> dalla quale usciranno ai sedicesimi di finale per mano del {{Calcio Borussia Dortmund|N}} (punteggio aggregato di 4-3 per i tedeschi)<ref>{{Cita web|url=https://www.gazzetta.it/Calcio/Europa-League/Atalanta/15-02-2018/europa-league-borussia-dortmund-atalanta-3-2-non-basta-super-ilicic-250301596380.shtml|titolo=Europa League, Borussia Dortmund-Atalanta 3-2. Non basta super Ilicic|accesso=12 dicembre 2019}}</ref><ref>{{Cita web|url=https://www.gazzetta.it/Calcio/Serie-A/Atalanta/22-02-2018/europa-league-atalanta-borussia-dortmund-1-1-gol-toloi-schmelzer-250472735855.shtml|titolo=Europa League, Atalanta-Borussia Dortmund 1-1: gol di Toloi e Schmelzer|accesso=12 dicembre 2019}}</ref> dopo aver vinto il girone con 14 punti, 3 in più dell'{{Calcio Olympique Lione|N}}.<ref>{{Cita web|url=https://www.repubblica.it/sport/calcio/serie-a/atalanta/2017/12/07/news/atalanta-lione_1-0_petagna_regala_il_primo_posto_ai_nerazzurri-183424903/|titolo=Europa League, Atalanta-Lione 1-0: Petagna regala il primo posto ai nerazzurri|data=7 dicembre 2017|accesso=12 dicembre 2019}}</ref> Dalla [[Coppa Italia 2017-2018 (fase finale)|Coppa Italia]] viene eliminato in semifinale dalla Juventus (l'anno prima sempre i bianconeri lo avevano eliminato agli ottavi) mentre in [[Serie A 2017-2018|campionato]] arriva 7º.<ref>{{Cita web|url=https://www.repubblica.it/sport/calcio/serie-a/2018/05/20/news/cagliari-atalanta_1-0_sardegna_in_festa_bergamaschi_settimi-196919077/|titolo=Cagliari-Atalanta 1-0: Ceppitelli non sbaglia, Caldara sì|data=20 maggio 2018|accesso=12 dicembre 2019}}</ref>
+
+Qualificatosi quindi di nuovo all'[[UEFA Europa League 2018-2019|Europa League]], questa volta esce nei turni preliminari per mano del {{Calcio Copenaghen|N}} ai calci di rigore<ref>{{Cita web|url=https://www.repubblica.it/sport/calcio/serie-a/atalanta/2018/08/30/news/copenaghen-atalanta_4-3_i_nerazzurri_cadono_ai_rigori_addio_ai_gironi-205283327/|titolo=Copenaghen-Atalanta 4-3: rigori fatali, nerazzurri fuori dall'Europa|data=30 agosto 2018|accesso=12 dicembre 2019}}</ref> dopo aver eliminato {{Calcio Sarajevo|N}}<ref>{{Cita web|url=https://www.repubblica.it/sport/calcio/serie-a/atalanta/2018/08/02/news/sarajevo-atalanta_0-8_bergamaschi_sul_velluto_al_terzo_turno_preliminare-203260252/|titolo=Europa League, Sarajevo-Atalanta 0-8: Gomez e Barrow trascinano gli orobici al terzo turno preliminare|data=2 agosto 2018|accesso=12 dicembre 2019}}</ref> e {{Calcio Hapoel Haifa|N}}.<ref>{{Cita web|url=http://www.corrieredellosport.it/news/calcio/europa-league/2018/08/16-46453376/atalanta-hapoel_haifa_2-0_zapata_e_cornelius_in_gol_ora_il_copenaghen/|titolo=Atalanta-Hapoel Haifa 2-0, Zapata e Cornelius in gol: ora il Copenaghen|accesso=12 dicembre 2019}}</ref> Nella stagione [[Atalanta Bergamasca Calcio 2018-2019|2018-2019]] l’Atalanta di Gasperini stupisce ancora: arriva fino in finale di [[Coppa Italia 2018-2019|Coppa Italia]] perdendo con la Lazio,<ref>{{Cita web|url=https://sport.sky.it/calcio/coppa-italia/2019/05/15/atalanta-lazio-finale-coppa-italia-2019-risultato-gol|titolo=Atalanta Lazio 0-2: gol di Milinkovic-Savic e Correa. Simone Inzaghi vince la Coppa Italia|accesso=12 dicembre 2019}}</ref> dopo aver battuto per 3-0 la [[Juventus Football Club|Juventus]],<ref>{{Cita web|url=https://www.repubblica.it/sport/calcio/serie-a/2019/01/30/news/coppa_italia_atalanta-juventus_3-0_zapata_affonda_i_bianconeri-217887536/|titolo=Atalanta-Juventus 3-0: addio triplete, Zapata elimina i bianconeri|data=30 gennaio 2019|accesso=12 dicembre 2019}}</ref> in [[Serie A 2018-2019|campionato]] arriva terza a pari punti con l’{{Calcio Inter|N}} (con però lo scontro diretto a favore) qualificandosi in [[UEFA Champions League|Champions League]] per la prima volta nella sua storia.<ref>{{Cita web|url=https://www.gazzetta.it/Calcio/Serie-A/26-05-2019/atalanta-apri-occhi-sei-terza-champions-3301960678194.shtml|titolo=Atalanta, apri gli occhi: sei terza e in Champions!|accesso=12 dicembre 2019}}</ref> In questa annata la squadra bergamasca fa registrare alcuni record: per la prima volta si piazza sul podio del campionato (terza posizione) e per la prima volta chiude con il miglior attacco del campionato (con 77 gol segnati).<ref>{{Cita web|url=https://www.gazzetta.it/Calcio/Serie-A/20-09-2019/ilicic-grande-assente-dell-attacco-atalanta-errori-pause-soprattutto-nessun-gol-3402640269872.shtml|titolo=Ilicic, il grande assente dell’attacco Atalanta: errori, pause e soprattutto nessun gol|accesso=12 dicembre 2019}}</ref>
+
+===== Le stagioni in Champions League (2019-2022) =====
+Nella stagione successiva, ottiene la qualificazione agli ottavi di finale di [[UEFA Champions League 2019-2020|Champions League]].<ref>{{Cita web|url=http://www.ilpost.it/2019/12/11/atalanta-ottavi-champions-league/|titolo=L'Atalanta si è qualificata agli ottavi di Champions League per la prima volta nella sua storia|data=11 dicembre 2019|accesso=12 dicembre 2019}}</ref> Il 3 febbraio 2020 vince la [[Panchina d'oro]] per la stagione 2018-2019.<ref>{{Cita web|url=https://www.gazzetta.it/Calcio/Serie-A/03-02-2020/gasperini-vince-panchina-d-oro-secondo-allegri-terzo-mihajlovic-360636258503.shtml|titolo=Gasperini vince la panchina d'oro. Secondo Mihajlovic. Terzo Allegri|sito=La Gazzetta dello Sport - Tutto il rosa della vita|lingua=it|accesso=3 febbraio 2020}}</ref> il 19 febbraio 2020 vince lo storico turno di andata di [[UEFA Champions League|Champions League]] contro il {{Calcio Valencia|N}} per 4-1; mentre al ritorno, grazie a 4 gol di [[Josip Iličić]], vince 4-3 a Valencia, passando così ai quarti di finale di [[UEFA Champions League|Champions League]]. Sarà in questa fase che l'Atalanta viene sconfitta per 1-2 dal {{Calcio PSG|N}} (poi sconfitto in finale dal {{Calcio Bayern Monaco|N}}), dopo che la squadra era rimasta in vantaggio fino al 90'. Perdendo l’ultima partita contro l’Inter per 0-2, dopo 17 risultati utili consecutivi e 7 vittorie di fila al [[Gewiss Stadium]], termina il campionato ancora una volta al terzo posto, a soli 5 punti dalla {{Calcio Juventus|N}} campione d’Italia, con il record storico di 78 punti e 98 gol segnati, qualificandosi così per la seconda volta in Champions.<ref>{{Cita web|url=https://www.calciomercato.com/news/l-atalanta-e-il-3-posto-i-mille-rimpianti-di-una-citta-che-ora-s-50682|titolo=L'Atalanta e il 3º posto: i mille rimpianti di una città che ora sogna un’altra Finale|sito=Calciomercato.com {{!}} Tutte le news sul calcio in tempo reale|lingua=it|accesso=2 agosto 2020}}</ref>
+
+Nella stagione 2020-2021 raggiunge dopo due anni la finale di [[Coppa Italia 2020-2021|Coppa Italia]], dove perde 2-1 contro la Juventus. In [[UEFA Champions League 2020-2021|Champions League]] viene eliminato agli ottavi contro il [[Real Madrid]], in questa competizione batte il {{Calcio Liverpool|N}} 2-0 ad [[Anfield]] nei gironi, diventando così la quinta squadra italiana a battere i ''Reds'' in trasferta. In campionato arriva nuovamente terzo a 78 punti, dopo aver lottato fino all'ultima giornata per il secondo posto con il {{Calcio Milan|N}}, perdendo questa battaglia all'ultima giornata proprio contro i rossoneri, qualificandosi comunque per la terza volta alla [[Champions League]]. Con 90 gol fatti, la squadra nerazzurra chiude per il terzo anno consecutivo con il miglior attacco del campionato.
+
+La stagione successiva, chiude il girone d'andata al quarto posto con 38 punti, ma nel girone di ritorno la squadra bergamasca subisce un enorme calo, ottenendo solo 21 punti, chiudendo il campionato all'ottavo posto, mancando la qualificazione alle coppe europee per la prima volta nella sua gestione sulla panchina orobica. In [[UEFA Champions League 2021-2022|Champions League]] invece conclude il girone al terzo posto, retrocedendo in [[UEFA Europa League 2021-2022|Europa League]], da dove viene eliminato ai quarti dal [[RB Lipsia]], e in [[Coppa Italia 2021-2022|Coppa Italia]] si ferma ai quarti, perdendo 2-3 contro la {{Calcio Fiorentina|N}}.
+
+===== La vittoria dell'Europa League (2022-2025) =====
+[[File:Incontro con le squadre finaliste della Coppa Italia di calcio Frecciarossa Atalanta - Juventus 13.jpg|thumb|Gasperini (a destra) omaggia il presidente della Repubblica, [[Sergio Mattarella]], con una maglia atalantina prima della finale di [[Coppa Italia 2023-2024]]]]
+
+Nella stagione 2022-2023 l'Atalanta chiude il campionato al quinto posto, qualificandosi così per l'[[UEFA Europa League 2023-2024|Europa League]]. In [[Coppa Italia 2022-2023|Coppa Italia]], la squadra viene eliminata ai quarti di finale dai futuri vincitori dell'{{Calcio Inter|N}}. Nel corso della stagione Gasperini diviene l'allenatore col maggior numero di presenze sulla panchina dell'Atalanta, superando [[Emiliano Mondonico]].
+
+La [[Atalanta Bergamasca Calcio 2023-2024|stagione 2023-2024]] si rivela per Gasperini molto positiva: il tecnico piemontese perde la finale di [[Coppa Italia 2023-2024|Coppa Italia]] contro la {{Calcio Juventus|N}}, ma guida gli orobici alla conquista dell'[[UEFA Europa League 2023-2024|Europa League]]. Il trofeo viene vinto attraverso un percorso praticamente impeccabile; i neroazzurri, infatti, passano come primi nel girone per poi battere lo {{Calcio Sporting Lisbona|N}} agli ottavi, il Liverpool ai quarti (con uno 0-3 ad [[Anfield]]), l'{{Calcio Olympique Marsiglia|N}} in semifinale fino alla finale vinta ai danni del {{Calcio Bayer Leverkusen|N}}, nuovamente per 3-0 grazie alla tripletta di [[Ademola Lookman]], interrompendo anche la striscia di imbattibiltà dei tedeschi durata tutta la stagione.<ref name="gazzetta">{{Cita web|url=https://www.gazzetta.it/Calcio/Europa-League/22-05-2024/l-atalanta-vince-l-europa-league-lookman-segna-tre-gol-a-bayer.shtml|titolo=Lookman e Gasp portano l'Atalanta nella storia: Bayer travolto, l'Europa League è sua|data=22 maggio 2024}}</ref> Gasperini è divenuto, all'età di 66 anni e 4 mesi, l'allenatore più anziano ad aver mai vinto il trofeo. La conquista dell'Europa League ha qualificato l'Atalanta per la finale di [[Supercoppa UEFA 2024|Supercoppa UEFA]] a [[Varsavia]], in cui la ''Dea'' viene battuta per 2-0 dal [[Real Madrid Club de Fútbol|Real Madrid]] nonostante una buona prova della squadra.<ref>{{Cita web|url=https://www.gazzetta.it/Calcio/Serie-A/Atalanta/02-06-2024/atalanta-fiorentina-2-3-doppietta-di-belotti-gol-di-lookman-gonzalez-scalvini.shtml|titolo=Cinque gol a Bergamo: la Fiorentina vince il recupero, niente 3º posto per l'Atalanta|data=2 giugno 2024}}</ref>
+
+Nella [[Atalanta Bergamasca Calcio 2024-2025|stagione seguente]], i bergamaschi si piazzano al 9º posto nella [[UEFA Champions League 2024-2025 (fase campionato)|nuova fase campionato]] di [[UEFA Champions League 2024-2025|Champions League]], venendo poi eliminati agli [[UEFA Champions League 2024-2025 (fase a eliminazione diretta)|spareggi]] dal [[Club Brugge Koninklijke Voetbalvereniging|Club Bruges]]; in [[Serie A 2024-2025|campionato]], invece, arrivano terzi, ottenendo così un'altra qualificazione (la quinta in sei stagioni) alla massima competizione europea.
+
+Il 31 maggio 2025, Gasperini ha ufficializzato la fine del proprio legame con l'Atalanta attraverso una lettera pubblicata dall{{'}}''[[Eco di Bergamo]]'';<ref>{{Cita web|url=https://www.ecodibergamo.it/stories/Sport/gasp-scrive-ai-tifosi-tramite-leco-vi-spiego-perche-lascio-latalanta-o_3080270_11/|titolo=Gasp scrive ai tifosi tramite «L'Eco»: «Vi spiego perché lascio l'Atalanta, decisione mia»|data=31 maggio 2025|accesso=3 maggio 2025}}</ref><ref>{{Cita web|url=https://www.repubblica.it/sport/calcio/serie-a/atalanta/2025/05/31/news/lettera_gasperini_addio_atalanta_roma-424641077/|titolo=Gasperini, la lettera ai tifosi: "Addio Atalanta, ho bisogno di nuovi stimoli"|data=31 maggio 2025|accesso=3 giugno 2025}}</ref> l'annuncio è stato confermato dal club orobico il giorno seguente.<ref>{{Cita web|url=https://www.atalanta.it/news/grazie-mister|titolo=Grazie Mister!|data=1º giugno 2025|accesso=3 giugno 2025}}</ref><ref>{{Cita web|autore=Daniele Fantini|url=https://www.eurosport.it/calcio/serie-a/2024-2025/latalanta-saluta-gasperini-grazie-mister-e-stata-una-storia-meravigliosa-piu-unica-che-rara-nel-mondo-del-calcio_sto23188646/story.shtml|titolo=L'Atalanta saluta Gasperini: "Grazie, Mister! È stata una storia meravigliosa, più unica che rara nel mondo del calcio"|data=1º giugno 2025|accesso=3 giugno 2025}}</ref>
+
+==== Roma ====
+Dopo essere stato vicino al passaggio qualche anno prima, il 6 giugno 2025, viene ufficializzato come nuovo allenatore della {{Calcio Roma|N}}, firmando un contratto valido fino al 2028.<ref>{{cita web|url=https://www.asroma.com/it/notizie/73320/gian-piero-gasperini-e-il-nuovo-responsabile-tecnico-dellas-roma?_gl=1*thy6wt*_up*MQ..*_ga*MjkyNTU2NDcyLjE3NDkyMjQ1NjI.*_ga_ML4VH113QE*czE3NDkyMjQ1NjEkbzEkZzAkdDE3NDkyMjQ1NjYkajU1JGwwJGgyNzQ0ODQ5MzI.*_ga_PE68Q1GB3Q*czE3NDkyMjQ1NjEkbzEkZzAkdDE3NDkyMjQ1NjYkajU1JGwwJGgw|titolo=Gasperini è il nuovo Responsabile Tecnico dell'AS Roma|data=6 giugno 2025|accesso=6 giugno 2025}}</ref><ref>{{Cita web|url=https://sport.sky.it/calciomercato/2025/06/06/gasperini-as-roma-allenatore-intervista-calciomercato-news|titolo=Roma, Gasperini è il nuovo allenatore. "Sfida esaltante, mi trasmette adrenalina"|data=6 giugno 2025|accesso=6 giugno 2025}}</ref> Esordisce con i giallorossi in [[Serie A 2025-2026|Serie A]] il 23 agosto seguente, con una vittoria casalinga per 1-0 ai danni del [[Bologna Football Club 1909|Bologna]]. L'esordio europeo da allenatore della Roma avviene il 24 settembre, con una vittoria esterna per 1-2 sul campo del [[Olympique Gymnaste Club de Nice Côte d'Azur|Nizza]] in [[UEFA Europa League 2025-2026|Europa League]]. Conclude la prima stagione alla guida della Roma al terzo posto in [[Serie A 2025-2026|campionato]] con 73 punti, riportando i giallorossi in [[UEFA Champions League|Champions League]] dopo sette anni d'assenza. Il cammino europeo invece s'interrompe agli ottavi venendo eliminato dai connazionali del Bologna.
+
+=== Commentatore sportivo ===
+Nell'estate 2010, in occasione del [[Campionato mondiale di calcio 2010|Mondiale sudafricano]], è stato opinionista in studio a [[Johannesburg]] per ''Mondiale Rai Sprint'' e ''Mondiale Rai Sera'' su [[Rai 1]].<ref>{{Cita web|https://www.agoravox.it/FIFA-World-Cup-2010-seguire-e.html|FIFA World Cup 2010: seguire e guardare i mondiali di Sudafrica in live streaming su Internet (listone)}}</ref>
+
+Il 23 novembre 2011, in occasione della partita di [[UEFA Champions League 2011-2012|Champions League]] tra {{Calcio Milan|N}} e {{Calcio Barcellona|N}}, ha esordito come commentatore tecnico sempre sulla stessa rete affiancando [[Gianni Cerqueti]].<ref>{{Cita web|http://www.ilsussidiario.net/News/Calcio-e-altri-Sport/2012/4/18/CALCIO-IN-DIRETTA-TV-Oggi-Chelsea-Barcellona-Champions-League-Spezia-Pisa-Coppa-Italia-Lega-Pro-18-aprile-2012/269184/|Calcio in diretta TV: Oggi Chelsea-Barcellona (Champions League) e Spezia-Pisa (Coppa Italia Lega Pro)}}</ref>
+
+Nel 2012 è opinionista dei pre e post partita degli [[Europei 2012|Europei]] nella trasmissione [[Rai]] condotta da [[Franco Lauro]].<ref>[http://www.ilsussidiario.net/News/Cinema-Televisione-e-Media/2012/6/10/OSPITI-IN-TV-10-GIUGNO-2012-Emiliano-Mondonico-Serse-Cosmi-Gianpiero-Gasperini-a-Notti-Europee-il-ministro-Andrea-Riccardi-a-Telecamere/289960/ Ospiti in tv 10 giugno 2012/ Emiliano Mondonico, Serse Cosmi, Gianpiero Gasperini a Notti Europee, il ministro Andrea Riccardi a Telecamere] {{Webarchive|url=https://web.archive.org/web/20120613184805/http://www.ilsussidiario.net/News/Cinema-Televisione-e-Media/2012/6/10/OSPITI-IN-TV-10-GIUGNO-2012-Emiliano-Mondonico-Serse-Cosmi-Gianpiero-Gasperini-a-Notti-Europee-il-ministro-Andrea-Riccardi-a-Telecamere/289960/ |data=13 giugno 2012 }} Ilsussidiario.net</ref>
+
+== Statistiche ==
+=== Presenze e reti nei club ===
+
+{| class="wikitable center" style="text-align:center; font-size:90%"
+|-
+!rowspan="2"|Stagione
+!rowspan="2"|Squadra
+!colspan="3"|Campionato
+!colspan="3"|Coppe nazionali
+!colspan="3"|Coppe continentali
+!colspan="3"|Altre coppe
+!colspan="2"|Totale
+|-
+!Comp
+!Pres
+!Reti
+!Comp
+!Pres
+!Reti
+!Comp
+!Pres
+!Reti
+!Comp
+!Pres
+!Reti
+!Pres
+!Reti
+|-
+| [[Juventus Football Club 1976-1977|1976-1977]] || {{Bandiera|ITA}} {{Calcio Juventus|N}} || [[Serie A 1976-1977|A]] || 0 || 0 || [[Coppa Italia 1976-1977|CI]] || 3 || 0 || [[Coppa UEFA 1976-1977|CU]] || 0 || 0 || - || - || - || 3 || 0
+|-
+| [[Associazione Calcio Reggiana 1977-1978|1977-mag. 1978]] || {{Bandiera|ITA}} {{Calcio Reggiana|N}} || [[Serie C 1977-1978|C]] || 16 || 0 || [[Coppa Italia Semiprofessionisti 1977-1978|CI-S]] || 3 || 1 || - || - || - || - || - || - || 19 || 1
+|-
+| [[Juventus Football Club 1977-1978|mag.-giu. 1978]] || {{Bandiera|ITA}} {{Calcio Juventus|N}} || [[Serie A 1977-1978|A]] || - || - || [[Coppa Italia 1977-1978|CI]] || 6 || 1 || [[Coppa dei Campioni 1977-1978|CC]] || - || - || - || - || - || 6 || 1
+|-
+! colspan="3"|Totale Juventus || 0 || 0 || || 9 || 1 || || 0 || 0 || || - || - || 9 || 1
+|-
+| [[Società Sportiva Calcio Palermo 1978-1979|1978-1979]] || rowspan=5|{{Bandiera|ITA}} {{Calcio Palermo|N}} || [[Serie B 1978-1979|B]] || 18 || 0 || [[Coppa Italia 1978-1979|CI]] || 1 || 0 || - || - || - || - || - || - || 19 || 0
+|-
+| [[Società Sportiva Calcio Palermo 1979-1980|1979-1980]] || [[Serie B 1979-1980|B]] || 16 || 1 || [[Coppa Italia 1979-1980|CI]] || 1 || 0 || - || - || - || - || - || - || 17 || 1
+|-
+| [[Società Sportiva Calcio Palermo 1980-1981|1980-1981]] || [[Serie B 1980-1981|B]] || 23 || 4 || [[Coppa Italia 1980-1981|CI]] || 3 || 0 || - || - || - || - || - || - || 26 || 4
+|-
+| [[Società Sportiva Calcio Palermo 1981-1982|1981-1982]] || [[Serie B 1981-1982|B]] || 37 || 4 || [[Coppa Italia 1981-1982|CI]] || 3 || 0 || - || - || - || - || - || - || 40 || 4
+|-
+| [[Società Sportiva Calcio Palermo 1982-1983|1982-1983]] || [[Serie B 1982-1983|B]] || 34 || 2 || [[Coppa Italia 1982-1983|CI]] || 5 || 1 || - || - || - || - || - || - || 39 || 3
+|-
+! colspan="3"|Totale Palermo || 128 || 11 || || 13 || 1 || || - || - || || - || - || 141 || 12
+|-
+| [[Società Sportiva Cavese 1983-1984|1983-1984]] || {{Bandiera|ITA}} {{Calcio Cavese|N}} || [[Serie B 1983-1984|B]] || 34 || 2 || [[Coppa Italia 1983-1984|CI]] || 5 || 1 || - || - || - || - || - || - || 39 || 3
+|-
+| [[Unione Sportiva Pistoiese 1984-1985|1984-1985]] || {{Bandiera|ITA}} {{Calcio Pistoiese|N}} || [[Serie C1 1984-1985|C1]] || 34 || 4 || [[Coppa Italia 1984-1985|CI]]+[[Coppa Italia Serie C 1984-1985|CI-C]] || 3+? || 0+? || - || - || - || - || - || - || 37+ || 4+
+|-
+| [[Pescara Calcio 1985-1986|1985-1986]] || rowspan=5|{{Bandiera|ITA}} {{Calcio Pescara|N}} || [[Serie B 1985-1986|B]] || 35 || 4 || [[Coppa Italia 1985-1986|CI]] || 2 || 0 || - || - || - || - || - || - || 37 || 4
+|-
+| [[Pescara Calcio 1986-1987|1986-1987]] || [[Serie B 1986-1987|B]] || 35 || 3 || [[Coppa Italia 1986-1987|CI]] || 5 || 0 || - || - || - || - || - || - || 40 || 3
+|-
+| [[Pescara Calcio 1987-1988|1987-1988]] || [[Serie A 1987-1988|A]] || 27 || 7 || [[Coppa Italia 1987-1988|CI]] || 6 || 2 || - || - || - || - || - || - || 33 || 9
+|-
+| [[Pescara Calcio 1988-1989|1988-1989]] || [[Serie A 1988-1989|A]] || 32 || 3 || [[Coppa Italia 1988-1989|CI]] || 7 || 0 || - || - || - || - || - || - || 39 || 3
+|-
+| [[Pescara Calcio 1989-1990|1989-1990]] || [[Serie B 1989-1990|B]] || 31 || 4 || [[Coppa Italia 1989-1990|CI]] || 4 || 2 || - || - || - || - || - || - || 35 || 6
+|-
+! colspan="3"|Totale Pescara || 160 || 21 || || 24 || 4 || || - || - || || - || - || 184 || 25
+|-
+| [[Salernitana Sport 1990-1991|1990-1991]] || rowspan=2|{{Bandiera|ITA}} {{Calcio Salernitana|N}} || [[Serie B 1990-1991|B]]|| 35+1<ref>Nello spareggio per la retrocessione.</ref> || 1 || [[Coppa Italia 1990-1991|CI]] || 0 || 0 || - || - || - || - || - || - || 36 || 1
+|-
+| [[Salernitana Sport 1991-1992|ago. 1991]] || [[Serie C1 1991-1992|C1]] || - || - || [[Coppa Italia 1991-1992|CI]]+[[Coppa Italia Serie C 1991-1992|CI-C]] || 1+0 || 0 || - || - || - || - || - || - || 1 || 0
+|-
+! colspan="3"|Totale Salernitana || 35+1 || 1 || || 1 || 0 || || - || - || || - || - || 37 || 1
+|-
+| [[Vis Pesaro Calcio 1991-1992|1991-1992]] || rowspan=2|{{Bandiera|ITA}} {{Calcio Vis Pesaro|N}} || [[Serie C2 1991-1992|C2]] || 31 || 2 || [[Coppa Italia Serie C 1991-1992|CI-C]] || ? || ? || - || - || - || - || - || - || 31+ || 2+
+|-
+| [[Vis Pesaro Calcio 1992-1993|1992-1993]] || [[Serie C1 1992-1993|C1]] || 30 || 1 || [[Coppa Italia Serie C 1992-1993|CI-C]] || ? || ? || - || - || - || - || - || - || 30+ || 1+
+|-
+! colspan="3"|Totale Vis Pesaro || 61 || 3 || || ? || ? || || - || - || || - || - || 61+ || 3+
+|-
+! colspan="3"|Totale carriera || 469 || 42 || || 55+ || 7+ || || 0 || 0 || || - || - || 527+ || 50+
+|}
+
+=== Statistiche da allenatore ===
+Statistiche aggiornate al 29 novembre 2026. In '''grassetto''' le competizioni vinte.
+{| class="wikitable" style="font-size:90%;width:100%;text-align:center;"
+|-
+!rowspan="2"|Stagione
+!rowspan="2"|Squadra
+!colspan="5"|Campionato
+!colspan="5"|Coppe nazionali
+!colspan="5"|Coppe continentali
+!colspan="5"|Altre coppe
+!colspan="4"|Totale
+!% Vittorie
+!rowspan="2"|Piazzamento
+|-
+! Comp || G || V || N || P || Comp || G || V || N || P || Comp || G || V || N || P || Comp || G || V || N || P || G || V || N || P || %
+|-
+|| [[Football Club Crotone 2003-2004|2003-2004]] || rowspan=3|{{Bandiera|ITA}} {{Calcio Crotone|N}} || [[Serie C1 2003-2004|C1]] || {{zwsp|34|+4<ref>Play-off.</ref>}} || 19+2 || 8+1 || 7+1 || [[Coppa Italia Serie C 2003-2004|CI-C]] || 12 || 7 || 2 || 3 || - || - || - || - || - || - || - || - || - || - {{WDL|50|28|11|11}} || 2º '''''(prom.)'''''<ref name="po">Promosso dopo aver vinto i play-off.</ref>
+|-
+|| [[Football Club Crotone 2004-2005|2004-2005]] || [[Serie B 2004-2005|B]] || 25 || 8 || 9 || 8 || [[Coppa Italia 2004-2005|CI]] || 3 || 1 || 1 || 1 || - || - || - || - || - || - || - || - || - || - {{WDL|28|9|10|9}} || ''Eson., Sub.,'' 16º
+|-
+|| [[Football Club Crotone 2005-2006|2005-2006]] || [[Serie B 2005-2006|B]] || 42 || 18 || 9 || 15 || [[Coppa Italia 2005-2006|CI]] || 2 || 1 || 0 || 1 || - || - || - || - || - || - || - || - || - || - {{WDL|44|19|9|16}} || 9º
+|-
+!colspan="3"| Totale Crotone || 101+4 || 45+2 || 26+1 || 30+1 || || 17 || 9 || 3 || 5 || || - || - || - || - || || - || - || - || - {{WDLtot|122|56|30|36}} ||
+|-
+|| [[Genoa Cricket and Football Club 2006-2007|2006-2007]] || rowspan=5|{{Bandiera|ITA}} {{Calcio Genoa|N}} || [[Serie B 2006-2007|B]] || 42 || 23 || 9 || 10 || [[Coppa Italia 2006-2007|CI]] || 5 || 3 || 0 || 2 || - || - || - || - || - || - || - || - || - || - {{WDL|47|26|9|12}} || 3º '''''(prom.)'''''
+|-
+|| [[Genoa Cricket and Football Club 2007-2008|2007-2008]] || [[Serie A 2007-2008|A]] || 38 || 13 || 9 || 16 || [[Coppa Italia 2007-2008|CI]] || 2 || 1 || 0 || 1 || - || - || - || - || - || - || - || - || - || - {{WDL|40|14|9|17}} || 10º
+|-
+|| [[Genoa Cricket and Football Club 2008-2009|2008-2009]] || [[Serie A 2008-2009|A]] || 38 || 19 || 11 || 8 || [[Coppa Italia 2008-2009|CI]] || 3 || 2 || 0 || 1 || - || - || - || - || - || - || - || - || - || - {{WDL|41|21|11|9}} || 5º
+|-
+|| [[Genoa Cricket and Football Club 2009-2010|2009-2010]] || [[Serie A 2009-2010|A]] || 38 || 14 || 9 || 15 || [[Coppa Italia 2009-2010|CI]] || 1 || 0 || 0 || 1 || [[UEFA Europa League 2009-2010|UEL]] || 8<ref>2 nei turni preliminari</ref> || 3 || 2 || 3 || - || - || - || - || - {{WDL|47|17|11|19}} || 9º
+|-
+|| [[Genoa Cricket and Football Club 2010-2011|lug.-nov. 2010]] || [[Serie A 2010-2011|A]] || 10 || 3 || 2 || 5 || [[Coppa Italia 2010-2011|CI]] || 1 || 1 || 0 || 0 || - || - || - || - || - || - || - || - || - || -{{WDL|11|4|2|5}} || ''Eson.''
+
+|-
+|| [[Football Club Internazionale Milano 2011-2012|lug.-set. 2011]] || |{{Bandiera|ITA}} {{Calcio Inter|N}} || [[Serie A 2011-2012|A]] || 3 || 0 || 1 || 2 || [[Coppa Italia 2011-2012|CI]] || - || - || - || - || [[UEFA Champions League 2011-2012|UCL]] || 1 || 0 || 0 || 1 || [[Supercoppa italiana 2011|SI]] || 1 || 0 || 0 || 1 {{WDL|5|0|1|4}} || ''Eson.''
+
+|-
+|| [[Unione Sportiva Città di Palermo 2012-2013|2012-2013]] || |{{Bandiera|ITA}} {{Calcio Palermo|N}} || [[Serie A 2012-2013|A]] || 22 || 3 || 8 || 11 || [[Coppa Italia 2012-2013|CI]] || 1 || 0 || 0 || 1 || - || - || - || - || - || - || - || - || - || - {{WDL|23|3|8|12}} || ''Sub.'', ''Eson.'', ''Sub.'',<br>''Resc. cons.''
+
+|-
+|| [[Genoa Cricket and Football Club 2013-2014|ott. 2013-2014]] || rowspan=3|{{Bandiera|ITA}} {{Calcio Genoa|N}} || [[Serie A 2013-2014|A]] || 32 || 10 || 10 || 12 || [[Coppa Italia 2013-2014|CI]] || - || - || - || - || - || - || - || - || - || - || - || - || - || - {{WDL|32|10|10|12}} || ''Sub.'', 14º
+|-
+|| [[Genoa Cricket and Football Club 2014-2015|2014-2015]] || [[Serie A 2014-2015|A]] || 38 || 16 || 11 || 11 || [[Coppa Italia 2014-2015|CI]] || 2 || 1 || 0 || 1 || - || - || - || - || - || - || - || - || - || - {{WDL|40|17|11|12}} || 6º
+|-
+|| [[Genoa Cricket and Football Club 2015-2016|2015-2016]] || [[Serie A 2015-2016|A]] || 38 || 13 || 7 || 18 || [[Coppa Italia 2015-2016|CI]] || 1 || 0 || 0 || 1 || - || - || - || - || - || - || - || - || - || - {{WDL|39|13|7|19}} || 11º
+|-
+!colspan="3"| Totale Genoa || 274 || 111 || 68 || 95 || || 15 || 8 || 0 || 7 || || 8 || 3 || 2 || 3 || || - || - || - || - {{WDLtot|297|122|70|105}} ||
+|-
+|| [[Atalanta Bergamasca Calcio 2016-2017|2016-2017]] || rowspan="9" |{{Bandiera|ITA}} {{Calcio Atalanta|N}} || [[Serie A 2016-2017|A]] || 38 || 21 || 9 || 8 || [[Coppa Italia 2016-2017|CI]] || 3 || 2 || 0 || 1 || - || - || - || - || - || - || - || - || - || - {{WDL|41|23|9|9}} || 4º
+|-
+|| [[Atalanta Bergamasca Calcio 2017-2018|2017-2018]] || [[Serie A 2017-2018|A]] || 38 || 16 || 12 || 10 || [[Coppa Italia 2017-2018|CI]] || 4 || 2 || 0 || 2 || [[UEFA Europa League 2017-2018|UEL]] || 8 || 4 || 3 || 1 || - || - || - || - || - {{WDL|50|22|15|13}} || 7º
+|-
+|| [[Atalanta Bergamasca Calcio 2018-2019|2018-2019]] || [[Serie A 2018-2019|A]] || 38 || 20 || 9 || 9 || [[Coppa Italia 2018-2019|CI]] || 5 || 3 || 1 || 1 || [[UEFA Europa League 2018-2019|UEL]] || 6<ref>Nei turni preliminari</ref> || 3 || 3 || 0 || - || - || - || - || - {{WDL|49|26|13|10}} || 3º
+|-
+|| [[Atalanta Bergamasca Calcio 2019-2020|2019-2020]] || [[Serie A 2019-2020|A]] || 38 || 23 || 9 || 6 || [[Coppa Italia 2019-2020|CI]] || 1 || 0 || 0 || 1 || [[UEFA Champions League 2019-2020|UCL]] || 9 || 4 || 1 || 4 || - || - || - || - || - {{WDL|48|27|10|11}} || 3º
+|-
+|| [[Atalanta Bergamasca Calcio 2020-2021|2020-2021]] || [[Serie A 2020-2021|A]] || 38 || 23 || 9 || 6 || [[Coppa Italia 2020-2021|CI]] || 5 || 3 || 1 || 1 || [[UEFA Champions League 2020-2021|UCL]] || 8 || 3 || 2 || 3 || - || - || - || - || - {{WDL|51|29|12|10}} || 3º
+|-
+|| [[Atalanta Bergamasca Calcio 2021-2022|2021-2022]] || [[Serie A 2021-2022|A]] || 38 || 16 || 11 || 11 || [[Coppa Italia 2021-2022|CI]] || 2 || 1 || 0 || 1 || {{zwsp|[[UEFA Champions League 2021-2022|UCL]]|+[[UEFA Europa League 2021-2022|UEL]]}} || 6+6 || 1+4 || 3+1 || 2+1 || - || - || - || - || - {{WDL|52|22|15|15}} || 8º
+|-
+|| [[Atalanta Bergamasca Calcio 2022-2023|2022-2023]] || [[Serie A 2022-2023|A]] || 38 || 19 || 7 || 12 || [[Coppa Italia 2022-2023|CI]] || 2 || 1 || 0 || 1 || - || - || - || - || - || - || - || - || - || - {{WDL|40|20|7|13}} || 5º
+|-
+|| [[Atalanta Bergamasca Calcio 2023-2024|2023-2024]] || [[Serie A 2023-2024|A]] || 38 || 21 || 6 || 11 || [[Coppa Italia 2023-2024|CI]] || 5 || 3 || 0 || 2 || '''[[UEFA Europa League 2023-2024|UEL]]''' || 13 || 8 || 4 || 1 || - || - || - || - || - {{WDL|56|32|10|14}} || 4º
+|-
+|| [[Atalanta Bergamasca Calcio 2024-2025|2024-2025]] || [[Serie A 2024-2025|A]] || 38 || 22 || 8 || 8 || [[Coppa Italia 2024-2025|CI]] || 2 || 1 || 0 || 1 || [[UEFA Champions League 2024-2025|UCL]] || 10 || 4 || 3 || 3 || {{zwsp|[[Supercoppa italiana 2024|SI]]|+[[Supercoppa UEFA 2024|SU]]}} || 1+1 || 0+0 || 0+0 || 1+1 {{WDL|52|27|11|14}} || 3º
+|-
+!colspan="3"| Totale Atalanta || 342 || 181 || 80 || 81 || || 29 || 16 || 2 || 11 || || 66 || 31 || 20 || 15 || || 2 || 0 || 0 || 2 {{WDLtot|439|228|102|109}} ||
+|-
+|| [[Associazione Sportiva Roma 2025-2026|2025-2026]] || rowspan="2" |{{Bandiera|ITA}} {{Calcio Roma|N}} || [[Serie A 2025-2026|A]] || 38 || 23 || 4 || 11 || [[Coppa Italia 2025-2026|CI]] || 1 || 0 || 0 || 1 || [[UEFA Europa League 2025-2026|UEL]] || 10 || 5 || 2 || 3 || - || - || - || - || - {{WDL|49|28|6|15}} || 3º
+|-
+|| [[Associazione Sportiva Roma 2026-2027|2026-2027]] || [[Serie A 2026-2027|A]] || 14 || 10 || 3 || 1 || [[Coppa Italia 2026-2027|CI]] || 0 || 0 || 0 || 0 || [[UEFA Champions League 2026-2027|UCL]] || 6 || 1 || 3 || 2 || - || - || - || - || - {{WDL|20|11|6|3}} || ''in corso''
+|-
+!colspan="3"| Totale Roma || 52 || 33 || 7 || 12 || || 1 || 0 || 0 || 1 || || 16 || 6 || 5 || 5 || || - || - || - || - {{WDLtot|69|39|12|18}} ||
+|-
+!colspan="3"| Totale carriera || 798 || 375 || 191 || 232 || || 63 || 33 || 5 || 25 || || 91 || 40 || 27 || 24 || || 3 || 0 || 0 || 3 {{WDLtot|955|448|223|284}} ||
+|}
+
+== Palmarès ==
+{{colonne}}
+=== Giocatore ===
+==== Club ====
+===== Competizioni nazionali =====
+*{{Calciopalm|Campionato italiano Serie B|1}}
+:Pescara: [[Serie B 1986-1987|1986-1987]]
+*{{Calciopalm|Campionato italiano Serie C2|1}}
+:Vis Pesaro: [[Serie C2 1991-1992|1991-1992]] <small>(girone B)</small>
+{{colonne spezza}}
+
+=== Allenatore ===
+==== Club ====
+===== Competizioni giovanili =====
+* {{Calciopalm|Torneo di Viareggio|1}}
+:Juventus: [[Torneo di Viareggio 2003|2003]]
+
+===== Competizioni internazionali =====
+* {{Calciopalm|UEFA Europa League|1}}
+:Atalanta: [[UEFA Europa League 2023-2024|2023-2024]]
+
+==== Individuale ====
+* [[Panchina d'oro#Panchina d'argento al miglior allenatore di Serie B|Panchina d'argento]]: 1
+:2006-2007
+
+* {{Calciopalm|L'allenatore dei sogni|1}}
+:2009
+
+* Miglior allenatore dell'anno ''[[Gazzetta Sports Awards]]'': 1
+:2017
+
+* [[Gran Galà del calcio AIC]]: 2
+:[[Migliore allenatore AIC|Migliore allenatore]]: [[Gran Galà del calcio AIC 2019|2019]], [[Gran Galà del calcio AIC 2020|2020]]
+
+* [[Panchina d'oro]]: 2
+:2018-2019, 2019-2020
+
+*[[Panchina d'oro]]: 1
+:Premio speciale: 2025
+{{colonne fine}}
+
+== Riconoscimenti ==
+
+=== Cittadinanze onorarie ===
+{| class="wikitable"
+|+
+!Comune
+!Data investitura
+|-
+|[[Bergamo]]<ref>{{Cita news|autore=Fabio Spaterna|url=https://www.ecodibergamo.it/stories/bergamo-citta/con-latalanta-ha-dato-lustro-alla-cittagasperini-cittadino-onorario-di-bergam_1321212_11/|titolo=Gasperini cittadino onorario di Bergamo «Il regalo più bello della mia vita»|pubblicazione=L'Eco di Bergamo|data=9 settembre 2019}}</ref>
+|9 settembre 2019
+|-
+|[[Sauze d'Oulx]]<ref>{{Cita news|autore=Davide Petrizzelli|titolo=Gian Piero Gasperini diventa cittadino onorario: "Ho scelto qui di diventare allenatore"|pubblicazione=Torino Today|data=29 dicembre 2019}}</ref>
+|27 dicembre 2019
+|-
+|[[Arenzano]]<ref>{{Cita web|url=https://www.calcioatalanta.it/2024/09/02/arenzano-gasperini-cittadino-onorario-premiato-in-comune/|titolo=Arenzano: Gasperini cittadino onorario, premiato in Comune|sito=Calcio Atalanta|accesso=5 maggio 2025}}</ref>
+|2 settembre 2024
+|}
+
+== Note ==
+<references />
+
+== Altri progetti ==
+{{interprogetto}}
+
+==Collegamenti esterni==
+* {{Collegamenti esterni}}
+* {{Lega Calcio|A=609}}
+
+{{Calcio Roma rosa}}
+{{Allenatori vincitori Coppa UEFA e UEFA Europa League}}
+{{Panchina d'oro}}
+{{Oscar del calcio AIC|Allenatore=X}}
+{{Controllo di autorità}}
+{{Portale|biografie|calcio}}
+
+[[Categoria:Insigniti con la cittadinanza onoraria di Bergamo]]

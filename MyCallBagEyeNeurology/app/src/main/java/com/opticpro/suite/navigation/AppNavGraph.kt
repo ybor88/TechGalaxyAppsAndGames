@@ -1,13 +1,18 @@
+// © Roberto Di Flumeri
 package com.opticpro.suite.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalView
+import androidx.navigation.compose.currentBackStackEntryAsState
+import com.opticpro.suite.ui.common.CalibrationScreen
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.opticpro.suite.ui.calculators.*
-import com.opticpro.suite.ui.common.ComingSoonScreen
 import com.opticpro.suite.ui.common.ToolListScreen
 import com.opticpro.suite.ui.emergency.CobaltBlueLightScreen
 import com.opticpro.suite.ui.emergency.GoniometroScreen
@@ -31,15 +36,22 @@ import com.opticpro.suite.ui.ophthalmology.RefractionBedsideScreen
 import com.opticpro.suite.ui.ophthalmology.SlitLampPhotographyScreen
 import com.opticpro.suite.ui.ophthalmology.StrabismusSelfieScreen
 import com.opticpro.suite.ui.optometry.*
-import java.net.URLDecoder
 
 @Composable
 fun AppNavGraph() {
     val navController = rememberNavController()
+    // due tocchi veloci su "indietro" non devono svuotare la navigazione (schermo nero), né aprire due volte lo strumento
+    val indietro: () -> Unit = { if (navController.previousBackStackEntry != null) navController.popBackStack() }
+    val vai: (String) -> Unit = { navController.navigate(it) { launchSingleTop = true } }
+    val calibra = { vai("calibrazione") }
+    val dove by navController.currentBackStackEntryAsState()
+    val view = LocalView.current
+    val inStrumento = dove?.destination?.route.let { it != null && it != "home" && !it.startsWith("category") }
+    SideEffect { view.keepScreenOn = inStrumento } // durante un test lo schermo resta acceso
 
     NavHost(navController = navController, startDestination = "home") {
         composable("home") {
-            HomeScreen(onCategoryClick = { navController.navigate("category/$it") })
+            HomeScreen(onCategoryClick = { vai("category/$it") })
         }
         composable(
             "category/{categoryId}",
@@ -49,63 +61,57 @@ fun AppNavGraph() {
             val category = ToolsCatalog.all.first { it.id == categoryId }
             ToolListScreen(
                 category = category,
-                onBack = { navController.popBackStack() },
-                onToolClick = { navController.navigate(it) }
+                onBack = indietro,
+                onToolClick = vai
             )
         }
-        composable(
-            "coming_soon/{title}",
-            arguments = listOf(navArgument("title") { type = NavType.StringType })
-        ) { entry ->
-            val title = URLDecoder.decode(entry.arguments?.getString("title") ?: "", "UTF-8")
-            ComingSoonScreen(title = title, onBack = { navController.popBackStack() })
-        }
+        composable("calibrazione") { CalibrationScreen(onBack = indietro) }
 
         // Optometria
-        composable("vision_chart") { VisionChartScreen(onBack = { navController.popBackStack() }) }
-        composable("pd_measurement") { PdMeasurementScreen(onBack = { navController.popBackStack() }) }
-        composable("amsler_grid") { AmslerGridScreen(onBack = { navController.popBackStack() }) }
-        composable("duochrome") { DuochromeScreen(onBack = { navController.popBackStack() }) }
-        composable("contrast_sensitivity") { ContrastSensitivityScreen(onBack = { navController.popBackStack() }) }
-        composable("worth_4_dot") { Worth4DotScreen(onBack = { navController.popBackStack() }) }
-        composable("anisometropia") { AnisometropiaScreen(onBack = { navController.popBackStack() }) }
-        composable("crowding_bars") { CrowdingBarsScreen(onBack = { navController.popBackStack() }) }
-        composable("near_point_accommodation") { NearPointAccommodationScreen(onBack = { navController.popBackStack() }) }
+        composable("vision_chart") { VisionChartScreen(onBack = indietro, onCalibrate = calibra) }
+        composable("pd_measurement") { PdMeasurementScreen(onBack = indietro) }
+        composable("amsler_grid") { AmslerGridScreen(onBack = indietro) }
+        composable("duochrome") { DuochromeScreen(onBack = indietro) }
+        composable("contrast_sensitivity") { ContrastSensitivityScreen(onBack = indietro) }
+        composable("worth_4_dot") { Worth4DotScreen(onBack = indietro) }
+        composable("anisometropia") { AnisometropiaScreen(onBack = indietro) }
+        composable("crowding_bars") { CrowdingBarsScreen(onBack = indietro, onCalibrate = calibra) }
+        composable("near_point_accommodation") { NearPointAccommodationScreen(onBack = indietro) }
 
         // Oftalmologia
-        composable("lensometer_ai") { LensometerAiScreen(onBack = { navController.popBackStack() }) }
-        composable("astigmatism_dial") { AstigmatismDialScreen(onBack = { navController.popBackStack() }) }
-        composable("color_vision_test") { ColorVisionTestScreen(onBack = { navController.popBackStack() }) }
-        composable("placido_topography") { PlacidoTopographyScreen(onBack = { navController.popBackStack() }) }
-        composable("exophthalmometer") { ExophthalmometerScreen(onBack = { navController.popBackStack() }) }
-        composable("refraction_bedside") { RefractionBedsideScreen(onBack = { navController.popBackStack() }) }
-        composable("fundus_photography") { FundusPhotographyScreen(onBack = { navController.popBackStack() }) }
-        composable("slit_lamp_photography") { SlitLampPhotographyScreen(onBack = { navController.popBackStack() }) }
-        composable("axis_finder_iol") { AxisFinderIolScreen(onBack = { navController.popBackStack() }) }
-        composable("strabismus_selfie") { StrabismusSelfieScreen(onBack = { navController.popBackStack() }) }
+        composable("lensometer_ai") { LensometerAiScreen(onBack = indietro) }
+        composable("astigmatism_dial") { AstigmatismDialScreen(onBack = indietro) }
+        composable("color_vision_test") { ColorVisionTestScreen(onBack = indietro) }
+        composable("placido_topography") { PlacidoTopographyScreen(onBack = indietro) }
+        composable("exophthalmometer") { ExophthalmometerScreen(onBack = indietro) }
+        composable("refraction_bedside") { RefractionBedsideScreen(onBack = indietro) }
+        composable("fundus_photography") { FundusPhotographyScreen(onBack = indietro) }
+        composable("slit_lamp_photography") { SlitLampPhotographyScreen(onBack = indietro) }
+        composable("axis_finder_iol") { AxisFinderIolScreen(onBack = indietro) }
+        composable("strabismus_selfie") { StrabismusSelfieScreen(onBack = indietro) }
 
         // Neurologia
-        composable("clock_drawing") { ClockDrawingScreen(onBack = { navController.popBackStack() }) }
-        composable("nih_stroke_scale") { NihStrokeScaleScreen(onBack = { navController.popBackStack() }) }
-        composable("voms") { VomsScreen(onBack = { navController.popBackStack() }) }
-        composable("penlight") { PenlightScreen(onBack = { navController.popBackStack() }) }
-        composable("okn_drum") { OknDrumScreen(onBack = { navController.popBackStack() }) }
-        composable("dermatome_map") { DermatomeMapScreen(onBack = { navController.popBackStack() }) }
+        composable("clock_drawing") { ClockDrawingScreen(onBack = indietro) }
+        composable("nih_stroke_scale") { NihStrokeScaleScreen(onBack = indietro) }
+        composable("voms") { VomsScreen(onBack = indietro) }
+        composable("penlight") { PenlightScreen(onBack = indietro) }
+        composable("okn_drum") { OknDrumScreen(onBack = indietro) }
+        composable("dermatome_map") { DermatomeMapScreen(onBack = indietro) }
 
         // Urgenza
-        composable("pupil_gauge") { PupilGaugeScreen(onBack = { navController.popBackStack() }) }
-        composable("cobalt_blue_light") { CobaltBlueLightScreen(onBack = { navController.popBackStack() }) }
-        composable("vein_finder") { VeinFinderScreen(onBack = { navController.popBackStack() }) }
-        composable("goniometro") { GoniometroScreen(onBack = { navController.popBackStack() }) }
+        composable("pupil_gauge") { PupilGaugeScreen(onBack = indietro, onCalibrate = calibra) }
+        composable("cobalt_blue_light") { CobaltBlueLightScreen(onBack = indietro) }
+        composable("vein_finder") { VeinFinderScreen(onBack = indietro) }
+        composable("goniometro") { GoniometroScreen(onBack = indietro) }
 
         // Calcolatori
-        composable("calc_bmi") { BmiCalculatorScreen(onBack = { navController.popBackStack() }) }
-        composable("calc_chads_vasc") { ChadsVascCalculatorScreen(onBack = { navController.popBackStack() }) }
-        composable("calc_gcs") { GcsCalculatorScreen(onBack = { navController.popBackStack() }) }
-        composable("calc_qtc") { QtcCalculatorScreen(onBack = { navController.popBackStack() }) }
-        composable("calc_cockcroft_gault") { CockcroftGaultCalculatorScreen(onBack = { navController.popBackStack() }) }
-        composable("calc_ckd_epi") { CkdEpiCalculatorScreen(onBack = { navController.popBackStack() }) }
-        composable("calc_wells_dvt") { WellsDvtCalculatorScreen(onBack = { navController.popBackStack() }) }
-        composable("calc_wells_pe") { WellsPeCalculatorScreen(onBack = { navController.popBackStack() }) }
+        composable("calc_bmi") { BmiCalculatorScreen(onBack = indietro) }
+        composable("calc_chads_vasc") { ChadsVascCalculatorScreen(onBack = indietro) }
+        composable("calc_gcs") { GcsCalculatorScreen(onBack = indietro) }
+        composable("calc_qtc") { QtcCalculatorScreen(onBack = indietro) }
+        composable("calc_cockcroft_gault") { CockcroftGaultCalculatorScreen(onBack = indietro) }
+        composable("calc_ckd_epi") { CkdEpiCalculatorScreen(onBack = indietro) }
+        composable("calc_wells_dvt") { WellsDvtCalculatorScreen(onBack = indietro) }
+        composable("calc_wells_pe") { WellsPeCalculatorScreen(onBack = indietro) }
     }
 }
