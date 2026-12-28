@@ -18,6 +18,9 @@ arrotondate, accenti in gradiente blu → verde.
 Scaffold completo e funzionante offline (Room + WorkManager), per entrambe le sezioni
 Basket/Calcio:
 
+- **Card a scelta**: nella schermata iniziale la × toglie la card di uno sport (Calcio, Basket o Basket
+  regionale); si rimette da "Card tolte → Ripristina". I giocatori restano salvati e per gli sport tolti
+  non partono notifiche (`data/HiddenSports.kt`).
 - **Aggiorna dalla lista**: su ogni giocatore che ha il link della fonte salvato (Wikipedia, FBref,
   Proballers, RealGM, playbasket) c'è un'icona di aggiornamento: rifà la ricerca da quel link e
   mostra cosa cambia prima di salvare (calcio, basket e basket regionale).

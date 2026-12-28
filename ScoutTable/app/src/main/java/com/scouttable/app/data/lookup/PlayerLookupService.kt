@@ -529,14 +529,24 @@ object PlayerLookupService {
         expectedYear: Int? = null,
         onProgress: (Float) -> Unit = {},
     ): LookupResult {
-        val result = lookup(name, sport, existingId, extraUrl, expectedYear, onProgress)
+        val result = lookup(name, sport, existingId, extraUrl, expectedYear, onProgress).ripulito()
         if (result !is LookupResult.Error) return result
         // Pagina del link non leggibile (verifica di sicurezza annullata o non superata): un
         // secondo tentativo riproporrebbe subito la stessa verifica.
         if (result.message.startsWith(UNREADABLE_PREFIX)) return result
         delay(1500)
-        return lookup(name, sport, existingId, extraUrl, expectedYear, onProgress)
+        return lookup(name, sport, existingId, extraUrl, expectedYear, onProgress).ripulito()
     }
+
+    /** Qualunque sia la fonte: squadra senza sigla di 3 lettere e nazione al posto dello stato USA,
+     *  così anche le conferme a schermo prima del salvataggio mostrano i dati giusti. */
+    private fun LookupResult.ripulito(): LookupResult = if (this !is LookupResult.Found) this else LookupResult.Found(
+        row.copy(
+            carrieraMigliore = ClubNames.clean(row.carrieraMigliore),
+            secondLogoClub = ClubNames.clean(row.secondLogoClub),
+            nazione = normalizeBirthCountry(row.nazione),
+        )
+    )
 
     /**
      * Quando TheSportsDB non ha nessun risultato (o nessuno dello sport giusto) per il nome

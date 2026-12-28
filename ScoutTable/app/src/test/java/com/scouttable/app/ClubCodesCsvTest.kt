@@ -32,6 +32,12 @@ class ClubCodesCsvTest {
         assertEquals("AEK", ClubNames.clean("AEK"))
         assertEquals("CSKA Moscow", ClubNames.clean("CSKA Moscow"))
         assertEquals("", ClubNames.clean(null))
+        // tutto maiuscolo: via solo la sigla che ripete l'inizio del nome
+        assertEquals("ASVEL", ClubNames.clean("ASVEL ASV"))
+        assertEquals("PAOK", ClubNames.clean("PAOK (PAO)"))
+        assertEquals("REAL MADRID", ClubNames.clean("REAL MADRID REA"))
+        assertEquals("AEK BC", ClubNames.clean("AEK BC"))
+        assertEquals("LDLC ASVEL", ClubNames.clean("LDLC ASVEL"))
     }
 
     @Test

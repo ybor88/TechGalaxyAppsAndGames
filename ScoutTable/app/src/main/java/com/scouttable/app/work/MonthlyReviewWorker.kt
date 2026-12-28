@@ -7,6 +7,7 @@ import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import com.scouttable.app.data.HiddenSports
 import com.scouttable.app.data.ReviewPrefs
 import com.scouttable.app.data.Sport
 import com.scouttable.app.data.buildRepository
@@ -28,7 +29,8 @@ class MonthlyReviewWorker(context: Context, params: WorkerParameters) : Coroutin
         val coaches = buildCoachRepository(applicationContext)
         val prefs = ReviewPrefs(applicationContext)
         val now = System.currentTimeMillis()
-        Sport.entries.forEach { sport ->
+        // Card tolte dalla schermata iniziale: nessun controllo né notifica finché non si ripristinano.
+        Sport.entries.filter { it !in HiddenSports.hidden }.forEach { sport ->
             // Allenatori: scadono 30 giorni dopo l'ultima lettura da Wikipedia. Si notifica solo se
             // qualcuno è scaduto dopo il controllo precedente, con l'elenco completo dei da rivedere.
             val dueCoaches = coaches.dueForReview(sport, now)

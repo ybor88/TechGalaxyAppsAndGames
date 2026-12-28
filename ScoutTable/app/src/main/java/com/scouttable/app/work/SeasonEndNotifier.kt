@@ -16,7 +16,9 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.scouttable.app.MainActivity
 import com.scouttable.app.R
+import com.scouttable.app.data.HiddenSports
 import com.scouttable.app.data.ReviewPrefs
+import com.scouttable.app.data.Sport
 import java.time.LocalDate
 import java.time.MonthDay
 
@@ -42,6 +44,7 @@ object SeasonEndNotifier {
 
     suspend fun checkAndNotify(context: Context, prefs: ReviewPrefs, today: LocalDate = LocalDate.now()) {
         SeasonEnd.entries.forEach { season ->
+            if (Sport.valueOf(season.name) in HiddenSports.hidden) return@forEach
             val end = season.day.atYear(today.year)
             val due = !today.isBefore(end) && today.isBefore(end.plusDays(WINDOW_DAYS))
             if (due && prefs.seasonEndNotifiedYear(season.name) < today.year && notify(context, season, today.year)) {

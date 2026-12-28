@@ -76,10 +76,15 @@ object ClubNames {
     private val trailingCodeSpaced = Regex("""^(.*\p{Ll}.*?)[\s\u00A0]+\(?\p{Lu}{3}\)?$""")
     private val trailingCodeGlued = Regex("""^(.*\p{Ll})\p{Lu}{3}$""")
 
+    // Squadra scritta tutta in maiuscolo con la sua sigla in fondo ("ASVEL ASV", "PAOK (PAO)"): si
+    // toglie solo se la sigla sono le prime 3 lettere del nome, per non troncare nomi veri.
+    private val trailingCodeUpper = Regex("""^((\p{Lu}{3})[^\p{Ll}]*?)[\s\u00A0]+\(?\2\)?$""")
+
     /** Nome del club senza la sigla finale di 3 lettere maiuscole (vedi [trailingCodeSpaced]). */
     fun clean(name: String?): String {
         val t = name?.trim().orEmpty()
-        val m = trailingCodeSpaced.matchEntire(t) ?: trailingCodeGlued.matchEntire(t) ?: return t
+        val m = trailingCodeSpaced.matchEntire(t) ?: trailingCodeGlued.matchEntire(t)
+            ?: trailingCodeUpper.matchEntire(t) ?: return t
         val base = m.groupValues[1].trim().trimEnd('-', ',', '·').trim()
         return base.ifBlank { t }
     }

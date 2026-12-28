@@ -53,6 +53,8 @@ class PlayerRepository(
             femminile = row.femminile ?: existing?.femminile,
             carrieraMigliore = com.scouttable.app.data.lookup.ClubNames.clean(row.carrieraMigliore),
             secondLogoClub = com.scouttable.app.data.lookup.ClubNames.clean(row.secondLogoClub),
+            // Mai uno stato USA al posto della nazione ("Texas" -> "United States").
+            nazione = com.scouttable.app.data.lookup.normalizeBirthCountry(row.nazione),
         )
         // "Visionato" non arriva mai da una ricerca automatica (nessuna fonte può saperlo):
         // va preservato dal giocatore esistente, altrimenti ogni "Genera"/"Aggiorna" lo
@@ -101,7 +103,7 @@ class PlayerRepository(
      */
     suspend fun findExisting(sport: Sport, row: PlayerImportRow): Player? =
         row.id?.let { dao.findById(sport, it) }
-            ?: dao.findByNomeNazione(sport, row.nome, row.nazione)
+            ?: dao.findByNomeNazione(sport, row.nome, com.scouttable.app.data.lookup.normalizeBirthCountry(row.nazione))
             ?: row.proballersUrl?.takeIf { it.isNotBlank() }?.let { dao.findBySourceUrl(sport, it) }
             ?: dao.findByNomeAnno(sport, row.nome, row.anno)
             ?: findByNormalizedName(sport, row)
@@ -212,7 +214,8 @@ class PlayerRepository(
 
     /**
      * Toglie dai club già salvati la sigla di 3 lettere maiuscole che le revisioni aggiungevano
-     * accanto al nome (vedi ClubNames.clean). Eseguita all'avvio: restituisce quanti giocatori ha corretto.
+     * accanto al nome (vedi ClubNames.clean) e riporta alla nazione gli stati USA salvati al suo posto
+     * ("Texas" -> "United States"). Eseguita all'avvio: restituisce quanti giocatori ha corretto.
      */
     suspend fun cleanClubCodes(): Int {
         var fixed = 0
@@ -220,8 +223,9 @@ class PlayerRepository(
             dao.getAllBySport(sport).forEach { p ->
                 val club = com.scouttable.app.data.lookup.ClubNames.clean(p.carrieraMigliore)
                 val second = com.scouttable.app.data.lookup.ClubNames.clean(p.secondLogoClub)
-                if (club != p.carrieraMigliore || second != p.secondLogoClub) {
-                    dao.upsertOne(p.copy(carrieraMigliore = club, secondLogoClub = second))
+                val nazione = com.scouttable.app.data.lookup.normalizeBirthCountry(p.nazione)
+                if (club != p.carrieraMigliore || second != p.secondLogoClub || nazione != p.nazione) {
+                    dao.upsertOne(p.copy(carrieraMigliore = club, secondLogoClub = second, nazione = nazione))
                     fixed++
                 }
             }

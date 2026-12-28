@@ -78,7 +78,7 @@ object CoachLookup {
             sport = sport,
             nome = bio.nome.ifBlank { pageTitle.replace(Regex("""\s*\([^)]*\)"""), "") },
             anno = bio.anno,
-            nazione = bio.nazione,
+            nazione = com.scouttable.app.data.lookup.normalizeBirthCountry(bio.nazione),
             squadra = bio.squadra.ifBlank { parsed.records.lastOrNull { !it.label.startsWith("Nazionale") && !it.label.startsWith("NBA") && it.label != "Eurolega" }?.label.orEmpty() },
             fotoUrl = WikiPeople.photoUrl(pageTitle, null, lang),
             partite = total.partite,

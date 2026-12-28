@@ -54,7 +54,17 @@ private val usStates: Set<String> = setOf(
     "vermont", "virginia", "washington", "west virginia", "wisconsin", "wyoming",
     "district of columbia", "washington, d.c.", "dc", "d.c.", "guam", "u.s. virgin islands",
     "usa", "us", "u.s.", "u.s.a.", "united states of america",
+    // Come li scrivono le fonti italiane
+    "carolina del nord", "carolina del sud", "dakota del nord", "dakota del sud", "nuovo messico",
+    "virginia occidentale", "pensilvania", "luisiana", "stato di new york", "stato di washington",
+    "washington d.c.", "washington dc", "new york city",
 )
+
+// Sigle postali degli stati: valgono solo dopo una virgola ("Houston, TX"), da sole sono ambigue.
+private val usStateCodes: Set<String> = (
+    "AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY " +
+        "NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC"
+    ).split(' ').toSet()
 
 /**
  * Normalizza il "paese" letto da un luogo di nascita: uno stato USA (es. "Florida") diventa
@@ -65,7 +75,14 @@ fun normalizeBirthCountry(raw: String, countryCode: String? = null): String {
     val key = raw.trim().lowercase()
     val code = countryCode?.trim()?.lowercase()
     if (code == "us") return "United States"
-    return if (key in usStates) "United States" else raw.trim()
+    if (key in usStates) return "United States"
+    // Luogo completo: "Houston, Texas", "Texas, U.S.", "Texas (USA)", "Houston, TX", "Atlanta, Georgia, USA".
+    val parts = raw.split(',', '(', ')').map { it.trim() }.filter { it.isNotEmpty() }
+    if (parts.size >= 2) {
+        val last = parts.last()
+        if (last.lowercase() in usStates || last in usStateCodes) return "United States"
+    }
+    return raw.trim()
 }
 
 /**

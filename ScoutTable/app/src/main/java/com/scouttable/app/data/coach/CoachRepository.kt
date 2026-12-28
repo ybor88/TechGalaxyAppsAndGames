@@ -32,6 +32,14 @@ class CoachRepository(private val dao: CoachDao) {
         return existing
     }
 
+    /** Stati USA salvati al posto della nazione ("Texas" -> "United States"): eseguita all'avvio. */
+    suspend fun cleanCountries() = Sport.entries.forEach { sport ->
+        dao.getAllBySport(sport).forEach { c ->
+            val nazione = com.scouttable.app.data.lookup.normalizeBirthCountry(c.nazione)
+            if (nazione != c.nazione) dao.upsert(c.copy(nazione = nazione))
+        }
+    }
+
     /** Allenatori la cui ultima lettura da Wikipedia risale ad almeno 30 giorni fa. */
     suspend fun dueForReview(sport: Sport, now: Long = System.currentTimeMillis()): List<Coach> =
         dao.getDueForReview(sport, now)
