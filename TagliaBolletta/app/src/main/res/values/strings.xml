@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TagliaBolletta. © Roberto Di Flumeri -->
+<resources>
+    <string name="app_name">TagliaBolletta</string>
+    <string name="no_app">Nessuna app per aprire questo collegamento</string>
+    <string name="pick_title">Carica la bolletta</string>
+    <string name="pick_pdf">Scegli il PDF</string>
+    <string name="pick_camera">Scatta una foto</string>
+    <string name="pick_gallery">Scegli una foto dalla galleria</string>
+</resources>

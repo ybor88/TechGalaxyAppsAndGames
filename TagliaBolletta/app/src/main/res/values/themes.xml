@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TagliaBolletta. © Roberto Di Flumeri -->
+<resources>
+    <color name="page_bg">#02020C</color>
+    <color name="icon_bg">#02020C</color>
+    <style name="Theme.TagliaBolletta" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/page_bg</item>
+        <item name="android:colorAccent">#3DDC4B</item>
+        <item name="android:colorPrimary">#3DDC4B</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/page_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

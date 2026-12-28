@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TagliaBolletta: cartella delle foto scattate da leggere. © Roberto Di Flumeri -->
+<paths>
+    <cache-path name="photos" path="photos/" />
+</paths>
