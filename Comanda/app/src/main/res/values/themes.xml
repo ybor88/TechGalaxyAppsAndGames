@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Comanda!. © Roberto Di Flumeri -->
+<resources>
+    <color name="page_bg">#0A1B3E</color>
+    <color name="icon_bg">#0A1B3E</color>
+    <style name="Theme.Comanda" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/page_bg</item>
+        <item name="android:colorAccent">#F58A16</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>
