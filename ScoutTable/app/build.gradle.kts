@@ -4,6 +4,12 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
+// Avatar 3D dei giocatori: stessi file della web app (AIForge/pwa/ScoutTable/avatar), copiati a ogni build.
+val syncAvatar by tasks.registering(Sync::class) {
+    from(rootProject.file("../AIForge/pwa/ScoutTable/avatar")) { exclude("package.json") }
+    into(layout.buildDirectory.dir("generated/avatarAssets/avatar"))
+}
+
 android {
     namespace = "com.scouttable.app"
     compileSdk = 34
@@ -12,9 +18,11 @@ android {
         applicationId = "com.scouttable.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 6
-        versionName = "0.3.3"
+        versionCode = 7
+        versionName = "0.3.4"
     }
+
+    sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("generated/avatarAssets"))
 
     buildFeatures {
         compose = true
@@ -43,7 +51,11 @@ android {
     }
 }
 
+tasks.named("preBuild") { dependsOn(syncAvatar) }
+
 dependencies {
+    // Avatar 3D: pagina locale servita alla WebView come https (moduli JavaScript e modelli)
+    implementation("androidx.webkit:webkit:1.11.0")
     implementation(platform("androidx.compose:compose-bom:2024.06.00"))
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.activity:activity-compose:1.9.0")

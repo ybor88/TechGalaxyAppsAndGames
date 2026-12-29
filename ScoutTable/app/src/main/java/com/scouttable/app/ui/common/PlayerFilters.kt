@@ -37,11 +37,12 @@ class PlayerFilterState {
     var nazione by mutableStateOf<String?>(null)
     var club by mutableStateOf<String?>(null)
     var visionato by mutableStateOf<String?>(null)
+    var video by mutableStateOf<String?>(null)
     var star by mutableStateOf<String?>(null)
     var scouting by mutableStateOf<String?>(null)
 
     val activeCount: Int
-        get() = listOf(query.isNotBlank(), stato != null, nazione != null, club != null, visionato != null, star != null, scouting != null)
+        get() = listOf(query.isNotBlank(), stato != null, nazione != null, club != null, visionato != null, video != null, star != null, scouting != null)
             .count { it }
 
     fun clear() {
@@ -50,6 +51,7 @@ class PlayerFilterState {
         nazione = null
         club = null
         visionato = null
+        video = null
         star = null
         scouting = null
     }
@@ -60,6 +62,7 @@ class PlayerFilterState {
             (nazione == null || p.nazione == nazione) &&
             (club == null || p.carrieraMigliore == club) &&
             (visionato == null || p.visionato == (visionato == siNoOptions[0])) &&
+            (video == null || p.visionatoVideo == (video == siNoOptions[0])) &&
             (star == null || p.star == (star == siNoOptions[0])) &&
             (scouting == null || p.scouting == (scouting == siNoOptions[0]))
 }
@@ -97,14 +100,11 @@ fun PlayerFiltersPanel(state: PlayerFilterState, players: List<Player>, modifier
         )
         Row(modifier = Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             DropdownFilter(tr("Scouted live", "Visionato"), siNoOptions, state.visionato, { state.visionato = it }, modifier = Modifier.weight(1f))
-            DropdownFilter(tr("Star ⭐", "Stella ⭐"), siNoOptions, state.star, { state.star = it }, modifier = Modifier.weight(1f))
+            DropdownFilter(tr("Video 🎬", "Video 🎬"), siNoOptions, state.video, { state.video = it }, modifier = Modifier.weight(1f))
         }
-        DropdownFilter(
-            "Scouting 🔎",
-            siNoOptions,
-            state.scouting,
-            { state.scouting = it },
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-        )
+        Row(modifier = Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            DropdownFilter(tr("Star ⭐", "Stella ⭐"), siNoOptions, state.star, { state.star = it }, modifier = Modifier.weight(1f))
+            DropdownFilter("Scouting 🔎", siNoOptions, state.scouting, { state.scouting = it }, modifier = Modifier.weight(1f))
+        }
     }
 }

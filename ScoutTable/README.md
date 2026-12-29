@@ -38,6 +38,14 @@ Basket/Calcio:
 - **Revisione giocatori**: ogni 30 giorni (WorkManager) marca i giocatori con stato "Attivo"
   come da rivedere; pulsante per eseguire subito e uno per rilanciare automaticamente la
   ricerca su internet per ciascun giocatore segnalato, aggiornando i dati in-app.
+- **Avatar 3D** (0.3.4): nella scheda di ogni giocatore, con la divisa del club dello stemma principale
+  (colori, scritta, numero), aspetto dalle fonti pubbliche e pulsante "Personalizza". La pagina sta in
+  `AIForge/pwa/ScoutTable/avatar` ed è copiata negli asset da `syncAvatar` (`ui/playerdetail/AvatarCard.kt`).
+- **Visionato in video** 🎬 (0.3.4): icona, filtro e colonna CSV; le icone stanno su una riga propria sotto il nome.
+- **Turni di revisione** (0.3.4): chi non viene trovato in rete lascia il posto agli altri per 7 giorni, così a
+  giro vengono rivisti tutti e non sempre gli stessi (`flagDueForReview`).
+- **Firma dell'APK**: si distribuisce `assembleDebug` (firma di debug), sempre la stessa: cambiandola
+  l'aggiornamento non si installerebbe sopra e si perderebbero i dati.
 - **Backup dati**: icona nella barra in alto → "Esporta backup" salva un file con il selettore
   di sistema Android (l'utente sceglie dove: una cartella su Google Drive se l'app Drive è
   installata, o qualunque altra posizione); "Importa backup" rilegge quel file (anche su un

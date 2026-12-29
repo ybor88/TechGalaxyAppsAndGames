@@ -92,7 +92,12 @@ class PlayerRepository(
         // di preservare "existing?.star" come si faceva prima per "visionato" qui sopra.
         // "Scouting" è manuale come "visionato": un Genera/Aggiorna non deve azzerarlo.
         val player = resolvedRow.toPlayer(sport, now, id = id, visionato = existing?.visionato ?: false, star = false)
-            .copy(scouting = existing?.scouting ?: false)
+            .copy(
+                scouting = existing?.scouting ?: false,
+                visionatoVideo = existing?.visionatoVideo ?: false,
+                reviewTurnAt = existing?.reviewTurnAt ?: 0,
+                aspetto = existing?.aspetto,
+            )
         return player.copy(star = PlayerScoring.computeStar(player))
     }
 
@@ -249,16 +254,28 @@ class PlayerRepository(
     /** MotoGP: scuderia e logo di un pilota importato senza squadra. */
     suspend fun setRiderTeam(playerId: String, team: String, logo: String?) = dao.setRiderTeam(playerId, team, logo)
 
-    /** Da eseguire ogni giorno (WorkManager) o a mano ("Esegui ora"): segnala i giocatori attivi
+    /** Il turno di revisione è passato senza aggiornare (fonte non trovata o modifiche rifiutate). */
+    suspend fun releaseReviewTurn(playerId: String) = dao.releaseReviewTurn(playerId, System.currentTimeMillis())
+
+    /** Aspetto dell'avatar 3D scelto a mano; null = torna a quello automatico. */
+    suspend fun setAspetto(playerId: String, aspetto: String?) = dao.setAspetto(playerId, aspetto)
+
+    suspend fun setVisionatoVideo(playerId: String, value: Boolean) = dao.setVisionatoVideo(playerId, value)
+
+    /** Da eseguire ogni giorno (WorkManager) o a mano ("Esegui ora"): segnala i giocatori non ritirati
      * la cui ultima revisione risale ad almeno 30 giorni fa (vedi [PlayerDao.flagActiveForReview]),
      * a blocchi di al massimo [ReviewPrefs.REVIEW_BATCH_SIZE] in coda alla volta.
      * Restituisce quanti ne sono stati segnalati adesso. */
     suspend fun flagDueForReview(sport: Sport): Int {
-        // La coda resta di al massimo REVIEW_BATCH_SIZE giocatori: entrano nuovi giocatori solo
-        // man mano che quelli già segnalati vengono revisionati.
+        // La coda resta di al massimo REVIEW_BATCH_SIZE giocatori: ne entrano altri quando quelli
+        // segnalati vengono revisionati oppure dopo REVIEW_TURN_MILLIS, così il turno tocca a tutti.
+        val now = System.currentTimeMillis()
+        dao.dropNotReviewable(sport)
+        val waiting = dao.countWaitingForReview(sport, now, ReviewPrefs.REVIEW_INTERVAL_MILLIS)
+        if (waiting > 0) dao.yieldReviewTurns(sport, now, now - ReviewPrefs.REVIEW_TURN_MILLIS, waiting)
         val freeSlots = ReviewPrefs.REVIEW_BATCH_SIZE - dao.countFlaggedForReview(sport)
         val flagged = if (freeSlots <= 0) 0 else {
-            dao.flagActiveForReview(sport, System.currentTimeMillis(), ReviewPrefs.REVIEW_INTERVAL_MILLIS, freeSlots)
+            dao.flagActiveForReview(sport, now, ReviewPrefs.REVIEW_INTERVAL_MILLIS, freeSlots)
         }
         reviewPrefs.markRunNow(sport)
         return flagged

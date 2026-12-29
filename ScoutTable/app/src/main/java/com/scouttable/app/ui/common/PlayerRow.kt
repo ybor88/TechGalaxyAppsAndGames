@@ -7,6 +7,7 @@ import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -25,6 +26,7 @@ import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -39,6 +41,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.scouttable.app.data.Player
 import com.scouttable.app.data.PlayerStatus
@@ -69,8 +72,6 @@ fun PlayerRow(
     /** true mentre la ricerca di questo giocatore è in corso: al posto dell'icona una rotellina. */
     refreshing: Boolean = false,
 ) {
-    val context = LocalContext.current
-
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -80,7 +81,7 @@ fun PlayerRow(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(12.dp),
+            modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             PlayerAvatar(name = player.nome, logoPath = player.logoPath, size = 48.dp)
@@ -88,41 +89,15 @@ fun PlayerRow(
             Column(
                 modifier = Modifier.weight(1f).padding(horizontal = 12.dp),
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    // weight(fill = false): un nome lungo va a capo invece di occupare tutta la
-                    // riga e spingere fuori (nascondendole) la stella e la spunta qui accanto.
-                    Text(
-                        player.nome,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.weight(1f, fill = false),
-                    )
-                    // Stella gialla per i preferiti (flag manuale, vedi EditPlayerDialog): richiesta
-                    // esplicitamente come emoji, non icona Material, per distinguerla a colpo
-                    // d'occhio dalla spunta "visionato" qui accanto.
-                    if (player.star) {
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text("⭐", style = MaterialTheme.typography.bodyMedium)
-                    }
-                    // Spunta per i giocatori visionati dal vivo dallo scout (flag manuale, vedi
-                    // EditPlayerDialog): un segnale rapido, distinto dallo stato "Attivo" più sotto.
-                    if (player.visionato) {
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Icon(
-                            Icons.Default.Visibility,
-                            contentDescription = tr("Scouted live", "Visionato dal vivo"),
-                            tint = ScoutGreen,
-                            modifier = Modifier.size(16.dp),
-                        )
-                    }
-                    // In scouting (flag manuale, filtro "Scouting" in lista).
-                    if (player.scouting) {
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text("🔎", style = MaterialTheme.typography.bodyMedium)
-                    }
-                    Spacer(modifier = Modifier.width(6.dp))
-                    TrendIcon(if (sport.isBasket) effTrend(player) else calcioTrend(player))
-                }
+                // Il nome ha tutta la larghezza della riga: icone e pulsanti stanno sulla riga sotto. Prima
+                // erano accanto al nome e lo stringevano fino a mandarlo a capo lettera per lettera.
+                Text(
+                    player.nome,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
                 // Spiegazione testuale della stella (calcolata automaticamente in base al
                 // rendimento del giocatore, vedi PlayerScoring): null se il giocatore non ha la
                 // stella, quindi nessuna riga mostrata in quel caso.
@@ -228,31 +203,61 @@ fun PlayerRow(
                     )
                 }
             }
+        }
+        PlayerIconsRow(player, sport, onRefresh, refreshing)
+    }
+}
 
-            // "Aggiorna dal link" sopra "Visiona", in colonna: affiancate stringevano il testo della riga.
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                if (onRefresh != null) {
-                    if (refreshing) {
-                        Box(modifier = Modifier.size(48.dp), contentAlignment = Alignment.Center) {
-                            CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
-                        }
-                    } else {
-                        IconButton(onClick = onRefresh) {
-                            Icon(Icons.Default.Refresh, contentDescription = tr("Update from link", "Aggiorna dal link"), tint = MaterialTheme.colorScheme.primary)
-                        }
-                    }
+/** Riga delle icone sotto il nome: rendimento, ⭐, visionato, video e scouting a sinistra; aggiorna e cerca video a destra. */
+@Composable
+private fun PlayerIconsRow(player: Player, sport: Sport, onRefresh: (() -> Unit)?, refreshing: Boolean) {
+    val context = LocalContext.current
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        TrendIcon(if (sport.isBasket) effTrend(player) else calcioTrend(player))
+        PlayerFlagIcons(player)
+        Spacer(modifier = Modifier.weight(1f))
+        if (onRefresh != null) {
+            if (refreshing) {
+                Box(modifier = Modifier.size(40.dp), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
                 }
-                IconButton(onClick = {
-                    val query = Uri.encode("${player.nome} ${sport.label} highlights")
-                    val url = "https://www.google.com/search?q=$query&tbm=vid"
-                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-                }) {
-                    Icon(Icons.Default.PlayCircle, contentDescription = tr("Watch", "Visiona"), tint = MaterialTheme.colorScheme.primary)
+            } else {
+                IconButton(onClick = onRefresh, modifier = Modifier.size(40.dp)) {
+                    Icon(Icons.Default.Refresh, contentDescription = tr("Update from link", "Aggiorna dal link"), tint = MaterialTheme.colorScheme.primary)
                 }
             }
         }
+        IconButton(
+            onClick = {
+                val query = Uri.encode("${player.nome} ${sport.label} highlights")
+                val url = "https://www.google.com/search?q=$query&tbm=vid"
+                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+            },
+            modifier = Modifier.size(40.dp),
+        ) {
+            Icon(Icons.Default.PlayCircle, contentDescription = tr("Watch", "Visiona"), tint = MaterialTheme.colorScheme.primary)
+        }
     }
 }
+
+/** I segni del giocatore: preferito, visionato dal vivo, visionato in video, in scouting. */
+@Composable
+internal fun PlayerFlagIcons(player: Player) {
+    if (player.star) Text("⭐", style = MaterialTheme.typography.bodyMedium)
+    if (player.visionato) {
+        Icon(Icons.Default.Visibility, contentDescription = tr("Scouted live", "Visionato dal vivo"), tint = ScoutGreen, modifier = Modifier.size(18.dp))
+    }
+    if (player.visionatoVideo) {
+        Icon(Icons.Default.Videocam, contentDescription = tr("Scouted on video", "Visionato in video"), tint = VideoColor, modifier = Modifier.size(20.dp))
+    }
+    if (player.scouting) Text("🔎", style = MaterialTheme.typography.bodyMedium)
+}
+
+private val VideoColor = Color(0xFFF2994A)
 
 
 /**

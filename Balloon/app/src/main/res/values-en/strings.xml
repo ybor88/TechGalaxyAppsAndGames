@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Balloon!. © Roberto Di Flumeri -->
+<resources>
+    <string name="app_name">Balloon!</string>
+    <string name="no_app">No app can open this link</string>
+    <string name="file_ok">File saved</string>
+    <string name="file_ko">Could not save the file</string>
+    <string name="share_title">Share your story</string>
+</resources>

@@ -45,14 +45,17 @@ class ReviewPrefs(private val context: Context) {
          *  scaduti aspettano in coda ed entrano man mano che questi vengono revisionati. */
         const val REVIEW_BATCH_SIZE = 10
 
+        /** Dopo questi giorni in Revisione senza aggiornamento il giocatore cede il posto a chi aspetta. */
+        const val REVIEW_TURN_MILLIS = 7L * 24 * 60 * 60 * 1000 // 7 giorni
+
         /**
          * Da quando [player] può essere segnalato per revisione (vedi [PlayerDao.flagActiveForReview]):
          * 30 giorni dopo la sua ultima revisione, subito se non è mai stato revisionato. Con la coda
          * a blocchi ([REVIEW_BATCH_SIZE]) può entrare in Revisione anche qualche giorno dopo.
-         * Null se non è "Attivo"/"Svincolato" (non verrà mai segnalato) o se è già in attesa di revisione.
+         * Null se è "Ritirato" (non verrà mai segnalato) o se è già in attesa di revisione.
          */
         fun nextReviewAt(player: Player, now: Long = System.currentTimeMillis()): Long? {
-            if (player.stato != PlayerStatus.ATTIVO && player.stato != PlayerStatus.SVINCOLATO) return null
+            if (player.stato !in PlayerStatus.inReview) return null
             if (player.needsReview) return null
             return if (player.lastReviewedAt == 0L) now else player.lastReviewedAt + REVIEW_INTERVAL_MILLIS
         }

@@ -124,6 +124,8 @@ fun PlayerListScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (String
                 pendingRefresh = PendingUpdate(existing ?: player, updated, playerChanges(existing ?: player, updated, sport))
             } else {
                 val reason = (result as? PlayerLookupService.LookupResult.Error)?.message
+                // Non trovato (non un errore di rete): il turno di revisione passa al prossimo in fila.
+                if (reason == null && player.needsReview) repository.releaseReviewTurn(player.id)
                 refreshMessage = "${player.nome}: " + (reason ?: if (player.proballersUrl.isNullOrBlank()) tr("not found searching by name", "non trovato cercando per nome") else tr("not found from the saved link", "non trovato dal link salvato")) + tr(", data unchanged.", ", dati invariati.")
             }
         }
@@ -152,6 +154,7 @@ fun PlayerListScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (String
             titlePrefix = tr("Update", "Aggiorna"),
             onDismiss = {
                 pendingRefresh = null
+                if (player.needsReview) scope.launch { repository.releaseReviewTurn(player.id) }
                 refreshMessage = tr("${player.nome}: update cancelled, data unchanged.", "${player.nome}: aggiornamento annullato, dati invariati.")
             },
         )

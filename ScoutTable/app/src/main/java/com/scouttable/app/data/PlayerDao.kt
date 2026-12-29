@@ -92,26 +92,56 @@ interface PlayerDao {
     @Query("SELECT COUNT(*) FROM players WHERE sport = :sport AND needsReview = 1")
     suspend fun countFlaggedForReview(sport: Sport): Int
 
-    // Scadenza individuale: ogni giocatore attivo torna in Revisione :intervalMillis dopo la SUA
-    // ultima revisione (il controllo gira ogni giorno). Prima c'era anche un giro globale mensile
-    // per sport, che faceva slittare chi era stato revisionato dopo il giro fino a 60 giorni.
-    // A scaglioni: al massimo :limit giocatori per volta, chi aspetta da più tempo per primo.
-    // Senza limite, tutti i giocatori importati con lo stesso "Genera" (stessa data di ultima
-    // revisione) scadevano lo stesso giorno e finivano in Revisione tutti insieme.
+    // Scadenza individuale: ogni giocatore torna in Revisione :intervalMillis dopo la SUA ultima
+    // revisione (il controllo gira ogni giorno), al massimo :limit per volta.
+    // Rotazione: entra per primo chi aspetta il turno da più tempo, contando sia l'ultima revisione
+    // sia l'ultimo turno avuto (reviewTurnAt). Prima contava solo l'ultima revisione, che resta ferma
+    // finché l'aggiornamento non viene accettato: chi non si trovava nelle fonti rientrava sempre per
+    // primo e gli altri non arrivavano mai.
     @Query(
-        "UPDATE players SET needsReview = 1 WHERE id IN (" +
+        "UPDATE players SET needsReview = 1, reviewTurnAt = :now WHERE id IN (" +
             "SELECT id FROM players WHERE sport = :sport AND stato IN (:stati) " +
             "AND needsReview = 0 AND (lastReviewedAt = 0 OR :now - lastReviewedAt >= :intervalMillis) " +
-            "ORDER BY lastReviewedAt ASC, nome ASC LIMIT :limit)"
+            "ORDER BY MAX(lastReviewedAt, reviewTurnAt) ASC, id ASC LIMIT :limit)"
     )
     suspend fun flagActiveForReview(
         sport: Sport,
         now: Long,
         intervalMillis: Long,
         limit: Int,
-        // Anche gli svincolati impostati a mano (le ricerche li segnano ormai sempre "Attivo").
-        stati: List<String> = listOf(PlayerStatus.ATTIVO, PlayerStatus.SVINCOLATO),
+        stati: List<String> = PlayerStatus.inReview,
     ): Int
+
+    /** Quanti giocatori scaduti aspettano ancora di entrare in Revisione. */
+    @Query(
+        "SELECT COUNT(*) FROM players WHERE sport = :sport AND stato IN (:stati) AND needsReview = 0 " +
+            "AND (lastReviewedAt = 0 OR :now - lastReviewedAt >= :intervalMillis)"
+    )
+    suspend fun countWaitingForReview(sport: Sport, now: Long, intervalMillis: Long, stati: List<String> = PlayerStatus.inReview): Int
+
+    /** Chi è in Revisione da prima di :before senza essere stato aggiornato cede il posto (al massimo
+     *  :limit, i più vecchi) e va in fondo alla fila. */
+    @Query(
+        "UPDATE players SET needsReview = 0, reviewTurnAt = :now WHERE id IN (" +
+            "SELECT id FROM players WHERE sport = :sport AND needsReview = 1 AND reviewTurnAt <= :before " +
+            "ORDER BY reviewTurnAt ASC, id ASC LIMIT :limit)"
+    )
+    suspend fun yieldReviewTurns(sport: Sport, now: Long, before: Long, limit: Int): Int
+
+    /** Turno usato senza aggiornamento (fonte non trovata o modifiche rifiutate): fuori dalla
+     *  Revisione e in fondo alla fila, senza toccare la data dell'ultima revisione vera. */
+    @Query("UPDATE players SET needsReview = 0, reviewTurnAt = :now WHERE id = :id")
+    suspend fun releaseReviewTurn(id: String, now: Long)
+
+    /** Chi ha già un nuovo stato (ritirato) non occupa più un posto in Revisione. */
+    @Query("UPDATE players SET needsReview = 0 WHERE sport = :sport AND needsReview = 1 AND stato NOT IN (:stati)")
+    suspend fun dropNotReviewable(sport: Sport, stati: List<String> = PlayerStatus.inReview)
+
+    @Query("UPDATE players SET aspetto = :aspetto WHERE id = :id")
+    suspend fun setAspetto(id: String, aspetto: String?)
+
+    @Query("UPDATE players SET visionatoVideo = :value WHERE id = :id")
+    suspend fun setVisionatoVideo(id: String, value: Boolean)
 
     // MotoGP/F1: logo della scuderia trovato dopo l'import (es. dalla schermata Miglior scuderia),
     // salvato su tutti i piloti di quella scuderia senza rileggerli da Wikipedia.

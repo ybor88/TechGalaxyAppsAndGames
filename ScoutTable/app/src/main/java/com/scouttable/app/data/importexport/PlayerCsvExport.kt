@@ -68,6 +68,7 @@ object PlayerCsvExport {
             add(Col(tr("Second club", "Secondo club")) { it.secondLogoClub })
             add(Col(tr("Youth clubs", "Giovanili")) { it.giovanili })
             add(Col(tr("Seen live", "Visionato")) { yesNo(it.visionato) })
+            add(Col(tr("Seen on video", "Visionato in video")) { yesNo(it.visionatoVideo) })
             add(Col(tr("Star", "Stella")) { yesNo(it.star) })
             add(Col("Scouting") { yesNo(it.scouting) })
             add(Col(tr("Source link", "Link fonte")) { it.proballersUrl })

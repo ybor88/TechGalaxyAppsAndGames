@@ -42,7 +42,7 @@ data class League(val sigla: String, val enTitle: String)
  * della voce inglese di Wikipedia (come gli stemmi dei club) e si scaricano al momento.
  */
 fun leagues(sport: Sport): List<League> = when (sport) {
-    Sport.BASKET -> listOf(League("NBA", "National Basketball Association"), League("FIBA", "FIBA"))
+    Sport.BASKET -> listOf(League("NBA", "National Basketball Association"), League("WNBA", "Women's National Basketball Association"), League("FIBA", "FIBA"))
     // Basket regionale/giovanile (campionati italiani di playbasket.it): la federazione è la FIP.
     Sport.BASKET_REGIONALE -> listOf(League("FIP", "Italian Basketball Federation"))
     Sport.CALCIO -> listOf(League("FIFA", "FIFA"))

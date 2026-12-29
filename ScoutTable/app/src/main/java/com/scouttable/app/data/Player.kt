@@ -133,6 +133,13 @@ data class Player(
     /** Giocatore/atleta "in scouting" (tutti gli sport): flag manuale, con filtro e simbolo in
      *  lista, distinto da [visionato] (che si attiva da solo aprendo la scheda). */
     val scouting: Boolean = false,
+    /** Visionato in video (partite o filmati): flag manuale, distinto da [visionato]. */
+    val visionatoVideo: Boolean = false,
+    /** Ultima volta che il giocatore ha avuto il suo turno in Revisione (0 = mai), anche se poi non
+     *  è stato aggiornato: serve alla rotazione (vedi [PlayerDao.flagActiveForReview]). */
+    val reviewTurnAt: Long = 0,
+    /** Aspetto dell'avatar 3D corretto a mano (JSON); null = quello automatico. */
+    val aspetto: String? = null,
     /** Atleta/giocatrice del settore femminile (tutti gli sport tranne le lotte, che usano [ruolo]):
      *  da Wikipedia quando la voce lo dice, altrimenti dalla scelta in "Genera"; spostabile a mano
      *  dalla card. Maschi e femmine hanno classifiche, miglior club e andamento separati. */
@@ -184,6 +191,9 @@ object PlayerStatus {
     const val RITIRATO = "Ritirato"
 
     val suggested = listOf(ATTIVO, INFORTUNATO, SVINCOLATO, RITIRATO)
+
+    /** Stati che entrano in Revisione: tutti tranne i ritirati (carriera chiusa). */
+    val inReview = listOf(ATTIVO, INFORTUNATO, SVINCOLATO)
 }
 
 /** Settore femminile (colonna [Player.femminile]). */

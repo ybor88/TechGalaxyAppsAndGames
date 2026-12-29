@@ -14,17 +14,17 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -37,6 +37,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -52,11 +53,13 @@ import com.scouttable.app.data.lookup.translateRole
 import com.scouttable.app.data.rememberPlayerRepository
 import com.scouttable.app.ui.common.EditPlayerDialog
 import com.scouttable.app.ui.common.PlayerAvatar
+import com.scouttable.app.ui.common.PlayerFlagIcons
 import com.scouttable.app.ui.common.flagEmojiFor
 import com.scouttable.app.ui.ranking.RankPosition
 import com.scouttable.app.ui.ranking.rankPositionOf
 import com.scouttable.app.ui.theme.ScoutGreen
 import kotlin.math.round
+import kotlinx.coroutines.launch
 
 /**
  * Scheda completa di un giocatore: apre da [com.scouttable.app.ui.common.PlayerRow] (toccando la
@@ -84,7 +87,7 @@ fun PlayerDetailScreen(sport: Sport, playerId: String, onBack: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(current?.nome ?: tr("Player", "Giocatore")) },
+                title = { Text(current?.nome ?: tr("Player", "Giocatore"), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Back", "Indietro"))
@@ -113,22 +116,34 @@ fun PlayerDetailScreen(sport: Sport, playerId: String, onBack: () -> Unit) {
 @Composable
 private fun PlayerDetailContent(player: Player, sport: Sport, rank: RankPosition?, padding: PaddingValues) {
     val giovanili = remember(player.giovanili) { decodeYouthClubs(player.giovanili) }
-    LazyColumn(modifier = Modifier.padding(padding).fillMaxSize().padding(16.dp)) {
-        item { Header(player, sport, rank) }
-        item { Spacer(modifier = Modifier.padding(top = 16.dp)) }
-        item { TwoLogoCard(player, sport) }
+    val repository = rememberPlayerRepository()
+    val scope = rememberCoroutineScope()
+    // Colonna normale e non LazyColumn: l'avatar 3D non va ricaricato quando esce dallo schermo.
+    Column(
+        modifier = Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Header(player, sport, rank)
+        AvatarCard(player, sport, onAspetto = { json -> scope.launch { repository.setAspetto(player.id, json) } })
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(
+                selected = player.visionatoVideo,
+                onClick = { scope.launch { repository.setVisionatoVideo(player.id, !player.visionatoVideo) } },
+                label = { Text(tr("🎬 Scouted on video", "🎬 Visionato in video")) },
+            )
+            FilterChip(
+                selected = player.scouting,
+                onClick = { scope.launch { repository.updatePlayer(player.copy(scouting = !player.scouting)) } },
+                label = { Text("🔎 Scouting") },
+            )
+        }
+        TwoLogoCard(player, sport)
         if (sport == Sport.CALCIO) {
-            if (giovanili.isNotEmpty()) {
-                item { Spacer(modifier = Modifier.padding(top = 16.dp)) }
-                item { YouthClubsCard(giovanili) }
-            }
-            item { Spacer(modifier = Modifier.padding(top = 16.dp)) }
-            item { NazionaleCalcioCard(player) }
+            if (giovanili.isNotEmpty()) YouthClubsCard(giovanili)
+            NazionaleCalcioCard(player)
         } else {
-            item { Spacer(modifier = Modifier.padding(top = 16.dp)) }
-            item { BasketStatsCard(player) }
-            item { Spacer(modifier = Modifier.padding(top = 16.dp)) }
-            item { NazionaleBasketCard(player) }
+            BasketStatsCard(player)
+            NazionaleBasketCard(player)
         }
     }
 }
@@ -138,21 +153,10 @@ private fun Header(player: Player, sport: Sport, rank: RankPosition?) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         PlayerAvatar(name = player.nome, logoPath = player.logoPath, size = 72.dp)
         Column(modifier = Modifier.padding(start = 16.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(player.nome, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                if (player.visionato) {
-                    Spacer(modifier = Modifier.padding(start = 6.dp))
-                    Icon(
-                        Icons.Default.Visibility,
-                        contentDescription = tr("Scouted live", "Visionato dal vivo"),
-                        tint = ScoutGreen,
-                        modifier = Modifier.size(20.dp),
-                    )
-                }
-                if (player.scouting) {
-                    Spacer(modifier = Modifier.padding(start = 6.dp))
-                    Text("🔎", style = MaterialTheme.typography.titleMedium)
-                }
+            // Nome su tutta la larghezza, icone sulla riga sotto (come nelle card della lista).
+            Text(player.nome, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            if (player.star || player.visionato || player.visionatoVideo || player.scouting) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) { PlayerFlagIcons(player) }
             }
             val flag = flagEmojiFor(player.nazione)
             val ruoloIt = translateRole(player.ruolo, sport)

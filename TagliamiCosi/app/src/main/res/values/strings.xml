@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tagliami Così!. © Roberto Di Flumeri -->
+<resources>
+    <string name="app_name">Tagliami Così!</string>
+    <string name="no_app">Nessuna app per aprire questo collegamento</string>
+    <string name="file_ok">Foto salvata</string>
+    <string name="file_ko">Non sono riuscito a salvare la foto</string>
+    <string name="share_title">Condividi il tuo look</string>
+</resources>

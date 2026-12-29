@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Balloon!. © Roberto Di Flumeri -->
+<resources>
+    <color name="page_bg">#FFC62B</color>
+    <color name="icon_bg">#FFFFFF</color>
+    <style name="Theme.Balloon" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/page_bg</item>
+        <item name="android:colorAccent">#DC2230</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

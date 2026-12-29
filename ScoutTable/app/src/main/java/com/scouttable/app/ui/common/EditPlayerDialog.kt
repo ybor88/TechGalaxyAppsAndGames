@@ -92,6 +92,7 @@ fun EditPlayerDialog(
     var proballersUrl by remember { mutableStateOf(player?.proballersUrl ?: "") }
     var visionato by remember { mutableStateOf(player?.visionato ?: false) }
     var star by remember { mutableStateOf(player?.star ?: false) }
+    var visionatoVideo by remember { mutableStateOf(player?.visionatoVideo ?: false) }
     var scouting by remember { mutableStateOf(player?.scouting ?: false) }
     // Nazionale: comuni a entrambi gli sport (presenze/punteggio), il resto specifico.
     var presenzeNazionale by remember { mutableStateOf(player?.presenzeNazionale?.takeIf { it != 0 }?.toString() ?: "") }
@@ -574,7 +575,14 @@ fun EditPlayerDialog(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Checkbox(checked = visionato, onCheckedChange = { visionato = it })
-                    Text(tr("Scouted live", "Visionato dal vivo"))
+                    Text(tr("Scouted live 👁", "Visionato dal vivo 👁"))
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(top = 4.dp).clickable { visionatoVideo = !visionatoVideo },
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Checkbox(checked = visionatoVideo, onCheckedChange = { visionatoVideo = it })
+                    Text(tr("Scouted on video 🎬", "Visionato in video 🎬"))
                 }
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(top = 4.dp).clickable { star = !star },
@@ -648,6 +656,7 @@ fun EditPlayerDialog(
                                 secondLogoPath = secondLogoPath.trim().ifBlank { null },
                                 proballersUrl = proballersUrl.trim().ifBlank { null },
                                 visionato = visionato,
+                                visionatoVideo = visionatoVideo,
                                 star = star,
                                 scouting = scouting,
                                 presenzeNazionale = presenzeNazionale.toIntOrNull() ?: 0,

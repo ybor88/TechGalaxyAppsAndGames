@@ -295,6 +295,8 @@ object PlayerDuplicates {
             star = group.players.any { it.star },
             scouting = group.players.any { it.scouting },
             visionato = group.players.any { it.visionato },
+            visionatoVideo = group.players.any { it.visionatoVideo },
+            aspetto = k.aspetto ?: group.players.firstNotNullOfOrNull { it.aspetto },
         )
     }
 }
