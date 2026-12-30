@@ -1,0 +1,4 @@
+trova.onnx  PP-OCRv3 mobile det        leggi.onnx  latin PP-OCRv5 mobile rec
+PaddleOCR (c) PaddlePaddle Authors - Apache License 2.0 - https://github.com/PaddlePaddle/PaddleOCR
+Conversione ONNX: https://huggingface.co/monkt/paddleocr-onnx (Apache License 2.0)
+ONNX Runtime (c) Microsoft Corporation - MIT License - https://github.com/microsoft/onnxruntime

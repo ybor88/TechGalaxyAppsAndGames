@@ -208,6 +208,12 @@ class ParserCedolinoTest {
         assertEquals("Quadro", ParserCedolino.trovaLivello(listOf("livello: quadro")))
     }
 
+    @Test fun tipoContrattoLettoMale() {
+        assertEquals("Tempo indeterminato", ParserCedolino.trovaTipoContratto("Tipo Contnatio  Tempo indctemminato  Sadenza T.D."))
+        assertEquals("Tempo indeterminato", ParserCedolino.trovaTipoContratto("Tempo in determinato"))
+        assertEquals("Tempo determinato", ParserCedolino.trovaTipoContratto("Tempo determinato  Scadenza T.D. 31/12/2026"))
+        assertEquals("Tempo determinato", ParserCedolino.trovaTipoContratto("Rapporto: T.D."))
+    }
     @Test fun apprendistato() = assertEquals("Apprendistato", ParserCedolino.trovaTipoContratto("contratto di apprendistato professionalizzante"))
 
     @Test fun ferieEtichetteEsplicite() {

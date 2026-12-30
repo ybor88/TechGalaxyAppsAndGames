@@ -43,7 +43,7 @@ consenti "installa app sconosciute".
 
 1. **PDF**: PdfBox estrae ogni parola con la sua posizione (anche con password). Se il PDF è una scansione, o il testo
    riconosce poche voci, le pagine vengono disegnate e lette con l'OCR; si tiene la lettura migliore.
-2. **Foto**: OCR con ML Kit (modello incluso nell'APK, funziona offline). Le foto storte o girate vengono raddrizzate,
+2. **Foto**: OCR con PP-OCR su ONNX Runtime (modelli inclusi nell'APK, funziona offline). Le foto storte o girate vengono raddrizzate,
    quelle piccole ingrandite, quelle sbiadite rilette con più contrasto.
 3. **Riconoscimento**: `dominio/LettoreGriglia.kt` legge i moduli a caselle (etichetta sopra, valore sotto), le tabelle
    ferie/permessi anche girate, i progressivi dell'anno (che ignora), e controlla che competenze − trattenute = netto.
@@ -70,8 +70,8 @@ app/src/main/java/com/payrecap/app/
 │   ├── Analisi.kt           confronti, avvisi, stima IRPEF
 │   ├── LettoreGriglia.kt    lettura per posizione: caselle, tabelle, conti
 │   └── Esempi.kt            cedolini di esempio (dati fittizi)
-├── dati/                    Room, preferenze, estrazione testo (PdfBox + ML Kit)
+├── dati/                    Room, preferenze, estrazione testo (PdfBox + PP-OCR)
 └── ui/                      Jetpack Compose: Riepilogo, Storico, Impostazioni, Revisione
 ```
 
-Tecnologie: Kotlin, Jetpack Compose, Material 3, Room, PdfBox-Android, ML Kit Text Recognition. minSdk 26.
+Tecnologie: Kotlin, Jetpack Compose, Material 3, Room, PdfBox-Android, ONNX Runtime + PP-OCR (Apache 2.0). minSdk 26.

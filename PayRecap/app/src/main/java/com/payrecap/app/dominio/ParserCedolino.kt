@@ -19,7 +19,10 @@ object ParserCedolino {
         val campiRiconosciuti: Int,
         val campiTotali: Int,
         val campiMancanti: List<String>,
+        /** Voci che in una mensilità aggiuntiva non ci sono: verificate, non mancanti. */
+        val campiNonDovuti: List<String> = emptyList(),
         val periodoTrovato: Boolean,
+        val quadra: Boolean = false,
         /** Quanto ci si può fidare: serve a scegliere tra più letture dello stesso documento. */
         val punti: Int = 0,
     )
@@ -123,7 +126,7 @@ object ParserCedolino {
             addizionaleComunale = positivo(g.comunale) ?: importo(righe, L_ADD_COM, ESCLUDI_IMPORTI + listOf("imponib", "residu", "da trattenere"), somma = true),
             contributiPrevidenziali = positivo(g.contributi) ?: importo(righe, L_CONTRIBUTI, ESCLUDI_IMPORTI + listOf("imponib", "azienda", "ditta", "c/az", "contributiv")),
             tipoContratto = trovaTipoContratto(righe.joinToString(" ")),
-            ccnl = trovaCcnl(originali, righe)?.takeIf { g.contratto == null } ?: g.contratto?.take(60)?.replace(Regex("[NM]ETAL[NM]EC"), "METALMEC") ?: trovaSettore(righe),
+            ccnl = trovaCcnl(originali, righe)?.takeIf { g.contratto == null } ?: g.contratto?.let(::nomeContratto) ?: trovaSettore(righe),
             livello = g.livello?.let { trovaLivello(listOf("livello $it".lowercase())) } ?: trovaLivello(righe),
             scadenza = trovaScadenza(righe + listOfNotNull(g.scadenza?.let { "scadenza contratto $it" }), sotto = pezzi.isEmpty()),
             ferieMaturate = ferie.maturati,
@@ -158,7 +161,7 @@ object ParserCedolino {
             tipoContratto = x.tipoContratto ?: y.tipoContratto, ccnl = x.ccnl ?: y.ccnl, livello = x.livello ?: y.livello, scadenza = x.scadenza ?: y.scadenza,
             ferieMaturate = ferie.ferieMaturate, ferieGodute = ferie.ferieGodute, ferieResidue = ferie.ferieResidue, unitaFerie = ferie.unitaFerie,
             rolMaturati = rol.rolMaturati, rolGoduti = rol.rolGoduti, rolResidui = rol.rolResidui, unitaRol = rol.unitaRol,
-        ), a.periodoTrovato || b.periodoTrovato, false)
+        ), a.periodoTrovato || b.periodoTrovato, a.quadra)
     }
 
     private fun risultato(c: Cedolino, periodoTrovato: Boolean, quadra: Boolean): Risultato {
@@ -169,11 +172,12 @@ object ParserCedolino {
             tr("Contributions", "Contributi") to c.contributiPrevidenziali, tr("Contract type", "Tipo di contratto") to c.tipoContratto, "CCNL" to c.ccnl,
             tr("Level", "Livello") to c.livello, tr("Holidays", "Ferie") to (c.ferieResidue ?: c.ferieMaturate), "ROL" to (c.rolResidui ?: c.rolMaturati),
         )
-            // sulla tredicesima e sulla quattordicesima le addizionali non si trattengono: se non ci sono non "mancano"
-            .filterIndexed { i, v -> !(c.aggiuntiva && v.second == null && i in 3..4) }
+        // sulla tredicesima e sulla quattordicesima le addizionali non si trattengono: il campo è verificato, non mancante
+        val nonDovuti = controlli.filterIndexed { i, v -> c.aggiuntiva && v.second == null && i in 3..4 }.map { it.first }
+        val mancanti = controlli.filter { it.second == null && it.first !in nonDovuti }.map { it.first }
         val conti = c.lordo != null && c.netto != null && c.lordo > c.netto
-        val mancanti = controlli.filter { it.second == null }.map { it.first }
-        return Risultato(c, controlli.size - mancanti.size, controlli.size, mancanti, periodoTrovato, (controlli.size - mancanti.size) + (if (periodoTrovato) 2 else 0) + (if (conti) 3 else 0) + (if (quadra) 5 else 0))
+        return Risultato(c, controlli.size - mancanti.size, controlli.size, mancanti, nonDovuti, periodoTrovato, quadra,
+            controlli.size - mancanti.size - nonDovuti.size + (if (periodoTrovato) 2 else 0) + (if (conti) 3 else 0) + (if (quadra) 5 else 0))
     }
 
     /** Le trattenute sono stampate a volte con il segno meno: nell'app sono sempre positive. */
@@ -378,9 +382,9 @@ object ParserCedolino {
     // ---------------------------------------------------------------- contratto
 
     fun trovaTipoContratto(testo: String): String? {
-        val t = testo.lowercase()
+        val t = testo.lowercase().replace(Regex("""\S*adenza\s+t\.?\s?d\.?"""), " ") // «Scadenza T.D.» è un'etichetta vuota
         val base = when {
-            t.contains("indeterminato") || Regex("""\b(t\.?\s?indet\b|tempo indet|t\.\s?ind\.|indeterm)""").containsMatchIn(t) -> "Tempo indeterminato"
+            t.contains("indeterminato") || Regex("""\b(t\.?\s?indet\b|tempo indet|t\.\s?ind\.|indeterm)""").containsMatchIn(t) || Regex("""(^|[^a-zà-ù])([il1|!]\s?n|n|[il1|!])\s?determ""").containsMatchIn(t) || Regex("""tempo\s?[il1]n[dclo][a-z0-9]{5,11}""").containsMatchIn(t) -> "Tempo indeterminato"
             Regex("""(tempo determinato|t\.\s?determinato|t\.d\.|a termine|tempo det\b|t\.?\s?det\b|\bdeterminato\b)""").containsMatchIn(t) -> "Tempo determinato"
             t.contains("apprendist") -> "Apprendistato"
             t.contains("somministra") -> "Somministrazione"
@@ -412,6 +416,11 @@ object ParserCedolino {
     }
 
     /** Senza la sigla CCNL: solo se la riga parla di contratto e nomina un settore conosciuto. */
+    /** Il nome del contratto senza gli errori più comuni dell'OCR. */
+    private fun nomeContratto(s: String): String = s.take(60).replace(Regex("[NM]ETAL[NM]EC"), "METALMEC")
+        .replace(Regex("(?i)\\b(?!metalmeccanic[aio]\\b|metalmeccaniche\\b)m[ea]ta[il1]m[ea][ceg]{1,2}an\\w*")) { if (it.value == it.value.uppercase()) "METALMECCANICI" else "Metalmeccanici" }
+        .replace(Regex("\\s*[=–]\\s*"), " - ").replace(Regex("(?i)\\s+c?nel\\b.*$"), "").trim(' ', '-', ':', ',')
+
     private fun trovaSettore(righe: List<String>): String? {
         val settori = linkedMapOf(
             "metalmecc" to "Metalmeccanici", "commercio" to "Commercio", "terziario" to "Terziario", "pubblici esercizi" to "Pubblici esercizi", "turismo" to "Turismo",

@@ -12,7 +12,8 @@ export function forzaCalcio(sq, T) {
   const G = T.titolari.map((i) => sq.giocatori[i]), g11 = som(G, (g) => g.g90), att = clamp(((sq.gf * .55 + g11 * .45) || 1) / MEDIA_GOL, .4, 2.6) ** .8, gs = sq.gs ?? MEDIA_GOL / att ** .5, dif = clamp(gs / MEDIA_GOL, .35, 2.4) ** .8;
   return { att, dif, controllo: (att / dif) ** .5 };
 }
-export function simulaCalcio(A, B, seme) {
+/** opz.secca: gara a eliminazione diretta, con supplementari e rigori se serve. */
+export function simulaCalcio(A, B, seme, opz = {}) {
   const r = caso(seme), sq = [A, B], T = [undici(A), undici(B)], F = [forzaCalcio(A, T[0]), forzaCalcio(B, T[1])], lam = [0, 1].map((i) => clamp(MEDIA_GOL * F[i].att * F[1 - i].dif, .2, 5.2)), poss = clamp(F[0].controllo / (F[0].controllo + F[1].controllo), .33, .67);
   const campo = T.map((t) => t.titolari.slice()), pan = T.map((t) => t.panchina.slice()), g = (s, i) => sq[s].giocatori[i], ev = [], P = [0, 0], recuperi = [1 + r.int(3), 2 + r.int(4)], fasi = 146;
   const stat = [0, 1].map(() => ({ tiri: 0, porta: 0, angoli: 0, falli: 0, gialli: 0, rossi: 0, fuorigioco: 0, passaggi: 0, possesso: 0 })), perG = [{}, {}], di = (s, i) => (perG[s][i] ??= { gol: 0, assist: 0, tiri: 0, parate: 0, giallo: 0, rosso: 0, min: 0 });
@@ -25,7 +26,7 @@ export function simulaCalcio(A, B, seme) {
   ev.push({ tipo: 'inizio', t: 0, sq: 0, P: [0, 0] });
   while (true) {
     while (cambi.length && cambi[0].t <= t) { const c = cambi.shift(), s = c.s; if (!pan[s].length) continue; const esce = r.scegli(sulCampo(s), (i) => 1 + (perG[s][i]?.giallo ? 1.5 : 0) + (g(s, i).ruolo === 'A' ? .6 : 0)); if (esce == null) continue; const ru = g(s, esce).ruolo, entra = r.scegli(pan[s], (i) => (g(s, i).ruolo === ru ? 6 : 1) * (g(s, i).min + 200)); pan[s].splice(pan[s].indexOf(entra), 1); campo[s][campo[s].indexOf(esce)] = entra; ev.push({ tipo: 'cambio', t, sq: s, esce, entra, P: P.slice() }); }
-    const s = palla, o = 1 - s, dur = r.tra(22, 62) * (inizio === 'corner' ? .6 : 1) * (inizio === 'rigore' ? .7 : 1), e = { tipo: 'azione', t, dur, sq: s, inizio, x0, lato, passaggi: 0 };
+    const s = palla, o = 1 - s, dur = r.tra(22, 62) * (inizio === 'corner' ? .6 : 1) * (inizio === 'rigore' ? .7 : 1), e = { tipo: 'azione', t, dur, sq: s, inizio, x0, lato, passaggi: 0, tempo };
     let pTiro = tiriAttesi[s] / (fasi * quota[s]) * (tempo === 2 && P[s] < P[o] && t > 75 * 60 ? 1.35 : 1) * (campo[s].length / 11) * (11 / campo[o].length); if (inizio === 'corner') pTiro = .3; if (inizio === 'punizione' && x0 > .62) pTiro *= 2; if (inizio === 'rigore') pTiro = 1; if (inizio === 'recupero' && x0 > .5) pTiro *= 1.5;
     stat[s].possesso += dur;
     if (r() < pTiro) {
@@ -53,11 +54,19 @@ export function simulaCalcio(A, B, seme) {
       e.importanza ??= 0;
     }
     stat[s].passaggi += Math.round(e.passaggi + dur / 7); lato = e.fine === 'tiro' ? 0 : inizio === 'corner' ? (r() < .5 ? -1 : 1) : e.latoF ?? 0; if (palla !== s && inizio !== 'rimessa') lato = -lato; e.poi = { palla, inizio, x0, lato }; e.P = P.slice(); ev.push(e); t += dur;
-    if (tempo === 1 && t >= fine[0] && inizio !== 'rigore') { ev.push({ tipo: 'intervallo', t: 45 * 60, P: P.slice(), rec: recuperi[0] }); tempo = 2; t = 45 * 60; palla = 1; inizio = 'calcio inizio'; x0 = .5; lato = 0; }
-    else if (tempo === 2 && t >= fine[1] && inizio !== 'rigore' && inizio !== 'corner') break;
+    if (tempo === 1 && t >= fine[0] && inizio !== 'rigore') { ev.push({ tipo: 'intervallo', t: 45 * 60, P: P.slice(), rec: recuperi[0], poi: 2 }); tempo = 2; t = 45 * 60; palla = 1; inizio = 'calcio inizio'; x0 = .5; lato = 0; }
+    else if (tempo === 2 && t >= fine[1] && inizio !== 'rigore' && inizio !== 'corner') { if (!opz.secca || P[0] !== P[1]) break; ev.push({ tipo: 'intervallo', t: 5400, P: P.slice(), poi: 3 }); tempo = 3; t = 5400; palla = r.int(2); inizio = 'calcio inizio'; x0 = .5; lato = 0; }
+    else if (tempo === 3 && t >= 6300 && inizio !== 'rigore') { ev.push({ tipo: 'intervallo', t: 6300, P: P.slice(), poi: 4 }); tempo = 4; t = 6300; palla = 1 - palla; inizio = 'calcio inizio'; x0 = .5; lato = 0; }
+    else if (tempo === 4 && t >= 7200 && inizio !== 'rigore' && inizio !== 'corner') break;
   }
-  ev.push({ tipo: 'fine', t: fine[1], P: P.slice() });
-  return { sport: 'calcio', eventi: ev, formazioni: T, punti: P, stat, perG, lam, recuperi };
+  // tiri di rigore: cinque a testa, poi a oltranza; si ferma quando il risultato è deciso
+  let R = null; if (opz.secca && P[0] === P[1]) {
+    R = [0, 0]; const chi = [0, 1].map((s) => campo[s].slice().sort((a, b) => (g(s, a).ruolo === 'P') - (g(s, b).ruolo === 'P') || g(s, b).g90 - g(s, a).g90)), n = [0, 0]; let s = r.int(2); ev.push({ tipo: 'intervallo', t: 7200, P: P.slice(), poi: 5 }); tempo = 5;
+    const deciso = () => { const [a, b] = R, ra = Math.max(0, 5 - n[0]), rb = Math.max(0, 5 - n[1]); return n[0] >= 5 && n[1] >= 5 ? n[0] === n[1] && a !== b : a > b + rb || b > a + ra; };
+    while (!deciso()) { const o = 1 - s, ti = chi[s][n[s] % chi[s].length], pg = clamp(.75 + (g(s, ti).g90 - .15) * .15 - (g(s, ti).ruolo === 'P' ? .12 : 0), .55, .88), u = r(), esito = u < pg ? 'gol' : u < pg + (1 - pg) * .62 ? 'parata' : u < pg + (1 - pg) * .74 ? 'palo' : 'fuori', prima = R.slice(); if (esito === 'gol') R[s]++; n[s]++; ev.push({ tipo: 'azione', serie: true, n: n[s], t: 7200, dur: 20, tempo: 5, sq: s, inizio: 'rigore', fine: 'tiro', modo: 'rigore', x0: .895, lato: 0, passaggi: 0, tiratore: ti, assist: null, cross: false, dist: 11, latoTiro: 0, esito, mira: [r.tra(-1, 1), r()], deviata: true, portiere: portiere(o), importanza: 9, P: P.slice(), R0: prima, R: R.slice(), poi: { palla: o, inizio: 'rigore', x0: .895, lato: 0 } }); s = o; }
+  }
+  const v = R || P; ev.push({ tipo: 'fine', t: tempo > 2 ? 7200 : fine[1], P: P.slice(), R });
+  return { sport: 'calcio', eventi: ev, formazioni: T, punti: P, rigori: R, supplementari: tempo > 2, vince: v[0] === v[1] ? -1 : v[0] > v[1] ? 0 : 1, stat, perG, lam, recuperi };
 }
 
 // ================================================================ BASKET
@@ -104,11 +113,11 @@ export function simulaBasket(A, B, seme) {
     else if (campo.some((c, z) => c.some((i) => (perG[z][i]?.falli || 0) >= (Q >= 720 ? 6 : 5)))) { const c = cambia(); if (c.length) ev.push({ tipo: 'cambio', t: e.t + dur, q, clock, cambi: c, campo: campo.map((x) => x.slice()), P: P.slice() }); }
   }
   ev.push({ tipo: 'fine', t: (q - 1) * Q + Q, q, clock: 0, P: P.slice() });
-  return { sport: 'basket', eventi: ev, quintetti: inizioC, punti: P, stat, perG, Q, passo };
+  return { sport: 'basket', eventi: ev, quintetti: inizioC, punti: P, rigori: null, supplementari: q > 4, vince: P[0] > P[1] ? 0 : 1, stat, perG, Q, passo };
 }
 
 /** Le azioni da mostrare: tutte, oppure solo le più importanti (gol, parate e pali; schiacciate, stoppate, triple e finale punto a punto). */
 export function salienti(p) {
-  const n = p.sport === 'calcio' ? 16 : 26, a = p.eventi.map((e, i) => ({ e, i })).filter((x) => x.e.tipo === 'azione' && x.e.importanza > 1.2), sempre = a.filter((x) => (p.sport === 'calcio' ? x.e.importanza >= 7 : x.e.importanza >= 9.5)).slice(-n), altri = a.filter((x) => !sempre.includes(x)).sort((x, y) => y.e.importanza - x.e.importanza).slice(0, Math.max(0, n - sempre.length));
-  const s = new Set([...sempre, ...altri].map((x) => x.i)); p.eventi.forEach((e, i) => { if (e.tipo !== 'azione' && e.tipo !== 'cambio') s.add(i); }); return [...s].sort((x, y) => x - y);
+  const n = p.sport === 'calcio' ? 16 : 26, a = p.eventi.map((e, i) => ({ e, i })).filter((x) => x.e.tipo === 'azione' && !x.e.serie && x.e.importanza > 1.2), sempre = a.filter((x) => (p.sport === 'calcio' ? x.e.importanza >= 7 : x.e.importanza >= 9.5)).slice(-n), altri = a.filter((x) => !sempre.includes(x)).sort((x, y) => y.e.importanza - x.e.importanza).slice(0, Math.max(0, n - sempre.length));
+  const s = new Set([...sempre, ...altri].map((x) => x.i)); p.eventi.forEach((e, i) => { if (e.serie || e.tipo !== 'azione' && e.tipo !== 'cambio') s.add(i); }); return [...s].sort((x, y) => x - y);
 }

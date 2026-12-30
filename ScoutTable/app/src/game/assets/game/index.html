@@ -4,9 +4,9 @@
 <link rel="stylesheet" href="../avatar/avatar.css"><link rel="stylesheet" href="gioco.css"></head>
 <body class="casa"><main id="casa"></main>
 <section id="campo" aria-label="Partita"><canvas id="gl"></canvas><div id="taglio"></div>
-<div id="tab"><i id="ca"></i><b id="na"></b><strong id="pa">0</strong><strong id="pb">0</strong><b id="nb"></b><i id="cb"></i><span id="tempo">00:00</span></div>
+<div id="tab"><i id="ca"></i><b id="na"></b><strong id="pa">0</strong><strong id="pb">0</strong><b id="nb"></b><i id="cb"></i><span id="tempo">00:00</span></div><div id="linea" aria-hidden="true"></div><div id="serie" hidden></div><div id="stat" hidden></div>
 <div id="rep">REPLAY</div><div id="porta"></div><div id="dice" aria-live="polite"></div><div id="grande"></div><div id="presenta"></div>
-<div id="com"><button id="vel" aria-label="Velocità">1x</button><button id="salta" aria-label="Prossima azione">»</button><button id="pau" aria-label="Pausa">II</button></div>
-<div id="menu" hidden><div class="pan"><h2>Pausa</h2><p>Puoi uscire quando vuoi: la partita resta sospesa e la riprendi dalla schermata iniziale.</p><button class="pri" id="cont">Continua</button><button class="sec" id="aud"></button><button class="sec" id="esci">Esci e riprendi dopo</button></div></div>
-<div id="referto" hidden></div><div id="car"><b id="sigla"></b><span id="cosa"></span><div id="barra"><i></i></div></div></section>
+<div id="com"><button id="dati" aria-label="Statistiche dal vivo"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M4 13h4v7H4zm6-9h4v16h-4zm6 5h4v11h-4z"/></svg></button><button id="cam" aria-label="Cambia telecamera"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M4 6h10a2 2 0 0 1 2 2v2.500l5-3v9l-5-3V16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/></svg></button><button id="vel" aria-label="Velocità">1x</button><button id="salta" aria-label="Prossima azione">»</button><button id="pau" aria-label="Pausa">II</button></div>
+<div id="menu" hidden><div class="pan"><h2>Pausa</h2><p>Puoi uscire quando vuoi: la partita resta sospesa e la riprendi dalla schermata iniziale.</p><button class="pri" id="cont">Continua</button><button class="sec" id="risult">Vai al risultato finale</button><button class="sec" id="aud"></button><button class="sec" id="esci">Esci e riprendi dopo</button></div></div>
+<div id="referto" hidden></div><div id="car"><small id="gara"></small><b id="sigla"></b><span id="cosa"></span><div id="barra"><i></i></div></div></section>
 <div id="foglio" hidden></div><div id="avviso" role="status"></div><script type="module" src="gioco.js"></script></body></html>

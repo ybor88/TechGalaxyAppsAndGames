@@ -36,6 +36,7 @@ sealed class StatoCaricamento {
         val mancanti: List<String>,
         val metodo: String?,
         val nuovo: Boolean,
+        val nonDovuti: List<String> = emptyList(),
     ) : StatoCaricamento()
     data class Errore(val messaggio: String) : StatoCaricamento()
 }
@@ -95,7 +96,7 @@ class PayRecapViewModel(app: Application) : AndroidViewModel(app) {
         val oggi = LocalDate.now()
         fun leggi(t: String, p: List<Pezzo>) = ParserCedolino.analizza(t, oggi.year, oggi.monthValue, nomeFile, p)
         val r = altre.fold(leggi(testo, pezzi)) { a, (t, p) -> if (a.campiMancanti.isEmpty()) a else ParserCedolino.completa(a, leggi(t, p)) }
-        _caricamento.value = StatoCaricamento.Revisione(r.cedolino, r.campiRiconosciuti, r.campiTotali, r.campiMancanti, metodo, nuovo = true)
+        _caricamento.value = StatoCaricamento.Revisione(r.cedolino, r.campiRiconosciuti, r.campiTotali, r.campiMancanti, metodo, nuovo = true, nonDovuti = r.campiNonDovuti)
     }
 
     /** Apre la revisione sul cedolino di esempio di novembre (demo e screenshot). */

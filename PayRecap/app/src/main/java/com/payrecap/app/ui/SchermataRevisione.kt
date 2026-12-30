@@ -112,6 +112,7 @@ fun SchermataRevisione(stato: StatoCaricamento.Revisione, onAnnulla: () -> Unit,
                         BarraProgresso(stato.riconosciuti / stato.totali.toFloat(), Colori.Blu, Modifier.fillMaxWidth().padding(vertical = 8.dp))
                         Text(
                             (stato.metodo?.let { tr("Reading: $it. ", "Lettura: $it. ") } ?: "") +
+                                (if (stato.nonDovuti.isEmpty()) "" else tr("${stato.nonDovuti.joinToString(", ")}: not in this extra month's payslip, so left empty. ", "${stato.nonDovuti.joinToString(", ")}: in questa mensilità aggiuntiva non ci sono, quindi restano vuote. ")) +
                                 if (stato.mancanti.isEmpty()) tr("Check the values before saving anyway.", "Controlla comunque i valori prima di salvare.")
                                 else tr("Not found: ${stato.mancanti.joinToString(", ")}. You can fill them in by hand if they're in the payslip.", "Non trovati: ${stato.mancanti.joinToString(", ")}. Puoi completarli a mano se presenti nel cedolino.") +
                                     if (stato.mancanti.size >= 4 && stato.metodo?.contains("OCR") == true) tr(" The image may be too small or blurry: the original PDF reads better.", " L'immagine forse è piccola o sfocata: con il PDF originale si legge meglio.") else "",

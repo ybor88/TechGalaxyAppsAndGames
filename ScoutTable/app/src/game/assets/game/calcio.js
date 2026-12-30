@@ -8,7 +8,7 @@ const LX = CALCIO.L / 2, LZ = CALCIO.W / 2, PZ = CALCIO.PW / 2, PH = CALCIO.PH;
 
 export class PartitaCalcio extends Vista {
   constructor(o) { super(o); this.tempo = 1; this.poss = 0; this.linee = [LX, LX]; this.r = Math.random; this.vento = 0; }
-  dir(s) { return (s === 0 ? 1 : -1) * (this.tempo === 2 ? -1 : 1); }
+  dir(s) { return this.serie != null ? (s === this.serie ? 1 : -1) : (s === 0 ? 1 : -1) * (this.tempo % 2 ? 1 : -1); }
   portiereDi(s) { return this.di(s).find((G) => G.riga === 'P') || this.di(s)[0]; }
   /** Ricalcola i posti in campo: righe P, D, C, A con chi c'è davvero (dopo cambi ed espulsioni). */
   schiera() { for (const s of [0, 1]) for (const r of ['D', 'C', 'A']) { const l = this.di(s).filter((G) => G.riga === r).sort((a, b) => a.posto - b.posto); l.forEach((G, j) => { const n = l.length; G.lz = n < 2 ? 0 : (j - (n - 1) / 2) / ((n - 1) / 2); G.lato = Math.abs(G.lz) > .9 && n > 3; G.nr = n; }); } }
@@ -27,16 +27,28 @@ export class PartitaCalcio extends Vista {
   pensa(dt) {
     const p = this.p; for (const s of [0, 1]) { // linea del fuorigioco vista da chi attacca
       const d = this.dir(s), l = this.di(1 - s).map((G) => G.pos.x * d).sort((a, b) => b - a); this.linee[s] = Math.max(0, l[1] ?? 0); }
-    let press = null, best = 99; if (this.pressa !== false) for (const G of this.di(1 - this.poss)) { if (G.riga === 'P' || G.ord) continue; const d = dist(G.pos, p) - (G === this.pre ? 2 : 0); if (d < best) { best = d; press = G; } } this.pre = press;
+    if (this.t > (this.corse || 0) && this.pressa !== false) { this.corse = this.t + 1.6 + this.r() * 1.6; this.inserisci(); }
+    let press = null, best = 99; if (this.pressa !== false) for (const G of this.di(1 - this.poss)) { if (G.riga === 'P' || G.ord) continue; const d = dist(G.pos, p) - (G === this.pre ? 2 : 0); if (d < best) { best = d; press = G; } } this.pre = press; let cop = null, bc = 99; if (press) for (const G of this.di(1 - this.poss)) { if (G === press || G.riga === 'P' || G.riga === 'A' || G.ord) continue; const c = dist(G.pos, p); if (c < bc) { bc = c; cop = G; } }
     for (const G of this.g) {
-      if (G.ord) { G.meta = null; continue; } const att = G.s === this.poss, d = this.dir(G.s), o = this.metaDi(G, p.x * d, p.z * d, att, G.m0 ??= {}); let v;
-      if (G === press && best < 26) { const c = this.portatore ? this.portatore.pos : p, gx = -LX * d, l = Math.hypot(gx - c.x, c.z) || 1, k = best < 5 ? 1.9 : .8; o.x = c.x + (gx - c.x) / l * k; o.z = c.z - c.z / l * k; v = best < 3.5 ? 3.6 : 6.2; }
+      if (G.ord) { G.meta = null; continue; } if (G.sviato > this.t) { G.meta = null; G.vx *= .94; G.vz *= .94; continue; } const att = G.s === this.poss, d = this.dir(G.s), o = this.metaDi(G, p.x * d, p.z * d, att, G.m0 ??= {}); let v;
+      if (G === press && best < 26) { const c = this.portatore ? this.portatore.pos : p, gx = -LX * d, l = Math.hypot(gx - c.x, c.z) || 1, k = best < 6 ? 1.75 : .8; o.x = c.x + (gx - c.x) / l * k; o.z = c.z - c.z / l * k; const cv = this.portatore ? this.portatore.speed : 0; v = best < 3.2 ? Math.max(2.6, cv + .6) : 6.6; }
+      else if (G === cop && bc < 18) { const gx = -LX * d, l = Math.hypot(gx - p.x, p.z) || 1, k = clamp(l * .22, 3.5, 6.5); o.x = lerp(o.x, p.x + (gx - p.x) / l * k, .6); o.z = lerp(o.z, p.z - p.z / l * k, .6); } // seconda linea: copre chi pressa
+      else if (att && G.scatto > this.t) { o.x = Math.min(G.scattoX * d, Math.max(this.linee[G.s] - .4, p.x * d)) * d; o.z = G.scattoZ; v = 7; }
       else if (!att && G.riga !== 'P' && G.riga !== 'A') { let m = null, b = 10; for (const Q of this.g) if (Q.s !== G.s && Q.riga !== 'P' && Q !== this.portatore) { const q = Math.hypot(Q.pos.x - o.x, Q.pos.z - o.z) + (Q.riga === 'A' ? -2 : 0); if (q < b) { b = q; m = Q; } } if (m) { const gx = -LX * d, l = Math.hypot(gx - m.pos.x, m.pos.z) || 1; o.x = lerp(o.x, m.pos.x + (gx - m.pos.x) / l * 1.8, .62); o.z = lerp(o.z, m.pos.z - m.pos.z / l * 1.8, .62); } }
       const D = Math.hypot(o.x - G.pos.x, o.z - G.pos.z); if (v == null) { G.passoV = lerp(G.passoV || 2, D > 13 ? 6.4 : D > 7 ? 4.8 : D > 2.6 ? 3 : 1.5, Math.min(1, dt * 3)); v = G.passoV; if (D < .9 && G.speed < .5) { G.meta = null; G.vx *= .9; G.vz *= .9; G.posa !== (G.riga === 'P' ? 'portiere' : null) && this.guardia(G, p); continue; } }
-      G.meta = G.meta && G.meta !== o ? o : o; o.v = v; o.acc = 7; o.guarda = null; this.guardia(G, p);
+      G.meta = G.meta && G.meta !== o ? o : o; o.v = v; o.acc = 7.5; o.guarda = null; this.guardia(G, p);
     }
   }
-  guardia(G, p) { if (G.riga === 'P') { const v = this.dir(G.s) * p.x < -8 && this.b.G !== G ? 'portiere' : this.b.G === G ? 'tiene' : null; if (!G.fissa) G.stile(v); } else if (!G.fissa) G.stile(G === this.pre && dist(G.pos, p) < 4 ? 'difendeB' : null); }
+  /** Inserimenti: la punta attacca lo spazio dietro la linea, il terzino si sovrappone, il centrocampista accompagna. */
+  inserisci() {
+    const s = this.poss, d = this.dir(s), p = this.p, L = this.di(s).filter((G) => G.riga !== 'P' && G !== this.portatore && !G.ord && !(G.scatto > this.t)); if (!L.length || p.x * d < -25) return;
+    const q = this.r(), G = q < .4 ? L.find((x) => x.riga === 'A' && this.r() < .6) : q < .7 ? L.find((x) => x.lato && x.riga === 'D' && x.pos.z * p.z > 0) : L.find((x) => x.riga === 'C' && this.r() < .5); if (!G) return;
+    G.scatto = this.t + 1.8 + this.r() * 1.2; G.scattoX = G.riga === 'D' ? Math.max(G.pos.x, p.x + d * 9) : G.pos.x + d * (10 + this.r() * 8); if (d < 0 && G.riga === 'D') G.scattoX = Math.min(G.pos.x, p.x - 9); G.scattoX = clamp(G.scattoX, -LX + 4, LX - 4); G.scattoZ = G.riga === 'D' ? Math.sign(G.pos.z || 1) * (LZ - 4) : clamp(G.pos.z * (this.r() < .5 ? .55 : 1.15), -LZ + 4, LZ - 4);
+  }
+  guardia(G, p) {
+    if (G.fissa) return; if (G.riga === 'P') { G.stile(this.dir(G.s) * p.x < -8 && this.b.G !== G ? 'portiere' : this.b.G === G ? 'tiene' : null); return; }
+    const l = dist(G.pos, p); G.stile(G.s !== this.poss && l < 7 && this.portatore && (G === this.pre || l < 4) ? 'accompagna' : null);
+  }
 
   // ---------- tecnica ----------
   punto(s, X, Z) { const d = this.dir(s); return { x: X * d, z: Z * d }; }
@@ -46,22 +58,34 @@ export class PartitaCalcio extends Vista {
     let D = Math.hypot(pt.x - this.p.x, pt.z - this.p.z), T = o.alto ? clamp(D / 17, .95, 2.3) : clamp(D / 16.5, .32, 1.9); const vb = 7.4, L = Math.hypot(pt.x - b.pos.x, pt.z - b.pos.z), arr = vb * (T + .35); if (L > arr) pt = { x: b.pos.x + (pt.x - b.pos.x) * arr / L, z: b.pos.z + (pt.z - b.pos.z) * arr / L };
     D = Math.hypot(pt.x - this.p.x, pt.z - this.p.z); T = o.alto ? clamp(D / 17, .95, 2.3) : clamp(D / 16.5, .32, 1.9); this.ordine(a, a.pos.x + (pt.x - a.pos.x) / (D || 1) * 1.6, a.pos.z + (pt.z - a.pos.z) / (D || 1) * 1.6, 2.2, pt); this.ordine(b, pt.x, pt.z, Math.min(vb, Math.hypot(pt.x - b.pos.x, pt.z - b.pos.z) / (T + .3) + .8), this.p, 11);
     if (!o.fermo) { const giro = () => Math.abs(((Math.atan2(pt.x - a.pos.x, pt.z - a.pos.z) - a.yaw + Math.PI * 3) % TAU) - Math.PI) < .7; yield* this.finche(giro, .45); }
-    const v = o.alto ? GESTI.tira : GESTI.passa, l = a.fai(o.alto ? 'tira' : 'passa', { corre: 1, v: o.alto ? 1.15 : 1.1 }); yield* this.asp(l); this.suona('calcio', o.alto ? .8 : .45); const y = o.y ?? this.rp; this.volo(pt.x, y, pt.z, T, o.alto ? clamp(9.8 * T * T / 8, 1, 6) : 0, { terra: !o.alto, curva: o.alto ? (o.curva ?? 0) : 0 }); a.ord = null;
-    if (o.intanto) o.intanto(T, pt); if (o.volo) return T; yield* this.asp(Math.max(0, T - .14)); if (!b.gesto && !o.niente) b.fai('stop', { corre: 1 }); yield* this.finche(() => this.b.tipo !== 'volo', 1); yield* this.finche(() => { if (dist(b.pos, this.p) < 1.1) return true; this.ordine(b, this.p.x, this.p.z, 7, this.p, 13); return false; }, 2.2); this.poss = b.s; this.porta(b); this.nome(b); return T;
+    const v = o.alto ? GESTI.tira : GESTI.passa, l = a.fai(o.alto ? 'tira' : 'passa', { corre: 1, v: o.alto ? 1.15 : 1.1 }); yield* this.asp(l); this.suona('calcio', o.alto ? .8 : .45); const y = o.y ?? (o.alto && b.s === a.s ? .5 : this.rp); this.volo(pt.x, y, pt.z, T, o.alto ? clamp(9.8 * T * T / 8, 1, 6) : 0, { terra: !o.alto, curva: o.alto ? (o.curva ?? 0) : 0 }); a.ord = null; if (!o.fermo && a.riga !== 'P' && b.s === a.s) { const d = this.dir(a.s); a.scatto = this.t + 1.3 + this.r(); a.scattoX = clamp(a.pos.x + d * (7 + this.r() * 5), -LX + 4, LX - 4); a.scattoZ = lerp(a.pos.z, pt.z, .15); }
+    if (o.intanto) o.intanto(T, pt); if (o.volo) return T; yield* this.asp(Math.max(0, T - .14)); if (!b.gesto && !o.niente) b.fai(o.alto && this.r() < .6 ? 'petto' : 'stop', { corre: 1 }); yield* this.finche(() => this.b.tipo !== 'volo', 1); yield* this.finche(() => { if (dist(b.pos, this.p) < 1.1) return true; this.ordine(b, this.p.x, this.p.z, 7, this.p, 13); return false; }, 2.2); this.poss = b.s; this.porta(b); this.nome(b); return T;
   }
   nome(G) { this.ui.porta(G ? { s: G.s, nome: G.info.nome, num: G.numero } : null); }
   /** Chi riceve: il compagno libero più vicino al punto voluto, non appena passato e non in fuorigioco. */
   ricevente(s, da, pt, no = []) { const d = this.dir(s); let m = null, b = 1e9; for (const G of this.di(s)) { if (G === da || G.riga === 'P' || no.includes(G)) continue; const l = Math.hypot(G.pos.x - pt.x, G.pos.z - pt.z), dd = dist(G.pos, da.pos); let c = l + (dd < 5 ? 8 : 0) + (dd > 34 ? (dd - 34) : 0) + (G.pos.x * d > this.linee[s] + .3 && this.p.x * d < G.pos.x * d ? 12 : 0) + this.r() * 3; for (const Q of this.di(1 - s)) if (dist(Q.pos, G.pos) < 1.6) c += 2.5; if (c < b) { b = c; m = G; } } return m; }
   /** Conduce la palla fino al punto. */
-  *conduce(G, x, z, v = 5.6, max = 4) { this.ordine(G, x, z, v, false); yield* this.finche(() => Math.hypot(G.pos.x - x, G.pos.z - z) < 1, max); }
+  *conduce(G, x, z, v = 5.6, max = 4) {
+    const t0 = this.t; let salti = 0; this.ordine(G, x, z, v, false); while (this.t - t0 < max && Math.hypot(G.pos.x - x, G.pos.z - z) >= 1) { if (!salti && this.b.G === G && Math.hypot(G.pos.x - x, G.pos.z - z) > 4.5) { const D = this.davanti(G, x - G.pos.x, z - G.pos.z, 3.2); if (D) { salti++; if (this.r() < .8) { yield* this.supera(G, D, x - G.pos.x, z - G.pos.z); this.ordine(G, x, z, v + .4, false); } } } yield; }
+  }
+
+  /** Chi porta palla affronta il difensore: doppio passo, finta di corpo o cambio di passo, poi lo salta in velocità. */
+  *supera(G, D, dx, dz) {
+    const l = Math.hypot(dx, dz) || 1, ux = dx / l, uz = dz / l, lx = uz, lz = -ux, r = (D.pos.x - G.pos.x) * lx + (D.pos.z - G.pos.z) * lz, fuori = G.pos.z + lz * 3; let lato = Math.abs(r) > .35 ? -Math.sign(r) : this.r() < .5 ? 1 : -1; if (Math.abs(G.pos.z + lz * lato * 3) > LZ - 1) lato = -lato;
+    this.ordine(G, G.pos.x + ux * 1.6, G.pos.z + uz * 1.6, 2.4, false); yield* this.asp(.22); const n = this.r() < .55 ? 'doppioPasso' : 'fintaCorpo', via = G.fai(n + (lato > 0 ? '' : '_s'), { corre: 1, v: 1.15 }); this.ordine(G, G.pos.x + ux * 1.2, G.pos.z + uz * 1.2, 2, false); yield* this.asp(via * .62);
+    if (!D.gesto && dist(D.pos, G.pos) < 3.4) { const y = D.yaw, q = Math.cos(y) * lx * -lato - Math.sin(y) * lz * -lato; D.ord = null; D.fai('sbilancia' + (q > 0 ? '' : '_s'), { corre: 1 }); D.vx = lx * -lato * 1.8; D.vz = lz * -lato * 1.8; D.sviato = this.t + .85; } yield* this.asp(via * .38); this.suona('calcio', .3);
+    this.ordine(G, G.pos.x + ux * 3.2 + lx * lato * 1.7, G.pos.z + uz * 3.2 + lz * lato * 1.7, 7.4, false, 15); yield* this.asp(.55); G.ord = null;
+  }
+  /** Il difensore più vicino davanti a chi porta palla. */
+  davanti(G, dx, dz, r = 3.6) { const l = Math.hypot(dx, dz) || 1; return this.di(1 - G.s).filter((D) => D.riga !== 'P' && !D.gesto && !D.ord && !(D.sviato > this.t) && dist(D.pos, G.pos) < r && ((D.pos.x - G.pos.x) * dx + (D.pos.z - G.pos.z) * dz) / l > .2).sort((a, b) => dist(a.pos, G.pos) - dist(b.pos, G.pos))[0]; }
 
   // ---------- tiro e portiere ----------
-  *tiro(e, g, por, testa, T0) {
+  *tiro(e, g, por, testa, alVolo) {
     const s = e.sq, d = this.dir(s), P = this.p, rig = e.modo === 'rigore', pun = e.modo === 'punizione', gx = LX * d; let y, z; const m = e.mira, q = Math.abs(m[0]) < .25 && e.esito === 'gol' && !rig ? .45 * Math.sign(m[0] || 1) : m[0];
     if (e.esito === 'gol') { z = q * (PZ - .32); y = .22 + m[1] * (rig ? 1.1 : 1.95); } else if (e.esito === 'parata') { z = m[0] * (PZ - .7); y = .3 + m[1] * 1.7; } else if (e.esito === 'palo') { const tr = m[1] > .72; z = tr ? m[0] * 2.8 : Math.sign(m[0] || 1) * PZ; y = tr ? PH : .3 + m[1] * 1.8; } else if (m[1] > .55) { z = m[0] * 5; y = 3 + m[1] * 2.6; } else { z = Math.sign(m[0] || 1) * (PZ + .7 + Math.abs(m[0]) * 3.2); y = .3 + m[1] * 2.6; }
     z *= d; const bers = { x: gx, z };
-    if (!testa) { this.ordine(g, g.pos.x + (gx - g.pos.x) * .07, g.pos.z + (z - g.pos.z) * .07, rig || pun ? 5 : 3.4, bers, 10); const l = g.fai('tira', { corre: 1, v: rig ? 1 : 1.12 }); yield* this.asp(l); }
-    this.suona(testa ? 'testa' : 'tiro'); this.occasione = this.t; const D = Math.hypot(gx - P.x, z - P.z), T = Math.max(.3, D / (testa ? 17 : rig ? 23 : pun ? 22 : 26)), h = pun ? .9 + D * .05 : testa ? .35 : D * .018 + .1; this.ui.dice('tiro', e); por.fissa = true;
+    if (alVolo) testa = true; if (!testa) { this.ordine(g, g.pos.x + (gx - g.pos.x) * .07, g.pos.z + (z - g.pos.z) * .07, rig || pun ? 5 : 3.4, bers, 10); const l = g.fai('tira', { corre: 1, v: rig ? 1 : 1.12 }); yield* this.asp(l); }
+    this.suona(testa && !alVolo ? 'testa' : 'tiro'); this.occasione = this.t; const D = Math.hypot(gx - P.x, z - P.z), T = Math.max(.3, D / (alVolo ? 23 : testa ? 17 : rig ? 23 : pun ? 22 : 26)), h = pun ? .9 + D * .05 : testa ? .35 : D * .018 + .1; this.ui.dice('tiro', e); por.fissa = true;
     // dove passa la palla davanti al portiere
     const px = por.pos.x, k = clamp((px - P.x) / (gx - P.x), .3, 1), iy = lerp(P.y, y, k) + 4 * h * k * (1 - k), iz = lerp(P.z, z, k), Ti = T * k, yaw = Math.atan2(P.x - por.pos.x, P.z - por.pos.z), lat = (iz - por.pos.z) * -Math.sin(yaw) + (por.pos.x - por.pos.x) * Math.cos(yaw), al = Math.abs(lat), sv = e.esito === 'parata', seg = lat > 0 ? '' : '_s'; let mossa = null; por.yaw = yaw;
     if (e.esito !== 'murato') { if (sv) { const n = al < .75 ? (iy > 1.35 ? 'presaAlta' : 'presa') : 'tuffo' + seg, via = GESTI[n].via, v = clamp(via / Ti, 1, 2.3); mossa = { t: Math.max(0, Ti - via / v), n, o: { v, spinta: n.startsWith('tuffo') ? clamp((al - .95) / 1.1, .12, 1.25) * 1.72 : undefined } }; } else if (al > .5 && al < 5.5 && iy < 3.4) { const sbaglia = rig && this.r() < .45, n = 'tuffo' + (sbaglia ? (seg ? '' : '_s') : seg), v = clamp(.42 / Ti, 1, 1.9); mossa = { t: Math.max(0, Ti - .42 / v) + (sbaglia ? 0 : .1), n, o: { v, spinta: clamp((al - (sbaglia ? .2 : 1.5)) / 1.1, .2, 1.1) * 1.72 } }; } }
@@ -81,8 +105,8 @@ export class PartitaCalcio extends Vista {
   // ---------- schieramenti di partenza ----------
   /** Mette tutti in posizione per una palla in (x, z), con uno stacco di telecamera. */
   piazza(x, z, s, o = {}) {
-    this.poss = s; this.gol = false; this.reg.length = 0; this.liberaTutti(); this.posa(x, z); this.linee = [0, 1].map((q) => clamp(q === s ? 44 - clamp(30 - x * this.dir(s), 0, 40) : 20, 4, 44)); const m = {};
-    for (const G of this.g) { G.fissa = false; G.fermo = false; const d = this.dir(G.s); this.metaDi(G, x * d, z * d, G.s === s, m); let X = m.x + (this.r() - .5) * 2, Z = m.z + (this.r() - .5) * 2; if (o.meta) { X = Math.min(X * d, -.8) * d; if (G.s !== s && Math.hypot(X, Z) < 9.6) { const l = 9.8 / Math.max(.1, Math.hypot(X, Z)); X *= l; Z *= l; if (X * d > -.8) X = -d * 9.8; } } G.metti(X, Z, Math.atan2(x - X, z - Z)); G.meta = null; }
+    this.poss = s; this.gol = false; this.lento = 1; this.stretta = 0; this.reg.length = 0; this.liberaTutti(); this.posa(x, z); this.linee = [0, 1].map((q) => clamp(q === s ? 44 - clamp(30 - x * this.dir(s), 0, 40) : 20, 4, 44)); const m = {};
+    for (const G of this.g) { G.fissa = false; G.fermo = false; G.scatto = G.sviato = 0; const d = this.dir(G.s); this.metaDi(G, x * d, z * d, G.s === s, m); let X = m.x + (this.r() - .5) * 2, Z = m.z + (this.r() - .5) * 2; if (o.meta) { X = Math.min(X * d, -.8) * d; if (G.s !== s && Math.hypot(X, Z) < 9.6) { const l = 9.8 / Math.max(.1, Math.hypot(X, Z)); X *= l; Z *= l; if (X * d > -.8) X = -d * 9.8; } } G.metti(X, Z, Math.atan2(x - X, z - Z)); G.meta = null; }
     this.ui.taglio(); this.taglioCam = true; this.pre = null;
   }
   distanza(s, x, z, r) { for (const G of this.di(s)) { const l = Math.hypot(G.pos.x - x, G.pos.z - z); if (l < r && G.riga !== 'P') { const k = r / Math.max(.2, l), q = -this.dir(s); G.pos.x = x + (G.pos.x - x) * k + q * .5; G.pos.z = clamp(z + (G.pos.z - z) * k, -LZ + 1, LZ - 1); } } }
@@ -95,7 +119,7 @@ export class PartitaCalcio extends Vista {
     let S = { x: (e.x0 - .5) * 100 * d, z: (e.lato || 0) * 22 * d }, n = e.passaggi, ini = e.inizio, port = null; const fermo = ['corner', 'punizione', 'rigore', 'calcio inizio', 'rimessa', 'rinvio'].includes(ini) && !(breve && ini !== 'corner' && ini !== 'punizione' && ini !== 'rigore');
     if (breve && !fermo && Math.abs(F.x - S.x) + n * 9 > 42) { const k = 30 + this.r() * 8; S = { x: F.x - d * k, z: clamp(F.z + (this.r() < .5 ? -1 : 1) * (6 + this.r() * 14), -26, 26) }; ini = 'recupero'; cont = false; n = Math.min(3, Math.max(n, 2)); }
     // ---------- come si comincia ----------
-    if (ini === 'rigore' && e.modo === 'rigore') return yield* this.rigore(e, tir, por, F);
+    this.serie = e.serie ? s : null; if (ini === 'rigore' && e.modo === 'rigore') return yield* this.rigore(e, tir, por, F);
     if (ini === 'punizione' && e.modo === 'punizione') return yield* this.punizione(e, tir, por, F);
     if (ini === 'corner') return yield* this.angolo(e, tir, asg, por, F);
     if (!cont || (fermo && ini !== 'recupero')) {
@@ -109,15 +133,16 @@ export class PartitaCalcio extends Vista {
     else if (this.b.tipo !== 'piede' || this.b.G !== port) this.porta(port); this.nome(port); this.ui.dice('manovra', e);
     // ---------- manovra ----------
     const S0 = { x: this.p.x, z: this.p.z }, ult = tir || (e.su != null ? this.chi(s, e.su) : null), cross = e.fine === 'tiro' && e.cross && asg; let k = 0; const riserva = [ult, asg].filter(Boolean);
-    const avanza = function* (io, G, x, z, t) { io.ordine(G, x, z, 4.6 + io.r() * 1.2, false); yield* io.asp(t); };
-    n = Math.max(1, n); for (k = 1; k < n - (asg ? 1 : 0); k++) { const q = k / n, w = { x: lerp(S0.x, F.x, q * .85), z: clamp(lerp(S0.z, cross ? d * 24 * Math.sign(F.z * d || 1) * -1 : F.z, q) + (this.r() - .5) * 24, -28, 28) }, b = this.ricevente(s, port, w, k === n - 1 || n < 3 ? riserva : riserva.filter(() => this.r() < .6)); if (!b) break; yield* avanza(this, port, port.pos.x + d * 5, lerp(port.pos.z, w.z, .3), .35 + this.r() * .75); const L = dist(port.pos, b.pos), pt = { x: lerp(b.pos.x, w.x, .3) + d * 1.5, z: lerp(b.pos.z, w.z, .3) }; const X = Math.max(this.linee[s] - .5, this.p.x * d); if (pt.x * d > X) pt.x = X * d; yield* this.passa(port, b, pt, { alto: L > 27 }); port.ord = null; port = b; }
+    const avanza = function* (io, G, x, z, t) { const D = io.davanti(G, x - G.pos.x, z - G.pos.z); if (D && io.r() < .4 && G.pos.x * d > -18) yield* io.supera(G, D, x - G.pos.x, z - G.pos.z); io.ordine(G, x, z, 4.6 + io.r() * 1.2, false); yield* io.asp(t); };
+    n = Math.max(1, n); for (k = 1; k < n - (asg ? 1 : 0); k++) { const q = k / n, w = { x: lerp(S0.x, F.x, q * .85), z: clamp(lerp(S0.z, cross ? d * 24 * Math.sign(F.z * d || 1) * -1 : F.z, q) + (this.r() - .5) * 24, -28, 28) }, b = this.ricevente(s, port, w, k === n - 1 || n < 3 ? riserva : riserva.filter(() => this.r() < .6)); if (!b) break; yield* avanza(this, port, port.pos.x + d * 5, lerp(port.pos.z, w.z, .3), .35 + this.r() * .75); const L = dist(port.pos, b.pos), pt = { x: lerp(b.pos.x, w.x, .3) + d * 1.5, z: lerp(b.pos.z, w.z, .3) }; const X = Math.max(this.linee[s] - .5, this.p.x * d); if (pt.x * d > X) pt.x = X * d; const da = port; yield* this.passa(port, b, pt, { alto: L > 27 }); port.ord = null; port = b;
+      if (L < 15 && k < n - 1 && this.r() < .32 && !da.gesto) { const f = { x: clamp(da.pos.x + d * 8, -LX + 6, LX - 9), z: lerp(da.pos.z, b.pos.z, .12) }; const Y = Math.max(this.linee[s] - .3, this.p.x * d); if (f.x * d > Y) f.x = Y * d; this.ordine(da, f.x, f.z, 7, false, 12); yield* this.asp(.22); yield* this.passa(b, da, f); b.ord = null; port = da; k++; } } // uno-due
     // ---------- finale ----------
     if (e.fine === 'tiro') {
       const corsa = (x, z) => this.ordine(tir, x, z, 6.3, false, 9);
       if (asg && asg !== tir) {
         if (port !== asg) { const w = cross ? { x: 40 * d, z: (F.z > 0 ? -1 : 1) * 23 } : { x: F.x - d * (9 + this.r() * 5), z: clamp(F.z + (this.r() < .5 ? -1 : 1) * (7 + this.r() * 7), -26, 26) }; this.ordine(asg, lerp(asg.pos.x, w.x, .8), lerp(asg.pos.z, w.z, .8), 6, false); if (tir !== port) this.ordine(tir, F.x - d * 13, F.z * .8, 5.4, false); yield* avanza(this, port, port.pos.x + d * 4, port.pos.z, .6); yield* this.passa(port, asg, { x: Math.min(w.x * d, Math.max(this.linee[s], this.p.x * d) + 1) * d, z: w.z }, { alto: dist(port.pos, asg.pos) > 27 }); port.ord = null; port = asg; }
         const w = cross ? { x: 42.5 * d, z: Math.sign(asg.pos.z || 1) * 22 } : { x: F.x - d * 8, z: lerp(asg.pos.z, F.z, .25) }; this.ordine(tir, F.x - d * 8, F.z, 5.8, false); this.ordine(asg, w.x, w.z, 6, false); yield* this.finche(() => dist(asg.pos, w) < 1.6 && dist(tir.pos, F) < 12, cross ? 4.2 : 3.2); this.ui.dice(cross ? 'cross' : 'filtrante', e);
-        if (e.modo === 'testa' || cross) { yield* this.alza(e, asg, tir, F); yield* this.tiro(e, tir, por, true); }
+        if (e.modo === 'testa' || cross) { const m = e.modo === 'testa' ? (F.x * d > LX - 9 && this.r() < .35 ? 'tuffoTesta' : 'testa') : 'alVolo'; yield* this.alza(e, asg, tir, F, m); yield* this.tiro(e, tir, por, true, m === 'alVolo'); }
         else { corsa(F.x, F.z); yield* this.passa(asg, tir, F, { alto: 0 }); asg.ord = null; if (dist(tir.pos, F) > 2.5) yield* this.conduce(tir, F.x, F.z, 6, 2.5); else yield* this.asp(.12); yield* this.tiro(e, tir, por, false); }
       } else {
         if (port !== tir) { const w = { x: F.x - d * (10 + this.r() * 5), z: clamp(F.z + (this.r() - .5) * 16, -26, 26) }; this.ordine(tir, w.x - d * 6, w.z, 6, false); yield* avanza(this, port, port.pos.x + d * 4, port.pos.z, .7); yield* this.passa(port, tir, w); port.ord = null; }
@@ -139,10 +164,10 @@ export class PartitaCalcio extends Vista {
     this.poss = o; this.liberaTutti(); this.nome(D); this.ui.dice('persa', e);
   }
   /** Cross o angolo: la palla arriva alta e chi colpisce di testa stacca al momento giusto. */
-  *alza(e, a, b, F) {
-    const alt = 1.72 * b.H + .34, T = clamp(Math.hypot(F.x - this.p.x, F.z - this.p.z) / 16, 1.05, 1.9), via = GESTI.testa.via; this.ordine(a, a.pos.x, a.pos.z, 1.5, F); yield* this.finche(() => Math.abs(((Math.atan2(F.x - a.pos.x, F.z - a.pos.z) - a.yaw + Math.PI * 3) % TAU) - Math.PI) < .6, .4); yield* this.asp(a.fai('tira', { corre: 1 })); this.suona('calcio', .8);
-    const ax = this.p.x, az = this.p.z, L = Math.hypot(b.pos.x - F.x, b.pos.z - F.z), k = Math.min(1, 7.4 * T / Math.max(.1, L)), X = lerp(b.pos.x, F.x, k), Z = lerp(b.pos.z, F.z, k); this.volo(X, alt, Z, T, clamp(9.8 * T * T / 8, 1.4, 4), { curva: (this.r() < .5 ? 1 : -1) * 1.1 }); a.ord = null; const av = Math.atan2(ax - X, az - Z), fx = X - Math.sin(av) * .22, fz = Z - Math.cos(av) * .22; this.ordine(b, fx, fz, clamp(Math.hypot(fx - b.pos.x, fz - b.pos.z) / (T - .3) + .5, 2, 7.6), this.p, 13); const st = this.di(1 - b.s).filter((G) => G.riga !== 'P').sort((p, q) => dist(p.pos, { x: X, z: Z }) - dist(q.pos, { x: X, z: Z }))[0]; if (st) this.ordine(st, X + this.dir(b.s) * .8, Z + .5, 6, this.p, 11);
-    yield* this.asp(Math.max(0, T - via)); b.fai('testa', { corre: 1 }); st && st.fai('testa', { corre: 1, salto: .7 }); yield* this.finche(() => this.b.tipo !== 'volo', via + .2); if (st) st.ord = null; b.ord = null;
+  *alza(e, a, b, F, mossa = 'testa') {
+    const alt = mossa === 'alVolo' ? .86 * b.H : mossa === 'tuffoTesta' ? 1.12 * b.H : 1.72 * b.H + .34, T = clamp(Math.hypot(F.x - this.p.x, F.z - this.p.z) / 16, 1.05, 1.9), via = GESTI[mossa].via, avt = mossa === 'tuffoTesta' ? 1.25 : mossa === 'alVolo' ? .5 : .22; this.ordine(a, a.pos.x, a.pos.z, 1.5, F); yield* this.finche(() => Math.abs(((Math.atan2(F.x - a.pos.x, F.z - a.pos.z) - a.yaw + Math.PI * 3) % TAU) - Math.PI) < .6, .4); yield* this.asp(a.fai('tira', { corre: 1 })); this.suona('calcio', .8);
+    const ax = this.p.x, az = this.p.z, L = Math.hypot(b.pos.x - F.x, b.pos.z - F.z), k = Math.min(1, 7.4 * T / Math.max(.1, L)), X = lerp(b.pos.x, F.x, k), Z = lerp(b.pos.z, F.z, k); this.volo(X, alt, Z, T, clamp(9.8 * T * T / 8, 1.4, 4), { curva: (this.r() < .5 ? 1 : -1) * 1.1 }); a.ord = null; const av = Math.atan2(ax - X, az - Z), gd = this.dir(b.s), fx = mossa === 'testa' ? X - Math.sin(av) * avt : X - gd * avt, fz = mossa === 'testa' ? Z - Math.cos(av) * avt : Z + (mossa === 'alVolo' ? gd * .2 : 0); this.ordine(b, fx, fz, clamp(Math.hypot(fx - b.pos.x, fz - b.pos.z) / (T - .3) + .5, 2, 7.6), this.p, 13); const st = this.di(1 - b.s).filter((G) => G.riga !== 'P').sort((p, q) => dist(p.pos, { x: X, z: Z }) - dist(q.pos, { x: X, z: Z }))[0]; if (st) this.ordine(st, X + this.dir(b.s) * .8, Z + .5, 6, this.p, 11);
+    yield* this.asp(Math.max(0, T - via)); if (mossa !== 'testa') { b.occhi = { x: LX * gd, z: 0 }; b.yaw = Math.atan2(gd, -Z * .02); } b.fai(mossa, { corre: 1 }); st && st.fai('testa', { corre: 1, salto: .7 }); yield* this.finche(() => this.b.tipo !== 'volo', via + .2); if (st) st.ord = null; b.ord = null; b.occhi = null;
   }
   *dopoTiro(e, g, por) {
     const s = e.sq, d = this.dir(s); this.nome(null);
@@ -152,9 +177,14 @@ export class PartitaCalcio extends Vista {
     if (tz) { this.inMano(por); this.poss = 1 - s; }
   }
   *esulta(e, g, por) {
-    const s = e.sq, d = this.dir(s), ang = { x: d * (LX - 5), z: Math.sign(g.pos.z || 1) * (LZ - 7) }, t0 = this.occasione; this.pressa = false; this.campo.F.esulta(s, 1.2); this.suona('gol'); this.ui.gol(e); por.fissa = false; for (const G of this.di(1 - s)) { if (G === por) continue; this.ordine(G, G.pos.x + (this.r() - .5) * 3, G.pos.z + (this.r() - .5) * 3, 1.3); if (this.r() < .35) { G.fissa = true; G.stile(this.r() < .5 ? 'mani' : 'fianchi'); } }
-    yield* this.asp(.35); g.fissa = true; g.stile('gioia'); this.ordine(g, ang.x, ang.z, 5.2, false); for (const G of this.di(s)) if (G !== g && G.riga !== 'P') { G.fissa = true; if (this.r() < .6) G.stile('gioia'); } this.vista = this.vicino(g, 13); let t = 0; while (t < 4.6) { yield; t += this.dt; for (const G of this.di(s)) if (G !== g && G.riga !== 'P') this.ordine(G, g.pos.x + Math.cos(G.seme * 6.3) * 1.5, g.pos.z + Math.sin(G.seme * 6.3) * 1.5, 6.2, g.pos); if (t > 2.6 && !g.clip && dist(g.pos, ang) < 4) { g.stile(null); g.ord = null; g.meta = null; g.registra('dance', { v: 1.1, gira: 1 }); } }
-    if (g.clip) g.fermaClip(); this.vista = null; const el = this.t - t0; yield* this.rivedi(el + 1.5, Math.max(.1, el - 1.5), .5, this.dietro(d)); for (const G of this.g) { G.fissa = false; G.stile(null); } this.gol = false; this.dopoGol = true;
+    const s = e.sq, d = this.dir(s), ang = { x: d * (LX - 5), z: Math.sign(g.pos.z || 1) * (LZ - 7) }, t0 = this.occasione, tipo = ['ginocchia', 'aereo', 'pugno', 'ballo', 'invita'][this.r() * 5 | 0]; this.pressa = false; this.campo.F.esulta(s, 1.2); this.suona('gol'); this.ui.gol(e); por.fissa = false; this.scossa = 1; for (const G of this.di(1 - s)) { if (G === por) continue; this.ordine(G, G.pos.x + (this.r() - .5) * 3, G.pos.z + (this.r() - .5) * 3, 1.3); if (this.r() < .45) { G.fissa = true; G.stile(this.r() < .5 ? 'mani' : 'fianchi'); } }
+    yield* this.asp(.35); g.fissa = true; g.stile(tipo === 'aereo' ? 'aereo' : 'gioia'); this.ordine(g, ang.x, ang.z, tipo === 'ginocchia' ? 6.6 : 5.6, false); const amici = this.di(s).filter((G) => G !== g && G.riga !== 'P'); for (const G of amici) { G.fissa = true; if (this.r() < .6) G.stile('gioia'); } this.vista = this.vicino(g, 11); let t = 0, fatto = false; const L0 = dist(g.pos, ang);
+    while (t < 5) {
+      yield; t += this.dt; const D = dist(g.pos, ang); for (const G of amici) { const a = G.seme * 6.3, R = fatto && t > 3 ? 1.05 : 1.7; this.ordine(G, g.pos.x + Math.cos(a) * R, g.pos.z + Math.sin(a) * R, 6.4, g.pos); if (fatto && !G.gesto && G.speed < 1 && this.r() < this.dt * .6) G.fai('pugno'); }
+      if (!fatto && (D < 4.5 || t > 2.2)) { fatto = true; if (tipo === 'ginocchia') { g.ord = null; g.meta = null; g.stile(null); const vx = g.vx, vz = g.vz; g.yaw = Math.atan2(vx, vz); g.guarda = null; g.fai('ginocchia', { corre: 1 }); g.scivola = this.t + 1.3; } else if (tipo === 'pugno') { g.ord = null; g.stile(null); g.fai('pugno'); } else if (tipo === 'ballo') { g.stile(null); g.ord = null; g.meta = null; g.registra('dance', { v: 1.1, gira: 1 }); } else if (tipo === 'invita') { g.stile('invita'); this.ordine(g, g.pos.x, g.pos.z, 1, { x: g.pos.x, z: Math.sign(ang.z) * 60 }); } }
+      if (g.scivola) { const f = Math.exp(-this.dt * 1.9); g.vx *= f; g.vz *= f; if (this.t > g.scivola + 1) g.scivola = 0; }
+    }
+    g.scivola = 0; if (g.clip) g.fermaClip(); this.vista = null; const el = this.t - t0; yield* this.rivedi(el + 1.5, Math.max(.1, el - 1.5), .5, this.dietro(d)); for (const G of this.g) { G.fissa = false; G.stile(null); } this.gol = false; this.dopoGol = true;
   }
 
   // ---------- calci piazzati ----------
@@ -174,12 +204,22 @@ export class PartitaCalcio extends Vista {
     this.ordine(tir, F.x - ux * .55, F.z - uz * .55, 5, false, 10); yield* this.finche(() => dist(tir.pos, F) < 1.15, 2); for (const G of muro) G.fai('testa', { v: 1.1, salto: .7 }); yield* this.tiro(e, tir, por, false); muro.forEach((G) => { G.fermo = false; G.ord = null; }); tir.fissa = false; this.pressa = true; this.vista = null; yield* this.dopoTiro(e, tir, por);
   }
   *rigore(e, tir, por, F) {
-    const s = e.sq, d = this.dir(s); this.piazza(F.x - d * 6, 0, s); this.posa(F.x, 0); this.pressa = false; let i = 0; for (const G of this.g) if (G !== tir && G !== por && G.riga !== 'P') { const z = (i++ - 9.5) * 1.75; const x = Math.abs(z) < 8 ? LX - 20.8 - this.r() : LX - 17.6 - this.r() * 2; G.metti(x * d, z, Math.atan2(d, 0)); this.ordine(G, G.pos.x, G.pos.z, 0, F); } por.metti((LX - .25) * d, 0, Math.atan2(-d, 0)); this.ordine(por, por.pos.x, 0, 0, F); por.fissa = true; por.stile('portiere');
-    tir.metti(F.x - d * 4.6, -d * 1.3, Math.atan2(d, 0)); this.ordine(tir, tir.pos.x, tir.pos.z, 0, { x: LX * d, z: 0 }); tir.fissa = true; tir.stile('fianchi'); this.vista = (P, M) => { P.set(F.x - d * 13, 3.1, d * 2.2); M.set(LX * d, 1.2, 0); return { fov: 28, k: 1.2 }; }; this.taglioCam = true; this.nome(tir); this.ui.dice('rigore', e); yield* this.asp(1.8); this.suona('fischio'); tir.stile(null); yield* this.asp(.7); this.ordine(tir, F.x - d * .5, 0, 4.4, false, 7); yield* this.finche(() => dist(tir.pos, F) < 1.15, 3); yield* this.tiro(e, tir, por, false); tir.fissa = false; this.vista = null; this.pressa = true; yield* this.dopoTiro(e, tir, por); this.liberaTutti();
+    const s = e.sq, d = this.dir(s); if (e.serie) F = { x: (LX - 11) * d, z: 0 }; this.piazza(F.x - d * 6, 0, s); this.posa(F.x, 0); this.pressa = false; let i = 0; for (const G of this.g) if (G !== tir && G !== por && (e.serie || G.riga !== 'P')) { if (e.serie) { const q = G.s === s ? 1 : -1, n = this.di(G.s).filter((x) => x !== tir && x !== por).indexOf(G); G.metti(-2 * d + (this.r() - .5) * .3, q * (2.2 + n * .72), Math.atan2(d, 0)); this.ordine(G, G.pos.x, G.pos.z, 0, F); G.fissa = true; G.stile(n % 3 === 1 ? 'fianchi' : null); G.fermo = true; continue; } const z = (i++ - 9.5) * 1.75; const x = Math.abs(z) < 8 ? LX - 20.8 - this.r() : LX - 17.6 - this.r() * 2; G.metti(x * d, z, Math.atan2(d, 0)); this.ordine(G, G.pos.x, G.pos.z, 0, F); } por.metti((LX - .25) * d, 0, Math.atan2(-d, 0)); this.ordine(por, por.pos.x, 0, 0, F); por.fissa = true; por.stile('portiere');
+    tir.metti(F.x - d * 4.6, -d * 1.3, Math.atan2(d, 0)); this.ordine(tir, tir.pos.x, tir.pos.z, 0, { x: LX * d, z: 0 }); tir.fissa = true; tir.stile('fianchi'); this.vista = (P, M) => { P.set(F.x - d * 13, 3.1, d * 2.2); M.set(LX * d, 1.2, 0); return { fov: 28, k: 1.2 }; }; this.taglioCam = true; this.nome(tir); this.ui.dice('rigore', e); yield* this.asp(1.8); this.suona('fischio'); tir.stile(null); yield* this.asp(.7); this.ordine(tir, F.x - d * .5, 0, 4.4, false, 7); yield* this.finche(() => dist(tir.pos, F) < 1.15, 3); yield* this.tiro(e, tir, por, false); tir.fissa = false; this.vista = null; this.pressa = !e.serie; if (e.serie) { yield* this.dopoRigore(e, tir, por); return; } yield* this.dopoTiro(e, tir, por); this.liberaTutti();
+  }
+  /** Serie finale: esultanza breve, poi tocca all'altra squadra. */
+  *dopoRigore(e, g, por) {
+    const s = e.sq, d = this.dir(s), gol = e.esito === 'gol'; this.nome(null); this.ui.rigore(e); this.campo.F.esulta(gol ? s : 1 - s, .8); this.suona(gol ? 'gol' : 'ooh', gol ? 1 : .8); g.fissa = true; g.ord = null; if (gol) { this.ordine(g, g.pos.x - d * 4, g.pos.z + 3, 4, false); g.stile('gioia'); } else { this.ordine(g, g.pos.x, g.pos.z, 0); g.stile('mani'); por.fissa = true; }
+    for (const G of this.di(gol ? s : 1 - s)) if (G !== g && G !== por && this.r() < .6) { G.fermo = false; G.fai('pugno', { v: .9 + this.r() * .3 }); } this.vista = this.vicino(gol ? g : por, 8); yield* this.asp(.5); if (!gol && !por.gesto && !por.clip) { por.stile('alza'); } yield* this.asp(1.7); this.vista = null; for (const G of this.g) { G.fissa = G.fermo = false; G.stile(null); } this.liberaTutti(); this.gol = false; this.fuori = true;
   }
 
   // ---------- telecamere ----------
-  regia(P, M) { const p = this.p, cx = clamp(p.x + clamp(this.pv.x * .1, -3, 3), -37, 37), area = sm((Math.abs(p.x) - 24) / 14); P.set(cx * .93, 16.5 - area * 1.5, 47); M.set(cx + Math.sign(p.x) * area * 3, .2, p.z * (p.z > 0 ? .84 : .56) - 1); return { fov: lerp(20, 17.5, area), k: 2.4 }; }
+  regia(P, M) {
+    const p = this.p, cx = clamp(p.x + clamp(this.pv.x * .1, -3, 3), -37, 37), area = sm((Math.abs(p.x) - 24) / 14), sg = Math.sign(p.x);
+    if (this.camera === 'campo') { P.set(cx * .9 - sg * area * 4, 5.2, clamp(p.z, -20, 20) * .55 + 27); M.set(cx + sg * area * 3, 1, p.z * .8 - 2); return { fov: lerp(27, 24, area), k: 2.4 }; }
+    if (this.camera === 'alta') { P.set(cx * .8, 34, 40); M.set(cx * .95, 0, p.z * .5 - 1); return { fov: 26, k: 2 }; }
+    const vic = Math.max(0, p.z); P.set(cx * .93, 14.5 - area * 2.2 + vic * .05, 43 - area * 2 + vic * .36); M.set(cx + sg * area * 3, .3, p.z * (p.z > 0 ? .74 : .56) - 1); return { fov: lerp(19.5, 16.5, area), k: 2.4 };
+  }
   vicino(G, r) { return (P, M) => { const a = this.t * .22 + G.seme * 3, x = G.pos.x, z = G.pos.z; P.set(clamp(x + Math.sin(a) * r, -LX + 3, LX - 3), 2.6, clamp(z + Math.abs(Math.cos(a)) * r + 1, -LZ, LZ + 4)); M.set(x, 1.25, z); return { fov: 28, k: 3.4 }; }; }
   dietro(d) { const f = this.r() < .5; return (P, M, k) => { const p = this.p; if (f) { P.set(d * (LX + 4.2), 3.6, clamp(p.z * .4, -4, 4) + 5.4); M.set(p.x, p.y * .6 + .7, p.z); return { fov: 34, k: 6 }; } P.set(clamp(p.x, -44, 44) - d * 6, 2.6, p.z + 13); M.set(p.x + d * 1.5, p.y * .5 + .9, p.z); return { fov: 30, k: 5 }; }; }
   suona(n, v = 1) { this.ui.suona(n, v); }

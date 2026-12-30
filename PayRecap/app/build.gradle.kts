@@ -13,8 +13,8 @@ android {
         applicationId = "com.payrecap.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 5
-        versionName = "1.3.1"
+        versionCode = 6
+        versionName = "1.3.2"
         // telefoni ARM a 32/64 bit + emulatore x86_64 (la x86 a 32 bit pesa 11 MB e non serve)
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
     }
@@ -43,6 +43,7 @@ android {
     }
 
     packaging {
+        jniLibs.useLegacyPackaging = true // librerie compresse: APK più leggero
         // tabelle della crittografia post-quantum di BouncyCastle: non servono per aprire i PDF protetti
         resources.excludes += setOf("META-INF/DEPENDENCIES", "META-INF/LICENSE*", "META-INF/NOTICE*", "org/bouncycastle/pqc/**")
     }
@@ -71,8 +72,8 @@ dependencies {
 
     // Lettura del testo dai PDF (anche protetti da password) e rendering delle pagine scansionate
     implementation("com.tom-roush:pdfbox-android:2.0.27.0")
-    // OCR offline per foto e scansioni (modello incluso nell'APK, nessuna connessione)
-    implementation("com.google.mlkit:text-recognition:16.0.1")
+    // Esegue i modelli OCR inclusi nell'APK (assets/ocr) per foto e scansioni: nessuna connessione
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.20.0")
     implementation("androidx.exifinterface:exifinterface:1.3.7")
 
     testImplementation("junit:junit:4.13.2")

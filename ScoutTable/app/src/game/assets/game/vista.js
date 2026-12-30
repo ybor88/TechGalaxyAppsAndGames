@@ -3,6 +3,13 @@
 import { palla as materialePalla } from '../avatar/figura.js';
 export const clamp = (v, a, b) => (v < a ? a : v > b ? b : v), lerp = (a, b, k) => a + (b - a) * k, sm = (k) => (k = clamp(k, 0, 1)) * k * (3 - 2 * k), dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), TAU = Math.PI * 2;
 const HZ = 30, SEC = 8;
+/** Riflessi dell'impianto (fari, tribune, campo) su pelle, stoffa, scarpe e coppa. */
+export function ambiente(T, R, basket) {
+  const S = new T.Scene(), m = (c, k) => new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k), side: T.DoubleSide }), via = [], box = (w, h, d, x, y, z, mat) => { const q = new T.Mesh(new T.BoxGeometry(w, h, d), mat); q.position.set(x, y, z); S.add(q); via.push(q); };
+  box(40, 24, 40, 0, 10, 0, m(basket ? '#2a3040' : '#4a6288', 1)); box(38, .2, 38, 0, -1, 0, m(basket ? '#a9753f' : '#3f7a34', .8)); for (const x of [-12, 0, 12]) for (const z of [-9, 9]) box(5, .3, 2.4, x, 17, z, m('#fff6e4', 14)); for (const x of [-18, 18]) box(.3, 3, 16, x, 9, 0, m('#cfe0ff', 3));
+  const P = new T.PMREMGenerator(R), t = P.fromScene(S, .03); P.dispose(); via.forEach((q) => { q.geometry.dispose(); q.material.dispose(); }); return t;
+}
+function sfumo(T) { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), q = g.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, '#fff'); q.addColorStop(.35, '#999'); q.addColorStop(1, '#000'); g.fillStyle = q; g.fillRect(0, 0, 64, 64); return new T.CanvasTexture(c); }
 
 export class Vista {
   /** o: {T, R, campo, rp raggio palla, basket, ui, qualita} */
@@ -11,9 +18,11 @@ export class Vista {
     const L = o.campo.luci; this.scena.add(new T.HemisphereLight(...L.hemi)); const s = this.sole = new T.DirectionalLight(L.sole[0], L.sole[1]); s.castShadow = true; s.shadow.mapSize.setScalar(o.qualita ? 2048 : 1024); const m = L.ombra; Object.assign(s.shadow.camera, { left: -m, right: m, top: m, bottom: -m, near: 1, far: 110 }); s.shadow.normalBias = o.basket ? .03 : .06; s.shadow.bias = -.0006; this.dirSole = new T.Vector3(...L.sole[2]); this.scena.add(s, s.target);
     const c = new T.DirectionalLight('#cfe0ff', o.basket ? 1 : 1.1); c.position.set(-this.dirSole.x, 14, -this.dirSole.z * 1.4 - 8); this.scena.add(c);
     this.palla = new T.Mesh(new T.SphereGeometry(o.rp, 28, 18), materialePalla(T, o.basket)); this.palla.castShadow = true; this.scena.add(this.palla); this.p = this.palla.position; this.p.set(0, o.rp, 0); this.pv = new T.Vector3(); this.b = { tipo: 'ferma' }; this.prec = new T.Vector3(); this.asse = new T.Vector3(); this.tmp = new T.Vector3(); this.tmp2 = new T.Vector3();
-    this.gen = null; this.reg = []; this.regT = 0; this.replay = null; this.mira = new T.Vector3(); this.occhio = new T.Vector3(); this.fov = 24; this.veloce = 1; this.taglioCam = true; this.vista = null;
+    this.riflessi = ambiente(T, o.R, o.basket);
+    const om = this.piedi = new T.InstancedMesh(new T.PlaneGeometry(.44, .44).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: '#000000', alphaMap: sfumo(T), transparent: true, opacity: .62, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }), 64); om.frustumCulled = false; om.count = 0; om.renderOrder = 2; this.scena.add(om); this.mat = new T.Matrix4();
+    this.gen = null; this.reg = []; this.regT = 0; this.replay = null; this.mira = new T.Vector3(); this.occhio = new T.Vector3(); this.fov = 24; this.veloce = 1; this.lento = 1; this.lentoV = 1; this.stretta = 0; this.strettaV = 0; this.camera = o.camera || 'tv'; this.taglioCam = true; this.vista = null;
   }
-  entra(G) { this.g.push(G); this.scena.add(G.g); G.g.traverse((m) => { if (m.isMesh && m.material && m.material.transparent) m.castShadow = false; }); return G; }
+  entra(G) { this.g.push(G); this.scena.add(G.g); G.g.traverse((m) => { if (m.isMesh && m.material) { if (m.material.transparent) m.castShadow = false; if (m.material.isMeshStandardMaterial && !m.receiveShadow && m.material.vertexColors) { m.material.envMap = this.riflessi.texture; m.material.envMapIntensity = .42; } } }); return G; }
   esce(G) { this.g = this.g.filter((x) => x !== G); G.togli(); this.reg.length = 0; }
   di(s) { return this.g.filter((x) => x.s === s); }
   chi(s, i) { return this.g.find((x) => x.s === s && x.i === i); }
@@ -29,7 +38,7 @@ export class Vista {
   // ---------- palla ----------
   porta(G) { this.b = { tipo: 'piede', G }; this.portatore = G; }
   inMano(G, m = 'm') { this.b = { tipo: 'mano', G, m, k: 0 }; this.portatore = G; }
-  palleggia(G, m = 'r') { this.b = { tipo: 'palleggio', G, m, f: 0, k: 0 }; this.portatore = G; }
+  palleggia(G, m = 'r') { this.b = { tipo: 'palleggio', G, m, m2: m, f: 0, k: 0 }; this.portatore = G; }
   /** Volo verso un punto in T secondi, con gobba h; `poi` all'arrivo, `curva` devia di lato. */
   volo(x, y, z, T, h, o = {}) { this.b = { tipo: 'volo', a: this.p.clone(), x, y, z, T: Math.max(.05, T), h, t: 0, ...o }; this.portatore = null; return T; }
   gioca(vx, vy, vz) { this.b = { tipo: 'libera' }; this.pv.set(vx, vy, vz); this.portatore = null; }
@@ -44,9 +53,12 @@ export class Vista {
       this.pv.y -= 9.81 * dt; p.addScaledVector(this.pv, dt); if (p.y < r) { p.y = r; if (this.pv.y < -1.1) { this.pv.y *= this.basket ? -.72 : -.55; this.pv.x *= .82; this.pv.z *= .82; this.rimbalza && this.rimbalza(); } else this.pv.y = 0; } if (p.y <= r + .01) { const f = Math.exp(-dt * .75); this.pv.x *= f; this.pv.z *= f; } this.limiti && this.limiti(dt);
     } else if (b.tipo === 'piede') { // conduzione: tocchi a ritmo di corsa, palla sempre poco avanti
       const G = b.G, s = G.speed, a = s > .6 ? Math.atan2(G.vx, G.vz) : G.yaw, d = .42 + Math.min(.42, s * .07) + Math.max(0, Math.sin(G.fase * TAU * 2)) * Math.min(.34, s * .06), k = Math.min(1, dt * 16), lx = Math.cos(a) * -.08, lz = Math.sin(a) * .08; p.x += (G.pos.x + Math.sin(a) * d + lx - p.x) * k; p.z += (G.pos.z + Math.cos(a) * d + lz - p.z) * k; p.y += (r - p.y) * Math.min(1, dt * 14);
-    } else if (b.tipo === 'mano') { b.k = Math.min(1, b.k + dt * 9); const v = b.G.manoDi(b.m, this.tmp); if (b.m === 'm') { const a = b.G.yaw; v.x += Math.sin(a) * .05; v.z += Math.cos(a) * .05; } else v.y += .05; p.lerp(v, b.k); }
-    else if (b.tipo === 'palleggio') { // la mano accompagna la palla in basso e la riprende
-      const G = b.G, v = G.manoDi(b.m, this.tmp), a = G.yaw, s = G.speed; b.k = Math.min(1, b.k + dt * 7); b.f += dt * (1.45 + Math.min(.55, s * .08)); const f = b.f % 1, prima = b.pf || 0; b.pf = f; if (prima < .5 && f >= .5) this.rimbalza && this.rimbalza(); const u = Math.abs(f * 2 - 1), alt = v.y - .1, y = r + (alt - r) * (1 - (1 - u) ** 2); this.tmp2.set(v.x + Math.sin(a) * .07 + G.vx * .03, y, v.z + Math.cos(a) * .07 + G.vz * .03); p.lerp(this.tmp2, b.k);
+    } else if (b.tipo === 'mano') { b.k = Math.min(1, b.k + dt * 9); const v = b.G.manoDi(b.m, this.tmp); if (b.m === 'm') { const a = b.G.yaw; v.x += Math.sin(a) * .05; v.z += Math.cos(a) * .05; } else { const o = b.G.f.bones['lowerarm_' + b.m].getWorldPosition(this.tmp2); o.subVectors(v, o).normalize(); v.addScaledVector(o, .07); v.y += .05; } p.lerp(v, b.k); }
+    else if (b.tipo === 'palleggio') { // la mano spinge la palla e la riprende; nel cambio di mano la palla rimbalza davanti e passa dall'altra parte
+      const G = b.G, a = G.yaw + G.giro, s = G.speed; b.m2 ??= b.m; b.k = Math.min(1, b.k + dt * 7); const incrocio = b.m2 !== b.m; b.f += dt * (1.5 + Math.min(.55, s * .08) + (b.ritmo || 0) + (incrocio ? .9 : 0)); let f = b.f % 1; const prima = b.pf || 0; b.pf = f;
+      if (prima < .5 && f >= .5) this.rimbalza && this.rimbalza(); if (f < prima) { b.m = b.m2; if (b.cambia) { b.m2 = b.cambia; b.cambia = null; } }
+      const u = Math.abs(f * 2 - 1); G.pal = -.17 * (1 - u) * (1 - u) - (u > .75 ? 0 : .03); const v = G.manoDi(b.m, this.tmp), av = incrocio ? .3 : .09, y0 = v.y; let x = v.x, z = v.z, y1 = y0; if (b.m2 !== b.m) { G.manoDi(b.m2, this.tmp2); x = lerp(x, this.tmp2.x, sm(f)); z = lerp(z, this.tmp2.z, sm(f)); y1 = lerp(y0, this.tmp2.y, f); }
+      const alt = Math.max(r * 3, y1 - G.pal * (1 - u) - .1), y = r + (alt - r) * (1 - (1 - u) ** 2); this.tmp2.set(x + Math.sin(a) * av + G.vx * .03, y, z + Math.cos(a) * av + G.vz * .03); p.lerp(this.tmp2, b.k);
     }
     const mx = p.x - this.prec.x, mz = p.z - this.prec.z, m = Math.hypot(mx, mz); if (m > 1e-4 && b.tipo !== 'mano') { this.asse.set(mz / m, 0, -mx / m); this.palla.rotateOnWorldAxis(this.asse, Math.min(.9, m / r)); }
   }
@@ -65,7 +77,7 @@ export class Vista {
   }
   registra() {
     const f = this.reg.length >= HZ * SEC ? this.reg.shift() : {}; f.t = this.t; f.p = (f.p || this.p.clone()).copy(this.p); f.q = (f.q || this.palla.quaternion.clone()).copy(this.palla.quaternion); f.ev = null; f.g ??= new Map(); for (const k of f.g.keys()) if (!this.g.includes(k)) f.g.delete(k);
-    for (const G of this.g) { const n = G.ossa.length; let a = f.g.get(G); if (!a) f.g.set(G, a = new Float32Array(n * 4 + 7)); for (let i = 0; i < n; i++) G.ossa[i].quaternion.toArray(a, i * 4); const b = G.f.bones.pelvis.position; a.set([b.x, b.y, b.z, G.pos.x, G.pos.y, G.pos.z, G.yaw], n * 4); } this.reg.push(f);
+    for (const G of this.g) { const n = G.ossa.length; let a = f.g.get(G); if (!a) f.g.set(G, a = new Float32Array(n * 4 + 9)); for (let i = 0; i < n; i++) G.ossa[i].quaternion.toArray(a, i * 4); const b = G.f.bones.pelvis.position; a.set([b.x, b.y, b.z, G.pos.x, G.pos.y, G.pos.z, G.yaw + G.giro, G.pend[0], G.pend[1]], n * 4); } this.reg.push(f);
   }
   segnaReplay(f) { if (this.reg.length) this.reg[this.reg.length - 1].ev = f; }
   /** Rivede gli ultimi secondi al rallentatore. vista: funzione (palla, k) che sposta la telecamera. */
@@ -74,11 +86,11 @@ export class Vista {
   }
   passoReplay(dt) {
     const R = this.replay, F = R.F; R.t += dt * R.v; while (R.i < F.length - 2 && F[R.i + 1].t <= R.t) { R.i++; F[R.i].ev && F[R.i].ev(); } const A = F[R.i], B = F[R.i + 1], k = clamp((R.t - A.t) / Math.max(.001, B.t - A.t), 0, 1); this.p.lerpVectors(A.p, B.p, k); this.palla.quaternion.slerpQuaternions(A.q, B.q, k);
-    for (const [G, a] of A.g) { const b = B.g.get(G) || a, n = G.ossa.length; if (!G.g.parent) continue; for (let i = 0; i < n; i++) { const q = G.ossa[i].quaternion, j = i * 4, s = a[j] * b[j] + a[j + 1] * b[j + 1] + a[j + 2] * b[j + 2] + a[j + 3] * b[j + 3] < 0 ? -1 : 1; q.set(lerp(a[j], s * b[j], k), lerp(a[j + 1], s * b[j + 1], k), lerp(a[j + 2], s * b[j + 2], k), lerp(a[j + 3], s * b[j + 3], k)).normalize(); } const m = n * 4; G.f.bones.pelvis.position.set(lerp(a[m], b[m], k), lerp(a[m + 1], b[m + 1], k), lerp(a[m + 2], b[m + 2], k)); G.g.position.set(lerp(a[m + 3], b[m + 3], k), lerp(a[m + 4], b[m + 4], k), lerp(a[m + 5], b[m + 5], k)); let d = (b[m + 6] - a[m + 6]) % TAU; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; G.g.rotation.y = a[m + 6] + d * k; }
+    for (const [G, a] of A.g) { const b = B.g.get(G) || a, n = G.ossa.length; if (!G.g.parent) continue; for (let i = 0; i < n; i++) { const q = G.ossa[i].quaternion, j = i * 4, s = a[j] * b[j] + a[j + 1] * b[j + 1] + a[j + 2] * b[j + 2] + a[j + 3] * b[j + 3] < 0 ? -1 : 1; q.set(lerp(a[j], s * b[j], k), lerp(a[j + 1], s * b[j + 1], k), lerp(a[j + 2], s * b[j + 2], k), lerp(a[j + 3], s * b[j + 3], k)).normalize(); } const m = n * 4; G.f.bones.pelvis.position.set(lerp(a[m], b[m], k), lerp(a[m + 1], b[m + 1], k), lerp(a[m + 2], b[m + 2], k)); G.g.position.set(lerp(a[m + 3], b[m + 3], k), lerp(a[m + 4], b[m + 4], k), lerp(a[m + 5], b[m + 5], k)); let d = (b[m + 6] - a[m + 6]) % TAU; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; G.g.rotation.set(lerp(a[m + 7], b[m + 7], k), a[m + 6] + d * k, lerp(a[m + 8], b[m + 8], k)); }
   }
   /** Avanza la scena di dt secondi reali. */
   passo(dt) {
-    const d = dt * this.veloce; if (this.replay) { this.passoReplay(d); this.dt = d; this.copione(); } else { const n = Math.max(1, Math.ceil(d / .036)); for (let i = 0; i < n && !this.replay; i++) this.sub(d / n); }
+    this.lentoV += ((this.veloce > 1 || this.replay ? 1 : this.lento || 1) - this.lentoV) * Math.min(1, dt * 9); const d = dt * this.veloce * this.lentoV; if (this.replay) { this.passoReplay(d); this.dt = d; this.copione(); } else { const n = Math.max(1, Math.ceil(d / .036)); for (let i = 0; i < n && !this.replay; i++) this.sub(d / n); }
     this.campo.tick(this.t, d); this.riprendi(dt, d);
   }
   // ---------- telecamera ----------
@@ -88,6 +100,11 @@ export class Vista {
     const s = this.sole, c = this.replay ? this.p : this.mira, g = this.basket ? 1 : 2; s.target.position.set(Math.round(c.x / g) * g, 0, Math.round(c.z / g) * g); s.position.copy(s.target.position).add(this.dirSole); s.target.updateMatrixWorld();
   }
   misura(w, h) { this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); }
-  disegna() { this.R.render(this.scena, this.cam); }
-  distruggi() { this.gen = null; this.g.forEach((G) => G.togli()); this.g = []; this.campo.togli(); this.sole.shadow.map && this.sole.shadow.map.dispose(); this.scena.traverse((m) => { if (m.isMesh && m.geometry) m.geometry.dispose(); }); }
+  /** Ombra morbida dove il piede tocca terra: si stringe e svanisce quando si alza. */
+  disegna() {
+    const S = this.scena, M = this.mat, e = M.elements, I = this.piedi; S.updateMatrixWorld(); S.matrixWorldAutoUpdate = false; let n = 0;
+    for (const G of this.g) for (const l of ['ball_l', 'ball_r']) { const b = G.f.bones[l]; if (!b || n >= 64) continue; const w = b.matrixWorld.elements, f = G.f.bones['foot_' + l[5]].matrixWorld.elements, h = Math.max(0, w[13] - .03), k = Math.max(0, 1 - h / .45); if (k <= .02) continue; const dx = w[12] - f[12], dz = w[14] - f[14], d = Math.hypot(dx, dz) || 1, c = dz / d, s = dx / d, a = k * (.55 + .45 * k), z = k * 1.05; e[0] = c * a; e[1] = 0; e[2] = -s * a; e[4] = 0; e[5] = 1; e[6] = 0; e[8] = s * z; e[9] = 0; e[10] = c * z; e[12] = (w[12] + f[12]) / 2; e[13] = .012; e[14] = (w[14] + f[14]) / 2; e[15] = 1; I.setMatrixAt(n++, M); }
+    I.count = n; I.instanceMatrix.needsUpdate = true; this.R.render(S, this.cam); S.matrixWorldAutoUpdate = true;
+  }
+  distruggi() { this.gen = null; this.g.forEach((G) => G.togli()); this.g = []; this.campo.togli(); this.sole.shadow.map && this.sole.shadow.map.dispose(); this.riflessi.dispose(); this.piedi.material.alphaMap.dispose(); this.piedi.dispose(); this.scena.traverse((m) => { if (m.isMesh && m.geometry) m.geometry.dispose(); }); }
 }

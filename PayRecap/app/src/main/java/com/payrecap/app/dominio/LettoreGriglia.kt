@@ -61,7 +61,7 @@ class LettoreGriglia(pezzi: List<Pezzo>) {
             val g = gruppi.lastOrNull()
             if (g != null && abs(p.cy - g.map { it.cy }.average().toFloat()) <= altezza * 0.45f) g += p else gruppi += mutableListOf(p)
         }
-        righe = gruppi.mapIndexed { i, g -> componi(unisciNumeri(g.sortedBy { it.x0 }), i) }
+        righe = gruppi.mapIndexed { i, g -> componi(unisciNumeri(unisciSpaziate(g.sortedBy { it.x0 })), i) }
         blocchi = righe.flatten()
     }
 
@@ -93,6 +93,18 @@ class LettoreGriglia(pezzi: List<Pezzo>) {
             }
             out += p
         }
+        return out
+    }
+
+    /** "N ET T O  A PA G AR E": titoli stampati con le lettere staccate, che l'OCR divide in pezzetti. */
+    private fun unisciSpaziate(riga: List<Pezzo>): List<Pezzo> {
+        val out = mutableListOf<Pezzo>(); val c = mutableListOf<Pezzo>()
+        fun chiudi() {
+            if (c.size > 3) out += Pezzo(c.joinToString("") { it.testo }, c.first().x0, c.minOf { it.y0 }, c.last().x1, c.maxOf { it.y1 }) else out += c
+            c.clear()
+        }
+        for (p in riga) if (Regex("\\p{Lu}{1,2}").matches(p.testo)) { if (c.isNotEmpty() && p.x0 - c.last().x1 > p.h * 1.8f) chiudi(); c += p } else { chiudi(); out += p }
+        chiudi()
         return out
     }
 
@@ -145,7 +157,7 @@ class LettoreGriglia(pezzi: List<Pezzo>) {
             for (j in i until w.size) {
                 s.append(w[j])
                 val ok = s.startsWith(chiave) ||
-                    (chiave.length >= 9 && abs(s.length - chiave.length) <= 1 && distanza(s.toString(), chiave) <= chiave.length / 9)
+                    (chiave.length >= 9 && abs(s.length - chiave.length) <= chiave.length / 7 && distanza(s.toString(), chiave) <= chiave.length / 7)
                 if (ok) return Trovata(b, b.parole.drop(j + 1), b.parole[i].x0, b.parole[j].x1)
                 if (s.length > chiave.length + 2) break
             }
@@ -222,6 +234,15 @@ class LettoreGriglia(pezzi: List<Pezzo>) {
         else -> null
     }
 
+    /** Maturato (più gli anni precedenti) − goduto = residuo, con il residuo per ultimo: un solo modo di far tornare il conto. */
+    private fun contoFerie(numeri: List<Blocco>): Map<Col, Double>? {
+        val n = numeri.map { it.numero!! }
+        if (n.size !in 3..6 || n.last() == 0.0) return null
+        val altri = n.dropLast(1); val tot = altri.sum()
+        val g = altri.filterIndexed { i, x -> i > 0 && x > 0 && abs(tot - 2 * x - n.last()) < 0.02 }.singleOrNull() ?: return null
+        return mapOf(Col.MAT to tot - g, Col.GOD to g, Col.RES to n.last())
+    }
+
     private fun ferie(diChi: (String) -> Boolean, altri: (String) -> Boolean): ParserCedolino.Mgr? {
         val v = mutableMapOf<Col, Double>()
         var unita: String? = null
@@ -241,7 +262,12 @@ class LettoreGriglia(pezzi: List<Pezzo>) {
         for (b in blocchi.filter { it.etichetta && it.lettere.length <= 30 && diChi(it.lettere) && !it.lettere.contains("indennit") }) {
             val numeri = righe[b.riga].filter { it.numero != null && it.x0 > b.x1 - 1 }
             if (numeri.size < 2) continue
-            val r = teste.filter { it.riga < b.riga && b.y0 - it.y1 < altezza * 12 }.groupBy { it.riga }.filter { g -> g.value.mapNotNull { colonna(it.lettere) }.distinct().size >= 2 }.maxByOrNull { it.key }?.value ?: continue
+            val r = teste.filter { it.riga < b.riga && b.y0 - it.y1 < altezza * 12 }.groupBy { it.riga }.filter { g -> g.value.mapNotNull { colonna(it.lettere) }.distinct().size >= 2 }.maxByOrNull { it.key }?.value
+            if (r == null) {
+                val q = contoFerie(numeri) ?: continue
+                v += q; if (RE_ORE.containsMatchIn(b.testo.lowercase())) unita = Cedolino.UNITA_ORE
+                break
+            }
             sommaAp = true
             val decimali = numeri.count { it.importo } * 2 >= numeri.size
             for (n in numeri) {
@@ -249,6 +275,12 @@ class LettoreGriglia(pezzi: List<Pezzo>) {
                 if (abs(n.cx - c.cx) < max(altezza * 6, (c.x1 - c.x0))) segna(colonna(c.lettere)!!, if (decimali && RE_SENZA_VIRGOLA.matches(n.testo)) n.numero!! / 100 else n.numero, b.testo + " " + righe[b.riga].joinToString(" ") { it.testo } + " " + c.testo)
             }
             sommaAp = false
+            // intestazione "Maturato" illeggibile: è il numero della riga che fa tornare il conto
+            val g0 = v[Col.GOD]; val r0 = v[Col.RES]
+            if (Col.MAT !in v && g0 != null && r0 != null) numeri.firstOrNull { it.numero!! > 0 && it.numero != r0 && abs(it.numero + (v[Col.AP] ?: 0.0) - g0 - r0) < 0.02 }?.let { v[Col.MAT] = it.numero!! }
+            // intestazioni lette male: se i numeri della riga fanno un conto esatto, vale quello
+            val m = v[Col.MAT]
+            if (m == null || g0 == null || r0 == null || abs(m + (v[Col.AP] ?: 0.0) - g0 - r0) > 0.02 && abs(m - g0 - r0) > 0.02) contoFerie(numeri)?.let { v.remove(Col.AP); v += it }
             if (v.isNotEmpty()) break
         }
         // B) caselle: "FERIE" come titolo sopra, sotto le intestazioni e i valori; C) tabella girata: "Ferie" in alto, "Maturato" a sinistra
@@ -304,8 +336,16 @@ class LettoreGriglia(pezzi: List<Pezzo>) {
             for ((i, b) in r.withIndex()) {
                 if (!b.etichetta && !RE_FORMA.containsMatchIn(b.testo)) continue
                 val m = RE_FORMA.find(b.testo) ?: continue
-                val nome = if (lettere(b.testo.take(m.range.first)).length >= 2) b.testo.take(m.range.last + 1)
-                    else r.getOrNull(i - 1)?.takeIf { it.etichetta && b.x0 - it.x1 < altezza * 2.5f }?.let { it.testo + " " + b.testo } ?: continue
+                val solo = lettere(b.testo.take(m.range.first)).length < 2
+                var nome = if (solo) b.testo else b.testo.take(m.range.last + 1); var k = i - 1; var x = b
+                fun conForma(q: Blocco) = Regex("(srl|spa|snc|sas)$").containsMatchIn(q.lettere)
+                if (solo) {
+                    val q = r.getOrNull(k) ?: continue
+                    if (!q.etichetta || conForma(q) || b.x0 - q.x1 > altezza * 2.5f) continue
+                    x = q; k--; nome = q.testo + " " + nome
+                }
+                // "MACSA   IMPIANTI SRL": spazi larghi dentro lo stesso nome
+                while (k >= 0 && r[k].etichetta && !conForma(r[k]) && x.x0 - r[k].x1 < altezza * 1.6f && r[k].testo == r[k].testo.uppercase()) { x = r[k--]; nome = x.testo + " " + nome }
                 if (NON_NOMI.none(lettere(nome)::startsWith)) return nome.trim()
             }
         }
@@ -314,12 +354,60 @@ class LettoreGriglia(pezzi: List<Pezzo>) {
 
     /** "Descrizione imponibile fiscale | Imponibili | Lordo": l'importo sta nella casella accanto. */
     private fun imponibileAccanto(): Double? {
-        for (b in blocchi) if (b.lettere.startsWith("descrizioneimponibile")) {
-            val c = righe[b.riga].firstOrNull { it.x0 > b.x1 && it.lettere.startsWith("imponibil") } ?: continue
+        for (b in blocchi) if (b.lettere.startsWith("descrizioneimponibile") || posizione(b, "imponibilefiscale") != null) {
+            val c = righe[b.riga].firstOrNull { it.x0 > b.x1 && it.lettere.startsWith("imponib") && it.lettere.length < 13 } ?: continue
             sotto(Trovata(c, emptyList(), c.x0, c.x1)) { it.importo }?.numero?.let { return it }
         }
         return null
     }
+
+    /** Etichette illeggibili: lordo, trattenute e netto sono i tre importi per cui lordo − trattenute = netto. */
+    private fun ternaDaiConti(lordi: List<Double>, tratt: List<Double>, nette: List<Double>): Triple<Double, Double, Double>? {
+        val imp = blocchi.filter { it.importo && it.numero!! > 0 }; val t2 = tratt.map { abs(it) }
+        for (sicuri in listOf(true, false)) for (n in nette) for (l in imp) {
+            val lo = l.numero!!
+            if (lo <= n || n <= 0 || n in t2 || n < lo * 0.35) continue // il netto non è il totale trattenute
+            val t = imp.firstOrNull { it !== l && it.numero!! >= 1 && abs(lo - it.numero - n) < 0.006 && (if (sicuri) lo in lordi || it.numero in t2 else abs(it.cy - l.cy) < altezza * 1.5f) }
+            if (t != null) return Triple(lo, t.numero!!, n)
+        }
+        for (l in lordi) for (t in t2) if (l > t && t >= 1 && imp.any { abs(l - t - it.numero!!) < 0.006 }) return Triple(l, t, Math.round((l - t) * 100) / 100.0)
+        return null
+    }
+
+    /** Riga delle imposte con le etichette illeggibili: imposta lorda − detrazioni = imposta netta, dentro le trattenute del mese. */
+    private fun irpefDaiConti(terna: Triple<Double, Double, Double>?): Double? {
+        if (terna == null) return null
+        for (r in righe) {
+            val n = r.filter { it.importo && it.numero!! > 0 }; val sopra = righe.getOrNull(r.first().riga - 1)
+            if (n.size < 3 || sopra == null || r.any { Regex("ferie|permess|rol|tfr").containsMatchIn(it.lettere) } || sopra.none { Regex("^imp|irpef").containsMatchIn(it.lettere) } || sopra.any { Regex("matur|god").containsMatchIn(it.lettere) }) continue
+            for (k in n.lastIndex downTo 2) {
+                val netta = n[k].numero!!; val d = n[k - 1].numero!!
+                val lorda = n.take(k - 1).firstOrNull { abs(it.numero!! - d - netta) < 0.006 }?.numero ?: continue
+                if (netta < terna.second && lorda < terna.first * 0.5) return netta
+            }
+        }
+        return null
+    }
+
+    /** "INPS … 3.434,00 9,190 315,58": righe dei contributi riconosciute dal conto imponibile × aliquota. */
+    private fun contributiDalleRighe(): Double? {
+        var tot = 0.0
+        for (r in righe) {
+            val l = r.joinToString(" ") { it.lettere }
+            if (!Regex("""inps|ivs|fpld|cigs?\b|fondo|previd|contrib|fis\b""").containsMatchIn(l) || Regex("addiz|irpef|tfr|imposta|azienda|progr").containsMatchIn(l)) continue
+            val n = r.filter { it.importo }.map { it.numero!! }
+            for (i in 0 until n.size - 2) {
+                val q = if (n[i + 1] >= 100) n[i + 1] / 1000 else n[i + 1] // "9,190" è un'aliquota a tre decimali, non novemila
+                if (n[i] > 100 && q > 0 && q < 15 && abs(n[i] * q / 100 - n[i + 2]) < 0.06) { tot += n[i + 2]; break }
+            }
+        }
+        return if (tot > 0) Math.round(tot * 100) / 100.0 else null
+    }
+
+    /** Il contratto più comune nominato da solo in una casella, quando l'etichetta non si legge. */
+    private fun settore(): String? = blocchi.firstOrNull { b ->
+        b.etichetta && !RE_FORMA.containsMatchIn(b.testo) && b.lettere.length < 45 && b.parole.any { p -> lettere(p.testo).let { it.length in 12..16 && distanza(it.take(11), "metalmeccan") <= 1 } }
+    }?.testo
 
     /** "Luglio" e "2026" stampati lontani: l'anno si prende dalla stessa riga. */
     private fun conAnno(p: String?): String? {
@@ -340,15 +428,16 @@ class LettoreGriglia(pezzi: List<Pezzo>) {
             // gli arrotondamenti all'euro spostano il netto di pochi centesimi
             if (l > 0 && n > 0 && abs(l - abs(t) - n) <= 1.0) { terna = Triple(l, abs(t), n); break@cerca }
         }
+        if (terna == null) terna = ternaDaiConti(lordi, tratt, nette)
         fun una(chiavi: List<String>, vietate: List<String> = emptyList()) = importi(chiavi, vietate).firstOrNull()
         return Letto(
             lordo = terna?.first ?: lordi.firstOrNull(), trattenute = terna?.second ?: tratt.firstOrNull(), netto = terna?.third ?: nette.firstOrNull(),
             quadra = terna != null,
             imponibile = imponibileAccanto() ?: una(IMPONIBILE, listOf("prev", "inps", "contribut", "inail", "tfr")),
-            irpef = una(IRPEF, listOf("imponib", "impon", "lorda", "lordo", "detraz", "addiz", "addle", "addreg", "addcom", "credito", "rimborso", "tfr", "anticipo", "impsost")),
+            irpef = una(IRPEF, listOf("imponib", "impon", "lorda", "lordo", "detraz", "addiz", "addle", "addreg", "addcom", "credito", "rimborso", "tfr", "anticipo", "impsost")) ?: irpefDaiConti(terna),
             regionale = somma(REGIONALE, listOf("imponib", "resid", "datratt")), comunale = somma(COMUNALE, listOf("imponib", "resid", "datratt")),
             contributi = cerca(listOf("ctrdipinps", "ctrinpsdip", "contrdipinps"), ancheAnnui = true).firstNotNullOfOrNull { t -> (aDestra(t).firstOrNull { it.importo } ?: sotto(t) { it.importo })?.numero }
-                ?: una(CONTRIBUTI, listOf("imponib", "azienda", "ditta", "caz", "descrizione", "entebil")),
+                ?: una(CONTRIBUTI, listOf("imponib", "azienda", "ditta", "caz", "descrizione", "entebil")) ?: contributiDalleRighe(),
             ferie = ferie({ it.contains("ferie") }, { it.contains("permess") || it.contains("rol") || it.contains("festiv") || it.contains("riduz") || it.contains("bancaore") }),
             rol = ferie(
                 { (it == "rol" || it.startsWith("rol") && it.length < 12 || it.contains("permessirol") || it.contains("permess") || it.contains("riduzioneorario") || it.contains("ridorario") || it == "par") && !it.contains("festiv") && !it.contains("ferie") && !it.contains("studio") },
@@ -358,7 +447,7 @@ class LettoreGriglia(pezzi: List<Pezzo>) {
                 ?: testoDi(AZIENDA, listOf("codice", "carico", "contrib")) { it.count(Char::isLetter) >= 3 && lettere(it).let { l -> NON_NOMI.none(l::startsWith) } }
                 ?: intestazione(),
             contratto = testoDi(listOf("ccnl", "contrattocollettivo", "contrattodilavoro", "contrattoapplicato", "contratto", "contr"), listOf("scad", "ore", "tipo", "contrib", "contribu", "fine", "data")) {
-                it.count(Char::isLetter) >= 4 && !it.lowercase().contains("determinato") && lettere(it).let { l -> NON_NOMI.none(l::startsWith) } },
+                it.count(Char::isLetter) >= 4 && !it.lowercase().contains("determinato") && lettere(it).let { l -> NON_NOMI.none(l::startsWith) } } ?: settore(),
             livello = testoDi(listOf("livello", "lvello", "livelo", "livetlo", "livretr", "liv", "categoria", "inquadramento"), listOf("reddito", "anf")) { RE_LIVELLO.matches(it.trim()) },
             scadenza = testoDi(listOf("scadenzacontr", "datascadenza", "finecontratto", "datafinerapporto", "finerapporto", "terminecontratto", "datatermine", "scadenza"), listOf("pagam", "sogg")) { RE_DATA.matches(it) },
             periodo = conAnno(testoDi(listOf("periodocompetenza", "periododicompetenza", "mesediretribuzione", "periododiretribuzione", "periodoretribuzione", "periododipaga", "periodopaga", "meseretribuito", "mesedicompetenza", "competenza", "mensilita", "periodo", "mese", "rata")) { lettere(it).let { l -> MESI.any(l::startsWith) } || RE_MESE.containsMatchIn(it) }),
@@ -398,7 +487,7 @@ class LettoreGriglia(pezzi: List<Pezzo>) {
         private val RE_LIVELLO = Regex("""(?i)\d{1,2}\s*[°ª^º]?\s*(s|super|q|[a-z]\d?|bis|livello)?|[a-f]\s?\d?|[ivx]{1,4}|q|quadro|dir\.?|\d[a-z]{1,2}\d?""")
         private val RE_MESE = Regex("""\b(0?[1-9]|1[0-4])\s*[/\-. ]\s*(20\d{2})\b""")
         private val RE_DATA = Regex("""\d{1,2}[/.\-]\d{1,2}[/.\-]\d{2,4}""")
-        private val RE_DUE_CASELLE = Regex("""([A-Za-z]{2,}\.)([A-Za-z]{4,})""")
+        private val RE_DUE_CASELLE = Regex("""([A-Za-z]{2,}\.|prec|PREC)([A-Za-z]{4,})""")
         private val RE_DATA_E_ALTRO = Regex("""(\d{2}/\d{2}/20\d{2})(\S{1,3})""")
         private val RE_DUE_IMPORTI = Regex("""(\d{1,3}(?:\.\d{3})*,\d{2})(\d{1,3}(?:\.\d{3})*,\d{0,2})""")
         private val RE_CODA = Regex("""\d{2}[-+]?""")
@@ -418,6 +507,8 @@ class LettoreGriglia(pezzi: List<Pezzo>) {
                 if (s.count { it.isDigit() } < 2 || !Regex("""^-?(\d{1,3}([.,]\d{3})*|\d{4,6})[.,]\d{2}-?$""").matches(c)) return null
                 s = c
             }
+            // "3.434.00": la virgola letta come punto
+            if (Regex("""-?\d{1,3}(\.\d{3})+\.\d{2}-?""").matches(s)) s = s.replace(Regex("""\.(\d{2}-?)$"""), ",$1")
             if (!RE_NUM.matches(s)) return null
             return ParserCedolino.parseNumero(s.trimEnd('+').trimStart('+'))
         }
