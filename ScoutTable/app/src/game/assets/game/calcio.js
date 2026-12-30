@@ -4,6 +4,7 @@
 import { Vista, clamp, lerp, sm, dist, TAU } from './vista.js';
 import { CALCIO } from './campo.js';
 import { GESTI } from './gesti.js';
+import { congeda } from './pause.js';
 const LX = CALCIO.L / 2, LZ = CALCIO.W / 2, PZ = CALCIO.PW / 2, PH = CALCIO.PH;
 
 export class PartitaCalcio extends Vista {
@@ -226,7 +227,7 @@ export class PartitaCalcio extends Vista {
 }
 Object.assign(PartitaCalcio.prototype, {
   /** Sostituzione: chi entra prende il posto e il ruolo di chi esce, dalla linea laterale. */
-  cambi(e) { const G = this.chi(e.sq, e.esce); if (!G) return null; return this.crea(e.sq, e.entra).then((N) => { N.riga = G.riga; N.posto = G.posto; N.metti(G.pos.x * .3, -LZ - .5, 0); if (this.portatore === G) { this.portatore = null; this.b = { tipo: 'ferma' }; } this.esce(G); this.entra(N); this.schiera(); }).catch(() => {}).then(() => { this.attende = null; }); },
+  cambi(e) { const G = this.chi(e.sq, e.esce); if (!G) return null; return this.crea(e.sq, e.entra).then((N) => { N.riga = G.riga; N.posto = G.posto; N.metti(G.pos.x * .3, -LZ - .5, 0); if (this.portatore === G) { this.portatore = null; this.b = { tipo: 'ferma' }; } congeda(this, G); this.entra(N); this.schiera(); }).catch(() => {}).then(() => { this.attende = null; }); },
   *presenta() { this.piazza(0, 0, 0, { meta: true }); this.pressa = false; this.vista = (P, M) => { const k = sm((this.t - t0) / 5.5); P.set(lerp(-34, 0, k), lerp(5, 15, k), lerp(26, 46, k)); M.set(lerp(-8, 0, k), 1, lerp(-6, 0, k)); return { fov: lerp(36, 26, k), k: 6 }; }; const t0 = this.t; for (const G of this.g) this.ordine(G, G.pos.x, G.pos.z, 1); this.campo.F.esulta(0, .5); this.campo.F.esulta(1, .5); this.ui.presenta(true); yield* this.asp(5.2); this.ui.presenta(false); this.vista = null; },
   *finale() { this.suona('fischioLungo'); this.pressa = false; const p = this.sim.punti, v = p[0] === p[1] ? -1 : p[0] > p[1] ? 0 : 1; for (const G of this.g) { this.ordine(G, G.pos.x * .8, G.pos.z * .8, 1.3); G.fissa = true; G.stile(G.s === v ? 'alza' : this.r() < .5 ? 'fianchi' : null); } if (v >= 0) this.campo.F.esulta(v, 1); yield* this.asp(3); },
 });

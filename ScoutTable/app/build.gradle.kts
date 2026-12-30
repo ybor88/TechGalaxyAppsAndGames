@@ -64,7 +64,7 @@ android {
 }
 
 // La versione game ha un numero suo: va avanti senza toccare quella del portale.
-androidComponents { onVariants(selector().withBuildType("game")) { v -> v.outputs.forEach { it.versionCode.set(10); it.versionName.set("0.4.0-game") } } }
+androidComponents { onVariants(selector().withBuildType("game")) { v -> v.outputs.forEach { it.versionCode.set(11); it.versionName.set("0.5.0-game") } } }
 
 tasks.named("preBuild") { dependsOn(syncAvatar) }
 

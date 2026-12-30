@@ -1,6 +1,7 @@
 // ScoutTable Game — la base della partita in 3D: palla, ordini ai giocatori, registrazione per il rallentatore, telecamera e luci.
 // © Roberto Di Flumeri
 import { palla as materialePalla } from '../avatar/figura.js';
+import { AT } from '../avatar/rig.js';
 export const clamp = (v, a, b) => (v < a ? a : v > b ? b : v), lerp = (a, b, k) => a + (b - a) * k, sm = (k) => (k = clamp(k, 0, 1)) * k * (3 - 2 * k), dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), TAU = Math.PI * 2;
 const HZ = 30, SEC = 8;
 /** Riflessi dell'impianto (fari, tribune, campo) su pelle, stoffa, scarpe e coppa. */
@@ -23,6 +24,8 @@ export class Vista {
     this.gen = null; this.reg = []; this.regT = 0; this.replay = null; this.mira = new T.Vector3(); this.occhio = new T.Vector3(); this.fov = 24; this.veloce = 1; this.lento = 1; this.lentoV = 1; this.stretta = 0; this.strettaV = 0; this.camera = o.camera || 'tv'; this.taglioCam = true; this.vista = null;
   }
   entra(G) { this.g.push(G); this.scena.add(G.g); G.g.traverse((m) => { if (m.isMesh && m.material) { if (m.material.transparent) m.castShadow = false; if (m.material.isMeshStandardMaterial && !m.receiveShadow && m.material.vertexColors) { m.material.envMap = this.riflessi.texture; m.material.envMapIntensity = .42; } } }); return G; }
+  /** Indice di un canale della posa ('R': mano destra…), per muoverla fotogramma per fotogramma. */
+  canale(k) { return AT[k]; }
   esce(G) { this.g = this.g.filter((x) => x !== G); G.togli(); this.reg.length = 0; }
   di(s) { return this.g.filter((x) => x.s === s); }
   chi(s, i) { return this.g.find((x) => x.s === s && x.i === i); }
@@ -103,7 +106,7 @@ export class Vista {
   /** Ombra morbida dove il piede tocca terra: si stringe e svanisce quando si alza. */
   disegna() {
     const S = this.scena, M = this.mat, e = M.elements, I = this.piedi; S.updateMatrixWorld(); S.matrixWorldAutoUpdate = false; let n = 0;
-    for (const G of this.g) for (const l of ['ball_l', 'ball_r']) { const b = G.f.bones[l]; if (!b || n >= 64) continue; const w = b.matrixWorld.elements, f = G.f.bones['foot_' + l[5]].matrixWorld.elements, h = Math.max(0, w[13] - .03), k = Math.max(0, 1 - h / .45); if (k <= .02) continue; const dx = w[12] - f[12], dz = w[14] - f[14], d = Math.hypot(dx, dz) || 1, c = dz / d, s = dx / d, a = k * (.55 + .45 * k), z = k * 1.05; e[0] = c * a; e[1] = 0; e[2] = -s * a; e[4] = 0; e[5] = 1; e[6] = 0; e[8] = s * z; e[9] = 0; e[10] = c * z; e[12] = (w[12] + f[12]) / 2; e[13] = .012; e[14] = (w[14] + f[14]) / 2; e[15] = 1; I.setMatrixAt(n++, M); }
+    for (const G of this.g) for (const l of ['ball_l', 'ball_r']) { const b = G.f.bones[l]; if (!b || !G.g.visible || n >= 64) continue; const w = b.matrixWorld.elements, f = G.f.bones['foot_' + l[5]].matrixWorld.elements, h = Math.max(0, w[13] - .03), k = Math.max(0, 1 - h / .45); if (k <= .02) continue; const dx = w[12] - f[12], dz = w[14] - f[14], d = Math.hypot(dx, dz) || 1, c = dz / d, s = dx / d, a = k * (.55 + .45 * k), z = k * 1.05; e[0] = c * a; e[1] = 0; e[2] = -s * a; e[4] = 0; e[5] = 1; e[6] = 0; e[8] = s * z; e[9] = 0; e[10] = c * z; e[12] = (w[12] + f[12]) / 2; e[13] = .012; e[14] = (w[14] + f[14]) / 2; e[15] = 1; I.setMatrixAt(n++, M); }
     I.count = n; I.instanceMatrix.needsUpdate = true; this.R.render(S, this.cam); S.matrixWorldAutoUpdate = true;
   }
   distruggi() { this.gen = null; this.g.forEach((G) => G.togli()); this.g = []; this.campo.togli(); this.sole.shadow.map && this.sole.shadow.map.dispose(); this.riflessi.dispose(); this.piedi.material.alphaMap.dispose(); this.piedi.dispose(); this.scena.traverse((m) => { if (m.isMesh && m.geometry) m.geometry.dispose(); }); }
