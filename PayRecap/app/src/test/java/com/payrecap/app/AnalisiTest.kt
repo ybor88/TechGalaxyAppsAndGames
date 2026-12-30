@@ -4,11 +4,9 @@ package com.payrecap.app
 import com.payrecap.app.dominio.Analisi
 import com.payrecap.app.dominio.Cedolino
 import com.payrecap.app.dominio.Esempi
-import com.payrecap.app.dominio.Frammento
 import com.payrecap.app.dominio.Gravita
 import com.payrecap.app.dominio.Impostazioni
 import com.payrecap.app.dominio.ParserCedolino
-import com.payrecap.app.dominio.ricomponiRighe
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -213,30 +211,4 @@ class AnalisiTest {
         assertEquals("18", Analisi.num(18.0))
         assertEquals("7,50", Analisi.num(7.5))
     }
-
-    // ------------------------------------------------------------ OCR: ricomposizione righe
-
-    @Test fun righeRicompostePerAltezza() {
-        val f = listOf(
-            Frammento("2.404,68", 600, 102, 122),
-            Frammento("Netto in busta", 20, 100, 120),
-            Frammento("Lordo", 20, 50, 70),
-            Frammento("3.250,00", 600, 52, 71),
-        )
-        assertEquals("Lordo  3.250,00\nNetto in busta  2.404,68", ricomponiRighe(f))
-    }
-
-    @Test fun ocrRicompostoVieneRiconosciuto() {
-        val testo = ricomponiRighe(listOf(
-            Frammento("Periodo: Novembre 2026", 20, 10, 30),
-            Frammento("NETTO IN BUSTA", 20, 200, 220),
-            Frammento("2.404,68", 700, 203, 221),
-        ))
-        val c = ParserCedolino.analizza(testo, 2026, 1).cedolino
-        assertEquals(11, c.mese)
-        assertNotNull(c.netto)
-        assertEquals(2404.68, c.netto!!, 0.001)
-    }
-
-    @Test fun righeVuote() = assertEquals("", ricomponiRighe(emptyList()))
 }

@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- ScoutTable Game — uso personale. © Roberto Di Flumeri -->
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><title>ScoutTable Game</title>
+<link rel="stylesheet" href="../avatar/avatar.css"><link rel="stylesheet" href="gioco.css"></head>
+<body class="casa"><main id="casa"></main>
+<section id="campo" aria-label="Partita"><canvas id="gl"></canvas><div id="taglio"></div>
+<div id="tab"><i id="ca"></i><b id="na"></b><strong id="pa">0</strong><strong id="pb">0</strong><b id="nb"></b><i id="cb"></i><span id="tempo">00:00</span></div>
+<div id="rep">REPLAY</div><div id="porta"></div><div id="dice" aria-live="polite"></div><div id="grande"></div><div id="presenta"></div>
+<div id="com"><button id="vel" aria-label="Velocità">1x</button><button id="salta" aria-label="Prossima azione">»</button><button id="pau" aria-label="Pausa">II</button></div>
+<div id="menu" hidden><div class="pan"><h2>Pausa</h2><p>Puoi uscire quando vuoi: la partita resta sospesa e la riprendi dalla schermata iniziale.</p><button class="pri" id="cont">Continua</button><button class="sec" id="aud"></button><button class="sec" id="esci">Esci e riprendi dopo</button></div></div>
+<div id="referto" hidden></div><div id="car"><b id="sigla"></b><span id="cosa"></span><div id="barra"><i></i></div></div></section>
+<div id="foglio" hidden></div><div id="avviso" role="status"></div><script type="module" src="gioco.js"></script></body></html>

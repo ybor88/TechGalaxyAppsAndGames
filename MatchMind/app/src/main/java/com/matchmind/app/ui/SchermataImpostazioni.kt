@@ -276,10 +276,8 @@ fun DialogoProposta(vm: MatchMindViewModel, proposta: Repository.Proposta) {
                     Text(tr("${s.pronostici.size} picks chosen from ${proposta.partiteAnalizzate} real matches analysed (${proposta.partiteConQuote} with odds)", "${s.pronostici.size} pronostici scelti tra ${proposta.partiteAnalizzate} partite reali analizzate (${proposta.partiteConQuote} con quote)"),
                         style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
                     Text(if (singola) tr("Single 80%: one match only. ", "Singola 80%: una sola partita. ") +
-                        tr("Every pick has at least ", "Ogni pronostico ha almeno il ") +
-                        tr("${G.PROBABILITA_SINGOLA.percentuale()}, odds and statistics each at least ${G.FONTE_MINIMA_SICURA.percentuale()}, ", "${G.PROBABILITA_SINGOLA.percentuale()}, quote e statistica ognuna almeno al ${G.FONTE_MINIMA_SICURA.percentuale()}, ") +
-                        tr("the team has already got that result in at least ${G.STORICO_MINIMO_SICURA.percentuale()} of its matches ", "la squadra ha già ottenuto quel risultato in almeno il ${G.STORICO_MINIMO_SICURA.percentuale()} delle sue partite ") +
-                        tr("and has not let down past predictions.", "e non ha deluso le previsioni passate.")
+                        tr("According to the real odds, margin removed, the pick has at least ", "Secondo le quote reali, tolto il margine, il pronostico ha almeno il ") +
+                        tr("${G.PROBABILITA_SINGOLA.percentuale()} chance: it is the most likely of all today's and tomorrow's.", "${G.PROBABILITA_SINGOLA.percentuale()} di probabilità: è il più probabile tra tutti quelli di oggi e domani.")
                     else tr("×5 betslip: 1 € pays ${s.quotaTotale.euro()}. Only matches of today and tomorrow; of all the combinations that pay at least 5 times the stake, this is the most likely one.",
                         "Bolletta ×5: 1 € ne paga ${s.quotaTotale.euro()}. Solo partite di oggi e domani; tra tutte le combinazioni che pagano almeno 5 volte la puntata, questa è la più probabile."),
                         style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)

@@ -29,4 +29,11 @@ class ClubNamesTest {
         assertFalse(ClubNames.same("Paris FC", "Paris Saint-Germain"))
         assertFalse(ClubNames.same("", ""))
     }
+
+    @Test fun settoreFemminileTraParentesiTolto() {
+        for (n in listOf("Juventus (W)", "Juventus (women)", "Juventus [F]", "Juventus (Femminile)", "Juventus JUV (W)"))
+            org.junit.Assert.assertEquals("Juventus", ClubNames.clean(n))
+        org.junit.Assert.assertEquals("Arsenal Women", ClubNames.clean("Arsenal Women"))
+        org.junit.Assert.assertEquals("(W)", ClubNames.clean("(W)"))
+    }
 }

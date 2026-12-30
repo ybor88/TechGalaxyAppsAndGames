@@ -66,6 +66,7 @@ fun AvatarCard(player: Player, sport: Sport, onAspetto: (String?) -> Unit) {
                 .put("nome", player.nome)
                 .put("anno", player.anno)
                 .put("sport", if (sport.isBasket) "basket" else "calcio")
+                .put("regionale", sport == Sport.BASKET_REGIONALE)
                 .put("femminile", player.femminile)
                 .put("portiere", sport == Sport.CALCIO && isPortiere(player.ruolo))
                 .put("club", player.carrieraMigliore)

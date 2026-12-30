@@ -18,8 +18,8 @@ android {
         applicationId = "com.scouttable.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 8
-        versionName = "0.3.5"
+        versionCode = 9
+        versionName = "0.3.6"
     }
 
     sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("generated/avatarAssets"))
@@ -39,6 +39,11 @@ android {
         jvmTarget = "17"
     }
 
+    // File di prova del gioco: restano fuori dall'APK.
+    androidResources {
+        ignoreAssetsPattern = "!*.mjs:!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~"
+    }
+
     testOptions {
         // Test JVM dei parser: le classi Android eventualmente toccate restituiscono valori di default.
         unitTests.isReturnDefaultValues = true
@@ -47,6 +52,13 @@ android {
         release {
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+        // Versione con la partita simulata (src/game), solo per uso personale: app separata, mai sul portale.
+        create("game") {
+            initWith(getByName("debug"))
+            matchingFallbacks += "debug"
+            applicationIdSuffix = ".game"
+            versionNameSuffix = "-game"
         }
     }
 }

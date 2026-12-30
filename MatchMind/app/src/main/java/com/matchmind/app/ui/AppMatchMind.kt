@@ -208,7 +208,7 @@ fun Cruscotto(vm: MatchMindViewModel, apri: (Long) -> Unit, vaiASchedine: () -> 
             }
         }
         item {
-            Text(tr("×5 betslip: matches of today and tomorrow, 1 € pays at least 5 €; it is the most likely of all those combinations, but you win about one in five or six. Single 80%: one very likely match, you win more often but at low odds. ", "Bolletta ×5: partite di oggi e domani, 1 € ne paga almeno 5; è la più probabile tra tutte le combinazioni così, ma se ne vince circa una su cinque o sei. Singola 80%: una sola partita molto probabile, vinci più spesso ma con quota bassa. ") +
+            Text(tr("×5 betslip: matches of today and tomorrow, 1 € pays at least 5 €; it is the most likely of all those combinations, but at odds of 5 the ceiling is one win in five (20%): expect about 18%. Single 80%: one very likely match, you win more often but at low odds. ", "Bolletta ×5: partite di oggi e domani, 1 € ne paga almeno 5; è la più probabile tra tutte le combinazioni così, ma a quota 5 il tetto è una vinta su cinque (20%): aspettati circa il 18%. Singola 80%: una sola partita molto probabile, vinci più spesso ma con quota bassa. ") +
                 tr("Neither beats the bookmaker's margin: check Statistics to see whether the method really pays off.", "Nessuna delle due batte il margine del bookmaker: in Statistiche vedi se il metodo rende davvero."),
                 style = MaterialTheme.typography.bodySmall, color = Colori.Tenue)
         }

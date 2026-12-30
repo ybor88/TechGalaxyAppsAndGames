@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ferma l'Hacker!. © Roberto Di Flumeri -->
+<resources>
+    <color name="page_bg">#030818</color>
+    <color name="icon_bg">#030818</color>
+    <style name="Theme.Arena" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/page_bg</item>
+        <item name="android:colorAccent">#2B7DFF</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

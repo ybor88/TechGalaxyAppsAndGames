@@ -1,0 +1,14 @@
+// ScoutTable Game — squadre di esempio inventate, per provare la partita senza link. © Roberto Di Flumeri
+const N = ['Bruni', 'Corsi', 'Dalmasso', 'Ferrero', 'Galli', 'Lodi', 'Marini', 'Nardi', 'Oliva', 'Pavan', 'Riva', 'Sala', 'Testa', 'Urbani', 'Valli', 'Zorzi', 'Amato', 'Basile', 'Conte', 'Drago'], C = ['Luca', 'Marco', 'Andrea', 'Paolo', 'Dario', 'Elia', 'Fabio', 'Gino', 'Ivan', 'Leo', 'Matteo', 'Nico', 'Omar', 'Pietro', 'Rocco', 'Sandro', 'Tito', 'Ugo', 'Vito', 'Aldo'];
+const nome = (i, k) => C[(i * 7 + k * 3) % 20] + ' ' + N[(i + k * 5) % 20];
+function calcio(id, n, st, k, f) {
+  const R = ['GK', 'DF', 'DF', 'DF', 'DF', 'MF', 'MF', 'MF', 'FW', 'FW', 'FW', 'GK', 'DF', 'DF', 'MF', 'MF', 'FW', 'FW'], G = [0, 2, 3, 1, 2, 6, 4, 3, 11, 19, 9, 0, 0, 1, 2, 1, 5, 3], A = [0, 5, 1, 0, 4, 7, 9, 2, 8, 4, 10, 0, 1, 0, 2, 3, 2, 1];
+  const righe = R.map((r, i) => ({ player: nome(i, k), position: r, age: String(20 + (i * 5 + k) % 15), games: String(i < 11 ? 34 - i % 5 : 16), minutes: String(i < 11 ? 2900 - i * 60 : 900 - i * 20), goals: String(Math.round(G[i] * f)), assists: String(Math.round(A[i] * f)), cards_yellow: String((i * 3) % 7), cards_red: String(i % 9 === 4 ? 1 : 0) }));
+  return { url: `esempio:${id}`, titolo: `${st} ${n}`, h1: `${st} ${n}`, logo: '', tabelle: [{ id: 'stats_standard', titolo: '', teste: Object.keys(righe[0]), righe }, { id: 'stats_keeper', titolo: '', teste: [], righe: [{ player: nome(0, k), position: 'GK', minutes: '2900', gk_goals_against: String(Math.round(36 / f)), gk_saves: '98' }] }] };
+}
+function basket(id, n, st, k, f) {
+  const B = [['PG', 35, 21.4, 5.2, 9.8, 2.8, 7.6, 4.1, 9.1, .8, 3.1], ['SG', 34, 24.8, 6.4, 13, 2.9, 7.7, 3.4, 4.3, .4, 5], ['SF', 33, 17.1, 4.8, 9.9, 1.6, 4.6, 2.8, 3.4, .6, 6.4], ['PF', 32, 15.6, 5.6, 10.6, .5, 1.6, 2.9, 2.2, 1.1, 9.3], ['C', 31, 14.2, 5.9, 10, 0, .1, 2.4, 1.6, 2.3, 11.4], ['SG', 24, 11.2, 2.3, 4.8, 1.6, 4.1, 1.8, 2, .2, 2.7], ['PF', 19, 7.7, 2.8, 5.6, .3, 1, 1.2, .9, .7, 5], ['PG', 17, 6.4, 1.6, 3.6, .7, 2.1, 1.1, 3.6, .1, 1.8], ['C', 15, 5.8, 2.4, 4.4, 0, 0, 1, .6, .9, 5.1]];
+  const righe = B.map((b, i) => ({ Player: nome(i, k), Pos: b[0], G: '70', Min: String(b[1]), Pts: (b[2] * f).toFixed(1), '2M': (b[3] * f).toFixed(1), '2A': String(b[4]), '3M': (b[5] * f).toFixed(1), '3A': String(b[6]), '1M': String(b[7]), '1A': (b[7] * 1.28).toFixed(1), Ast: String(b[8]), Blk: String(b[9]), Reb: String(b[10]), Stl: String(.7 + (i * 3 % 5) * .25), To: String(1 + b[8] * .22) }));
+  return { url: `esempio:${id}`, titolo: `${n} ${st}`, h1: n, logo: '', tabelle: [{ id: 'per_game_stats', titolo: '', teste: Object.keys(righe[0]), righe }] };
+}
+export const ESEMPI = [['calcio', () => calcio('aurora', 'Aurora Calcio', '1998-1999', 0, 1.15)], ['calcio', () => calcio('tramonto', 'Tramonto United', '2018-2019', 3, .95)], ['basket', () => basket('comete', 'Comete Basket', '1996-1997', 1, 1.03)], ['basket', () => basket('falchi', 'Falchi Basket', '2016-2017', 4, .99)]];

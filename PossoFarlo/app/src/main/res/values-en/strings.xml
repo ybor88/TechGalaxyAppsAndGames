@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Posso Farlo?. © Roberto Di Flumeri -->
+<resources>
+    <string name="app_name">Posso Farlo?</string>
+    <string name="no_app">No app can open this link</string>
+    <string name="share_title">Share the answer</string>
+</resources>

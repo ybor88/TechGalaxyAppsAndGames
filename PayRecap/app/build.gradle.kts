@@ -13,8 +13,8 @@ android {
         applicationId = "com.payrecap.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 3
-        versionName = "1.2.0"
+        versionCode = 5
+        versionName = "1.3.1"
         // telefoni ARM a 32/64 bit + emulatore x86_64 (la x86 a 32 bit pesa 11 MB e non serve)
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
     }
@@ -73,6 +73,7 @@ dependencies {
     implementation("com.tom-roush:pdfbox-android:2.0.27.0")
     // OCR offline per foto e scansioni (modello incluso nell'APK, nessuna connessione)
     implementation("com.google.mlkit:text-recognition:16.0.1")
+    implementation("androidx.exifinterface:exifinterface:1.3.7")
 
     testImplementation("junit:junit:4.13.2")
 

@@ -107,7 +107,7 @@ class ModelliProbabilisticiTest {
         val over = M.probabilitaOver(1.5, 1.2) // totale atteso 2.7
         assertTrue(over in 0.45..0.6)
         assertEquals(0.5, M.overDaQuote(1.9, 1.9), 1e-9)
-        assertEquals(1 / 1.7 / (1 / 1.7 + 1 / 2.15), M.overDaQuote(1.70, 2.15), 1e-9)
+        assertEquals(0.563, M.overDaQuote(1.70, 2.15), 0.002)
     }
 
     @Test fun quotaDoppiaChanceDerivata() {

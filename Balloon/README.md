@@ -11,14 +11,14 @@ su WhatsApp, Instagram, TikTok, Facebook e sulle altre app. Gratis, senza accoun
 ## Come nasce un cartone
 
 1. **Idea**: anche una frase. I personaggi si descrivono a parole e il disegno cambia mentre scrivi; oppure si ritoccano a
-   mano (38 specie, 24 abiti, capelli, colori, accessori, 10 voci).
+   mano (61 specie, 24 abiti, capelli, colori, accessori, 10 voci).
 2. **Copione**: `POST /api/balloon/storia` (`AIForge/src/Controllers/Api/BalloonApi.php`, Google Gemini, stessa chiave di
    Parly e CookForge). La risposta è un JSON che `storia.js` controlla e ripara. Se l'IA non è raggiungibile ci sono quattro
    trame già pronte (`aiuti.js`) che usano i personaggi scritti dall'utente.
 3. **Cartone**: tutto sul dispositivo. `regia.js` calcola tempi, movimenti, inquadrature e labiale; `suono.js` fa doppiaggio,
    musica e rumori; `esporta.js` crea il video.
 4. **Modifiche**: ogni battuta, scena e personaggio si cambia a mano, oppure si chiede all'IA ("fai finire la storia sotto la
-   pioggia"). Quattro stili: cartone, fumetto, manga, pastello. Tre formati: 9:16, 1:1, 16:9.
+   pioggia"). Cinque stili: Cartone 3D (predefinito, `cartone3d.js`), cartone, fumetto, manga, pastello. Tre formati: 9:16, 1:1, 16:9.
 
 ## Privacy
 
@@ -44,5 +44,5 @@ La release è firmata con la chiave di AIForge (`../AIForgeApp/keystore.properti
 
 ## Crediti
 
-Disegni, animazioni, musiche, rumori e storie di esempio: originali. Voce: modello "Paola" per Piper (CC0). ONNX Runtime Web
+Three.js (MIT). Disegni, animazioni, musiche, rumori e storie di esempio: originali. Voce: modello "Paola" per Piper (CC0). ONNX Runtime Web
 (MIT), mp4-muxer (MIT), lamejs (LGPL), AndroidX Media3 (Apache 2.0). Caratteri: Bangers, Comic Neue, Baloo 2 (SIL OFL).

@@ -205,6 +205,7 @@ fun PlayerListScreen(sport: Sport, padding: PaddingValues, onOpenPlayer: (String
             .fillMaxSize()
             .padding(horizontal = 16.dp),
     ) {
+        item(key = "progress") { ScoutingProgress(players = players, modifier = Modifier.padding(top = 16.dp)) }
         item(key = "filters") { PlayerFiltersPanel(state = filters, players = players, modifier = Modifier.padding(top = 16.dp)) }
         item(key = "gender") {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp)) {

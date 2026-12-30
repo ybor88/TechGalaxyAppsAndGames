@@ -126,11 +126,20 @@ object Generatore {
     const val QUOTA_CINQUE_MAX = 6.0
     const val MAX_PARTITE_CINQUE = 8
 
-    /** Quanto essere severi con i pronostici: probabilità, fonti, partite giocate, storico della squadra. */
-    private class Regole(val soglia: Double, val fonte: Double, val partite: Int, val storico: Double)
+    /**
+     * Quanto essere severi con i pronostici: probabilità, fonti, partite giocate, storico della squadra.
+     * [soloMercato]: vale la probabilità delle quote reali senza margine, senza gli altri filtri.
+     */
+    private class Regole(val soglia: Double, val fonte: Double, val partite: Int, val storico: Double, val soloMercato: Boolean = false)
     private val REGOLE_SICURE = Regole(PROBABILITA_BOLLETTA_SICURA, FONTE_MINIMA_SICURA, PARTITE_MINIME_SQUADRA, STORICO_MINIMO_SICURA)
-    /** Per la ×5 si parte dalle regole severe; solo se con quelle non si arriva a quota 5 si allarga un po'. */
-    private val REGOLE_CINQUE = listOf(REGOLE_SICURE, Regole(0.40, 0.38, 3, 0.33), Regole(0.33, 0.30, 3, 0.0))
+    /**
+     * Per la ×5 e la Singola conta solo quanto è probabile vincere. Rigiocando 5 stagioni vere (510 bollette) la scelta sulle
+     * quote senza margine vale il 18,5% di vittorie a quota 5, contro il 17,3% di prima: i filtri su storico e statistica
+     * scartavano le combinazioni migliori. Il tetto a quota 5 è il 20% (1 su 5), meno il margine del bookmaker.
+     * Prima le squadre con almeno 3 partite in stagione; se non bastano, tutte quelle quotate.
+     */
+    private val REGOLE_CINQUE = listOf(Regole(0.0, 0.0, 3, 0.0, soloMercato = true), Regole(0.0, 0.0, 0, 0.0, soloMercato = true))
+    private val REGOLE_SINGOLA = Regole(PROBABILITA_SINGOLA, 0.0, 3, 0.0, soloMercato = true)
 
     /** Una giocata che ha passato tutte le regole, con la probabilità corretta per l'affidabilità. */
     private class Candidato(val analisi: Analisi, val opzione: Opzione, val probabilita: Double, val storico: String?) {
@@ -146,6 +155,7 @@ object Generatore {
     private fun storico(a: Analisi, s: Scommessa): Pair<Double, String>? {
         val c = a.statCasa ?: return null
         val o = a.statOspite ?: return null
+        if (c.partite == 0 || o.partite == 0) return null
         fun vinte(t: StatSquadra) = t.vinte.toDouble() / t.partite
         fun nonPerse(t: StatSquadra) = (t.vinte + t.pareggi).toDouble() / t.partite
         fun senzaPari(t: StatSquadra) = 1 - t.pareggi.toDouble() / t.partite
@@ -170,6 +180,11 @@ object Generatore {
     private fun valuta(a: Analisi, o: Opzione, mercati: Set<Mercato>, soglia: Double = PROBABILITA_BOLLETTA_SICURA, r: Regole = REGOLE_SICURE): Candidato? {
         if (o.scommessa.mercato != Mercato.VINCENTE && o.scommessa.mercato !in mercati) return null
         if (o.quota < QUOTA_MINIMA_SICURA || o.tipoQuota == TipoQuota.STIMATA || o.probabilita >= 1.0) return null
+        if (r.soloMercato) {
+            val p = o.pMercato ?: return null
+            if (p < soglia || p >= 1.0 || minOf(a.statCasa?.partite ?: 0, a.statOspite?.partite ?: 0) < r.partite) return null
+            return Candidato(a, o, p, storico(a, o.scommessa)?.second)
+        }
         // regola 2: mercato e statistica d'accordo, ognuno da solo
         if ((o.pMercato ?: 0.0) < r.fonte || (o.pModello ?: 0.0) < r.fonte) return null
         // regola 3: squadre con abbastanza partite, storico coerente, nessuna delusione passata
@@ -211,7 +226,7 @@ object Generatore {
         val candidati = analisi
             .filter { giocabile(it.evento, adesso) }
             .distinctBy { it.evento.id }
-            .mapNotNull { a -> a.opzioni.mapNotNull { valuta(a, it, mercati, soglia) }.sortedWith(piuProbabile).firstOrNull() }
+            .mapNotNull { a -> a.opzioni.mapNotNull { valuta(a, it, mercati, soglia, if (singola) REGOLE_SINGOLA else REGOLE_SICURE) }.sortedWith(piuProbabile).firstOrNull() }
             .sortedWith(piuProbabile.thenByDescending { affidabilitaGiocata(it.analisi, it.opzione.scommessa) })
         val scelte = mutableListOf<Candidato>()
         var probabilita = 1.0

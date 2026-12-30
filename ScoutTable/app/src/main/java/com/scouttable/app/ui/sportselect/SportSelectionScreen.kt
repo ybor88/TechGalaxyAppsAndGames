@@ -23,6 +23,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.SportsBasketball
+import androidx.compose.material.icons.filled.SportsEsports
 import androidx.compose.material.icons.filled.SportsSoccer
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
@@ -134,6 +135,7 @@ fun SportSelectionScreen(onSportSelected: (Sport) -> Unit) {
                         )
                     }
                     HiddenCards()
+                    ExtraCard()
                     // Solo Basket, Calcio e Basket regionale: le card degli altri sport (lotta,
                     // motori, football, rugby, hockey...) sono nascoste ma il loro codice resta.
 
@@ -155,6 +157,29 @@ fun SportSelectionScreen(onSportSelected: (Sport) -> Unit) {
 private val HOME_SPORTS = listOf(Sport.BASKET, Sport.CALCIO, Sport.BASKET_REGIONALE)
 
 private fun sportIcon(sport: Sport) = if (sport == Sport.CALCIO) Icons.Default.SportsSoccer else Icons.Default.SportsBasketball
+
+/** Card in più, presente solo nella versione "game" a uso personale: le altre versioni non contengono quella schermata. */
+@Composable
+private fun ExtraCard() {
+    val context = LocalContext.current
+    val schermata = remember { runCatching { Class.forName("com.scouttable.app.game.GameActivity") }.getOrNull() } ?: return
+    Card(
+        onClick = { context.startActivity(Intent(context, schermata)) },
+        modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp).height(96.dp),
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF14213D)),
+    ) {
+        Column(
+            Modifier.fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
+        ) {
+            Icon(Icons.Default.SportsEsports, contentDescription = null, tint = Color(0xFF2FD07A), modifier = Modifier.size(32.dp))
+            Text("Game", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+            Text(tr("Simulate a match", "Simula una partita"), color = Color.White.copy(alpha = 0.8f), fontSize = 13.sp)
+        }
+    }
+}
 
 /** Card tolte dall'utente: un tocco su "Ripristina" le rimette al loro posto, con i dati di prima. */
 @Composable

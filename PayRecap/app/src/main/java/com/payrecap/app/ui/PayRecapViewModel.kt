@@ -14,6 +14,7 @@ import com.payrecap.app.dominio.Cedolino
 import com.payrecap.app.dominio.Esempi
 import com.payrecap.app.dominio.Impostazioni
 import com.payrecap.app.dominio.ParserCedolino
+import com.payrecap.app.dominio.Pezzo
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -42,7 +43,7 @@ sealed class StatoCaricamento {
 class PayRecapViewModel(app: Application) : AndroidViewModel(app) {
 
     private val dao = PayRecapDb.get(app).cedolini()
-    private val estrattore = Estrattore(app)
+    private val estrattore = Estrattore(app) { testo, pezzi -> LocalDate.now().let { ParserCedolino.analizza(testo, it.year, it.monthValue, null, pezzi) } }
     private val preferenze = Preferenze(app)
 
     /** null finché il database non ha risposto: evita di mostrare per un attimo lo stato "nessun cedolino". */
@@ -83,16 +84,17 @@ class PayRecapViewModel(app: Application) : AndroidViewModel(app) {
                             tr("No readable text was found in the document. Try an original PDF or a sharper photo.", "Nel documento non è stato trovato testo leggibile. Prova con un PDF originale o una foto più nitida."),
                         )
                     } else {
-                        apriRevisione(esito.testo, esito.nomeFile, esito.metodo)
+                        apriRevisione(esito.testo, esito.nomeFile, esito.metodo, esito.pezzi, esito.altre)
                     }
                 }
             }
         }
     }
 
-    private fun apriRevisione(testo: String, nomeFile: String?, metodo: String) {
+    private fun apriRevisione(testo: String, nomeFile: String?, metodo: String, pezzi: List<Pezzo> = emptyList(), altre: List<Pair<String, List<Pezzo>>> = emptyList()) {
         val oggi = LocalDate.now()
-        val r = ParserCedolino.analizza(testo, oggi.year, oggi.monthValue, nomeFile)
+        fun leggi(t: String, p: List<Pezzo>) = ParserCedolino.analizza(t, oggi.year, oggi.monthValue, nomeFile, p)
+        val r = altre.fold(leggi(testo, pezzi)) { a, (t, p) -> if (a.campiMancanti.isEmpty()) a else ParserCedolino.completa(a, leggi(t, p)) }
         _caricamento.value = StatoCaricamento.Revisione(r.cedolino, r.campiRiconosciuti, r.campiTotali, r.campiMancanti, metodo, nuovo = true)
     }
 

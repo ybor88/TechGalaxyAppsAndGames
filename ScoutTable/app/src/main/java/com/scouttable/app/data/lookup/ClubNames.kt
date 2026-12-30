@@ -80,9 +80,17 @@ object ClubNames {
     // toglie solo se la sigla sono le prime 3 lettere del nome, per non troncare nomi veri.
     private val trailingCodeUpper = Regex("""^((\p{Lu}{3})[^\p{Ll}]*?)[\s\u00A0]+\(?\2\)?$""")
 
+    // Settore femminile tra parentesi in fondo al nome ("Juventus (W)", "Barcelona (women)"): si toglie,
+    // lo dice già la scheda del giocatore.
+    private val settore = Regex(
+        """\s*[(\[]\s*(?:w|f|women|women['’]?s|ladies|femm?\.?|femminile|feminine|féminines?|femenino)\s*[)\]]\s*$""",
+        RegexOption.IGNORE_CASE,
+    )
+
     /** Nome del club senza la sigla finale di 3 lettere maiuscole (vedi [trailingCodeSpaced]). */
     fun clean(name: String?): String {
-        val t = name?.trim().orEmpty()
+        val intero = name?.trim().orEmpty()
+        val t = intero.replace(settore, "").trim().ifBlank { intero }
         val m = trailingCodeSpaced.matchEntire(t) ?: trailingCodeGlued.matchEntire(t)
             ?: trailingCodeUpper.matchEntire(t) ?: return t
         val base = m.groupValues[1].trim().trimEnd('-', ',', '·').trim()

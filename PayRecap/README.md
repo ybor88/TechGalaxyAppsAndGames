@@ -41,18 +41,17 @@ consenti "installa app sconosciute".
 
 ## Come legge il cedolino
 
-1. **PDF**: il testo viene estratto con PdfBox (anche con password). Se il PDF è una scansione senza testo, le pagine
-   vengono disegnate e lette con l'OCR.
-2. **Foto**: OCR con ML Kit (modello incluso nell'APK, funziona offline). I pezzi di testo vengono ricomposti in righe
-   per tenere insieme etichetta e importo.
-3. **Riconoscimento** (`dominio/ParserCedolino.kt`): cerca le etichette più diffuse (Zucchetti, TeamSystem, INAZ, paghe
-   interne...) sia nella forma "etichetta valore" sia nelle tabelle con intestazione sopra e valori sotto. Gestisce
-   importi all'italiana e all'inglese e ignora date, percentuali, rate ("10/11") e progressivi annui. Quello che non trova
-   resta vuoto: non inventa valori.
+1. **PDF**: PdfBox estrae ogni parola con la sua posizione (anche con password). Se il PDF è una scansione, o il testo
+   riconosce poche voci, le pagine vengono disegnate e lette con l'OCR; si tiene la lettura migliore.
+2. **Foto**: OCR con ML Kit (modello incluso nell'APK, funziona offline). Le foto storte o girate vengono raddrizzate,
+   quelle piccole ingrandite, quelle sbiadite rilette con più contrasto.
+3. **Riconoscimento**: `dominio/LettoreGriglia.kt` legge i moduli a caselle (etichetta sopra, valore sotto), le tabelle
+   ferie/permessi anche girate, i progressivi dell'anno (che ignora), e controlla che competenze − trattenute = netto.
+   `dominio/ParserCedolino.kt` completa con le etichette riga per riga. Quello che manca si inserisce a mano.
 
 ## Test
 
-- **64 unit test** (`app/src/test`): parser (numeri, periodo, tredicesima, etichette, tabelle ferie/ROL, straordinario,
+- **70 unit test** (`app/src/test`): parser (numeri, periodo, tredicesima, etichette, tabelle ferie/ROL, straordinario,
   contratto, azienda), analisi (confronti, ogni tipo di avviso, soglie, stima IRPEF, scaglioni e detrazioni),
   ricomposizione delle righe OCR.
 - **Prova sul dispositivo**: in `test_cedolini/` ci sono tre cedolini fittizi per provare la lettura reale:
@@ -69,7 +68,7 @@ app/src/main/java/com/payrecap/app/
 │   ├── Cedolino.kt          modello (entità Room)
 │   ├── ParserCedolino.kt    riconoscimento delle voci dal testo
 │   ├── Analisi.kt           confronti, avvisi, stima IRPEF
-│   ├── Righe.kt             ricomposizione delle righe OCR
+│   ├── LettoreGriglia.kt    lettura per posizione: caselle, tabelle, conti
 │   └── Esempi.kt            cedolini di esempio (dati fittizi)
 ├── dati/                    Room, preferenze, estrazione testo (PdfBox + ML Kit)
 └── ui/                      Jetpack Compose: Riepilogo, Storico, Impostazioni, Revisione
