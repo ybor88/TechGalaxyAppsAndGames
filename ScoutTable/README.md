@@ -38,7 +38,7 @@ Basket/Calcio:
 - **Revisione giocatori**: ogni 30 giorni (WorkManager) marca i giocatori con stato "Attivo"
   come da rivedere; pulsante per eseguire subito e uno per rilanciare automaticamente la
   ricerca su internet per ciascun giocatore segnalato, aggiornando i dati in-app.
-- **Avatar 3D** (0.3.4): nella scheda di ogni giocatore, con la divisa del club dello stemma principale
+- **Avatar 3D** (0.3.4, completino femminile a misura dalla 0.3.5): nella scheda di ogni giocatore, con la divisa del club dello stemma principale
   (colori, scritta, numero), aspetto dalle fonti pubbliche e pulsante "Personalizza". La pagina sta in
   `AIForge/pwa/ScoutTable/avatar` ed è copiata negli asset da `syncAvatar` (`ui/playerdetail/AvatarCard.kt`).
 - **Visionato in video** 🎬 (0.3.4): icona, filtro e colonna CSV; le icone stanno su una riga propria sotto il nome.
