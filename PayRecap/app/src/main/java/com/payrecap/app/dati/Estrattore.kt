@@ -13,6 +13,7 @@ import android.os.ParcelFileDescriptor
 import android.provider.OpenableColumns
 import androidx.exifinterface.media.ExifInterface
 import com.payrecap.app.dominio.LettoreGriglia
+import com.payrecap.app.dominio.ModuloNoto
 import com.payrecap.app.dominio.ParserCedolino
 import com.payrecap.app.dominio.Pezzo
 import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
@@ -216,6 +217,11 @@ class Estrattore(private val context: Context, private val analizza: (String, Li
             v = occhio.vedi(bmp, base, verso)
         } else if (v.fiducia < 0.75 && occhio.vedi(bmp, base, 180, true).fiducia > v.fiducia + 0.05) { verso = 180; v = occhio.vedi(bmp, base, 180) }
         val letture = mutableListOf(v.pezzi)
+        // etichette illeggibili ma modulo conosciuto: si rileggono solo le sue caselle, da vicino
+        if (!completa(v.pezzi)) ModuloNoto.trova(v.pezzi)?.let { m ->
+            passaggio++
+            try { (v.pezzi + occhio.rileggi(bmp, v, base, verso, m)).let { if (valuta(LettoreGriglia.righeDiTesto(it), it) > valuta(LettoreGriglia.righeDiTesto(v.pezzi), v.pezzi)) letture[0] = it } } catch (_: OutOfMemoryError) { }
+        }
         for (k in listOf(0.72f, 1.3f)) {
             // sui telefoni lenti ci si ferma alla lettura già fatta: meglio un campo da controllare che un'attesa infinita
             if (tempoFinito() || letture.any(::completa)) break

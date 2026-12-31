@@ -11,6 +11,7 @@ import android.graphics.Color
 import android.graphics.Matrix
 import android.graphics.Paint
 import android.os.Process
+import com.payrecap.app.dominio.ModuloNoto
 import com.payrecap.app.dominio.Pezzo
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -32,12 +33,12 @@ import kotlin.math.roundToInt
  */
 class LettoreImmagini(private val context: Context) {
 
-    class Vista(val inPiedi: Boolean, val pezzi: List<Pezzo>, val fiducia: Double)
+    class Vista(val inPiedi: Boolean, val pezzi: List<Pezzo>, val fiducia: Double, val storta: Float = 0f, val largo: Int = 0)
 
     /** Avanzamento della lettura in corso (0..1); chi ascolta può interromperla lanciando un'eccezione. */
     @Volatile var avanza: (Float) -> Unit = {}
 
-    private class Zona(val x0: Float, val y0: Float, val x1: Float, val y1: Float, val ang: Float, val largo: Float) {
+    private class Zona(val x0: Float, val y0: Float, val x1: Float, val y1: Float, val ang: Float, val largo: Float, val casella: String? = null) {
         val rapporto get() = (x1 - x0) / (y1 - y0)
         val l get() = (rapporto * ALTO).roundToInt().coerceIn(16, 2400)
     }
@@ -65,7 +66,13 @@ class LettoreImmagini(private val context: Context) {
         if (abs(storta) > 0.006f) { im = ingrandita(b, lato, gradi, -storta); zone = zone(im); avanza(0.25f) }
         if (zone.size > 8 && zone.count { it.largo < 0.7f } > zone.size * 0.5) return Vista(true, emptyList(), 0.0)
         val parole = parole(im, if (assaggio) zone.filter { it.largo in 2f..12f }.take(120).filterIndexed { i, _ -> i % 5 == 0 } else zone)
-        return Vista(false, parole.map { it.first }, if (parole.isEmpty()) 0.0 else parole.sumOf { it.second } / parole.size)
+        return Vista(false, parole.map { it.first }, if (parole.isEmpty()) 0.0 else parole.sumOf { it.second } / parole.size, if (abs(storta) > 0.006f) storta else 0f, im.w)
+    }
+
+    /** Le caselle di un modulo conosciuto rilette da vicino; quelle con i numeri più piccoli anche a un ingrandimento maggiore. */
+    fun rileggi(b: Bitmap, v: Vista, lato: Float, gradi: Int, m: ModuloNoto.Posto): List<Pezzo> = listOf(1f, min(1.6f, 4f * max(b.width, b.height) / lato)).flatMapIndexed { i, k ->
+        val im = ingrandita(b, lato * k, gradi, -v.storta)
+        parole(im, ModuloNoto.ritagli(m, im.w.toDouble() / v.largo, i > 0).map { Zona(it.x0, it.y0, it.x1, it.y1, 0f, 1f, it.id) }).map { it.first }
     }
 
     private fun ingrandita(b: Bitmap, lato: Float, gradi: Int, storta: Float): Immagine {
@@ -174,7 +181,7 @@ class LettoreImmagini(private val context: Context) {
             }
             val h = z.y1 - z.y0; val marg = h * 0.16f; val s = StringBuilder(); var a = 0; var b = 0; var p = 0.0
             fun chiudi() {
-                if (s.isNotEmpty()) { val testo = pulita(s.toString()); if (testo.any { it.isLetterOrDigit() }) out += Pezzo(testo, max(z.x0, pos(a) - h * 0.1f), z.y0 + marg, min(z.x1, pos(b + 1) + h * 0.1f), z.y1 - marg) to p / s.length }
+                if (s.isNotEmpty()) { val testo = pulita(s.toString()); if (testo.any { it.isLetterOrDigit() }) out += Pezzo(testo, max(z.x0, pos(a) - h * 0.1f), z.y0 + marg, min(z.x1, pos(b + 1) + h * 0.1f), z.y1 - marg, z.casella) to p / s.length }
                 s.clear(); p = 0.0
             }
             for (q in car) {

@@ -6,8 +6,8 @@ import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 
-/** Una parola con la sua posizione sulla pagina (stessa unità per x e y; y cresce verso il basso). */
-data class Pezzo(val testo: String, val x0: Float, val y0: Float, val x1: Float, val y1: Float) {
+/** Una parola con la sua posizione sulla pagina (stessa unità per x e y; y cresce verso il basso). [casella]: riletta da vicino in una casella di un [ModuloNoto]. */
+data class Pezzo(val testo: String, val x0: Float, val y0: Float, val x1: Float, val y1: Float, val casella: String? = null) {
     val cx: Float get() = (x0 + x1) / 2
     val cy: Float get() = (y0 + y1) / 2
     val h: Float get() = (y1 - y0).coerceAtLeast(0.1f)
@@ -27,7 +27,7 @@ class LettoreGriglia(pezzi: List<Pezzo>) {
         val lordo: Double? = null, val trattenute: Double? = null, val netto: Double? = null, val quadra: Boolean = false,
         val imponibile: Double? = null, val irpef: Double? = null, val regionale: Double? = null, val comunale: Double? = null,
         val contributi: Double? = null, val ferie: ParserCedolino.Mgr? = null, val rol: ParserCedolino.Mgr? = null,
-        val azienda: String? = null, val contratto: String? = null, val livello: String? = null, val scadenza: String? = null, val periodo: String? = null,
+        val azienda: String? = null, val contratto: String? = null, val livello: String? = null, val scadenza: String? = null, val periodo: String? = null, val tipo: String? = null,
     )
 
     /** Parole vicine sulla stessa riga: un'etichetta, una frase oppure un solo numero. */
@@ -524,7 +524,8 @@ class LettoreGriglia(pezzi: List<Pezzo>) {
         }
 
         /** Le righe di testo ricostruite dalle posizioni: colonne separate da due spazi. */
-        fun righeDiTesto(pezzi: List<Pezzo>): String {
+        fun righeDiTesto(tutti: List<Pezzo>): String {
+            val pezzi = tutti.filter { it.casella == null }
             if (pezzi.isEmpty()) return ""
             val h = pezzi.map { it.h }.sorted()[pezzi.size / 2]
             val g = mutableListOf<MutableList<Pezzo>>()

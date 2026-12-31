@@ -108,7 +108,7 @@ object Analisi {
             if (!c.livello.isNullOrBlank() && !prec.livello.isNullOrBlank() && !c.livello.equals(prec.livello, true)) {
                 out += Avviso(Gravita.INFO, tr("Level changed", "Livello cambiato"), tr("From ${prec.livello} to ${c.livello}: check that your pay has been adjusted.", "Da ${prec.livello} a ${c.livello}: verifica che la retribuzione sia stata adeguata."))
             }
-            if (!c.tipoContratto.isNullOrBlank() && !prec.tipoContratto.isNullOrBlank() && !c.tipoContratto.equals(prec.tipoContratto, true)) {
+            if (!c.tipoContratto.isNullOrBlank() && !prec.tipoContratto.isNullOrBlank() && !c.tipoContratto.substringBefore(" (").equals(prec.tipoContratto.substringBefore(" ("), true)) {
                 out += Avviso(Gravita.INFO, tr("Contract type changed", "Tipo di contratto cambiato"), tr("From ${prec.tipoContratto} to ${c.tipoContratto}.", "Da ${prec.tipoContratto} a ${c.tipoContratto}."))
             }
             if (!c.ccnl.isNullOrBlank() && !prec.ccnl.isNullOrBlank() && !c.ccnl.equals(prec.ccnl, true)) {

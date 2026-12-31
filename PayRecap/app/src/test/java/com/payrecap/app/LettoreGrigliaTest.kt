@@ -3,6 +3,7 @@ package com.payrecap.app
 
 import com.payrecap.app.dominio.Cedolino
 import com.payrecap.app.dominio.LettoreGriglia
+import com.payrecap.app.dominio.ModuloNoto
 import com.payrecap.app.dominio.ParserCedolino
 import com.payrecap.app.dominio.Pezzo
 import com.payrecap.app.i18n.L10n
@@ -16,7 +17,7 @@ import org.junit.Test
 class LettoreGrigliaTest {
     @Before fun lingua() { L10n.lang = "it" }
 
-    private fun pezzi(righe: List<String>) = righe.filter { it.isNotBlank() }.map { r -> r.split('\t').let { Pezzo(it[0], it[1].toFloat(), it[2].toFloat(), it[3].toFloat(), it[4].toFloat()) } }
+    private fun pezzi(righe: List<String>) = righe.filter { it.isNotBlank() }.map { r -> r.split('\t').let { Pezzo(it[0], it[1].toFloat(), it[2].toFloat(), it[3].toFloat(), it[4].toFloat(), it.getOrNull(5)?.ifEmpty { null }) } }
     private fun modello(nome: String) = pezzi(javaClass.getResource("/$nome.tsv")!!.readText().lines())
     private fun leggi(p: List<Pezzo>) = ParserCedolino.analizza(LettoreGriglia.righeDiTesto(p), 2025, 1, null, p)
 
@@ -107,5 +108,24 @@ class LettoreGrigliaTest {
         r.forEach { println("ESTERNO " + it.punti + " " + it.cedolino.copy(testoEstratto = "") + it.campiMancanti) }
         val t = r.sortedByDescending { it.punti }.let { l -> l.drop(1).fold(l[0]) { a, b -> ParserCedolino.completa(a, b) } }
         println("ESTERNO INSIEME " + t.cedolino.copy(testoEstratto = "") + t.campiMancanti)
+    }
+
+    /** Fac-simile INAIL (dati fittizi) in un'immagine di 628 punti: etichette illeggibili, caselle rilette da vicino. */
+    @Test fun moduloConosciutoInUnImmaginePiccola() {
+        for (n in listOf("modulo_facsimile", "modulo_facsimile_ritagliato")) {
+            val r = leggi(modello(n)); val c = r.cedolino
+            assertEquals(11, r.campiRiconosciuti); assertEquals(true, r.quadra)
+            assertEquals(11, c.mese); assertEquals(2025, c.anno)
+            vale(1907.05, c.lordo); vale(1447.0, c.netto); vale(1659.15, c.imponibileFiscale); vale(290.51, c.irpef); vale(169.90, c.contributiPrevidenziali)
+            vale(0.0, c.addizionaleRegionale); vale(0.0, c.addizionaleComunale) // 169,90 + 290,51 sono già tutte le trattenute
+            vale(14.67, c.ferieMaturate); vale(32.0, c.ferieGodute); vale(-17.33, c.ferieResidue)
+            vale(3.33, c.rolMaturati); vale(4.0, c.rolGoduti); vale(-0.67, c.rolResidui)
+            assertEquals("AF PORTO", c.ccnl); assertEquals("3°", c.livello); assertEquals("AZIENDA FITTIZIA", c.azienda)
+        }
+    }
+
+    /** Gli altri formati non devono essere scambiati per il modulo conosciuto. */
+    @Test fun gliAltriFormatiNonSonoIlModulo() {
+        for (n in listOf("modello_caselle", "modello_giotto", "modello_moderno", "modello_pubblico", "modello_girato")) assertNull(ModuloNoto.trova(modello(n)))
     }
 }

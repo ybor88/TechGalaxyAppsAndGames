@@ -87,7 +87,12 @@ object ParserCedolino {
     /** [pezzi]: le parole con la loro posizione sulla pagina; quando ci sono, hanno la precedenza sulla lettura riga per riga. */
     fun analizza(testo: String, annoDefault: Int, meseDefault: Int, nomeFile: String? = null, pezzi: List<Pezzo> = emptyList()): Risultato {
         val originali = normalizza(testo)
-        val g = if (pezzi.isEmpty()) LettoreGriglia.Letto() else LettoreGriglia(pezzi).leggi()
+        val letto = if (pezzi.isEmpty()) LettoreGriglia.Letto() else LettoreGriglia(pezzi.filter { it.casella == null }).leggi()
+        // le caselle di un modulo conosciuto, rilette da vicino e confermate dai conti, valgono più della lettura generale
+        val g = ModuloNoto.leggi(pezzi)?.let { m ->
+            m.copy(regionale = letto.regionale, comunale = letto.comunale, imponibile = m.imponibile ?: letto.imponibile, ferie = m.ferie ?: letto.ferie, rol = m.rol ?: letto.rol, azienda = m.azienda ?: letto.azienda,
+                contratto = m.contratto ?: letto.contratto, livello = m.livello ?: letto.livello, scadenza = m.scadenza ?: letto.scadenza, periodo = m.periodo ?: letto.periodo)
+        } ?: letto
         val righe = originali.map { it.lowercase() }
 
         val periodo = g.periodo?.let { trovaPeriodo(listOf("periodo " + it.lowercase())) } ?: trovaPeriodo(righe) ?: nomeFile?.let(::periodoDalNome)
@@ -125,7 +130,7 @@ object ParserCedolino {
             addizionaleRegionale = positivo(g.regionale) ?: importo(righe, L_ADD_REG, ESCLUDI_IMPORTI + listOf("imponib", "residu", "da trattenere"), somma = true),
             addizionaleComunale = positivo(g.comunale) ?: importo(righe, L_ADD_COM, ESCLUDI_IMPORTI + listOf("imponib", "residu", "da trattenere"), somma = true),
             contributiPrevidenziali = positivo(g.contributi) ?: importo(righe, L_CONTRIBUTI, ESCLUDI_IMPORTI + listOf("imponib", "azienda", "ditta", "c/az", "contributiv")),
-            tipoContratto = trovaTipoContratto(righe.joinToString(" ")),
+            tipoContratto = trovaTipoContratto(righe.joinToString(" ")) ?: g.tipo,
             ccnl = trovaCcnl(originali, righe)?.takeIf { g.contratto == null } ?: g.contratto?.let(::nomeContratto) ?: trovaSettore(righe),
             livello = g.livello?.let { trovaLivello(listOf("livello $it".lowercase())) } ?: trovaLivello(righe),
             scadenza = trovaScadenza(righe + listOfNotNull(g.scadenza?.let { "scadenza contratto $it" }), sotto = pezzi.isEmpty()),
@@ -144,7 +149,10 @@ object ParserCedolino {
             testoEstratto = testo.take(20_000),
         )
 
-        return risultato(c, periodo != null, g.quadra)
+        // contributi + IRPEF fanno già tutte le trattenute: le addizionali questo mese sono zero, non mancanti
+        val senzaAddizionali = g.quadra && (g.trattenute ?: 0.0) > 0 && c.addizionaleRegionale == null && c.addizionaleComunale == null && c.irpef != null && c.contributiPrevidenziali != null &&
+            abs(c.irpef + c.contributiPrevidenziali - g.trattenute!!) < 0.02
+        return risultato(if (senzaAddizionali) c.copy(addizionaleRegionale = 0.0, addizionaleComunale = 0.0) else c, periodo != null, g.quadra)
     }
 
     /** Riempie i campi vuoti di [a] con quelli trovati da un'altra lettura [b] dello stesso documento. */
