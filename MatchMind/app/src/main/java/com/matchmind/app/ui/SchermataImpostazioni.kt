@@ -262,7 +262,6 @@ fun DialogoProposta(vm: MatchMindViewModel, proposta: Repository.Proposta) {
     val movimenti by vm.movimenti.collectAsState()
     val saldo = com.matchmind.app.dominio.Contabilita.saldo(movimenti)
     val consiglio = G.consiglioPuntata(s.quotaTotale, saldo)
-    val singola = s.strategia == com.matchmind.app.dominio.Strategia.SINGOLA
     val consigliata = consiglio?.puntata
     var puntata by remember(s) { mutableStateOf((consigliata ?: pref?.puntata ?: 10.0).toString().removeSuffix(".0").replace('.', ',')) }
     val importo = leggiImporto(puntata)
@@ -275,16 +274,13 @@ fun DialogoProposta(vm: MatchMindViewModel, proposta: Repository.Proposta) {
                     Text(tr("Betslip ${com.matchmind.app.dominio.etichettaSport(s.sport)}", "Bolletta ${com.matchmind.app.dominio.etichettaSport(s.sport)}"),style = MaterialTheme.typography.headlineSmall, color = colore)
                     Text(tr("${s.pronostici.size} picks chosen from ${proposta.partiteAnalizzate} real matches analysed (${proposta.partiteConQuote} with odds)", "${s.pronostici.size} pronostici scelti tra ${proposta.partiteAnalizzate} partite reali analizzate (${proposta.partiteConQuote} con quote)"),
                         style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
-                    Text(if (singola) tr("Single 80%: one match only. ", "Singola 80%: una sola partita. ") +
-                        tr("According to the real odds, margin removed, the pick has at least ", "Secondo le quote reali, tolto il margine, il pronostico ha almeno il ") +
-                        tr("${G.PROBABILITA_SINGOLA.percentuale()} chance: it is the most likely of all today's and tomorrow's.", "${G.PROBABILITA_SINGOLA.percentuale()} di probabilità: è il più probabile tra tutti quelli di oggi e domani.")
-                    else tr("×5 betslip: 1 € pays ${s.quotaTotale.euro()}. Only matches of today and tomorrow; of all the combinations that pay at least 5 times the stake, this is the most likely one.",
-                        "Bolletta ×5: 1 € ne paga ${s.quotaTotale.euro()}. Solo partite di oggi e domani; tra tutte le combinazioni che pagano almeno 5 volte la puntata, questa è la più probabile."),
+                    val soglia = G.PROBABILITA_MINIMA.percentuale()
+                    Text(tr("Matches of today and tomorrow, from the most likely pick downwards. Odds and statistics agree on every pick, and none is below $soglia.",
+                        "Partite di oggi e domani, dal pronostico più probabile a scendere. Su ogni pronostico quote e statistica sono d'accordo, e nessuno è sotto il $soglia."),
                         style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
                     val pVittoria = s.probabilita
                     Text(tr("Estimated chance of winning it: ${pVittoria.percentualeFine()}. Out of 10 betslips like this, on average you win about ", "Probabilità stimata di vincerla: ${pVittoria.percentualeFine()}. Su 10 bollette così, in media ne vinci circa ") +
-                        "${(pVittoria * 10).roundToInt()}. " + (if (singola) tr("100% safe doesn't exist: now and then one is lost.", "Sicura al 100% non esiste: ogni tanto una si perde.")
-                            else tr("Several losses in a row are normal: that's the price of high odds.", "Perderne diverse di fila è normale: è il prezzo di una quota alta.")),
+                        "${(pVittoria * 10).roundToInt()}. " + tr("100% safe doesn't exist: now and then one is lost.", "Sicura al 100% non esiste: ogni tanto una si perde."),
                         style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = colore)
                     val verificate = proposta.esperienze.sumOf { it.osservazioni }
                     if (verificate > 0)
@@ -316,8 +312,7 @@ fun DialogoProposta(vm: MatchMindViewModel, proposta: Repository.Proposta) {
                                 tr("(profit ${consiglio.guadagno.euroConSegno()})", "(guadagno ${consiglio.guadagno.euroConSegno()})"),
                                 style = MaterialTheme.typography.titleMedium, color = colore, fontWeight = FontWeight.Bold)
                             Text(tr("Fixed stake: ${G.PERCENTUALE_PUNTATA.percentuale()} of your credit (${saldo.euro()}), whatever the odds. ", "Puntata fissa: il ${G.PERCENTUALE_PUNTATA.percentuale()} del credito (${saldo.euro()}), qualunque sia la quota. ") +
-                                (if (!singola) tr("Don't raise the stake to recover a loss.", "Non alzare la puntata per recuperare una perdita.") else
-                                tr("Don't raise the stake to win more or to recover a loss: with low odds one lost betslip ", "Non alzare la puntata per guadagnare di più o per recuperare una perdita: con quote basse una bolletta persa ") +
+                                (tr("Don't raise the stake to win more or to recover a loss: with low odds one lost betslip ", "Non alzare la puntata per guadagnare di più o per recuperare una perdita: con quote basse una bolletta persa ") +
                                 tr("wipes out the profit of about ${kotlin.math.ceil(consiglio.puntata / consiglio.guadagno).toInt()} wins.", "si mangia il guadagno di circa ${kotlin.math.ceil(consiglio.puntata / consiglio.guadagno).toInt()} vinte.")),
                                 style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
                             if (importo != null && importo != consiglio.puntata)
@@ -336,8 +331,8 @@ fun DialogoProposta(vm: MatchMindViewModel, proposta: Repository.Proposta) {
                             // quante bollette vinte servono per recuperare una persa
                             val perRecuperare = kotlin.math.ceil(it / guadagno).toInt()
                             Text(tr("If you win you gain ${guadagno.euroConSegno()}; if you lose you lose ${it.euro()}. ", "Se vinci guadagni ${guadagno.euroConSegno()}; se perdi perdi ${it.euro()}. ") +
-                                (if (singola) tr("One lost betslip wipes out the profit of about $perRecuperare wins.", "Una bolletta persa si mangia il guadagno di circa $perRecuperare vinte.")
-                                else tr("One win pays back about ${kotlin.math.floor(guadagno / it).toInt()} lost betslips.", "Una vinta ripaga circa ${kotlin.math.floor(guadagno / it).toInt()} bollette perse.")),
+                                if (s.quotaTotale < 2) tr("One lost betslip wipes out the profit of about $perRecuperare wins.", "Una bolletta persa si mangia il guadagno di circa $perRecuperare vinte.")
+                                else tr("One win pays back about ${kotlin.math.floor(guadagno / it).toInt()} lost betslips.", "Una vinta ripaga circa ${kotlin.math.floor(guadagno / it).toInt()} bollette perse."),
                                 style = MaterialTheme.typography.bodyMedium, color = Colori.Arancio)
                         }
                         CampoImporto(puntata, { puntata = it }, tr("Stake", "Puntata"))

@@ -36,7 +36,7 @@ export class Vista {
   /** Ordine diretto a un giocatore: dove andare, a che velocità, cosa guardare. null: torna a pensare alla squadra. */
   ordine(G, x, z, v = 5, guarda = null, acc = 9) { G.ord = { x, z, v, guarda, acc }; }
   libera(G) { G.ord = null; }
-  liberaTutti() { for (const G of this.g) G.ord = null; }
+  liberaTutti() { for (const G of this.g) { G.ord = null; G.contatto = null; G.inPost = false; } }
 
   // ---------- palla ----------
   porta(G) { this.b = { tipo: 'piede', G }; this.portatore = G; }
@@ -59,10 +59,12 @@ export class Vista {
     } else if (b.tipo === 'mano') { b.k = Math.min(1, b.k + dt * 9); const v = b.G.manoDi(b.m, this.tmp); if (b.m === 'm') { const a = b.G.yaw; v.x += Math.sin(a) * .05; v.z += Math.cos(a) * .05; } else { const o = b.G.f.bones['lowerarm_' + b.m].getWorldPosition(this.tmp2); o.subVectors(v, o).normalize(); v.addScaledVector(o, .07); v.y += .05; } p.lerp(v, b.k); }
     else if (b.tipo === 'palleggio') { // la mano spinge la palla e la riprende; nel cambio di mano la palla rimbalza davanti e passa dall'altra parte
       const G = b.G, a = G.yaw + G.giro, s = G.speed; b.m2 ??= b.m; b.k = Math.min(1, b.k + dt * 7); const incrocio = b.m2 !== b.m; b.f += dt * (1.5 + Math.min(.55, s * .08) + (b.ritmo || 0) + (incrocio ? .9 : 0)); let f = b.f % 1; const prima = b.pf || 0; b.pf = f;
-      if (prima < .5 && f >= .5) this.rimbalza && this.rimbalza(); if (f < prima) { b.m = b.m2; if (b.cambia) { b.m2 = b.cambia; b.cambia = null; } }
-      const u = Math.abs(f * 2 - 1); G.pal = -.17 * (1 - u) * (1 - u) - (u > .75 ? 0 : .03); const v = G.manoDi(b.m, this.tmp), av = incrocio ? .3 : .09, y0 = v.y; let x = v.x, z = v.z, y1 = y0; if (b.m2 !== b.m) { G.manoDi(b.m2, this.tmp2); x = lerp(x, this.tmp2.x, sm(f)); z = lerp(z, this.tmp2.z, sm(f)); y1 = lerp(y0, this.tmp2.y, f); }
+      if (prima < .5 && f >= .5) this.rimbalza && this.rimbalza(); if (f < prima) { b.m = b.m2; if (b.cambia) { b.m2 = b.cambia; b.cambia = null; b.come = b.modo || 'incrocio'; b.modo = null; if (b.m2 !== b.m) { b.tm = this.t; if (!G.gesto && !G.clip) G.fai(b.come + (b.m === 'r' ? '' : '_s'), { corre: 1, v: 1.12 }); } } }
+      const u = Math.abs(f * 2 - 1); G.pal = -.17 * (1 - u) * (1 - u) - (u > .75 ? 0 : .03); const v = G.manoDi(b.m, this.tmp), av = incrocio ? (b.come === 'dietro' ? -.34 : b.come === 'sottoGamba' ? .02 : .3) : .09, y0 = v.y; let x = v.x, z = v.z, y1 = y0; if (b.m2 !== b.m) { G.manoDi(b.m2, this.tmp2); x = lerp(x, this.tmp2.x, sm(f)); z = lerp(z, this.tmp2.z, sm(f)); y1 = lerp(y0, this.tmp2.y, f); }
       const alt = Math.max(r * 3, y1 - G.pal * (1 - u) - .1), y = r + (alt - r) * (1 - (1 - u) ** 2); this.tmp2.set(x + Math.sin(a) * av + G.vx * .03, y, z + Math.cos(a) * av + G.vz * .03); p.lerp(this.tmp2, b.k);
     }
+    // chi prende la palla la raggiunge a velocità credibile: mai un salto da un punto all'altro
+    if ((b.tipo === 'piede' || b.tipo === 'mano' || b.tipo === 'palleggio') && !this.taglioCam && !b.k0) { const l = p.distanceTo(this.prec), mx = 19 * dt; if (l > mx) p.lerpVectors(this.prec, p, mx / l); }
     const mx = p.x - this.prec.x, mz = p.z - this.prec.z, m = Math.hypot(mx, mz); if (m > 1e-4 && b.tipo !== 'mano') { this.asse.set(mz / m, 0, -mx / m); this.palla.rotateOnWorldAxis(this.asse, Math.min(.9, m / r)); }
   }
 
@@ -72,11 +74,37 @@ export class Vista {
   // ---------- un passo di simulazione ----------
   sub(dt) {
     this.dt = dt; this.t += dt; this.copione(); this.pensa(dt);
-    for (const G of this.g) { const o = G.ord || G.meta; if (o && !(G.clip && !G.clip.esci && !G.clip.o.muove)) { const d = Math.hypot(o.x - G.pos.x, o.z - G.pos.z); G.verso(o.x, o.z, d < .12 ? 0 : o.v, dt, o.acc || 8); } else if (G.clip) { const f = Math.exp(-dt * (G.clip.n === 'slide' ? 1.6 : 6)); G.vx *= f; G.vz *= f; } if (G.gesto && !G.gesto.o.corre) { const f = Math.exp(-dt * 7); G.vx *= f; G.vz *= f; } const q = (o && o.guarda) ?? G.occhi; if (q === false) G.guarda = null; else if (q) G.guardaVerso(q.x, q.z); else G.guardaVerso(this.p.x, this.p.z); if (G.speed > 5.6 && !q) G.guarda = null; }
-    // nessuno attraversa un altro
-    const L = this.g, rr = this.basket ? .62 : .7; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const a = L[i], b = L[j], dx = b.pos.x - a.pos.x, dz = b.pos.z - a.pos.z, d = Math.hypot(dx, dz); if (d < rr && d > 1e-4) { const q = (rr - d) * .5 * Math.min(1, dt * 14) / d, fa = a.fermo ? 0 : b.fermo ? 2 : 1, fb = 2 - fa; a.pos.x -= dx * q * fa; a.pos.z -= dz * q * fa; b.pos.x += dx * q * fb; b.pos.z += dz * q * fb; } }
+    for (const G of this.g) { const o = G.ord || G.meta; if (o && !(G.clip && !G.clip.esci && !G.clip.o.muove)) { this.muove(G, o, dt); } else if (G.clip) { const f = Math.exp(-dt * (G.clip.n === 'slide' ? 1.6 : 6)); G.vx *= f; G.vz *= f; } if (G.gesto && !G.gesto.o.corre) { const f = Math.exp(-dt * 7); G.vx *= f; G.vz *= f; } const q = (o && o.guarda) ?? G.occhi; if (q === false) G.guarda = null; else if (q) G.guardaVerso(q.x, q.z); else G.guardaVerso(this.p.x, this.p.z); if (G.speed > 5.6 && !q) G.guarda = null; }
+    const L = this.g; this.contatti(dt);
     const c = this.cam.position; for (const G of L) G.aggiorna(dt, !this.basket && Math.hypot(G.pos.x - c.x, G.pos.z - c.z) > 70); this.muoviPalla(dt);
     this.regT += dt; if (this.regT > 1 / HZ) { this.regT = Math.min(1 / HZ, this.regT - 1 / HZ); this.registra(); }
+  }
+  // ---------- coordinazione: strade che si evitano, cambi di direzione con il piede piantato, corpi che si toccano senza attraversarsi ----------
+  /** Un passo verso il punto dell'ordine: si aggira chi sta in mezzo e, se la direzione cambia di netto, prima si frena sul piede esterno. */
+  muove(G, o, dt) {
+    const dx = o.x - G.pos.x, dz = o.z - G.pos.z, d = Math.hypot(dx, dz); if (d < .12) { G.devia = 0; G.verso(o.x, o.z, 0, dt, o.acc || 8); return; } if (this.inScena) { G.verso(o.x, o.z, o.v, dt, o.acc || 8); return; }
+    let ux = dx / d, uz = dz / d, v = o.v; const lat = this.schiva(G, o, ux, uz, d, v); G.devia += (lat - G.devia) * Math.min(1, dt * 9); if (Math.abs(G.devia) > .02) { const x = ux + uz * G.devia, z = uz - ux * G.devia, l = Math.hypot(x, z); ux = x / l; uz = z / l; }
+    const sp = G.speed; if (sp > 2.7 && d > 1.3 && v > 2.4 && !G.gesto && !G.clip && !G.guida && !(G.svolta > this.t)) { let a = Math.atan2(ux, uz) - Math.atan2(G.vx, G.vz); a = Math.atan2(Math.sin(a), Math.cos(a)); if (Math.abs(a) > .95) this.taglia(G, a); }
+    if (G.frena > this.t) v = Math.min(v, Math.max(.8, sp * .45)); G.verso(G.pos.x + ux * d, G.pos.z + uz * d, v, dt, G.frena > this.t ? Math.max(o.acc || 8, 13) : o.acc || 8);
+  }
+  /** Cambio netto di direzione (a > 0: verso la sinistra di chi corre). Gli sport aggiungono quello che succede alla palla. */
+  taglia(G, a) { G.svolta = this.t + 1; G.frena = this.t + .15; if (this.svoltaPalla && this.b.G === G && this.svoltaPalla(G, a)) return; const dir = Math.atan2(G.vx, G.vz); if (G.guarda != null && Math.abs(Math.atan2(Math.sin(G.yaw - dir), Math.cos(G.yaw - dir))) > .9) return; G.fai('pianta' + (a > 0 ? '' : '_s'), { corre: 1, v: 1 + Math.min(.25, G.speed * .03) }); }
+  /** Quanto spostarsi di lato per non finire addosso a chi si troverà sulla strada tra poco. */
+  schiva(G, o, ux, uz, d, v) {
+    let lat = 0; const port = this.portatore === G; for (const Q of this.g) {
+      if (Q === G || G.contatto === Q || !Q.g.visible) continue; const rx = Q.pos.x - G.pos.x, rz = Q.pos.z - G.pos.z, D = Math.hypot(rx, rz); if (D > 4.2 || D < .05) continue; if (Math.hypot(Q.pos.x - o.x, Q.pos.z - o.z) < 1.05 && d < 2.4) continue; // è proprio lui che si vuole raggiungere
+      const av = rx * ux + rz * uz; if (av < .05) continue; const wx = ux * v - Q.vx, wz = uz * v - Q.vz, w2 = wx * wx + wz * wz; if (w2 < .3) continue; const t = clamp((rx * wx + rz * wz) / w2, 0, 1.15); if (t * v > d + .3) continue;
+      const mx = rx - wx * t, mz = rz - wz * t, m = Math.hypot(mx, mz), R = 1.12; if (m >= R) continue; const l = mx * uz - mz * ux, s = Math.abs(l) > .06 ? Math.sign(l) : 1; lat -= s * (1 - m / R) * (1.25 - t) * (port ? .75 : 1.25);
+    } return clamp(lat, -1.15, 1.15);
+  }
+  raggio(G) { return G.gesto && G.gesto.aria ? .34 : this.basket && (G.posa === 'difende' || G.posa === 'marca' || G.posa === 'blocco' || G.posa === 'taglia') ? .43 : .39; }
+  /** I corpi si toccano, si spostano e assorbono l'urto: nessuno passa attraverso un altro. */
+  contatti(dt) {
+    const L = this.g, sc = this.inScena; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) {
+      const a = L[i], b = L[j]; let dx = b.pos.x - a.pos.x, dz = b.pos.z - a.pos.z; if (Math.abs(dx) > .95 || Math.abs(dz) > .95) continue; let d = Math.hypot(dx, dz); const legati = a.contatto === b || b.contatto === a, rr = sc ? .62 : legati ? .56 : this.raggio(a) + this.raggio(b); if (d >= rr) continue; if (d < .02) { dx = Math.sin(a.seme * 6); dz = Math.cos(a.seme * 6); d = 1; }
+      const fa = a.fermo || a.guida ? 0 : 1, fb = b.fermo || b.guida ? 0 : 1; if (!fa && !fb) continue; const nx = dx / d, nz = dz / d, pen = rr - (d === 1 ? 0 : d), q = Math.min(pen, dt * Math.min(5.5, 1 + pen * 16)) / (fa + fb); a.pos.x -= nx * q * fa; a.pos.z -= nz * q * fa; b.pos.x += nx * q * fb; b.pos.z += nz * q * fb;
+      const vn = (b.vx - a.vx) * nx + (b.vz - a.vz) * nz; if (vn < 0 && !sc) { const k = -vn * .92 / (fa + fb); a.vx -= nx * k * fa; a.vz -= nz * k * fa; b.vx += nx * k * fb; b.vz += nz * k * fb; if (vn < -1.6 && a.s !== b.s) { const u = Math.min(.16, -vn * .035); a.urtoX -= nx * u * fa; a.urtoZ -= nz * u * fa; b.urtoX += nx * u * fb; b.urtoZ += nz * u * fb; } }
+    }
   }
   registra() {
     const f = this.reg.length >= HZ * SEC ? this.reg.shift() : {}; f.t = this.t; f.p = (f.p || this.p.clone()).copy(this.p); f.q = (f.q || this.palla.quaternion.clone()).copy(this.palla.quaternion); f.ev = null; f.g ??= new Map(); for (const k of f.g.keys()) if (!this.g.includes(k)) f.g.delete(k);

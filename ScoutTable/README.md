@@ -44,6 +44,8 @@ Basket/Calcio:
 - **Visionato in video** 🎬 (0.3.4): icona, filtro e colonna CSV; le icone stanno su una riga propria sotto il nome.
 - **Turni di revisione** (0.3.4): chi non viene trovato in rete lascia il posto agli altri per 7 giorni, così a
   giro vengono rivisti tutti e non sempre gli stessi (`flagDueForReview`).
+- **Bandiera delle squadre** (0.3.7): il Paese del club accanto al nome in lista, scheda, classifica, formazione e miglior club
+  (`ui/common/PaeseClub.kt`, tabella `avatar/club.txt` dai dati Wikidata, CC0). Nome ambiguo o sconosciuto: nessuna bandiera.
 - **Firma dell'APK**: si distribuisce `assembleDebug` (firma di debug), sempre la stessa: cambiandola
   l'aggiornamento non si installerebbe sopra e si perderebbero i dati.
 - **Backup dati**: icona nella barra in alto → "Esporta backup" salva un file con il selettore

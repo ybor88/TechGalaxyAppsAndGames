@@ -324,7 +324,7 @@ private fun BenchRow(slot: Slot, onOpenPlayer: (String) -> Unit) {
                     color = if (player != null) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(
-                    if (player != null) "${slot.roleLabel} · ${player.carrieraMigliore.ifBlank { "—" }}" else slot.roleLabel,
+                    if (player != null) "${slot.roleLabel} · ${com.scouttable.app.ui.common.PaeseClub.conBandiera(player.carrieraMigliore, player.sport.isBasket).ifBlank { "—" }}" else slot.roleLabel,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,

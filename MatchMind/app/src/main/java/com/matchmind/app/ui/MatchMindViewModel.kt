@@ -154,15 +154,15 @@ class MatchMindViewModel(app: Application) : AndroidViewModel(app) {
         _messaggio.value = tr("Data deleted", "Dati cancellati")
     }
 
-    // ── Bolletta sicura ──────────────────────────────────────────────────────
+    // ── Bolletta Calcio e Bolletta Basket ────────────────────────────────────
 
-    /** Bolletta ×5 (1 € → almeno 5 €) su calcio e basket di oggi e domani, oppure Singola 80% (vedi [Generatore.bollettaCinque]). */
-    fun bollettaSicura(singola: Boolean = false) {
+    /** I pronostici più probabili di oggi e domani per uno sport (vedi [Generatore.bolletta]). */
+    fun bolletta(sport: Sport) {
         val p = preferenze.value ?: Preferenze()
-        val nome = tr("football and basketball", "calcio e basket")
-        val soglia = Generatore.PROBABILITA_SINGOLA
-        esegui(if (singola) tr("Looking for the safest $nome match…", "Cerco la partita più sicura di $nome…") else tr("Building the most likely ×5 betslip…", "Compongo la bolletta ×5 più probabile…")) {
-            val proposta = repo.bollettaSicura(p.mercati, singola)
+        val nome = sport.etichetta.lowercase()
+        val soglia = Generatore.PROBABILITA_MINIMA.percentuale()
+        esegui(tr("Looking for the most likely $nome picks…", "Cerco i pronostici di $nome più probabili…")) {
+            val proposta = repo.bolletta(sport, p.mercati)
             aggiornaEsperienza()
             _messaggio.value = when {
                 proposta.schedina.pronostici.isNotEmpty() -> { _proposta.value = proposta; null }
@@ -170,11 +170,9 @@ class MatchMindViewModel(app: Application) : AndroidViewModel(app) {
                     tr("No connection to the results server: check your network and try again.", "Nessuna connessione con il server dei risultati: controlla la rete e riprova.")
                 proposta.partiteAnalizzate == 0 ->
                     tr("There are no $nome matches today or tomorrow.", "Oggi e domani non ci sono partite di $nome.")
-                !singola ->
-                    tr("The ${proposta.partiteAnalizzate} matches of today and tomorrow are not enough to reach odds of 5 with sensible picks. Try again later.", "Le ${proposta.partiteAnalizzate} partite di oggi e domani non bastano per arrivare a quota 5 con pronostici sensati. Riprova più tardi.")
                 else ->
-                    tr("Of ${proposta.partiteAnalizzate} $nome matches none is safe enough (at least ", "Su ${proposta.partiteAnalizzate} partite di $nome nessuna è abbastanza sicura (almeno il ") +
-                        tr("${soglia.percentuale()}, reliable teams): better not to play today. Try again later.", "${soglia.percentuale()}, squadre affidabili): oggi meglio non giocare. Riprova più tardi.")
+                    tr("I analysed ${proposta.partiteAnalizzate} $nome matches and none is safe enough (at least $soglia, reliable teams): better not to play. Try again later.",
+                        "Ho analizzato ${proposta.partiteAnalizzate} partite di $nome e nessuna è abbastanza sicura (almeno il $soglia, squadre affidabili): meglio non giocare. Riprova più tardi.")
             }
         }
     }
@@ -233,8 +231,8 @@ class MatchMindViewModel(app: Application) : AndroidViewModel(app) {
 
     fun mesi(sport: Sport?) = Contabilita.riepilogoMensile(schedineChiuse(sport))
 
-    /** Bollette chiuse del motore per un tipo (Sicura o Singola). */
-    fun chiuseAutomatiche(tipo: Strategia): List<SchedinaChiusa> = automatiche.value
-        .filter { it.strategia == tipo.name && it.chiusaIl != null }
+    /** Bollette chiuse del motore per un metodo e, se indicato, uno sport. */
+    fun chiuseAutomatiche(tipo: Strategia, sport: Sport? = null): List<SchedinaChiusa> = automatiche.value
+        .filter { it.strategia == tipo.name && (sport == null || it.sport == sport.name) && it.chiusaIl != null }
         .map { SchedinaChiusa(sportDi(it.sport), it.chiusaIl!!, it.puntata, it.vincita, StatoSchedina.valueOf(it.stato), it.quotaTotale) }
 }

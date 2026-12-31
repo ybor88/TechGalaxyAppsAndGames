@@ -297,7 +297,7 @@ private fun RankingRow(rank: Int, player: Player, primaryLine: String, bonusLine
             Column(modifier = Modifier.weight(1f).padding(start = 12.dp)) {
                 Text(player.nome, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                 Text(
-                    player.carrieraMigliore.ifBlank { "—" },
+                    com.scouttable.app.ui.common.PaeseClub.conBandiera(player.carrieraMigliore, player.sport.isBasket).ifBlank { "—" },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

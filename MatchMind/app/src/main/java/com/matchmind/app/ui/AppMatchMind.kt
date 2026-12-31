@@ -62,6 +62,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.matchmind.app.R
 import com.matchmind.app.dominio.Contabilita
+import com.matchmind.app.dominio.Generatore
 import com.matchmind.app.dominio.Sport
 import com.matchmind.app.dominio.StatoSchedina
 import com.matchmind.app.i18n.tr
@@ -203,13 +204,15 @@ fun Cruscotto(vm: MatchMindViewModel, apri: (Long) -> Unit, vaiASchedine: () -> 
         }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                PulsanteSicura(tr("×5 betslip\n1 € → 5 €", "Bolletta ×5\n1 € → 5 €"), Icons.Filled.SportsSoccer, Colori.Verde, Modifier.weight(1f)) { vm.bollettaSicura() }
-                PulsanteSicura(tr("Single 80%\nOne match", "Singola 80%\nUna partita"), Icons.Filled.SportsSoccer, Colori.Arancio, Modifier.weight(1f)) { vm.bollettaSicura(singola = true) }
+                PulsanteBolletta(tr("Football\nbetslip", "Bolletta\nCalcio"), Icons.Filled.SportsSoccer, Colori.Verde, Modifier.weight(1f)) { vm.bolletta(Sport.CALCIO) }
+                PulsanteBolletta(tr("Basketball\nbetslip", "Bolletta\nBasket"), Icons.Filled.SportsBasketball, Colori.Arancio, Modifier.weight(1f)) { vm.bolletta(Sport.BASKET) }
             }
         }
         item {
-            Text(tr("×5 betslip: matches of today and tomorrow, 1 € pays at least 5 €; it is the most likely of all those combinations, but at odds of 5 the ceiling is one win in five (20%): expect about 18%. Single 80%: one very likely match, you win more often but at low odds. ", "Bolletta ×5: partite di oggi e domani, 1 € ne paga almeno 5; è la più probabile tra tutte le combinazioni così, ma a quota 5 il tetto è una vinta su cinque (20%): aspettati circa il 18%. Singola 80%: una sola partita molto probabile, vinci più spesso ma con quota bassa. ") +
-                tr("Neither beats the bookmaker's margin: check Statistics to see whether the method really pays off.", "Nessuna delle due batte il margine del bookmaker: in Statistiche vedi se il metodo rende davvero."),
+            val soglia = Generatore.PROBABILITA_MINIMA.percentuale()
+            Text(tr("Matches of today and tomorrow, from the most likely pick downwards: never below $soglia per match, at most ${Generatore.MAX_PARTITE} matches. If none is safe enough, there is no betslip. ",
+                "Partite di oggi e domani, dal pronostico più probabile a scendere: mai sotto il $soglia a partita, al massimo ${Generatore.MAX_PARTITE} partite. Se nessuna è abbastanza sicura, niente bolletta. ") +
+                tr("You win more often, but at low odds: it doesn't beat the bookmaker's margin. In Statistics you see how it is really going.", "Vinci più spesso, ma con quota bassa: non batte il margine del bookmaker. In Statistiche vedi come va davvero."),
                 style = MaterialTheme.typography.bodySmall, color = Colori.Tenue)
         }
         item {
@@ -223,13 +226,12 @@ fun Cruscotto(vm: MatchMindViewModel, apri: (Long) -> Unit, vaiASchedine: () -> 
         }
         item {
             val automatiche by vm.automatiche.collectAsState()
-            fun riga(tipo: com.matchmind.app.dominio.Strategia, nome: String): String {
-                val v = com.matchmind.app.dominio.Contabilita.verita(vm.chiuseAutomatiche(tipo))
-                return if (v == null) tr("$nome: pending", "$nome: in attesa") else "$nome ${v.vinte}/${v.decise} (${v.percentualeVinte.percentuale()})"
+            fun riga(sport: Sport): String {
+                val v = Contabilita.verita(vm.chiuseAutomatiche(com.matchmind.app.dominio.Strategia.SCALA, sport))
+                return if (v == null) tr("${sport.etichetta}: pending", "${sport.etichetta}: in attesa") else "${sport.etichetta} ${v.vinte}/${v.decise} (${v.percentualeVinte.percentuale()})"
             }
             if (automatiche.isNotEmpty())
-                Text(tr("Engine on its own · ", "Il motore da solo · ") + riga(com.matchmind.app.dominio.Strategia.CINQUE, "×5") + " · " +
-                    riga(com.matchmind.app.dominio.Strategia.SINGOLA, tr("Single", "Singola")) + tr(" · details in Statistics", " · dettagli in Statistiche"),
+                Text(tr("Engine on its own · ", "Il motore da solo · ") + Sport.entries.joinToString(" · ") { riga(it) } + tr(" · details in Statistics", " · dettagli in Statistiche"),
                     style = MaterialTheme.typography.bodySmall, color = Colori.Arancio)
         }
         item {
@@ -252,7 +254,7 @@ fun Cruscotto(vm: MatchMindViewModel, apri: (Long) -> Unit, vaiASchedine: () -> 
             item {
                 Scheda {
                     Text(tr("How it works", "Come funziona"), style = MaterialTheme.typography.titleMedium)
-                    Text(tr("1. Tap ×5 betslip: MatchMind reads real football and basketball matches and odds of today and tomorrow and finds the most likely combination that pays 5 times the stake.\n", "1. Premi Bolletta ×5: MatchMind legge partite e quote reali di calcio e basket di oggi e domani e trova la combinazione più probabile che paga 5 volte la puntata.\n") +
+                    Text(tr("1. Tap Football or Basketball betslip: MatchMind reads the real matches and odds of today and tomorrow and picks the most likely ones, from the highest probability downwards.\n", "1. Premi Bolletta Calcio o Bolletta Basket: MatchMind legge partite e quote reali di oggi e domani e sceglie i pronostici più probabili, dalla probabilità più alta a scendere.\n") +
                         tr("2. Play with virtual credit.\n3. After the matches tap Check: the betslip turns green if you got them all right, red otherwise.\n", "2. Gioca con il credito virtuale.\n3. Dopo le partite premi Verifica: la bolletta diventa verde se le hai indovinate tutte, rossa altrimenti.\n") +
                         tr("4. Every result teaches the model something: later betslips improve with experience.", "4. Ogni risultato insegna qualcosa al modello: le schedine successive migliorano con l'esperienza."),
                         style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
@@ -268,7 +270,7 @@ fun Cruscotto(vm: MatchMindViewModel, apri: (Long) -> Unit, vaiASchedine: () -> 
 }
 
 @Composable
-fun PulsanteSicura(testo: String, icona: ImageVector, colore: Color, modifier: Modifier, onClick: () -> Unit) {
+fun PulsanteBolletta(testo: String, icona: ImageVector, colore: Color, modifier: Modifier, onClick: () -> Unit) {
     Button(
         onClick = onClick,
         modifier = modifier.height(108.dp),

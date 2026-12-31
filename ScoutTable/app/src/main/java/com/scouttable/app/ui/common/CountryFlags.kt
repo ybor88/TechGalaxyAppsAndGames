@@ -233,6 +233,10 @@ fun flagEmojiFor(country: String): String {
     val code = isoCodeByCountry[trimmed]
         ?: isoCodeByCountry[trimmed.removePrefix("The ").trim()]
         ?: return ""
-    return code.uppercase().map { 0x1F1E6 + (it - 'A') }
-        .joinToString("") { String(Character.toChars(it)) }
+    return flagFromCode(code)
 }
+
+/** Emoji della bandiera dal codice ISO 3166-1 alpha-2. */
+fun flagFromCode(code: String): String =
+    code.uppercase().map { 0x1F1E6 + (it - 'A') }
+        .joinToString("") { String(Character.toChars(it)) }

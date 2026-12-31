@@ -28,6 +28,7 @@ import androidx.compose.material.icons.filled.UploadFile
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -138,10 +139,18 @@ fun AppPayRecap(vm: PayRecapViewModel) {
                 Modifier.background(Color.White, RoundedCornerShape(20.dp)).padding(28.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                CircularProgressIndicator(color = Colori.Blu)
+                val q = s.quota
+                if (q == null) CircularProgressIndicator(color = Colori.Blu)
+                else {
+                    Text("${(q * 100).toInt()}%", fontWeight = FontWeight.Bold, fontSize = 28.sp, color = Colori.Blu)
+                    Spacer(Modifier.height(8.dp))
+                    LinearProgressIndicator(progress = { q }, color = Colori.Blu)
+                }
                 Spacer(Modifier.height(16.dp))
                 Text(s.messaggio, fontWeight = FontWeight.SemiBold)
+                if (s.lenta) Text(tr("It has many entries: it takes a little longer.", "Ha molte voci: ci vuole ancora un po'."), fontSize = 12.sp, color = Colori.TestoSecondario)
                 Text(tr("Processed on the phone, no data sent.", "Elaborazione sul telefono, nessun invio dati."), fontSize = 12.sp, color = Colori.TestoSecondario)
+                TextButton(onClick = vm::annullaCaricamento) { Text(tr("Cancel", "Annulla")) }
             }
         }
         is StatoCaricamento.Password -> DialogoPassword(s.errata, onAnnulla = vm::annullaCaricamento) { vm.caricaDocumento(s.uri, it) }

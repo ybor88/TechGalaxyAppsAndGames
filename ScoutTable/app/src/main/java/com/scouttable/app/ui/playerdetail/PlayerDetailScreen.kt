@@ -52,6 +52,7 @@ import com.scouttable.app.data.lookup.normalizeForMatch
 import com.scouttable.app.data.lookup.translateRole
 import com.scouttable.app.data.rememberPlayerRepository
 import com.scouttable.app.ui.common.EditPlayerDialog
+import com.scouttable.app.ui.common.PaeseClub
 import com.scouttable.app.ui.common.PlayerAvatar
 import com.scouttable.app.ui.common.PlayerFlagIcons
 import com.scouttable.app.ui.common.flagEmojiFor
@@ -205,6 +206,7 @@ private fun TwoLogoCard(player: Player, sport: Sport) {
             val sameClub = player.secondLogoClub.isNotBlank() && player.carrieraMigliore.isNotBlank() &&
                 normalizeForMatch(player.secondLogoClub) == normalizeForMatch(player.carrieraMigliore)
             LogoColumn(
+                basket = sport.isBasket,
                 club = player.carrieraMigliore,
                 logoPath = player.logoPath ?: player.secondLogoPath.takeIf { sameClub },
                 title = if (sameClub) tr("Career and best period", "Carriera e periodo migliore") else tr("Best career", "Carriera migliore"),
@@ -212,6 +214,7 @@ private fun TwoLogoCard(player: Player, sport: Sport) {
             )
             if (player.secondLogoClub.isNotBlank() && !sameClub) {
                 LogoColumn(
+                    basket = sport.isBasket,
                     club = player.secondLogoClub,
                     logoPath = player.secondLogoPath,
                     title = tr("Best period", "Periodo migliore"),
@@ -237,11 +240,12 @@ private fun secondLogoSubtitle(player: Player, sport: Sport): String {
 }
 
 @Composable
-private fun RowScope.LogoColumn(club: String, logoPath: String?, title: String, subtitle: String?) {
+private fun RowScope.LogoColumn(basket: Boolean, club: String, logoPath: String?, title: String, subtitle: String?) {
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.weight(1f)) {
         PlayerAvatar(name = club, logoPath = logoPath, size = 64.dp)
         Text(
-            club,
+            PaeseClub.conBandiera(club, basket),
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(top = 8.dp),
@@ -262,7 +266,7 @@ private fun YouthClubsCard(giovanili: List<YouthClub>) {
     SectionCard(title = tr("Youth", "Giovanili")) {
         giovanili.forEach { club ->
             Text(
-                "${club.club} (${club.anni})",
+                "${PaeseClub.conBandiera(club.club, basket = false)} (${club.anni})",
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(vertical = 2.dp),
             )

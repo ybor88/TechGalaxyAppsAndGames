@@ -1,17 +1,16 @@
 package com.matchmind.app.dominio
 
-import kotlin.math.ln
 import com.matchmind.app.i18n.tr
 
 /**
- * Analisi delle partite e composizione della bolletta sicura.
+ * Analisi delle partite e composizione delle due bollette (calcio e basket).
  *
  * Per ogni partita si valutano tutte le giocate possibili: vincente (1/2), pareggio (X), doppia chance
  * (1X/X2/12), Goal/NoGoal e Under/Over 2,5. Le probabilità 1X2 nascono da quote reali + modello statistico
  * (pesati con l'esperienza); i gol attesi vengono poi resi coerenti con le quote 1X2 e Under/Over del mercato,
  * e da lì si ricavano Goal/NoGoal e Under/Over. Ogni probabilità è calibrata con l'esperienza del suo tipo.
  *
- * Nella bolletta entrano solo pronostici molto probabili su squadre AFFIDABILI (vedi [ammessaSicura]).
+ * Nella bolletta entrano solo pronostici molto probabili su squadre AFFIDABILI (vedi [valuta]).
  *
  * © Roberto Di Flumeri
  */
@@ -86,66 +85,31 @@ object Generatore {
     fun giocabile(e: Evento, adesso: Long): Boolean =
         e.stato == StatoEvento.PROGRAMMATO && !e.amichevole && e.inizioMillis > adesso + ANTICIPO_MINIMO_MS
 
-    // ── Bolletta sicura ──────────────────────────────────────────────────────
+    // ── Bolletta Calcio e Bolletta Basket ────────────────────────────────────
 
     /**
-     * Bolletta sicura: puntata scelta dall'utente, vincita e numero di partite decisi dal metodo. L'obiettivo è
-     * vincerne almeno 1 su 2: la probabilità stimata di vincere l'intera bolletta è almeno [PROBABILITA_BOLLETTA_SICURA].
+     * Una bolletta per sport: si parte dal pronostico più probabile e si scende. Regole, TUTTE obbligatorie:
+     *  1. probabilità prudente (la più bassa tra quote e stima con l'esperienza, ridotta se squadra o lega hanno deluso)
+     *     almeno [PROBABILITA_MINIMA];
+     *  2. la statistica non smentisce le quote ([FONTE_MINIMA]); quota vera del bookmaker, almeno [QUOTA_MINIMA];
+     *  3. entrambe le squadre con almeno [PARTITE_MINIME_SQUADRA] partite; squadre e lega con affidabilità almeno [AFFIDABILITA_MINIMA];
+     *  4. al massimo [MAX_PARTITE] partite, e l'intera bolletta resta almeno al [PROBABILITA_BOLLETTA].
      *
-     * Regole, TUTTE obbligatorie, per ogni pronostico:
-     *  1. probabilità finale (già corretta per l'affidabilità di squadra e lega) almeno [PROBABILITA_BOLLETTA_SICURA];
-     *  2. mercato (quote) e statistica (modello) danno, ognuno da solo, almeno [FONTE_MINIMA_SICURA]; quota vera
-     *     del bookmaker (niente quote stimate) e almeno [QUOTA_MINIMA_SICURA];
-     *  3. squadre affidabili: entrambe con almeno [PARTITE_MINIME_SQUADRA] partite in stagione; la squadra su cui si
-     *     punta ha ottenuto quel risultato in almeno il [STORICO_MINIMO_SICURA] delle sue partite; squadre e lega non
-     *     hanno deluso le previsioni passate (affidabilità almeno [AFFIDABILITA_MINIMA]);
-     *  4. al massimo [MAX_PARTITE_SICURA] partite, una per partita reale.
+     * Soglie scelte rigiocando 21.248 partite vere di calcio (2021-2026, 1.051 bollette): 72% vinte a quota media 1,33;
+     * la vecchia ×5 ne vinceva il 20%. Il margine del bookmaker resta: si vince più spesso, non si guadagna di più.
      */
-    const val PROBABILITA_BOLLETTA_SICURA = 0.50
-    const val FONTE_MINIMA_SICURA = 0.50
-    const val QUOTA_MINIMA_SICURA = 1.03
-    const val PARTITE_MINIME_SQUADRA = 6
-    const val STORICO_MINIMO_SICURA = 0.50
+    const val PROBABILITA_MINIMA = 0.65
+    const val PROBABILITA_BOLLETTA = 0.60
+    const val FONTE_MINIMA = 0.50
+    const val QUOTA_MINIMA = 1.10
+    const val PARTITE_MINIME_SQUADRA = 5
     const val AFFIDABILITA_MINIMA = 0.95
-    const val MAX_PARTITE_SICURA = 3
+    const val MAX_PARTITE = 3
     /** Al massimo 2 giorni: solo le partite di oggi e di domani. */
     const val GIORNI_SICURA = 2
 
-    /**
-     * Singola ad alta probabilità: una sola partita, probabilità prudente almeno [PROBABILITA_SINGOLA].
-     * Si vince più spesso, ma la quota è bassa: la percentuale di vittorie sale, il guadagno no
-     * (il margine del bookmaker resta). Serve a vedere sui risultati reali quanto rende davvero.
-     */
-    const val PROBABILITA_SINGOLA = 0.80
-
-    /**
-     * Bolletta ×5: 1 € puntato ne paga almeno [QUOTA_CINQUE] (e non più di [QUOTA_CINQUE_MAX], per non inseguire quote
-     * improbabili). Tra tutte le combinazioni possibili si prende quella con la probabilità più alta di essere vinta.
-     */
-    const val QUOTA_CINQUE = 5.0
-    const val QUOTA_CINQUE_MAX = 6.0
-    const val MAX_PARTITE_CINQUE = 8
-
-    /**
-     * Quanto essere severi con i pronostici: probabilità, fonti, partite giocate, storico della squadra.
-     * [soloMercato]: vale la probabilità delle quote reali senza margine, senza gli altri filtri.
-     */
-    private class Regole(val soglia: Double, val fonte: Double, val partite: Int, val storico: Double, val soloMercato: Boolean = false)
-    private val REGOLE_SICURE = Regole(PROBABILITA_BOLLETTA_SICURA, FONTE_MINIMA_SICURA, PARTITE_MINIME_SQUADRA, STORICO_MINIMO_SICURA)
-    /**
-     * Per la ×5 e la Singola conta solo quanto è probabile vincere. Rigiocando 5 stagioni vere (510 bollette) la scelta sulle
-     * quote senza margine vale il 18,5% di vittorie a quota 5, contro il 17,3% di prima: i filtri su storico e statistica
-     * scartavano le combinazioni migliori. Il tetto a quota 5 è il 20% (1 su 5), meno il margine del bookmaker.
-     * Prima le squadre con almeno 3 partite in stagione; se non bastano, tutte quelle quotate.
-     */
-    private val REGOLE_CINQUE = listOf(Regole(0.0, 0.0, 3, 0.0, soloMercato = true), Regole(0.0, 0.0, 0, 0.0, soloMercato = true))
-    private val REGOLE_SINGOLA = Regole(PROBABILITA_SINGOLA, 0.0, 3, 0.0, soloMercato = true)
-
-    /** Una giocata che ha passato tutte le regole, con la probabilità corretta per l'affidabilità. */
-    private class Candidato(val analisi: Analisi, val opzione: Opzione, val probabilita: Double, val storico: String?) {
-        /** Probabilità che costa per ogni unità di quota guadagnata: più basso = più conveniente. */
-        val costo get() = -ln(probabilita) / ln(opzione.quota)
-    }
+    /** Una giocata che ha passato tutte le regole, con la probabilità prudente. */
+    private class Candidato(val analisi: Analisi, val opzione: Opzione, val probabilita: Double, val storico: String?)
 
     /**
      * Quanto spesso in stagione la squadra su cui si punta ha ottenuto il risultato giocato
@@ -177,115 +141,47 @@ object Generatore {
     }
 
     /** Il pronostico rispetta le regole 1, 2 e 3 (null se no). */
-    private fun valuta(a: Analisi, o: Opzione, mercati: Set<Mercato>, soglia: Double = PROBABILITA_BOLLETTA_SICURA, r: Regole = REGOLE_SICURE): Candidato? {
+    private fun valuta(a: Analisi, o: Opzione, mercati: Set<Mercato>): Candidato? {
         if (o.scommessa.mercato != Mercato.VINCENTE && o.scommessa.mercato !in mercati) return null
-        if (o.quota < QUOTA_MINIMA_SICURA || o.tipoQuota == TipoQuota.STIMATA || o.probabilita >= 1.0) return null
-        if (r.soloMercato) {
-            val p = o.pMercato ?: return null
-            if (p < soglia || p >= 1.0 || minOf(a.statCasa?.partite ?: 0, a.statOspite?.partite ?: 0) < r.partite) return null
-            return Candidato(a, o, p, storico(a, o.scommessa)?.second)
-        }
-        // regola 2: mercato e statistica d'accordo, ognuno da solo
-        if ((o.pMercato ?: 0.0) < r.fonte || (o.pModello ?: 0.0) < r.fonte) return null
-        // regola 3: squadre con abbastanza partite, storico coerente, nessuna delusione passata
-        val c = a.statCasa ?: return null
-        val os = a.statOspite ?: return null
-        if (c.partite < r.partite || os.partite < r.partite) return null
-        val st = storico(a, o.scommessa)
-        if (st != null && st.first < r.storico) return null
+        if (o.quota < QUOTA_MINIMA || o.tipoQuota == TipoQuota.STIMATA || o.probabilita >= 1.0) return null
+        val mercato = o.pMercato ?: return null
+        if ((o.pModello ?: 0.0) < FONTE_MINIMA) return null
+        if (minOf(a.statCasa?.partite ?: 0, a.statOspite?.partite ?: 0) < PARTITE_MINIME_SQUADRA) return null
         val squadra = affidabilitaGiocata(a, o.scommessa)
         if (squadra < AFFIDABILITA_MINIMA || a.affidabilita < AFFIDABILITA_MINIMA) return null
-        // regola 1: mai più ottimista della fonte più prudente (la calibrazione può alzare la stima sopra
-        // sia il mercato sia la statistica); poi scende se squadra o lega hanno reso meno del previsto (non sale mai)
-        val prudente = minOf(o.probabilita, o.pMercato!!, o.pModello!!)
-        val p = prudente * minOf(1.0, squadra) * minOf(1.0, a.affidabilita)
-        if (p < soglia) return null
-        return Candidato(a, o, p, st?.second)
+        // l'esperienza può solo abbassare la probabilità delle quote, mai alzarla
+        val p = minOf(o.probabilita, mercato) * minOf(1.0, squadra) * minOf(1.0, a.affidabilita)
+        if (p < PROBABILITA_MINIMA) return null
+        return Candidato(a, o, p, storico(a, o.scommessa)?.second)
     }
 
-    /** Il pronostico rispetta le regole 1, 2 e 3. */
-    fun ammessaSicura(a: Analisi, o: Opzione, mercati: Set<Mercato> = Mercato.entries.toSet()): Boolean = valuta(a, o, mercati) != null
+    /** Il pronostico è abbastanza sicuro per entrare in bolletta. */
+    fun ammessa(a: Analisi, o: Opzione, mercati: Set<Mercato> = Mercato.entries.toSet()): Boolean = valuta(a, o, mercati) != null
 
-    /** Prima i pronostici più probabili; a pari probabilità quello che rende di più. */
-    private val piuProbabile = compareByDescending<Candidato> { it.probabilita }.thenBy { it.costo }
+    /** Prima i pronostici più probabili; a pari probabilità quello con la quota più alta. */
+    private val piuProbabile = compareByDescending<Candidato> { it.probabilita }.thenByDescending { it.opzione.quota }
 
     /**
-     * La bolletta sicura, calcio e basket insieme: per ogni partita giocabile la giocata ammessa più probabile; dalla più
-     * probabile in giù (il 50% è solo il minimo) si aggiungono partite (al massimo [MAX_PARTITE_SICURA]) finché
-     * la probabilità di vincere tutta la bolletta resta almeno [PROBABILITA_BOLLETTA_SICURA]. Vuota se nessuna
-     * partita è abbastanza sicura.
+     * La bolletta di [sport]: per ogni partita giocabile la giocata più probabile, poi dalla più alta a scendere finché
+     * l'intera bolletta resta almeno al [PROBABILITA_BOLLETTA]. Vuota se nessuna partita è abbastanza sicura.
      */
-    fun bollettaSicura(
-        analisi: List<Analisi>,
-        adesso: Long,
-        mercati: Set<Mercato> = Mercato.entries.toSet(),
-        singola: Boolean = false,
-    ): Schedina {
-        val soglia = if (singola) PROBABILITA_SINGOLA else PROBABILITA_BOLLETTA_SICURA
-        val massimo = if (singola) 1 else MAX_PARTITE_SICURA
+    fun bolletta(analisi: List<Analisi>, adesso: Long, sport: Sport, mercati: Set<Mercato> = Mercato.entries.toSet()): Schedina {
         val candidati = analisi
-            .filter { giocabile(it.evento, adesso) }
+            .filter { it.evento.sport == sport && giocabile(it.evento, adesso) }
             .distinctBy { it.evento.id }
-            .mapNotNull { a -> a.opzioni.mapNotNull { valuta(a, it, mercati, soglia, if (singola) REGOLE_SINGOLA else REGOLE_SICURE) }.sortedWith(piuProbabile).firstOrNull() }
-            .sortedWith(piuProbabile.thenByDescending { affidabilitaGiocata(it.analisi, it.opzione.scommessa) })
+            .mapNotNull { a -> a.opzioni.mapNotNull { valuta(a, it, mercati) }.sortedWith(piuProbabile).firstOrNull() }
+            .sortedWith(piuProbabile)
         val scelte = mutableListOf<Candidato>()
         var probabilita = 1.0
         for (c in candidati) {
-            if (scelte.size >= massimo) break
-            if (probabilita * c.probabilita < soglia) continue
+            if (scelte.size >= MAX_PARTITE || probabilita * c.probabilita < PROBABILITA_BOLLETTA) break
             scelte += c
             probabilita *= c.probabilita
         }
-        val sport = scelte.map { it.analisi.evento.sport }.distinct().singleOrNull()
         return Schedina(sport, scelte.sortedBy { it.analisi.evento.inizioMillis }.map { c ->
             val o = c.opzione
             Pronostico(c.analisi.evento, o.scommessa, o.quota, o.tipoQuota, c.probabilita, o.pMercato, o.pModello, c.storico)
-        }, if (singola) Strategia.SINGOLA else Strategia.SICURA)
-    }
-
-    // ── Bolletta ×5 ──────────────────────────────────────────────────────────
-
-    /** Combinazione parziale: il pronostico aggiunto per ultimo e quelli prima. */
-    private class Nodo(val prima: Nodo?, val scelto: Candidato, val lnP: Double, val quota: Double)
-
-    /**
-     * La bolletta che trasforma 1 € in almeno 5 €: una giocata per partita, al massimo [MAX_PARTITE_CINQUE] partite,
-     * quota totale tra [QUOTA_CINQUE] e [QUOTA_CINQUE_MAX]; tra tutte vince la più probabile. Si trova con il
-     * metodo dello zaino (programmazione dinamica) sul logaritmo delle quote. Vuota se non si arriva a quota 5.
-     */
-    fun bollettaCinque(analisi: List<Analisi>, adesso: Long, mercati: Set<Mercato> = Mercato.entries.toSet()): Schedina {
-        val partite = analisi.filter { giocabile(it.evento, adesso) }.distinctBy { it.evento.id }
-        for (r in REGOLE_CINQUE) {
-            val gruppi = partite.map { a -> a.opzioni.mapNotNull { valuta(a, it, mercati, r.soglia, r) } }.filter { it.isNotEmpty() }
-                .sortedBy { g -> g.minOf { it.costo } }.take(60)
-            val migliore = combina(gruppi) ?: continue
-            val scelte = generateSequence(migliore) { it.prima }.map { it.scelto }.toList()
-            return Schedina(scelte.map { it.analisi.evento.sport }.distinct().singleOrNull(),
-                scelte.sortedBy { it.analisi.evento.inizioMillis }.map { c ->
-                    Pronostico(c.analisi.evento, c.opzione.scommessa, c.opzione.quota, c.opzione.tipoQuota, c.probabilita, c.opzione.pMercato, c.opzione.pModello, c.storico)
-                }, Strategia.CINQUE)
-        }
-        return Schedina(null, emptyList(), Strategia.CINQUE)
-    }
-
-    private fun combina(gruppi: List<List<Candidato>>): Nodo? {
-        val passo = 0.004
-        val fine = (ln(QUOTA_CINQUE_MAX) / passo).toInt()
-        // tabella[k][w]: la combinazione più probabile di k partite con ln(quota) nella fascia w
-        val tabella = Array(MAX_PARTITE_CINQUE + 1) { arrayOfNulls<Nodo>(fine + 1) }
-        for (g in gruppi) for (k in MAX_PARTITE_CINQUE - 1 downTo 0) for (w in fine downTo 0) {
-            val base = tabella[k][w]
-            if (base == null && (k > 0 || w > 0)) continue
-            for (c in g) {
-                val quota = (base?.quota ?: 1.0) * c.opzione.quota
-                val nw = (ln(quota) / passo).toInt()
-                if (quota > QUOTA_CINQUE_MAX || nw > fine) continue
-                val lnP = (base?.lnP ?: 0.0) + ln(c.probabilita)
-                val prima = tabella[k + 1][nw]
-                if (prima == null || lnP > prima.lnP) tabella[k + 1][nw] = Nodo(base, c, lnP, quota)
-            }
-        }
-        return tabella.asSequence().flatMap { it.asSequence() }.filterNotNull().filter { it.quota >= QUOTA_CINQUE - 1e-9 }.maxByOrNull { it.lnP }
+        }, Strategia.SCALA)
     }
 
     // ── Puntata consigliata ──────────────────────────────────────────────────

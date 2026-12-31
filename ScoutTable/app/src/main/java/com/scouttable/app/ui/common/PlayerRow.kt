@@ -126,7 +126,7 @@ fun PlayerRow(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(
-                    player.carrieraMigliore.ifBlank { "—" },
+                    PaeseClub.conBandiera(player.carrieraMigliore, sport.isBasket).ifBlank { "—" },
                     style = MaterialTheme.typography.bodySmall,
                     color = ScoutGreen,
                 )

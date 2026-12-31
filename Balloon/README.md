@@ -11,7 +11,7 @@ su WhatsApp, Instagram, TikTok, Facebook e sulle altre app. Gratis, senza accoun
 ## Come nasce un cartone
 
 1. **Idea**: anche una frase. I personaggi si descrivono a parole e il disegno cambia mentre scrivi; oppure si ritoccano a
-   mano (61 specie, 24 abiti, capelli, colori, accessori, 10 voci).
+   mano (62 specie, 24 abiti, capelli, colori, accessori, 10 voci).
 2. **Copione**: `POST /api/balloon/storia` (`AIForge/src/Controllers/Api/BalloonApi.php`, Google Gemini, stessa chiave di
    Parly e CookForge). La risposta è un JSON che `storia.js` controlla e ripara. Se l'IA non è raggiungibile ci sono quattro
    trame già pronte (`aiuti.js`) che usano i personaggi scritti dall'utente.

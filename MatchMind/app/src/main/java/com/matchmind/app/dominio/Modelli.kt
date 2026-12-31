@@ -212,6 +212,8 @@ data class Analisi(
 enum class Strategia(private val etichettaF: () -> String, private val descrizioneF: () -> String) {
     SICURA({ tr("Safe", "Sicura") }, { tr("Picks the most likely outcomes, corrected by experience.", "Sceglie i pronostici con la probabilità più alta, corretta dall'esperienza.") }),
     VALORE({ tr("Value", "Valore") }, { tr("Among likely picks, prefers those with odds above their risk.", "Tra i pronostici probabili, preferisce quelli con quota superiore al loro rischio.") }),
+    SCALA({ tr("Most likely", "Più probabili") }, { tr("From the most likely pick downwards, only matches that are safe enough.", "Dal pronostico più probabile a scendere, solo partite abbastanza sicure.") }),
+    /** Metodi precedenti (×5 e Singola 80%): restano solo per lo storico. */
     CINQUE({ tr("×5", "×5") }, { tr("Odds of at least 5: 1 € staked pays 5 €. Among all such betslips, the most likely one.", "Quota di almeno 5: 1 € puntato ne paga 5. Tra tutte le bollette così, la più probabile.") }),
     SINGOLA({ tr("Single 80%", "Singola 80%") }, { tr("A single match with at least 80% probability: you win more often, but the odds are low.", "Una sola partita con probabilità almeno dell'80%: vinci più spesso, ma la quota è bassa.") }),
     ;

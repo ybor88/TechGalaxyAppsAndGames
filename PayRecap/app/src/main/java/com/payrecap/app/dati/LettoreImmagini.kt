@@ -10,10 +10,15 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Matrix
 import android.graphics.Paint
+import android.os.Process
 import com.payrecap.app.dominio.Pezzo
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.FloatBuffer
+import java.util.concurrent.ExecutionException
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.TimeoutException
 import kotlin.math.abs
 import kotlin.math.atan
 import kotlin.math.ceil
@@ -29,6 +34,9 @@ class LettoreImmagini(private val context: Context) {
 
     class Vista(val inPiedi: Boolean, val pezzi: List<Pezzo>, val fiducia: Double)
 
+    /** Avanzamento della lettura in corso (0..1); chi ascolta può interromperla lanciando un'eccezione. */
+    @Volatile var avanza: (Float) -> Unit = {}
+
     private class Zona(val x0: Float, val y0: Float, val x1: Float, val y1: Float, val ang: Float, val largo: Float) {
         val rapporto get() = (x1 - x0) / (y1 - y0)
         val l get() = (rapporto * ALTO).roundToInt().coerceIn(16, 2400)
@@ -36,9 +44,11 @@ class LettoreImmagini(private val context: Context) {
     private class Immagine(val d: IntArray, val w: Int, val h: Int)
 
     private val env = OrtEnvironment.getEnvironment()
-    private val opzioni by lazy { OrtSession.SessionOptions().apply { setIntraOpNumThreads(Runtime.getRuntime().availableProcessors().coerceIn(1, 4)); setCPUArenaAllocator(false); setMemoryPatternOptimization(false) } }
-    private val trova by lazy { env.createSession(modello("trova.onnx"), opzioni) }
-    private val leggi by lazy { env.createSession(modello("leggi.onnx"), opzioni) }
+    private val filetti = (Runtime.getRuntime().availableProcessors() - 1).coerceIn(1, 4) // un processore resta allo schermo
+    // Una pagina ha centinaia di scritte: più lotti insieme, uno per processore, con la memoria riusata tra un lotto e l'altro (metà del tempo).
+    private fun opzioni(n: Int, riusa: Boolean) = OrtSession.SessionOptions().apply { setIntraOpNumThreads(n); setCPUArenaAllocator(riusa); setMemoryPatternOptimization(false) }
+    private val trova by lazy { env.createSession(modello("trova.onnx"), opzioni(filetti, false)) }
+    private val leggi by lazy { env.createSession(modello("leggi.onnx"), opzioni(1, true)) }
     private val lettere by lazy { listOf("") + String(modello("lettere.txt"), Charsets.UTF_8).replace("\r", "").removeSuffix("\n").split("\n") + " " }
 
     private fun modello(nome: String) = context.assets.open("ocr/$nome").use { it.readBytes() }
@@ -47,10 +57,12 @@ class LettoreImmagini(private val context: Context) {
      *  [assaggio]: legge solo alcune scritte, quanto basta per capire se il verso è giusto. */
     fun vedi(b: Bitmap, lato: Float, gradi: Int, assaggio: Boolean = false): Vista {
         var im = ingrandita(b, lato, gradi, 0f)
+        avanza(0.02f)
         var zone = zone(im)
+        avanza(0.15f)
         val ang = zone.filter { it.largo > 6 && abs(it.ang) < 0.35f }.map { it.ang }.sorted()
         val storta = if (ang.size > 6) ang[ang.size / 2] else 0f
-        if (abs(storta) > 0.006f) { im = ingrandita(b, lato, gradi, -storta); zone = zone(im) }
+        if (abs(storta) > 0.006f) { im = ingrandita(b, lato, gradi, -storta); zone = zone(im); avanza(0.25f) }
         if (zone.size > 8 && zone.count { it.largo < 0.7f } > zone.size * 0.5) return Vista(true, emptyList(), 0.0)
         val parole = parole(im, if (assaggio) zone.filter { it.largo in 2f..12f }.take(120).filterIndexed { i, _ -> i % 5 == 0 } else zone)
         return Vista(false, parole.map { it.first }, if (parole.isEmpty()) 0.0 else parole.sumOf { it.second } / parole.size)
@@ -124,37 +136,54 @@ class LettoreImmagini(private val context: Context) {
 
     /** Parole di ogni zona, con la posizione ricavata da dove compare ogni lettera. */
     private fun parole(im: Immagine, zone: List<Zona>): List<Pair<Pezzo, Double>> {
-        val out = mutableListOf<Pair<Pezzo, Double>>(); val mezzo = floatArrayOf(0.5f, 0.5f, 0.5f); val zz = zone.sortedBy { it.l }; var i = 0
+        val zz = zone.sortedBy { it.l }; val lotti = mutableListOf<List<Zona>>(); var i = 0
         while (i < zz.size) {
-            var n = 1; while (i + n < zz.size && n < 8 && zz[i + n].l <= zz[i].l * 1.25f + 24) n++
-            val g = zz.subList(i, i + n); i += n
-            val w = max(48, ceil(g.last().l / 8f).toInt() * 8); val area = 3 * ALTO * w; val x = spazio(n * area)
-            g.forEachIndexed { k, z -> campiona(im, z.x0, z.y0, z.x1, z.y1, min(w, z.l), ALTO, mezzo, mezzo, x, k * area, w) }
-            var passi = 0; var classi = 0; var d = FloatArray(0)
-            OnnxTensor.createTensor(env, x, longArrayOf(n.toLong(), 3, ALTO.toLong(), w.toLong())).use { t ->
-                leggi.run(mapOf(leggi.inputNames.first() to t)).use { r -> val o = r[0] as OnnxTensor; passi = o.info.shape[1].toInt(); classi = o.info.shape[2].toInt(); d = FloatArray(n * passi * classi); o.floatBuffer.get(d) }
+            var n = 1; while (i + n < zz.size && n < 4 && zz[i + n].l <= zz[i].l * 1.25f + 24) n++
+            lotti += zz.subList(i, i + n); i += n
+        }
+        leggi; lettere // caricati una volta sola, prima di dividere il lavoro
+        val squadra = Executors.newFixedThreadPool(filetti) { r -> Thread { Process.setThreadPriority(4); r.run() } }
+        try {
+            // i più lunghi per primi: alla fine nessuno resta ad aspettare l'ultimo
+            val attese = lotti.reversed().map { g -> squadra.submit<List<Pair<Pezzo, Double>>> { lotto(im, g) } }
+            return attese.flatMapIndexed { k, f ->
+                while (true) {
+                    avanza(0.25f + 0.75f * k / attese.size) // qui si può annullare
+                    try { return@flatMapIndexed f.get(250, TimeUnit.MILLISECONDS) } catch (_: TimeoutException) { } catch (e: ExecutionException) { throw e.cause ?: e }
+                }
+                @Suppress("UNREACHABLE_CODE") emptyList()
             }
-            g.forEachIndexed { k, z ->
-                fun pos(t: Int) = z.x0 + t.toFloat() * w / passi / z.l * (z.x1 - z.x0)
-                val car = mutableListOf<Lettera>(); var prima = 0
-                for (t in 0 until passi) {
-                    val o = (k * passi + t) * classi; var m = 0; for (c in 1 until classi) if (d[o + c] > d[o + m]) m = c
-                    if (m != 0) { if (m != prima) car += Lettera(lettere.getOrElse(m) { " " }, t, t, d[o + m]) else car.last().f = t }
-                    prima = m
-                }
-                val h = z.y1 - z.y0; val marg = h * 0.16f; val s = StringBuilder(); var a = 0; var b = 0; var p = 0.0
-                fun chiudi() {
-                    if (s.isNotEmpty()) { val testo = pulita(s.toString()); if (testo.any { it.isLetterOrDigit() }) out += Pezzo(testo, max(z.x0, pos(a) - h * 0.1f), z.y0 + marg, min(z.x1, pos(b + 1) + h * 0.1f), z.y1 - marg) to p / s.length }
-                    s.clear(); p = 0.0
-                }
-                for (q in car) {
-                    if (q.c.isBlank()) { chiudi(); continue }
-                    if (s.isNotEmpty() && pos(q.t) - pos(b + 1) > h * 0.75f) chiudi()
-                    if (s.isEmpty()) a = q.t
-                    s.append(q.c); b = q.f; p += q.p
-                }
-                chiudi()
+        } finally { squadra.shutdownNow() }
+    }
+
+    private fun lotto(im: Immagine, g: List<Zona>): List<Pair<Pezzo, Double>> {
+        val out = mutableListOf<Pair<Pezzo, Double>>(); val mezzo = floatArrayOf(0.5f, 0.5f, 0.5f); val n = g.size
+        val w = max(48, ceil(g.last().l / 8f).toInt() * 8); val area = 3 * ALTO * w; val x = spazio(n * area)
+        g.forEachIndexed { k, z -> campiona(im, z.x0, z.y0, z.x1, z.y1, min(w, z.l), ALTO, mezzo, mezzo, x, k * area, w) }
+        var passi = 0; var classi = 0; var d = FloatArray(0)
+        OnnxTensor.createTensor(env, x, longArrayOf(n.toLong(), 3, ALTO.toLong(), w.toLong())).use { t ->
+            leggi.run(mapOf(leggi.inputNames.first() to t)).use { r -> val o = r[0] as OnnxTensor; passi = o.info.shape[1].toInt(); classi = o.info.shape[2].toInt(); d = FloatArray(n * passi * classi); o.floatBuffer.get(d) }
+        }
+        g.forEachIndexed { k, z ->
+            fun pos(t: Int) = z.x0 + t.toFloat() * w / passi / z.l * (z.x1 - z.x0)
+            val car = mutableListOf<Lettera>(); var prima = 0
+            for (t in 0 until passi) {
+                val o = (k * passi + t) * classi; var m = 0; for (c in 1 until classi) if (d[o + c] > d[o + m]) m = c
+                if (m != 0) { if (m != prima) car += Lettera(lettere.getOrElse(m) { " " }, t, t, d[o + m]) else car.last().f = t }
+                prima = m
             }
+            val h = z.y1 - z.y0; val marg = h * 0.16f; val s = StringBuilder(); var a = 0; var b = 0; var p = 0.0
+            fun chiudi() {
+                if (s.isNotEmpty()) { val testo = pulita(s.toString()); if (testo.any { it.isLetterOrDigit() }) out += Pezzo(testo, max(z.x0, pos(a) - h * 0.1f), z.y0 + marg, min(z.x1, pos(b + 1) + h * 0.1f), z.y1 - marg) to p / s.length }
+                s.clear(); p = 0.0
+            }
+            for (q in car) {
+                if (q.c.isBlank()) { chiudi(); continue }
+                if (s.isNotEmpty() && pos(q.t) - pos(b + 1) > h * 0.75f) chiudi()
+                if (s.isEmpty()) a = q.t
+                s.append(q.c); b = q.f; p += q.p
+            }
+            chiudi()
         }
         return out
     }

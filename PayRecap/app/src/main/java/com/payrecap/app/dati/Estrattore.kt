@@ -5,8 +5,11 @@ import com.payrecap.app.i18n.tr
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Color
 import android.graphics.Matrix
+import android.graphics.pdf.PdfRenderer
 import android.net.Uri
+import android.os.ParcelFileDescriptor
 import android.provider.OpenableColumns
 import androidx.exifinterface.media.ExifInterface
 import com.payrecap.app.dominio.LettoreGriglia
@@ -19,8 +22,11 @@ import com.tom_roush.pdfbox.rendering.ImageType
 import com.tom_roush.pdfbox.rendering.PDFRenderer
 import com.tom_roush.pdfbox.text.PDFTextStripper
 import com.tom_roush.pdfbox.text.TextPosition
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
+import java.io.File
 import kotlin.math.max
 import kotlin.math.min
 
@@ -49,7 +55,15 @@ class Estrattore(private val context: Context, private val analizza: (String, Li
 
     private class Lettura(val testo: String, val pezzi: List<Pezzo>, val metodo: String, val punti: Int)
 
-    suspend fun estrai(uri: Uri, password: String? = null): EsitoEstrazione = withContext(Dispatchers.IO) {
+    /** A che punto è la lettura (0..1) e quale passaggio sta facendo. */
+    @Volatile var avanzamento: (Float, Int) -> Unit = { _, _ -> }
+    private var inizio = 0L
+    private var passaggio = 1
+    private fun tempoFinito() = System.nanoTime() - inizio > TEMPO * 1_000_000_000L
+
+    suspend fun estrai(uri: Uri, password: String? = null): EsitoEstrazione = withContext(Dispatchers.Default) {
+        inizio = System.nanoTime(); passaggio = 1
+        occhio.avanza = { q -> ensureActive(); avanzamento(q, passaggio) }
         val nome = nomeFile(uri)
         try {
             // conta il contenuto, non l'estensione: email e gestionali danno spesso nomi e tipi generici
@@ -57,6 +71,8 @@ class Estrattore(private val context: Context, private val analizza: (String, Li
                 ?: return@withContext EsitoEstrazione.Errore(tr("File not accessible.", "File non accessibile."))
             if (inizio.contains("%PDF-")) estraiPdf(uri, password, nome)
             else estraiImmagine(uri, nome)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: OutOfMemoryError) {
             EsitoEstrazione.Errore(tr("The document is too large to process.", "Il documento è troppo grande da elaborare."))
         } catch (e: Exception) {
@@ -121,23 +137,47 @@ class Estrattore(private val context: Context, private val analizza: (String, Li
             }
             if ((letture.maxOfOrNull { l -> l.punti } ?: 0) < BUONA) {
                 // scansione, caratteri senza tabella o modulo prestampato come immagine: si leggono le pagine come le vede l'occhio
-                val renderer = PDFRenderer(doc)
                 val pezzi = mutableListOf<Pezzo>()
                 var base = 0f
-                for (p in 0 until minOf(doc.numberOfPages, 4)) {
-                    val box = doc.getPage(p).cropBox
-                    val scala = (2400f / max(box.width, box.height)).coerceIn(1f, 4f)
-                    val bmp = renderer.renderImage(p, scala, ImageType.RGB)
-                    val una = ocrMigliore(bmp).first()
-                    pezzi += una.map { z -> z.copy(y0 = z.y0 + base, y1 = z.y1 + base) }
-                    base += bmp.height + 60f
-                    bmp.recycle()
-                    if (valuta(LettoreGriglia.righeDiTesto(pezzi), pezzi) >= BUONA) break
+                Pagine(doc).use { pagine ->
+                    for (p in 0 until minOf(doc.numberOfPages, 4)) {
+                        if (p > 0 && tempoFinito()) break
+                        val bmp = pagine.immagine(p)
+                        val una = ocrMigliore(bmp).first()
+                        pezzi += una.map { z -> z.copy(y0 = z.y0 + base, y1 = z.y1 + base) }
+                        base += bmp.height + 60f
+                        bmp.recycle()
+                        if (valuta(LettoreGriglia.righeDiTesto(pezzi), pezzi) >= BUONA) break
+                    }
                 }
                 if (pezzi.isNotEmpty()) letture += lettura(LettoreGriglia.righeDiTesto(pezzi), pezzi, tr("Scanned PDF OCR", "OCR PDF scansionato"))
             }
             return esito(letture, nome)
         }
+    }
+
+    /** Le pagine come immagini, con il lettore PDF di Android (molto più veloce di PdfBox, che resta di riserva). */
+    private inner class Pagine(private val doc: PDDocument) : java.io.Closeable {
+        private val copia = File(context.cacheDir, "pagine.pdf")
+        private var pdf: PdfRenderer? = null
+        init { // la copia temporanea è senza password: si cancella appena finito
+            pdf = try { doc.save(copia); PdfRenderer(ParcelFileDescriptor.open(copia, ParcelFileDescriptor.MODE_READ_ONLY)) } catch (e: Exception) { null }
+        }
+
+        fun immagine(p: Int): Bitmap {
+            pdf?.let { r ->
+                try {
+                    r.openPage(p).use { pg ->
+                        val k = (2400f / max(pg.width, pg.height)).coerceIn(0.2f, 4f)
+                        return Bitmap.createBitmap(max(1, (pg.width * k).toInt()), max(1, (pg.height * k).toInt()), Bitmap.Config.ARGB_8888).also { it.eraseColor(Color.WHITE); pg.render(it, null, null, PdfRenderer.Page.RENDER_MODE_FOR_PRINT) }
+                    }
+                } catch (_: Exception) { }
+            }
+            val box = doc.getPage(p).cropBox
+            return PDFRenderer(doc).renderImage(p, (2400f / max(box.width, box.height)).coerceIn(0.2f, 4f), ImageType.RGB)
+        }
+
+        override fun close() { runCatching { pdf?.close() }; copia.delete() }
     }
 
     private fun lettura(testo: String, pezzi: List<Pezzo>, metodo: String) = Lettura(testo, pezzi, metodo, valuta(testo, pezzi))
@@ -177,14 +217,20 @@ class Estrattore(private val context: Context, private val analizza: (String, Li
         } else if (v.fiducia < 0.75 && occhio.vedi(bmp, base, 180, true).fiducia > v.fiducia + 0.05) { verso = 180; v = occhio.vedi(bmp, base, 180) }
         val letture = mutableListOf(v.pezzi)
         for (k in listOf(0.72f, 1.3f)) {
-            if (letture.any(::completa)) break
+            // sui telefoni lenti ci si ferma alla lettura già fatta: meglio un campo da controllare che un'attesa infinita
+            if (tempoFinito() || letture.any(::completa)) break
+            passaggio++
             // la memoria può non bastare per la copia più grande: le letture già fatte restano valide
             try { letture += occhio.vedi(bmp, base * k, verso).pezzi } catch (e: OutOfMemoryError) { break }
         }
         return letture.sortedByDescending { valuta(LettoreGriglia.righeDiTesto(it), it) }
     }
 
-    private companion object { const val BUONA = 13 }
+    private companion object {
+        const val BUONA = 13
+        /** Secondi dopo i quali non si comincia un'altra lettura della stessa pagina. */
+        const val TEMPO = 20
+    }
 
     private fun nomeFile(uri: Uri): String? = try {
         context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->

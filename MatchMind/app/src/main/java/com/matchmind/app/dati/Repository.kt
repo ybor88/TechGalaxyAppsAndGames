@@ -34,7 +34,7 @@ import java.time.ZoneOffset
 import com.matchmind.app.i18n.tr
 
 /**
- * Logica applicativa: crea la bolletta "Prova a guadagnare" dalle partite reali, le registra, le verifica sui risultati reali,
+ * Logica applicativa: crea la Bolletta Calcio e la Bolletta Basket dalle partite reali, le registra, le verifica sui risultati reali,
  * aggiorna l'esperienza e il credito virtuale.
  *
  * © Roberto Di Flumeri
@@ -137,25 +137,23 @@ class Repository(
     }
 
     /**
-     * Un'unica bolletta, calcio e basket insieme, sulle partite di oggi e domani
-     * ([Generatore.GIORNI_SICURA]): la ×5 ([Generatore.bollettaCinque]) oppure la Singola 80%.
-     * La schedina è vuota se le partite non bastano.
+     * La bolletta di uno sport sulle partite di oggi e domani ([Generatore.bolletta]).
+     * È vuota se nessuna partita è abbastanza sicura.
      */
-    suspend fun bollettaSicura(
+    suspend fun bolletta(
+        sport: Sport,
         mercati: Set<Mercato> = Mercato.entries.toSet(),
-        singola: Boolean = false,
         adesso: Long = System.currentTimeMillis(),
-    ): Proposta = coroutineScope {
+    ): Proposta {
         espn.azzeraErrori()
-        val finestre = Sport.entries.map { s -> async { leggiFinestra(s, Generatore.GIORNI_SICURA, adesso) } }.awaitAll()
-        val analisi = finestre.flatMap { it.analisi }
-        Proposta(
-            schedina = if (singola) Generatore.bollettaSicura(analisi, adesso, mercati, singola = true) else Generatore.bollettaCinque(analisi, adesso, mercati),
-            partiteAnalizzate = analisi.size,
-            partiteConQuote = analisi.count { it.mercato != null },
-            esperienze = finestre.map { it.esperienza },
+        val f = leggiFinestra(sport, Generatore.GIORNI_SICURA, adesso)
+        return Proposta(
+            schedina = Generatore.bolletta(f.analisi, adesso, sport, mercati),
+            partiteAnalizzate = f.analisi.size,
+            partiteConQuote = f.analisi.count { it.mercato != null },
+            esperienze = listOf(f.esperienza),
             erroriRete = espn.errori,
-            amichevoliEscluse = finestre.sumOf { it.amichevoliEscluse },
+            amichevoliEscluse = f.amichevoliEscluse,
         )
     }
 
@@ -224,7 +222,7 @@ class Repository(
         /** Totale delle partite da cui il modello ha imparato finora. */
         val totaleImparate: Int,
         val erroriRete: Int,
-        /** Bollette che il motore ha appena giocato da solo (al massimo una per tipo al giorno). */
+        /** Bollette che il motore ha appena giocato da solo (al massimo una per sport al giorno). */
         val autoGiocate: Int = 0,
     )
 
@@ -250,21 +248,19 @@ class Repository(
     }
 
     /**
-     * Il motore gioca da solo, una volta al giorno per tipo, la stessa Bolletta ×5 e la stessa Singola 80% che
+     * Il motore gioca da solo, una volta al giorno, la stessa Bolletta Calcio e la stessa Bolletta Basket che
      * proporrebbe a te (stessa esperienza, stesse regole, stesse partite dei prossimi [Generatore.GIORNI_SICURA]
      * giorni), con [PUNTATA_AUTOMATICA] di credito finto. Verranno validate sui risultati reali come le tue.
      */
     private suspend fun autoGioca(analisi: List<Analisi>, adesso: Long): Int = withContext(Dispatchers.IO) {
         val zona = zonaLocale()
         val inizioGiorno = Instant.ofEpochMilli(adesso).atZone(zona).toLocalDate().atStartOfDay(zona).toInstant().toEpochMilli()
-        val giaGiocate = db.schedine().strategieAutomaticheDal(inizioGiorno).toSet()
+        val giaGiocate = db.schedine().sportAutomaticiDal(com.matchmind.app.dominio.Strategia.SCALA.name, inizioGiorno).toSet()
         val fine = fineFinestra(adesso, Generatore.GIORNI_SICURA, zona)
         val vicine = analisi.filter { it.evento.inizioMillis < fine }
-        val mercati = Mercato.entries.toSet()
-        listOf(false, true).count { singola ->
-            val tipo = if (singola) com.matchmind.app.dominio.Strategia.SINGOLA else com.matchmind.app.dominio.Strategia.CINQUE
-            if (tipo.name in giaGiocate) return@count false
-            val s = if (singola) Generatore.bollettaSicura(vicine, adesso, mercati, singola = true) else Generatore.bollettaCinque(vicine, adesso, mercati)
+        Sport.entries.count { sport ->
+            if (sport.name in giaGiocate) return@count false
+            val s = Generatore.bolletta(vicine, adesso, sport)
             if (s.pronostici.isEmpty()) return@count false
             registra(s, PUNTATA_AUTOMATICA, adesso, automatica = true)
             true

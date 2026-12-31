@@ -13,8 +13,8 @@ android {
         applicationId = "com.payrecap.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 6
-        versionName = "1.3.2"
+        versionCode = 7
+        versionName = "1.4.0"
         // telefoni ARM a 32/64 bit + emulatore x86_64 (la x86 a 32 bit pesa 11 MB e non serve)
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
     }
@@ -36,6 +36,8 @@ android {
     }
 
     buildTypes {
+        // si distribuisce questo pacchetto (stessa firma di sempre): "debuggable" lo rallenterebbe molto. Per le prove: -Pprova
+        debug { isDebuggable = project.hasProperty("prova") }
         release {
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

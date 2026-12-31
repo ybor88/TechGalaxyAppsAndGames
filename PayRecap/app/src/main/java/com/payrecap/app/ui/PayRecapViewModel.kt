@@ -15,6 +15,11 @@ import com.payrecap.app.dominio.Esempi
 import com.payrecap.app.dominio.Impostazioni
 import com.payrecap.app.dominio.ParserCedolino
 import com.payrecap.app.dominio.Pezzo
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -27,7 +32,7 @@ enum class Scheda { RIEPILOGO, STORICO, IMPOSTAZIONI }
 
 sealed class StatoCaricamento {
     data object Nessuno : StatoCaricamento()
-    data class Elaborazione(val messaggio: String) : StatoCaricamento()
+    data class Elaborazione(val messaggio: String, val quota: Float? = null, val lenta: Boolean = false) : StatoCaricamento()
     data class Password(val uri: Uri, val errata: Boolean) : StatoCaricamento()
     data class Revisione(
         val bozza: Cedolino,
@@ -63,6 +68,9 @@ class PayRecapViewModel(app: Application) : AndroidViewModel(app) {
     private val _impostazioni = MutableStateFlow(preferenze.leggi())
     val impostazioni = _impostazioni.asStateFlow()
 
+    /** La lettura in corso: si può annullare. */
+    private var lavoro: Job? = null
+
     fun vaiA(s: Scheda) { _scheda.value = s }
 
     fun seleziona(id: Long) {
@@ -74,8 +82,26 @@ class PayRecapViewModel(app: Application) : AndroidViewModel(app) {
 
     fun caricaDocumento(uri: Uri, password: String? = null) {
         _caricamento.value = StatoCaricamento.Elaborazione(tr("Reading the payslip…", "Lettura del cedolino in corso…"))
-        viewModelScope.launch {
-            when (val esito = estrattore.estrai(uri, password)) {
+        lavoro?.cancel()
+        var segno = System.currentTimeMillis(); val via = segno
+        lavoro = viewModelScope.launch {
+            val io = coroutineContext[Job]
+            estrattore.avanzamento = { q, n ->
+                val s = _caricamento.value
+                if (io?.isActive == true && s is StatoCaricamento.Elaborazione && s.quota != q) {
+                    segno = System.currentTimeMillis()
+                    _caricamento.value = StatoCaricamento.Elaborazione(if (n > 1) tr("Second look at the details ($n)…", "Ricontrollo i dettagli (passaggio $n)…") else tr("Reading the payslip…", "Lettura del cedolino in corso…"), q, segno - via > 25_000)
+                }
+            }
+            // se la lettura non dà più segni di vita si avvisa, invece di girare per sempre
+            val guardia = launch {
+                while (isActive) { delay(2_000); if (System.currentTimeMillis() - segno > 90_000) {
+                    _caricamento.value = StatoCaricamento.Errore(tr("Reading stopped responding. Close and reopen the app, then try with the original PDF or a photo of just the payslip.", "La lettura si è fermata. Chiudi e riapri l'app, poi prova con il PDF originale o con una foto del solo cedolino."))
+                    io?.cancel(); break
+                } }
+            }
+            val esito = try { estrattore.estrai(uri, password) } finally { guardia.cancel() }
+            when (esito) {
                 is EsitoEstrazione.PasswordRichiesta -> _caricamento.value = StatoCaricamento.Password(uri, false)
                 is EsitoEstrazione.PasswordErrata -> _caricamento.value = StatoCaricamento.Password(uri, true)
                 is EsitoEstrazione.Errore -> _caricamento.value = StatoCaricamento.Errore(esito.messaggio)
@@ -85,28 +111,32 @@ class PayRecapViewModel(app: Application) : AndroidViewModel(app) {
                             tr("No readable text was found in the document. Try an original PDF or a sharper photo.", "Nel documento non è stato trovato testo leggibile. Prova con un PDF originale o una foto più nitida."),
                         )
                     } else {
-                        apriRevisione(esito.testo, esito.nomeFile, esito.metodo, esito.pezzi, esito.altre)
+                        val r = withContext(Dispatchers.Default) { interpreta(esito.testo, esito.nomeFile, esito.pezzi, esito.altre) }
+                        apriRevisione(r, esito.metodo)
                     }
                 }
             }
         }
     }
 
-    private fun apriRevisione(testo: String, nomeFile: String?, metodo: String, pezzi: List<Pezzo> = emptyList(), altre: List<Pair<String, List<Pezzo>>> = emptyList()) {
+    private fun interpreta(testo: String, nomeFile: String?, pezzi: List<Pezzo> = emptyList(), altre: List<Pair<String, List<Pezzo>>> = emptyList()): ParserCedolino.Risultato {
         val oggi = LocalDate.now()
         fun leggi(t: String, p: List<Pezzo>) = ParserCedolino.analizza(t, oggi.year, oggi.monthValue, nomeFile, p)
-        val r = altre.fold(leggi(testo, pezzi)) { a, (t, p) -> if (a.campiMancanti.isEmpty()) a else ParserCedolino.completa(a, leggi(t, p)) }
+        return altre.fold(leggi(testo, pezzi)) { a, (t, p) -> if (a.campiMancanti.isEmpty()) a else ParserCedolino.completa(a, leggi(t, p)) }
+    }
+
+    private fun apriRevisione(r: ParserCedolino.Risultato, metodo: String) {
         _caricamento.value = StatoCaricamento.Revisione(r.cedolino, r.campiRiconosciuti, r.campiTotali, r.campiMancanti, metodo, nuovo = true, nonDovuti = r.campiNonDovuti)
     }
 
     /** Apre la revisione sul cedolino di esempio di novembre (demo e screenshot). */
-    fun apriRevisioneEsempio() = apriRevisione(Esempi.NOVEMBRE_2026, "esempio_novembre_2026.pdf", tr("PDF text", "Testo PDF"))
+    fun apriRevisioneEsempio() = apriRevisione(interpreta(Esempi.NOVEMBRE_2026, "esempio_novembre_2026.pdf"), tr("PDF text", "Testo PDF"))
 
     fun modifica(c: Cedolino) {
         _caricamento.value = StatoCaricamento.Revisione(c, null, null, emptyList(), null, nuovo = false)
     }
 
-    fun annullaCaricamento() { _caricamento.value = StatoCaricamento.Nessuno }
+    fun annullaCaricamento() { lavoro?.cancel(); _caricamento.value = StatoCaricamento.Nessuno }
 
     fun salva(c: Cedolino) {
         viewModelScope.launch {

@@ -127,8 +127,9 @@ interface SchedineDao {
     @Query("SELECT * FROM schedine WHERE automatica = 1 ORDER BY creataIl DESC")
     fun automatiche(): Flow<List<SchedinaEntity>>
 
-    @Query("SELECT strategia FROM schedine WHERE automatica = 1 AND creataIl >= :dal")
-    fun strategieAutomaticheDal(dal: Long): List<String>
+    /** Sport per cui il motore ha già giocato la sua bolletta con questa strategia. */
+    @Query("SELECT sport FROM schedine WHERE automatica = 1 AND strategia = :strategia AND creataIl >= :dal")
+    fun sportAutomaticiDal(strategia: String, dal: Long): List<String>
 
     @Transaction
     @Query("SELECT * FROM schedine WHERE stato = 'IN_CORSO'")

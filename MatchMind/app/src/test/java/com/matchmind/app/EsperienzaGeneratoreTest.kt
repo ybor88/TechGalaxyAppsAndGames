@@ -186,104 +186,67 @@ class EsperienzaGeneratoreTest {
     private fun opS(p: Double, quota: Double, pMercato: Double? = p, pModello: Double? = p, s: Scommessa = Scommessa.CASA, tipo: TipoQuota = TipoQuota.REALE) =
         Opzione(s, p, quota, tipo, pMercato, pModello)
 
-    private fun sicura(vararg a: Analisi) = Generatore.bollettaSicura(a.toList(), adesso)
+    private fun bolletta(vararg a: Analisi, sport: Sport = Sport.CALCIO) = Generatore.bolletta(a.toList(), adesso, sport)
+    private fun Analisi.basket() = copy(evento = evento.copy(sport = Sport.BASKET, lega = "nba"))
 
-    @Test fun bollettaUnicaConCalcioEBasket() {
-        val calcio = analisi("c", opS(0.80, 1.20))
-        val basket = analisi("b", opS(0.75, 1.25)).let { it.copy(evento = it.evento.copy(sport = Sport.BASKET, lega = "nba")) }
-        val s = sicura(calcio, basket)
-        assertEquals(setOf(Sport.CALCIO, Sport.BASKET), s.pronostici.map { it.evento.sport }.toSet())
-        assertNull(s.sport)
-        // tutte dello stesso sport: la bolletta prende quello sport
-        assertEquals(Sport.CALCIO, sicura(calcio).sport)
+    @Test fun calcioEBasketSeparati() {
+        val tutte = arrayOf(analisi("c", opS(0.80, 1.20)), analisi("b", opS(0.90, 1.12)).basket())
+        assertEquals("c", bolletta(*tutte).pronostici.single().evento.id)
+        val b = bolletta(*tutte, sport = Sport.BASKET)
+        assertEquals("b", b.pronostici.single().evento.id)
+        assertEquals(Sport.BASKET, b.sport)
+        assertEquals(Strategia.SCALA, b.strategia)
     }
 
-    // ── Bolletta ×5 ──────────────────────────────────────────────────────────
-
-    @Test fun bollettaCinquePagaAlmenoCinqueVolte() {
-        val s = Generatore.bollettaCinque((1..12).map { analisi("$it", opS(0.60 + it * 0.01, 1.62 - it * 0.02), tra = it * ora) }, adesso)
-        assertTrue("quota ${s.quotaTotale}", s.quotaTotale in Generatore.QUOTA_CINQUE..Generatore.QUOTA_CINQUE_MAX)
-        assertEquals(s.pronostici.size, s.pronostici.map { it.evento.id }.distinct().size)
-        assertEquals(com.matchmind.app.dominio.Strategia.CINQUE, s.strategia)
-    }
-
-    @Test fun bollettaCinqueSceglieLaPiuProbabile() {
-        // confronto con la ricerca di tutte le combinazioni possibili
-        val caso = kotlin.random.Random(7)
-        repeat(25) {
-            val a = (1..9).map { i -> val p = 0.5 + caso.nextDouble() * 0.35; analisi("$i", opS(p, 1.0 / p * (0.9 + caso.nextDouble() * 0.12))) }
-            var ottima = 0.0
-            for (m in 1 until (1 shl a.size)) {
-                if (Integer.bitCount(m) > Generatore.MAX_PARTITE_CINQUE) continue
-                var q = 1.0; var p = 1.0
-                for (i in a.indices) if (m shr i and 1 == 1) { q *= a[i].opzioni[0].quota; p *= a[i].opzioni[0].probabilita }
-                if (q >= 5.0 && q <= 6.0 && a.indices.all { i -> m shr i and 1 == 0 || a[i].opzioni[0].quota >= Generatore.QUOTA_MINIMA_SICURA }) ottima = maxOf(ottima, p)
-            }
-            val s = Generatore.bollettaCinque(a, adesso)
-            assertEquals(ottima, if (s.pronostici.isEmpty()) 0.0 else s.probabilita, ottima * 0.02 + 1e-9)
-        }
-    }
-
-    @Test fun bollettaCinqueVuotaSeNonSiArrivaACinque() {
-        assertTrue(Generatore.bollettaCinque(listOf(analisi("a", opS(0.8, 1.2)), analisi("b", opS(0.7, 1.4))), adesso).pronostici.isEmpty())
-        assertTrue(Generatore.bollettaCinque((1..9).map { analisi("$it", opS(0.6, 1.6), stato = StatoEvento.CONCLUSO) }, adesso).pronostici.isEmpty())
+    @Test fun dalPiuProbabileAScendere() {
+        // 0,92 × 0,90 × 0,85 = 70%: entrano le tre più probabili, la quarta resta fuori (massimo 3)
+        val s = bolletta(analisi("d", opS(0.80, 1.22)), analisi("a", opS(0.92, 1.10)), analisi("c", opS(0.85, 1.15)), analisi("b", opS(0.90, 1.11)))
+        assertEquals(setOf("a", "b", "c"), s.pronostici.map { it.evento.id }.toSet())
+        assertTrue(s.pronostici.all { it.storico == "${it.evento.casa} in stagione: 10 vinte su 12" })
+        // niente di molto alto: si scende alla probabilità inferiore, 0,70 × 0,68 = 48% sarebbe troppo poco: una sola partita
+        assertEquals("x", bolletta(analisi("y", opS(0.68, 1.40)), analisi("x", opS(0.70, 1.38))).pronostici.single().evento.id)
+        // la bolletta intera non scende mai sotto il minimo
+        assertTrue(bolletta(*(1..6).map { analisi("$it", opS(0.80, 1.22)) }.toTypedArray()).probabilita >= Generatore.PROBABILITA_BOLLETTA)
     }
 
     @Test fun dueGiorniSonoOggiEDomani() = assertEquals(2, Generatore.GIORNI_SICURA)
 
-    @Test fun numeroDiPartiteDecisoPerVincerne1Su2() {
-        // 0,75² = 56,25% ≥ 50%, 0,75³ = 42% no: due partite
-        val s = sicura(*(1..6).map { analisi("$it", opS(0.75, 1.06), tra = (24 + it) * ora) }.toTypedArray())
-        assertEquals(2, s.pronostici.size)
-        assertTrue(s.probabilita >= Generatore.PROBABILITA_BOLLETTA_SICURA)
-        assertEquals(1.06 * 1.06, s.quotaTotale, 1e-9)
-        // il motivo dell'affidabilità arriva fino all'anteprima
-        assertTrue(s.pronostici.all { it.storico == "${it.evento.casa} in stagione: 10 vinte su 12" })
-        // pronostici sicurissimi: al massimo tre partite
-        assertEquals(Generatore.MAX_PARTITE_SICURA, sicura(*(1..6).map { analisi("s$it", opS(0.98, 1.03)) }.toTypedArray()).pronostici.size)
-    }
-
     @Test fun nienteBollettaSeNessunaPartitaESicura() {
         val giovane = StatSquadra("g", "Giovane", 4, 4, 0, 0, 10.0, 2.0)
-        val incostante = StatSquadra("i", "Incostante", 12, 5, 5, 2, 20.0, 12.0) // vince il 42%
-        val s = sicura(
-            analisi("sotto50", opS(0.49, 1.08)),
-            analisi("mercato49", opS(0.92, 1.06, pMercato = 0.49)),
-            analisi("senza_statistica", opS(0.92, 1.06, pModello = null)),
-            analisi("quota_troppo_bassa", opS(0.97, 1.02)),
-            analisi("quota_stimata", opS(0.92, 1.06, tipo = TipoQuota.STIMATA)),
-            analisi("poche_partite", opS(0.92, 1.06), casa = giovane),
-            analisi("senza_classifica", opS(0.92, 1.06), ospite = null),
-            analisi("storico_debole", opS(0.92, 1.06), casa = incostante),
-            analisi("squadra_delude", opS(0.92, 1.06), affidCasa = 0.90),
-            analisi("lega_imprevedibile", opS(0.92, 1.06), affid = 0.90),
-            analisi("iniziata", opS(0.92, 1.06), tra = 5 * 60 * 1000L),
+        val s = bolletta(
+            analisi("sotto_il_minimo", opS(0.64, 1.45)),
+            analisi("mercato_basso", opS(0.92, 1.12, pMercato = 0.60)),
+            analisi("statistica_contraria", opS(0.92, 1.12, pModello = 0.49)),
+            analisi("senza_statistica", opS(0.92, 1.12, pModello = null)),
+            analisi("senza_quote", opS(0.92, 1.12, pMercato = null)),
+            analisi("quota_troppo_bassa", opS(0.97, 1.09)),
+            analisi("quota_stimata", opS(0.92, 1.12, tipo = TipoQuota.STIMATA)),
+            analisi("poche_partite", opS(0.92, 1.12), casa = giovane),
+            analisi("senza_classifica", opS(0.92, 1.12), ospite = null),
+            analisi("squadra_delude", opS(0.92, 1.12), affidCasa = 0.90),
+            analisi("lega_imprevedibile", opS(0.92, 1.12), affid = 0.90),
+            analisi("iniziata", opS(0.92, 1.12), tra = 5 * 60 * 1000L),
+            analisi("conclusa", opS(0.92, 1.12), stato = StatoEvento.CONCLUSO),
         )
         assertTrue(s.pronostici.isEmpty())
     }
 
-    @Test fun doppiaChanceSuSquadraCheNonPerdeMai() {
-        // l'incostante non vince abbastanza per l'1, ma non perde 10 volte su 12: va bene per l'1X
-        val incostante = StatSquadra("i", "Incostante", 12, 5, 5, 2, 18.0, 12.0) // vince il 42%, non perde l'83%
-        val a = analisi("a", opS(0.70, 1.5), opS(0.92, 1.07, s = Scommessa.CASA_O_PAREGGIO, tipo = TipoQuota.DERIVATA), casa = incostante)
-        assertEquals(Scommessa.CASA_O_PAREGGIO, sicura(a).pronostici.single().scelta)
+    @Test fun perOgniPartitaLaGiocataPiuProbabile() {
+        val a = analisi("a", opS(0.70, 1.5), opS(0.90, 1.12, s = Scommessa.CASA_O_PAREGGIO, tipo = TipoQuota.DERIVATA))
+        assertEquals(Scommessa.CASA_O_PAREGGIO, bolletta(a).pronostici.single().scelta)
+        // tipo di pronostico escluso nelle impostazioni: resta il vincente
+        assertEquals(Scommessa.CASA, Generatore.bolletta(listOf(a), adesso, Sport.CALCIO, setOf(Mercato.VINCENTE)).pronostici.single().scelta)
         // l'affidabilità conta sull'ospite quando si gioca il 2
-        val ospite = analisi("o", opS(0.93, 1.06, s = Scommessa.OSPITE), casa = debole, ospite = forte, affidOspite = 0.90)
-        assertFalse(Generatore.ammessaSicura(ospite, ospite.opzioni.single()))
-        assertTrue(Generatore.ammessaSicura(ospite.copy(affidabilitaOspite = 1.0), ospite.opzioni.single()))
+        val ospite = analisi("o", opS(0.93, 1.12, s = Scommessa.OSPITE), casa = debole, ospite = forte, affidOspite = 0.90)
+        assertFalse(Generatore.ammessa(ospite, ospite.opzioni.single()))
+        assertTrue(Generatore.ammessa(ospite.copy(affidabilitaOspite = 1.0), ospite.opzioni.single()))
     }
 
-    @Test fun affidabilitaAbbassaLaProbabilitaMaiLaAlza() {
-        val a = analisi("a", opS(0.95, 1.06), affidCasa = 0.97, tra = 24 * ora)
-        val b = analisi("b", opS(0.95, 1.06), affidCasa = 1.10, tra = 26 * ora)
-        assertEquals(0.95 * 0.97, sicura(a).pronostici.single().probabilita, 1e-9)
-        assertEquals(0.95, sicura(b).pronostici.single().probabilita, 1e-9)
-    }
-
-    @Test fun probabilitaMaiSopraLaFontePiuPrudente() {
-        // caso reale: calibrata 94%, mercato 88%, statistica 92% → in bolletta vale 88%
-        val a = analisi("a", opS(0.94, 1.09, pMercato = 0.88, pModello = 0.92))
-        assertEquals(0.88, sicura(a).pronostici.single().probabilita, 1e-9)
+    @Test fun esperienzaAbbassaLaProbabilitaMaiLaAlza() {
+        assertEquals(0.90 * 0.97, bolletta(analisi("a", opS(0.90, 1.12), affidCasa = 0.97)).pronostici.single().probabilita, 1e-9)
+        assertEquals(0.90, bolletta(analisi("b", opS(0.90, 1.12), affidCasa = 1.10)).pronostici.single().probabilita, 1e-9)
+        // calibrata 94%, quote 88% → in bolletta vale 88%
+        assertEquals(0.88, bolletta(analisi("c", opS(0.94, 1.12, pMercato = 0.88, pModello = 0.92))).pronostici.single().probabilita, 1e-9)
     }
 
     @Test fun puntataFissaAl2PerCentoDelCredito() {
@@ -298,17 +261,6 @@ class EsperienzaGeneratoreTest {
         assertEquals(1.0, Generatore.consiglioPuntata(1.5, 20.0)!!.puntata, 0.0)
         assertNull(Generatore.consiglioPuntata(1.0, 500.0))
         assertNull(Generatore.consiglioPuntata(1.5, 0.5))
-    }
-
-    @Test fun singolaUnaPartitaSoloSopraL80PerCento() {
-        val s = sicura(analisi("a", opS(0.90, 1.08)), analisi("b", opS(0.85, 1.12)))
-        val singola = Generatore.bollettaSicura(listOf(analisi("a", opS(0.79, 1.20)), analisi("b", opS(0.85, 1.12)), analisi("c", opS(0.90, 1.08))),
-            adesso, singola = true)
-        assertEquals(2, s.pronostici.size)
-        assertEquals(Strategia.SINGOLA, singola.strategia)
-        assertEquals("c", singola.pronostici.single().evento.id)
-        // sotto l'80%: nessuna singola
-        assertTrue(Generatore.bollettaSicura(listOf(analisi("a", opS(0.79, 1.20))), adesso, singola = true).pronostici.isEmpty())
     }
 
     @Test fun finestraAGiorniDiCalendario() {

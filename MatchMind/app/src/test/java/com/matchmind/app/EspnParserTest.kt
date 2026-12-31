@@ -125,7 +125,7 @@ class EspnParserTest {
         val analisi = ev.mapNotNull { Generatore.analizza(it, classifica, ModelliProbabilistici.mediaGolLega(classifica.values), esp) }
         assertEquals(ev.count { it.quote != null }, analisi.size)
         // senza statistiche delle squadre nessuna partita è "affidabile": la bolletta resta vuota
-        assertTrue(Generatore.bollettaSicura(analisi,ev.minOf { it.inizioMillis } - 86_400_000L).pronostici.isEmpty())
+        assertTrue(Generatore.bolletta(analisi, ev.minOf { it.inizioMillis } - 86_400_000L, Sport.CALCIO).pronostici.isEmpty())
         // ogni partita analizzata ha probabilità di Goal e Over coerenti con le quote reali
         assertTrue(analisi.all { it.pGoal != null && it.pOver != null })
     }

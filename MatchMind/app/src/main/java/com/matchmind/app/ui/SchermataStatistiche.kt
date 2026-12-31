@@ -117,7 +117,7 @@ fun SchermataStatistiche(vm: MatchMindViewModel) {
                     tr("• Statistics: football with a Poisson model on goals scored and conceded, basketball with point differential; home advantage.\n", "• Statistica: calcio con modello di Poisson sui gol fatti e subiti, basket con la differenza punti; vantaggio del campo di casa.\n") +
                     tr("• Goals: draw, double chance, Goal/NoGoal and Under/Over come from expected goals consistent with the odds.\n", "• Gol: dai gol attesi coerenti con le quote si ricavano pareggio, doppia chance, Goal/NoGoal e Under/Over.\n") +
                     tr("• Experience: every analysed match is compared with the real result. The model learns how much to weigh market and statistics, corrects the probabilities of each pick type and rewards the most predictable leagues.\n", "• Esperienza: ogni partita analizzata viene confrontata con il risultato reale. Il modello impara quanto pesare mercato e statistica, corregge le probabilità di ogni tipo di pronostico e premia le leghe più prevedibili.\n") +
-                    tr("• ×5 betslip: only matches of today and tomorrow; among all combinations with total odds between 5 and 6 it picks the most likely one. The method was replayed on 21,257 real matches of 11 leagues (2021–2026): about 18.5% of ×5 betslips win; no method can exceed 20% at odds of 5.\n", "• Bolletta ×5: solo partite di oggi e domani; tra tutte le combinazioni con quota totale tra 5 e 6 sceglie la più probabile. Il metodo è stato rigiocato su 21.257 partite vere di 11 campionati (2021–2026): si vince circa il 18,5% delle bollette ×5; a quota 5 nessun metodo può superare il 20%.\n") +
+                    tr("• Football and Basketball betslips: matches of today and tomorrow, from the most likely pick downwards, at most 3; odds and statistics must agree and unreliable teams are left out. Replayed on 21,248 real football matches of 11 leagues (2021–2026): 72% of 1,051 betslips won, at average odds of 1.33. Basketball uses the same rules, but has not been replayed on past seasons.\n", "• Bolletta Calcio e Bolletta Basket: partite di oggi e domani, dal pronostico più probabile a scendere, al massimo 3; quote e statistica devono essere d'accordo e le squadre inaffidabili restano fuori. Rigiocate 21.248 partite vere di calcio di 11 campionati (2021–2026): vinte il 72% di 1.051 bollette, a quota media 1,33. Il basket usa le stesse regole, ma non è stato rigiocato sulle stagioni passate.\n") +
                     tr("• A multiple betslip only wins if every pick is right, and the bookmaker's margin multiplies on each match. The chart honestly shows whether the method creates credit or debt over time.", "• Una schedina multipla vince solo se tutti i pronostici sono giusti, e il margine del bookmaker si moltiplica su ogni partita. Il grafico mostra onestamente se nel tempo il metodo crea credito o debito."),
                     style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
             }
@@ -227,7 +227,7 @@ fun CartaMotore(vm: MatchMindViewModel) {
     val imparate = esperienze.values.sumOf { it.osservazioni }
     Scheda(bordo = Colori.Arancio.copy(alpha = 0.6f)) {
         Etichetta(tr("The engine plays on its own", "Il motore gioca da solo"), Colori.Arancio)
-        Text(tr("Every day the engine plays its own ×5 betslip and Single 80% with ${com.matchmind.app.dati.Repository.PUNTATA_AUTOMATICA.euro()} ", "Ogni giorno il motore si gioca la sua Bolletta ×5 e la sua Singola 80% con ${com.matchmind.app.dati.Repository.PUNTATA_AUTOMATICA.euro()} ") +
+        Text(tr("Every day the engine plays its own Football betslip and Basketball betslip with ${com.matchmind.app.dati.Repository.PUNTATA_AUTOMATICA.euro()} ", "Ogni giorno il motore si gioca la sua Bolletta Calcio e la sua Bolletta Basket con ${com.matchmind.app.dati.Repository.PUNTATA_AUTOMATICA.euro()} ") +
             tr("of fake credit: your balance doesn't change. It uses the same experience it uses for your betslips.", "di credito finto: il tuo saldo non cambia. Usa la stessa esperienza che usa per le tue bollette."),
             style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
         Text(tr("Matches it has learned from: $imparate", "Partite da cui ha imparato: $imparate"), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
@@ -235,17 +235,15 @@ fun CartaMotore(vm: MatchMindViewModel) {
             Text(tr("No betslips yet: tap \"Run experience engine\" on Home or wait for the next automatic run.", "Nessuna bolletta ancora: premi \"Lancia motore esperienza\" in Home o aspetta il prossimo giro automatico."),
                 style = MaterialTheme.typography.bodyMedium, color = Colori.Tenue)
         }
-        listOfNotNull(com.matchmind.app.dominio.Strategia.CINQUE, com.matchmind.app.dominio.Strategia.SINGOLA,
-            // le vecchie Bollette sicure restano nello storico
-            com.matchmind.app.dominio.Strategia.SICURA.takeIf { t -> automatiche.any { it.strategia == t.name } }).forEach { tipo ->
-            val inCorso = automatiche.count { it.strategia == tipo.name && it.chiusaIl == null }
-            val v = Contabilita.verita(vm.chiuseAutomatiche(tipo))
+        val scala = com.matchmind.app.dominio.Strategia.SCALA
+        // le bollette dei metodi precedenti restano nello storico
+        val vecchie = listOf(com.matchmind.app.dominio.Strategia.CINQUE, com.matchmind.app.dominio.Strategia.SINGOLA, com.matchmind.app.dominio.Strategia.SICURA)
+            .filter { t -> automatiche.any { it.strategia == t.name } }.map { Triple(it, null as Sport?, it.etichetta + tr(" (old method)", " (vecchio metodo)")) }
+        (listOf(Triple(scala, Sport.CALCIO, tr("Football betslip", "Bolletta Calcio")), Triple(scala, Sport.BASKET, tr("Basketball betslip", "Bolletta Basket"))) + vecchie).forEach { (tipo, sport, nome) ->
+            val inCorso = automatiche.count { it.strategia == tipo.name && (sport == null || it.sport == sport.name) && it.chiusaIl == null }
+            val v = Contabilita.verita(vm.chiuseAutomatiche(tipo, sport))
             HorizontalDivider(color = Colori.Bordo)
-            Text(when (tipo) {
-                com.matchmind.app.dominio.Strategia.SICURA -> tr("Safe betslip", "Bolletta sicura")
-                com.matchmind.app.dominio.Strategia.CINQUE -> tr("×5 betslip", "Bolletta ×5")
-                else -> tipo.etichetta
-            }, style = MaterialTheme.typography.titleMedium)
+            Text(nome, style = MaterialTheme.typography.titleMedium)
             if (v == null) {
                 Text(if (inCorso > 0) tr("$inCorso awaiting results", "$inCorso in attesa dei risultati") else tr("Nothing played yet", "Ancora nessuna giocata"), color = Colori.Tenue)
             } else {

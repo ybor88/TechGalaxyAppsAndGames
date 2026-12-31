@@ -25,6 +25,7 @@ class ScoutTableApp : Application(), ImageLoaderFactory {
         // Serve al fallback WebView di ProballersWebViewFetcher (vedi ProballersCareerStats),
         // l'unico punto del layer di lookup che ha bisogno di un Context.
         AppContext.init(this)
+        com.scouttable.app.ui.common.PaeseClub.carica()
         // Una volta per avvio, in background: club salvati con la sigla di 3 lettere in fondo al nome.
         kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
             runCatching { com.scouttable.app.data.buildRepository(this@ScoutTableApp).cleanClubCodes() }

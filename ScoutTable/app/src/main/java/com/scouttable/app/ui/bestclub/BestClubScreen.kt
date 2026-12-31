@@ -138,7 +138,7 @@ fun BestClubScreen(sport: Sport, padding: PaddingValues) {
                                     PlayerAvatar(name = clubCount.club, logoPath = clubLogo, size = 28.dp)
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text(
-                                        clubCount.club.ifBlank { tr("(not specified)", "(non specificato)") },
+                                        com.scouttable.app.ui.common.PaeseClub.conBandiera(clubCount.club, sport.isBasket).ifBlank { tr("(not specified)", "(non specificato)") },
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.onSurface,
                                     )
