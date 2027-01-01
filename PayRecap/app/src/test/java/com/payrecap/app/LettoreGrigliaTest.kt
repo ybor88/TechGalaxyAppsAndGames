@@ -112,7 +112,7 @@ class LettoreGrigliaTest {
 
     /** Fac-simile INAIL (dati fittizi) in un'immagine di 628 punti: etichette illeggibili, caselle rilette da vicino. */
     @Test fun moduloConosciutoInUnImmaginePiccola() {
-        for (n in listOf("modulo_facsimile", "modulo_facsimile_ritagliato")) {
+        for (n in listOf("modulo_facsimile_whatsapp")) {
             val r = leggi(modello(n)); val c = r.cedolino
             assertEquals(11, r.campiRiconosciuti); assertEquals(true, r.quadra)
             assertEquals(11, c.mese); assertEquals(2025, c.anno)
@@ -122,6 +122,14 @@ class LettoreGrigliaTest {
             vale(3.33, c.rolMaturati); vale(4.0, c.rolGoduti); vale(-0.67, c.rolResidui)
             assertEquals("AF PORTO", c.ccnl); assertEquals("3°", c.livello); assertEquals("AZIENDA FITTIZIA", c.azienda)
         }
+    }
+
+    /** Lo stesso modulo con altri numeri: ferie, permessi e livello non devono dipendere dal primo esempio. */
+    @Test fun moduloConosciutoConAltriNumeri() {
+        val r = leggi(modello("modulo_altri_numeri")); val c = r.cedolino
+        assertEquals(11, r.campiRiconosciuti); assertEquals("5°", c.livello); vale(1907.05, c.lordo); vale(1447.0, c.netto)
+        vale(13.33, c.ferieMaturate); vale(16.0, c.ferieGodute); vale(-2.67, c.ferieResidue)
+        vale(10.17, c.rolMaturati); vale(5.0, c.rolGoduti); vale(5.17, c.rolResidui)
     }
 
     /** Gli altri formati non devono essere scambiati per il modulo conosciuto. */

@@ -211,7 +211,7 @@ class Estrattore(private val context: Context, private val analizza: (String, Li
         // le foto piccole (WhatsApp, schermate) si ingrandiscono: i caratteri minuti diventano leggibili
         val base = min(2300f, max(bmp.width, bmp.height) * 2.5f)
         var verso = 0
-        var v = occhio.vedi(bmp, base, 0)
+        var v = conPocaMemoria { occhio.vedi(bmp, base, 0) }
         if (v.inPiedi) { // foto girata: si prova nei due versi
             verso = if (occhio.vedi(bmp, base, 90, true).fiducia >= occhio.vedi(bmp, base, 270, true).fiducia) 90 else 270
             v = occhio.vedi(bmp, base, verso)
@@ -220,7 +220,7 @@ class Estrattore(private val context: Context, private val analizza: (String, Li
         // etichette illeggibili ma modulo conosciuto: si rileggono solo le sue caselle, da vicino
         if (!completa(v.pezzi)) ModuloNoto.trova(v.pezzi)?.let { m ->
             passaggio++
-            try { (v.pezzi + occhio.rileggi(bmp, v, base, verso, m)).let { if (valuta(LettoreGriglia.righeDiTesto(it), it) > valuta(LettoreGriglia.righeDiTesto(v.pezzi), v.pezzi)) letture[0] = it } } catch (_: OutOfMemoryError) { }
+            try { (v.pezzi + conPocaMemoria { occhio.rileggi(bmp, v, base, verso, m) }).let { if (valuta(LettoreGriglia.righeDiTesto(it), it) > valuta(LettoreGriglia.righeDiTesto(v.pezzi), v.pezzi)) letture[0] = it } } catch (_: OutOfMemoryError) { }
         }
         for (k in listOf(0.72f, 1.3f)) {
             // sui telefoni lenti ci si ferma alla lettura già fatta: meglio un campo da controllare che un'attesa infinita
@@ -230,6 +230,12 @@ class Estrattore(private val context: Context, private val analizza: (String, Li
             try { letture += occhio.vedi(bmp, base * k, verso).pezzi } catch (e: OutOfMemoryError) { break }
         }
         return letture.sortedByDescending { valuta(LettoreGriglia.righeDiTesto(it), it) }
+    }
+
+    /** Se la memoria finisce si riprova una volta, un lotto alla volta, invece di accontentarsi di una lettura a metà. */
+    private fun <T> conPocaMemoria(f: () -> T): T = try { f() } catch (e: CancellationException) { throw e } catch (e: Throwable) {
+        if (occhio.unoSolo || e !is OutOfMemoryError && e !is ai.onnxruntime.OrtException) throw e
+        occhio.unoSolo = true; System.gc(); f()
     }
 
     private companion object {

@@ -23,18 +23,21 @@ object ModuloNoto {
     private val CASELLE = linkedMapOf(
         "lordo" to c(238, 284, 778, 'n'), "tratt" to c(312, 358, 778, 'n'), "netto" to c(525, 573, 778, 'n'), "irpef1" to c(86, 128, 693, 'n'), "irpef2" to c(530, 571, 693, 'n'),
         "imponibile" to c(80, 126, 672, 'n'), "previdenziale" to c(66, 114, 583, 'n'), "inps" to c(240, 283, 608, 'n'), "altro" to c(240, 283, 619, 'n'), "contributi" to c(530, 573, 629, 'n'),
-        "contratto" to c(274, 408, 151, 't'), "livello" to c(504, 526, 151, 'p'), "scadenza" to c(177, 224, 151, 't'), "fine" to c(226, 272, 151, 't'),
+        "contratto" to c(274, 408, 151, 't'), "livello" to c(504, 526, 150, 'l'), "scadenza" to c(177, 224, 151, 't'), "fine" to c(226, 272, 151, 't'),
         "periodo" to c(375, 452, 64, 't'), "azienda" to c(54, 235, 65, 't'),
-        "fAP" to c(54, 97, 217, 'p'), "fMAT" to c(98, 135, 217, 'p'), "fGOD" to c(137, 162, 217, 'p'), "fRES" to c(165, 209, 217, 'p'),
-        "pAP" to c(225, 268, 217, 'p'), "pMAT" to c(288, 319, 217, 'p'), "pGOD" to c(322, 346, 217, 'p'), "pRES" to c(350, 394, 217, 'p'),
+        "fAP" to c(54, 95, 216, 'p'), "fMAT" to c(98, 134, 216, 'p'), "fGOD" to c(135, 173, 216, 'p'), "fRES" to c(175, 224, 216, 'p'),
+        "pAP" to c(227, 267, 216, 'p'), "pMAT" to c(271, 307, 216, 'p'), "pGOD" to c(309, 346, 216, 'p'), "pRES" to c(349, 397, 216, 'p'),
     )
     // bordo destro e altezza degli importi che identificano il modulo
     private val SPIE = listOf(281 to 778, 355 to 778, 571 to 778, 126 to 693, 569 to 693, 124 to 672, 190 to 672, 252 to 672, 570 to 629, 124 to 713, 112 to 583, 172 to 583, 570 to 583, 280 to 608)
+    /** Solo la parte destra della casella, dove sta il numero. */
+    private const val DESTRA = 999
     /** Prove per tipo di casella: spostamento in verticale, mezza altezza, margine a sinistra e a destra. */
     private val PROVE = mapOf(
         'n' to listOf(listOf(0, 5, 0, 0), listOf(0, 6, 0, 0), listOf(0, 7, 0, 0), listOf(0, 6, -4, 1)),
         't' to listOf(listOf(0, 5, 0, 0), listOf(0, 6, 0, 0), listOf(-1, 6, 0, 0), listOf(1, 6, 0, 0), listOf(0, 7, 0, 0)),
-        'p' to listOf(listOf(0, 5, 0, 0), listOf(0, 6, 0, 0), listOf(0, 7, 0, 0), listOf(-1, 6, 0, 0), listOf(1, 6, 0, 0), listOf(0, 5, 2, 2), listOf(0, 6, 2, 2), listOf(0, 7, 2, 2), listOf(0, 6, -4, 2)),
+        'p' to listOf(listOf(0, 5, 0, 0), listOf(0, 6, 0, 0), listOf(0, 7, 0, 0), listOf(-1, 6, 0, 0), listOf(1, 6, 0, 0), listOf(0, 5, 2, 2), listOf(0, 6, 2, 2), listOf(0, 7, 2, 2), listOf(0, 6, -4, 2), listOf(0, 5, DESTRA, 0), listOf(0, 6, DESTRA, 0), listOf(-1, 6, DESTRA, 1), listOf(0, 7, DESTRA, 1)),
+        'l' to listOf(listOf(0, 5, 0, 0), listOf(0, 6, 0, 0), listOf(0, 7, 0, 0), listOf(0, 5, 0, -8), listOf(0, 6, 0, -8), listOf(-1, 6, 0, -8), listOf(0, 7, 0, -8), listOf(0, 5, -1, -11), listOf(0, 6, -1, -11), listOf(-1, 5, -1, -11), listOf(0, 7, -1, -11)),
     )
 
     /** Origine e scala ai minimi quadrati. */
@@ -62,9 +65,9 @@ object ModuloNoto {
     }
 
     /** I ritagli da rileggere: ogni casella più volte, con margini un po' diversi. [k]: ingrandimento rispetto alla prima lettura. */
-    fun ritagli(m: Posto, k: Double, soloPiccole: Boolean): List<Ritaglio> = CASELLE.filter { !soloPiccole || it.value.tipo == 'p' }.flatMap { (id, q) ->
+    fun ritagli(m: Posto, k: Double, soloPiccole: Boolean): List<Ritaglio> = CASELLE.filter { !soloPiccole || it.value.tipo in "pl" }.flatMap { (id, q) ->
         PROVE.getValue(q.tipo).mapIndexed { i, (dy, h, sx, dx) ->
-            Ritaglio("$id|${if (soloPiccole) 1 else 0}$i", ((m.x0 + (q.a - sx) * m.kx) * k).toFloat(), ((m.y0 + (q.c + dy - h) * m.ky) * k).toFloat(), ((m.x0 + (q.b + dx) * m.kx) * k).toFloat(), ((m.y0 + (q.c + dy + h) * m.ky) * k).toFloat())
+            Ritaglio("$id|${if (soloPiccole) 1 else 0}$i", ((m.x0 + (if (sx == DESTRA) q.b - 22 else q.a - sx) * m.kx) * k).toFloat(), ((m.y0 + (q.c + dy - h) * m.ky) * k).toFloat(), ((m.x0 + (q.b + dx) * m.kx) * k).toFloat(), ((m.y0 + (q.c + dy + h) * m.ky) * k).toFloat())
         }
     }
 
@@ -116,12 +119,19 @@ object ModuloNoto {
         if (mat.isEmpty()) mat += 0.0 to 0.0
         god += 0.0 to if (god.isEmpty()) 0.5 else 0.0; ap += 0.0 to if (ap.isEmpty()) 0.5 else 0.0
         val peso = res.sumOf { it.second }; val letti = mat.map { it.first }
+        val viste = v.getValue(q + "MAT").map { cifre(it.testo) to it.peso }.filter { it.first.isNotEmpty() }; val pv = viste.sumOf { it.second }
+        val meno = v.getValue(q + "RES").let { l -> l.sumOf { if (RE_MENO.containsMatchIn(it.testo)) it.peso else 0.0 } / l.sumOf { it.peso } }
+        // il maturato si ricava anche dal residuo (residuo + goduto): se la sua casella è sfocata, è l'altra a dire qual è
+        val possibili = LinkedHashMap<Double, Double>(); scambi(mat).forEach { possibili[it.first] = it.second }
+        val residui = scambi(conta(v.getValue(q + "RES")) { numero(it.replace(RE_MENO, "")) }.take(6))
+        for ((r, _) in residui) for ((c, _) in god) for (b in listOf(r2(c - r), r2(c + r))) if (b > 0 && b !in possibili) possibili[b] = 0.0
+        fun simile(d: String, l: List<Pair<String, Double>>, tot: Double) = if (tot == 0.0) 0.0 else l.sumOf { (t, w) -> w * comuni(d, t) / max(3, t.length) } / tot
         var top = Double.NEGATIVE_INFINITY; var simile = 0.0; var quota = 0.0; var out: ParserCedolino.Mgr? = null
-        for ((a, pa) in ap) for ((b, pb) in scambi(mat)) for ((c, pc) in god) {
+        for ((a, pa) in ap) for ((b, pb) in possibili) for ((c, pc) in god) {
             val r = r2(a + b - c); val d = centesimi(r); val vero = b in letti; val dod = dodicesimi(b)
             if (!vero && !dod) continue
-            val s = res.sumOf { (t, w) -> w * (comuni(d, t) / max(3, t.length) + if (d[0] == t[0] && (t.length > 1 || t == "0")) 0.35 else 0.0) } / peso
-            val p = pa + pb + pc + (if (dod) 0.6 else 0.0) - (if (vero) 0.0 else 0.3) + 3 * s
+            val s = simile(d, res, peso) + res.sumOf { (t, w) -> if (d[0] == t[0] && (t.length > 1 || t == "0")) 0.35 * w else 0.0 } / peso
+            val p = pa + pb + pc + (if (dod) 0.6 else 0.0) - (if (vero) 0.0 else 0.3) + 3 * s + 1.5 * simile(centesimi(b), viste, pv) + if (r < 0) 0.8 * meno else 0.0
             if (p > top) { top = p; simile = s; quota = pb; out = ParserCedolino.Mgr(r2(a + b), c, r, Cedolino.UNITA_ORE) }
         }
         return out.takeIf { simile >= 0.5 || quota >= 0.3 } // letture troppo diverse: meglio un campo da controllare che un numero inventato
@@ -181,6 +191,7 @@ object ModuloNoto {
         )
     }
 
+    private val RE_MENO = Regex("""-\s*$""")
     private val RE_IMPORTO = Regex("""\d[.,]\d{2}$""")
     private val RE_INDIRIZZO = Regex("""\s(VIA|VIALE|V\.LE|PIAZZA|P\.ZA|CORSO|STRADA|LOC\.?)\s.*$""", RegexOption.IGNORE_CASE)
     private val RE_ORARIO = Regex("""[\s.,-]+[5-7S][a-z]\S{4,}$|[\s.,-]+[5-7]\s?gg.*$""")

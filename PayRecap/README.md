@@ -46,7 +46,7 @@ consenti "installa app sconosciute".
 2. **Foto**: OCR con PP-OCR su ONNX Runtime (modelli inclusi nell'APK, funziona offline). Le foto storte o girate vengono raddrizzate,
    quelle piccole ingrandite, quelle sbiadite rilette con più contrasto.
    La lettura mostra la percentuale, si può annullare, non aggiunge passaggi dopo 20 secondi e si ferma da sola a 90 (1.4.0).
-   Nelle immagini piccole del modulo vidimato più diffuso (`ModuloNoto.kt`) rilegge da vicino ogni casella e tiene i valori che fanno tornare i conti (1.5.0).
+   Nelle immagini piccole del modulo vidimato più diffuso (`ModuloNoto.kt`) rilegge da vicino ogni casella e tiene i valori che fanno tornare i conti (1.5.0). Dalla 1.6.0 ferie e permessi si confermano con il residuo stampato, la ricerca delle scritte usa metà memoria e, se il lettore si interrompe, riprova prima di fermarsi.
 3. **Riconoscimento**: `dominio/LettoreGriglia.kt` legge i moduli a caselle (etichetta sopra, valore sotto), le tabelle
    ferie/permessi anche girate, i progressivi dell'anno (che ignora), e controlla che competenze − trattenute = netto.
    `dominio/ParserCedolino.kt` completa con le etichette riga per riga. Quello che manca si inserisce a mano.

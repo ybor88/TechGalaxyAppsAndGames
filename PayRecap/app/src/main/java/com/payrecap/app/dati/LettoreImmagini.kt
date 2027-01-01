@@ -45,6 +45,8 @@ class LettoreImmagini(private val context: Context) {
     private class Immagine(val d: IntArray, val w: Int, val h: Int)
 
     private val env = OrtEnvironment.getEnvironment()
+    /** La memoria non basta per più lotti insieme: se ne legge uno alla volta. */
+    @Volatile var unoSolo = false
     private val filetti = (Runtime.getRuntime().availableProcessors() - 1).coerceIn(1, 4) // un processore resta allo schermo
     // Una pagina ha centinaia di scritte: più lotti insieme, uno per processore, con la memoria riusata tra un lotto e l'altro (metà del tempo).
     private fun opzioni(n: Int, riusa: Boolean) = OrtSession.SessionOptions().apply { setIntraOpNumThreads(n); setCPUArenaAllocator(riusa); setMemoryPatternOptimization(false) }
@@ -113,7 +115,7 @@ class LettoreImmagini(private val context: Context) {
 
     /** Zone di testo: macchie della mappa di probabilità, con la loro inclinazione. */
     private fun zone(im: Immagine): List<Zona> {
-        val w = max(32, (im.w / 32f).roundToInt() * 32); val h = max(32, (im.h / 32f).roundToInt() * 32); val x = spazio(3 * w * h)
+        val rid = min(1f, LATO / max(im.w, im.h)); val w = max(32, (im.w * rid / 32f).roundToInt() * 32); val h = max(32, (im.h * rid / 32f).roundToInt() * 32); val x = spazio(3 * w * h)
         campiona(im, 0f, 0f, im.w.toFloat(), im.h.toFloat(), w, h, floatArrayOf(0.485f, 0.456f, 0.406f), floatArrayOf(0.229f, 0.224f, 0.225f), x, 0, w)
         val p = FloatArray(w * h)
         OnnxTensor.createTensor(env, x, longArrayOf(1, 3, h.toLong(), w.toLong())).use { t -> trova.run(mapOf(trova.inputNames.first() to t)).use { (it[0] as OnnxTensor).floatBuffer.get(p) } }
@@ -132,7 +134,7 @@ class LettoreImmagini(private val context: Context) {
                 if (b > 0 && !visto[k - w] && p[k - w] >= 0.3f) { visto[k - w] = true; pila[n++] = k - w }
                 if (b < h - 1 && !visto[k + w] && p[k + w] >= 0.3f) { visto[k + w] = true; pila[n++] = k + w }
             }
-            if (n < 12 || s / n < 0.5) continue
+            if (n < 12 * rid * rid || s / n < 0.5) continue
             val lw = (x1 - x0 + 1).toFloat(); val lh = (y1 - y0 + 1).toFloat(); val e = 0.8f * lw * lh / (lw + lh) + 0.5f; val vx = xx / n - (mx / n) * (mx / n)
             l += Zona(max(0f, (x0 - e) * sx), max(0f, (y0 - e) * sy), min(im.w.toFloat(), (x1 + 1 + e) * sx), min(im.h.toFloat(), (y1 + 1 + e) * sy), if (vx > 0) atan((xy / n - mx * my / n / n) / vx).toFloat() else 0f, lw / lh)
         }
@@ -149,7 +151,7 @@ class LettoreImmagini(private val context: Context) {
             lotti += zz.subList(i, i + n); i += n
         }
         leggi; lettere // caricati una volta sola, prima di dividere il lavoro
-        val squadra = Executors.newFixedThreadPool(filetti) { r -> Thread { Process.setThreadPriority(4); r.run() } }
+        val squadra = Executors.newFixedThreadPool(if (unoSolo) 1 else filetti) { r -> Thread { Process.setThreadPriority(4); r.run() } }
         try {
             // i più lunghi per primi: alla fine nessuno resta ad aspettare l'ultimo
             val attese = lotti.reversed().map { g -> squadra.submit<List<Pair<Pezzo, Double>>> { lotto(im, g) } }
@@ -197,6 +199,8 @@ class LettoreImmagini(private val context: Context) {
 
     private companion object {
         const val ALTO = 48
+        /** Per trovare le scritte basta una copia ridotta: a pagina intera la memoria non basta a molti telefoni. */
+        const val LATO = 1664f
         val BORDI = Regex("""^[|\[\](){}!'"`_]+|[|\[\]{}!'"`_]+$""")
         val CHIUSA = Regex("""^([^()]*)\)$""")
         val IMPORTO = Regex("""^[ijlI]?(-?\d{1,3}(?:[.,]\d{3})*[.,]\d{2}[-+]?)[a-zI]?$""")
