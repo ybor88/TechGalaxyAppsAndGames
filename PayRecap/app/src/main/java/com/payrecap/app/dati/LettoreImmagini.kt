@@ -29,7 +29,7 @@ import kotlin.math.roundToInt
 
 /**
  * Trova le scritte in un'immagine e le legge, sul telefono e senza connessione (modelli PP-OCR, licenza Apache 2.0).
- * Stessa logica di ocr/lavoratore.js nella versione web: se cambi una regola qui, cambiala anche là.
+ * Stessa logica di lettore.js nella versione web: se cambi una regola qui, cambiala anche là.
  */
 class LettoreImmagini(private val context: Context) {
 

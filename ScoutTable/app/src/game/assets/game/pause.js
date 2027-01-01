@@ -18,7 +18,8 @@ export function pulisci(V) {
 export function* applica(V, e) { if (!e.cambi || V.cambiati === e) return; V.cambiati = e; V.attende = V.cambi(e); while (V.attende) yield; }
 
 /** Chi allena: persona inventata, sempre la stessa per la stessa squadra; polo e pantaloni lunghi nei colori del club. */
-async function allena(V, s) {
+export function allena(V, s) { return ((V.panca ??= [])[s] ??= prepara(V, s).then((G) => { G.riserva = { s }; (V.riserve ??= []).push(G); return G; })); }
+async function prepara(V, s) {
   const q = V.squadre[s], d = V.divise[s], h = hash(q.nome + q.stagione + 'panca'), fem = h % 10 < (q.femminile ? 6 : 2), lum = (h) => { const n = parseInt(h.slice(1), 16); return (n >> 16) * .3 + ((n >> 8) & 255) * .59 + (n & 255) * .11; }, polo = lum(d.maglia) < 45 ? '#e9ecf2' : '#1b2233', altro = d.maglia; // mai uguale alla maglia di chi gioca
   const G = await V.persona({ nome: '', sport: 'calcio', club: q.nome, femminile: fem }, { pelle: .9 + (h % 5) * .5, capelli: fem ? ['coda', 'chignon', 'lunghi'][h % 3] : ['corti', 'rasati', 'corti'][h % 3], colore: ['#6f7076', '#3a2a1e', '#1b1512', '#9a9aa0'][(h >> 4) % 4], barba: fem ? 0 : (h >> 6) % 3, altezza: fem ? 172 : 180 + h % 7, numero: '', muscle: .22, belly: fem ? .05 : .12 + (h % 4) * .08 }, { sport: 'calcio', disegno: 'unita', n: 7, maglia: polo, altro, pantaloni: '#1a1f2a', calze: '#1a1f2a', testo: altro }, s, { mister: true, scarpe: '#14161b' });
   G.s = s; return G;

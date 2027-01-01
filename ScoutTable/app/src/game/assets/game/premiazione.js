@@ -5,7 +5,7 @@ const TAU = Math.PI * 2;
 
 /** Coppa originale, disegnata per il gioco: base scura, stelo, calice e due manici. */
 export function coppa(T) {
-  const g = new T.Group(), oro = new T.MeshStandardMaterial({ color: '#f3c14b', metalness: 1, roughness: .2, envMapIntensity: 1.6 }), scuro = new T.MeshStandardMaterial({ color: '#17120d', roughness: .35, metalness: .3 });
+  const g = new T.Group(), oro = new T.MeshStandardMaterial({ color: '#f3c14b', metalness: 1, roughness: .2, envMapIntensity: 1.4, emissive: '#b8791c', emissiveIntensity: .38 }), scuro = new T.MeshStandardMaterial({ color: '#17120d', roughness: .35, metalness: .3 });
   const giro = (p, m) => { const q = new T.Mesh(new T.LatheGeometry(p.map(([x, y]) => new T.Vector2(x, y)), 40), m); q.castShadow = true; g.add(q); return q; };
   giro([[0, 0], [.092, 0], [.092, .03], [.08, .035], [.08, .075], [.07, .08], [0, .08]], scuro); giro([[.083, .045], [.0835, .065]], oro);
   giro([[0, .08], [.055, .082], [.03, .1], [.017, .125], [.024, .15], [.015, .17], [.02, .19], [.06, .22], [.095, .28], [.112, .35], [.108, .41], [.118, .43], [.112, .432], [.1, .41], [.102, .35], [.085, .29], [.04, .24], [0, .235]], oro);
@@ -22,7 +22,7 @@ function coriandoli(T, colori, centro, n = 900) {
 
 /** Copione della premiazione; o: {titolo, nome}. Si può saltare con V.basta. */
 export function* premia(V, o) {
-  const T = V.T, v = V.sim.vince; if (v < 0) return; const calcio = !V.basket, tin = V.divise[v], S = new T.Group(), ALT = .42; V.liberaTutti(); V.gen0 = null; V.reg.length = 0; V.fermi = true; V.pressa = false; V.lento = 1;
+  const T = V.T, v = V.sim.vince; if (v < 0) return; V.coppaInScena = true; const calcio = !V.basket, tin = V.divise[v], S = new T.Group(), ALT = .42; V.liberaTutti(); V.gen0 = null; V.reg.length = 0; V.fermi = true; V.pressa = false; V.lento = 1;
   const ped = new T.Mesh(new T.BoxGeometry(8.4, ALT, 3.4), new T.MeshStandardMaterial({ color: '#141a2a', roughness: .45 })); ped.position.set(0, ALT / 2, 0); ped.castShadow = ped.receiveShadow = true; S.add(ped);
   const tela = document.createElement('canvas'); tela.width = 1024; tela.height = 52; const x = tela.getContext('2d'); x.fillStyle = tin.maglia; x.fillRect(0, 0, 1024, 52); x.fillStyle = '#f3c14b'; x.fillRect(0, 0, 1024, 4); x.fillRect(0, 48, 1024, 4); x.font = '400 34px Anton'; x.textAlign = 'center'; x.textBaseline = 'middle'; const n = parseInt(tin.maglia.slice(1), 16); x.fillStyle = (n >> 16) * .3 + ((n >> 8) & 255) * .59 + (n & 255) * .11 > 150 ? '#101522' : '#ffffff'; x.fillText(`${o.titolo} · CAMPIONI`.toUpperCase(), 512, 28, 960); const tx = new T.CanvasTexture(tela); tx.colorSpace = T.SRGBColorSpace; const fr = new T.Mesh(new T.PlaneGeometry(8.4, ALT), new T.MeshBasicMaterial({ map: tx, toneMapped: false })); fr.position.set(0, ALT / 2, 1.702); S.add(fr);
   const C = coppa(T), plinto = new T.Mesh(new T.CylinderGeometry(.24, .28, .95, 28), new T.MeshStandardMaterial({ color: '#e9edf5', roughness: .4 })); plinto.position.set(0, ALT + .475, 1.05); plinto.castShadow = true; C.traverse((m) => { if (m.isMesh) m.material.envMap = V.riflessi.texture; }); C.position.set(0, ALT + .95, 1.05); S.add(plinto, C); const K = coriandoli(T, [tin.maglia, tin.altro || tin.bordo || '#ffffff', '#f3c14b', '#ffffff'], [0, 0, 1]); S.add(K.m); V.scena.add(S);

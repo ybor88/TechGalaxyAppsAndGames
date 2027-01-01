@@ -30,19 +30,25 @@ function misura(THREE, fig, mixer) {
   mixer.stopAllAction(); return PASSI;
 }
 
+/** Con la luce ad alta gamma un solo punto fuori scala farebbe un alone: ogni materiale resta entro limiti sensati. */
+function proteggi(m) { if (!m.isMeshStandardMaterial || m.userData.protetto) return; m.userData.protetto = 1; const f = m.onBeforeCompile, k = m.customProgramCacheKey.bind(m); m.onBeforeCompile = (s, r) => { f.call(m, s, r); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', '{ float som = dot(outgoingLight, vec3(1.)); if (!(som >= 0. && som < 60.)) outgoingLight = diffuseColor.rgb * .3; outgoingLight = min(outgoingLight, vec3(1.9)); }\n#include <opaque_fragment>'); }; m.customProgramCacheKey = () => k() + 'px'; }
+
 export class Giocatore {
   static async crea(THREE, info, aspetto, divisa, o) { const fig = await creaFigura(THREE, info, aspetto, divisa, o); return new Giocatore(THREE, fig, info); }
   constructor(THREE, fig, info) {
+    fig.root.traverse((m) => { if (m.isMesh && m.material) proteggi(m.material); });
     this.T = THREE; this.f = fig; this.info = info; this.g = fig.g; this.pos = new THREE.Vector3(); this.vx = 0; this.vz = 0; this.yaw = 0; this.guarda = null; this.H = fig.H; this.fase = Math.random(); this.vel = 0; this.gesto = null; this.posa = null; this.posaK = 0; this.posaV = null; this.mano = 1; this.alt = 0; this.fatica = 0; this.tw = 0; this.seme = Math.random();
     this.mx = new THREE.AnimationMixer(fig.root); this.passi = misura(THREE, fig, this.mx); this.A = {}; for (const n of ['idle', 'walk', 'jog', 'sprint']) { const a = this.mx.clipAction(CLIP[n]); a.play(); a.setEffectiveWeight(n === 'idle' ? 1 : 0); a.time = Math.random() * a.getClip().duration; this.A[n] = a; }
     this.ossa = Object.values(fig.bones); this.raw = this.ossa.map((o) => o.quaternion.clone()); this.rawP = fig.bones.pelvis.position.clone();
-    this.cur = vec({}); this.base = vec({ p: [0, -.05, 0], L: [.32, 1.1, .16], R: [-.32, 1.1, .16], l: [.12, .09, .03], r: [-.12, .09, -.03], ly: 8, ry: -8, gl: .4, gr: .4, lk: 0 }); this.v1 = new THREE.Vector3(); this.q1 = new THREE.Quaternion(); this.q2 = new THREE.Quaternion(); this.q3 = new THREE.Quaternion(); this.Y = new THREE.Vector3(0, 1, 0); this.pw = 0; this.spW = 0; this.clip = null; this.ax = this.az = this.pvx = this.pvz = 0; this.pend = [0, 0]; this.passoF = Math.random(); this.pal = 0; this.giro = 0; this.urtoX = this.urtoZ = 0; this.devia = 0; this.frena = this.svolta = 0; this.g.rotation.order = 'YXZ'; this.vento = fig.vento || null;
+    this.cur = vec({}); this.base = vec({ p: [0, -.05, 0], L: [.32, 1.1, .16], R: [-.32, 1.1, .16], l: [.12, .09, .03], r: [-.12, .09, -.03], ly: 8, ry: -8, gl: .4, gr: .4, lk: 0 }); this.v1 = new THREE.Vector3(); this.q1 = new THREE.Quaternion(); this.q2 = new THREE.Quaternion(); this.q3 = new THREE.Quaternion(); this.Y = new THREE.Vector3(0, 1, 0); this.pw = 0; this.spW = 0; this.clip = null; this.ax = this.az = this.pvx = this.pvz = 0; this.pend = [0, 0]; this.passoF = Math.random(); this.pal = 0; this.giro = 0; this.urtoX = this.urtoZ = 0; this.devia = 0; this.frena = this.svolta = 0; this.g.rotation.order = 'YXZ'; this.vento = fig.vento || null; this.vYaw = 0; this.avv = 0; this.dietro = this.girando = this.preciso = false; this.pq = { l: this.piedeZero(), r: this.piedeZero() }; this.w = Array.from({ length: 7 }, () => new THREE.Vector3()); this.qw = Array.from({ length: 5 }, () => new THREE.Quaternion());
   }
   get speed() { return Math.hypot(this.vx, this.vz); }
-  metti(x, z, yaw) { this.pos.set(x, 0, z); this.vx = this.vz = 0; if (yaw != null) this.yaw = yaw; this.gesto = null; this.clip && this.fermaClip(0); this.posa = null; this.tw = 0; this.pvx = this.pvz = this.ax = this.az = 0; this.pend[0] = this.pend[1] = 0; this.giro = 0; this.urtoX = this.urtoZ = 0; this.devia = 0; this.frena = 0; }
+  metti(x, z, yaw) { this.pos.set(x, 0, z); this.vx = this.vz = 0; if (yaw != null) this.yaw = yaw; this.gesto = null; this.clip && this.fermaClip(0); this.posa = null; this.tw = 0; this.pvx = this.pvz = this.ax = this.az = 0; this.pend[0] = this.pend[1] = 0; this.giro = 0; this.urtoX = this.urtoZ = 0; this.devia = 0; this.frena = 0; this.vYaw = 0; this.avv = 0; this.dietro = this.girando = false; this.pq = { l: this.piedeZero(), r: this.piedeZero() }; }
+  piedeZero() { return { on: false, x: 0, z: 0, a: 0, ox: 0, oz: 0, oa: 0, k: 1, sx: 0, sz: 0, sa: 0 }; }
   /** Accelera verso un punto con i limiti di un atleta; vMax in m/s. */
   verso(x, z, vMax, dt, acc = 9) {
-    const dx = x - this.pos.x, dz = z - this.pos.z, d = Math.hypot(dx, dz), v = d < .06 ? 0 : Math.min(vMax, Math.sqrt(2 * acc * .55 * d)), tx = d ? dx / d * v : 0, tz = d ? dz / d * v : 0; let ax = tx - this.vx, az = tz - this.vz; const m = Math.hypot(ax, az), lim = acc * dt; if (m > lim) { ax *= lim / m; az *= lim / m; } this.vx += ax; this.vz += az; return d;
+    const dx = x - this.pos.x, dz = z - this.pos.z, d = Math.hypot(dx, dz); if (d > .8 && vMax > 1.7 && !this.dietro && !this.gesto && !(this.posa && POSE[this.posaN].passi) && this.speed < 2.4 && Math.abs(giro(Math.atan2(dx, dz) - this.yaw)) > 1.3) vMax = 1.7; // prima ci si gira, poi si parte
+    const v = d < .06 ? 0 : Math.min(vMax, Math.sqrt(2 * acc * .55 * d)), tx = d ? dx / d * v : 0, tz = d ? dz / d * v : 0; let ax = tx - this.vx, az = tz - this.vz; const m = Math.hypot(ax, az), lim = acc * dt; if (m > lim) { ax *= lim / m; az *= lim / m; } this.vx += ax; this.vz += az; return d;
   }
   guardaVerso(x, z) { this.guarda = Math.atan2(x - this.pos.x, z - this.pos.z); }
   /** Esegue un gesto; ritorna tra quanto tocca la palla. o: {v: velocità, spinta: spostamento laterale, poi} */
@@ -59,14 +65,20 @@ export class Giocatore {
   impegnato() { return !!this.gesto || (this.clip && !this.clip.esci && !this.clip.o.gira); }
   stile(n) { if (this.posa !== n) { if (n && this.posa) this.posaK *= .3; if (n) { this.posaV = vec(POSE[n].k, this.base); this.posaN = n; } this.posa = n; } }
 
-  aggiorna(dt, semplice) {
-    const f = this.f, b = f.bones, A = this.A; this.pos.x += this.vx * dt; this.pos.z += this.vz * dt; const sp = this.speed; this.vel += (sp - this.vel) * Math.min(1, dt * 12);
+  /** Solo lo spostamento: la posa si calcola una volta per fotogramma, anche se la simulazione fa più passi. */
+  muoviti(dt) { this.pos.x += this.vx * dt; this.pos.z += this.vz * dt; this.dtp = (this.dtp || 0) + dt; }
+  aggiorna(dt, semplice, mosso) {
+    const f = this.f, b = f.bones, A = this.A; if (!mosso) { this.pos.x += this.vx * dt; this.pos.z += this.vz * dt; } const sp = this.speed; this.vel += (sp - this.vel) * Math.min(1, dt * 12);
     // direzione del corpo: le gambe vanno dove si corre, il busto guarda la palla o l'avversario
-    const dir = sp > .35 ? Math.atan2(this.vx, this.vz) : this.yaw, vuole = this.guarda ?? dir; let ind = 1, corpo = vuole;
-    const guardia = this.posa && POSE[this.posaN].passi && sp < 4.4; if (sp > .5 && this.guarda != null && !guardia) { const d = giro(dir - vuole); if (Math.abs(d) < 1.75) corpo = vuole + d * clamp((sp - .5) / 2.2, 0, 1); else { ind = -1; corpo = vuole + giro(d + Math.PI) * clamp((sp - .5) / 2.2, 0, 1); } }
+    const dir = sp > .7 ? Math.atan2(this.vx, this.vz) : this.yaw, vuole = this.guarda ?? dir; let ind = 1, corpo = vuole;
+    const guardia = this.posa && POSE[this.posaN].passi && sp < 4.4; if (guardia) this.dietro = false; else if (sp > .8) { // in movimento il bacino va dove si corre; si indietreggia solo a passo lento e senza cambiare idea a ogni fotogramma
+      const d = giro(dir - vuole); this.dietro = this.guarda != null && sp < 3.6 && Math.abs(d) > (this.dietro ? 1.5 : 2.15); if (this.dietro) { ind = -1; corpo = vuole + giro(d + Math.PI); } else corpo = dir; this.girando = false;
+    } else { // da fermo gira prima la testa, poi il busto; i piedi si spostano solo se serve davvero
+      this.dietro = false; const d = Math.abs(giro(vuole - this.yaw)); if (d > (this.preciso ? .22 : .8)) this.girando = true; else if (d < .08) this.girando = false; if (!this.girando) corpo = this.yaw; }
     // il corpo si inclina quando accelera, frena e curva
     if (dt > 0) { const kx = clamp((this.vx - this.pvx) / dt, -14, 14), kz = clamp((this.vz - this.pvz) / dt, -14, 14), q = Math.min(1, dt * 7); this.ax += (kx - this.ax) * q; this.az += (kz - this.az) * q; this.pvx = this.vx; this.pvz = this.vz; this.urtoX *= 1 - Math.min(1, dt * 6); this.urtoZ *= 1 - Math.min(1, dt * 6); const c = Math.cos(this.yaw), n = Math.sin(this.yaw), av = this.ax * n + this.az * c, la = this.ax * c - this.az * n, w = this.gesto || this.clip ? 0 : clamp(sp / 1.5, 0, 1); this.pend[0] += (clamp(av * .017, -.15, .17) * w + (this.urtoX * n + this.urtoZ * c) - this.pend[0]) * Math.min(1, dt * 9); this.pend[1] += (clamp(-la * .024, -.24, .24) * w - (this.urtoX * c - this.urtoZ * n) - this.pend[1]) * Math.min(1, dt * 9); }
-    const gd = giro(corpo - this.yaw), rit = this.gesto ? (this.gesto.G.resta && this.gesto.t > .12 && this.gesto.t < this.gesto.G.dur - .3 ? 0 : 5) : this.clip && /^(slide|getUp|ko)$/.test(this.clip.n) ? 1 : 10; this.yaw += clamp(gd * Math.min(1, dt * rit), -9 * dt, 9 * dt); this.tw += (clamp(giro(vuole - this.yaw), -1.15, 1.15) - this.tw) * Math.min(1, dt * 8);
+    let gd = giro(corpo - this.yaw); if (Math.abs(gd) > 1.9 && this.avv * gd > 0 && Math.abs(this.avv) > 1.3) gd -= Math.sign(gd) * TAU; // ci si rigira dalla parte da cui si è venuti: mai un giro completo
+    const y0 = this.yaw, rit = this.gesto ? (this.gesto.G.resta && this.gesto.t > .12 && this.gesto.t < this.gesto.G.dur - .3 ? 0 : 5) : this.clip && /^(slide|getUp|ko)$/.test(this.clip.n) ? 1 : 10; const vmax = this.gesto || this.preciso ? 7.5 : guardia ? 5.5 : sp > 2.5 ? 7 : 4.2; this.vYaw += (clamp(gd * rit, -vmax, vmax) - this.vYaw) * Math.min(1, dt * 16); this.yaw += rit ? clamp(this.vYaw * dt, -Math.abs(gd), Math.abs(gd)) : 0; this.avv = (this.avv + this.yaw - y0) * Math.exp(-dt * .55); { const d = giro(vuole - this.yaw), q = Math.abs(d); this.tw += (clamp(d, -1.1, 1.1) * clamp((2.6 - q) / .7, 0, 1) - this.tw) * Math.min(1, dt * 6); }
     // andature mescolate alla velocità, con i passi in fase
     const s = this.vel / this.H, P = this.passi, vw = P.walk.vel, vj = P.jog.vel, vs = P.sprint.vel; let wi = clamp(1 - s / (vw * .55), 0, 1), ww = 0, wj = 0, ws = 0; const k = 1 - wi; if (s < vj) { const q = clamp((s - vw) / (vj - vw), 0, 1); ww = k * (1 - q); wj = k * q; } else { const q = clamp((s - vj) / (vs - vj), 0, 1); wj = k * (1 - q); ws = k * q; }
     const nat = (ww * P.walk.vel + wj * P.jog.vel + ws * P.sprint.vel) / Math.max(.001, k), dur = (ww * P.walk.dur + wj * P.jog.dur + ws * P.sprint.dur) / Math.max(.001, k) || 1; this.fase = (this.fase + ind * dt / dur * clamp(s / Math.max(.3, nat), .55, 1.5) + 1) % 1;
@@ -98,6 +110,29 @@ export class Giocatore {
       f.rig.solve(this.cur, { yaw: 0, pitch: 0 }, 0); f.rig.accosta(); f.rig.apply(w, this.cur); this.alt = Math.max(0, this.cur[AT.p + 1]) * this.H;
       if (!G.fatto && G.t >= G.G.via) { G.fatto = true; G.o.via && G.o.via(); }
       if (G.t >= G.G.dur) { if (G.G.resta) { const x = this.cur[AT.p] * this.H, z = G.G.avanti ? this.cur[AT.p + 2] * this.H : 0; this.pos.x += Math.cos(this.yaw) * x + Math.sin(this.yaw) * z; this.pos.z += Math.cos(this.yaw) * z - Math.sin(this.yaw) * x; this.g.position.copy(this.pos); } this.gesto = null; if (G.G.resta && !G.G.inPiedi) { this.registra('getUp', { v: 1.5 }); this.clip.w = 1; } G.o.poi && G.o.poi(); }
+    }
+    if (!semplice) this.piedi(dt);
+  }
+  /**
+   * Piedi piantati: finché la pianta è a terra resta nel punto dove si è appoggiata, e la gamba si piega per seguirla.
+   * Quando il corpo si è spostato o girato troppo, quel piede fa un passetto (uno alla volta) invece di strisciare.
+   */
+  piedi(dt) {
+    const b = this.f.bones, H = this.H, P = this.pq, c = this.clip, G = this.gesto, no = (c && !c.o.gira) || (G && (G.G.resta || G.G.terra || G.n === 'ginocchia' || (G.aria && G.t > G.aria.su - .08))) || this.posaN && /^(seduto|lavagna)/.test(this.posaN) && this.posa, sp = this.speed, yaw = this.yaw + this.giro, [A, B, C, X, T, U, W] = this.w, [q0, q1, q2, q3, q4] = this.qw;
+    for (const s of ['l', 'r']) {
+      const F = P[s], O = P[s === 'l' ? 'r' : 'l'], th = b['thigh_' + s], ca = b['calf_' + s], fo = b['foot_' + s], ba = b['ball_' + s]; ba.updateWorldMatrix(true, false); X.setFromMatrixPosition(ba.matrixWorld); const giu = !no && X.y < (F.on ? .085 : .056) * H; let y = 0;
+      if (F.k < 1) { F.k = Math.min(1, F.k + dt / (sp > 1.5 ? .15 : .2)); const e = sm(F.k); F.ox = F.sx * (1 - e); F.oz = F.sz * (1 - e); F.oa = F.sa * (1 - e); y = Math.sin(F.k * Math.PI) * (.035 + .16 * Math.min(.35, Math.hypot(F.sx, F.sz) + Math.abs(F.sa) * .12)); if (!giu) F.k = 1; }
+      else if (giu) {
+        if (!F.on) { F.on = true; F.x = X.x + F.ox; F.z = X.z + F.oz; F.a = yaw + F.oa; } F.ox = F.x - X.x; F.oz = F.z - X.z; F.oa = giro(F.a - yaw); const m = Math.hypot(F.ox, F.oz), lim = (sp < .4 ? .13 : .16 + Math.min(.22, sp * .06)) * (O.k < 1 ? 1.7 : 1);
+        if (m > lim || Math.abs(F.oa) > (O.k < 1 ? .95 : .55)) { if (O.k < 1 && m < .5 || sp > 4) { const k = Math.min(1, lim / Math.max(m, .001)); F.ox *= k; F.oz *= k; F.oa = clamp(F.oa, -.95, .95); F.x = X.x + F.ox; F.z = X.z + F.oz; F.a = yaw + F.oa; } else { F.on = false; F.k = 0; F.sx = F.ox; F.sz = F.oz; F.sa = F.oa; } }
+      } else { F.on = false; const e = Math.exp(-dt * (no ? 30 : 13)); F.ox *= e; F.oz *= e; F.oa *= e; }
+      if (Math.abs(F.ox) + Math.abs(F.oz) + y < .004 && Math.abs(F.oa) < .02) continue;
+      A.setFromMatrixPosition(th.matrixWorld); B.setFromMatrixPosition(ca.matrixWorld); C.setFromMatrixPosition(fo.matrixWorld); const l1 = A.distanceTo(B), l2 = B.distanceTo(C); T.set(C.x + F.ox, C.y + y, C.z + F.oz); U.copy(T).sub(A); let d = U.length(); const mx = (l1 + l2) * .995; if (d > mx) { U.multiplyScalar(mx / d); d = mx; T.copy(A).add(U); }
+      fo.getWorldQuaternion(q4); ca.getWorldQuaternion(q2); th.getWorldQuaternion(q1); W.copy(C).sub(A); const d0 = W.length(), an = (x) => Math.acos(clamp((l1 * l1 + l2 * l2 - x * x) / (2 * l1 * l2), -1, 1));
+      // ginocchio: si apre o si chiude quanto serve, sullo stesso piano della gamba
+      B.sub(A); C.sub(A); X.crossVectors(B, C); if (X.lengthSq() < 1e-6) X.set(Math.cos(yaw), 0, -Math.sin(yaw)); X.normalize(); q0.setFromAxisAngle(X, an(d0) - an(d)); q2.premultiply(q0); C.sub(B).applyQuaternion(q0).add(B); // caviglia dopo la piega, rispetto all'anca
+      q0.setFromUnitVectors(C.normalize(), U.normalize()); q1.premultiply(q0); q2.premultiply(q0); q3.setFromAxisAngle(this.Y, clamp(F.oa, -.95, .95)); q4.premultiply(q3);
+      th.parent.getWorldQuaternion(q0); th.quaternion.copy(q0.invert()).multiply(q1); ca.quaternion.copy(q0.copy(q1).invert()).multiply(q2); fo.quaternion.copy(q0.copy(q2).invert()).multiply(q4);
     }
   }
   /** Posizione nel mondo di una mano ('l' o 'r') o del punto tra le due ('m'). */

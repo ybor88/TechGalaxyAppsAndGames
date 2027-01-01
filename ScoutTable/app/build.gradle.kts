@@ -18,8 +18,8 @@ android {
         applicationId = "com.scouttable.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 11
-        versionName = "0.3.8"
+        versionCode = 12
+        versionName = "0.3.9"
     }
 
     sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("generated/avatarAssets"))
@@ -64,7 +64,7 @@ android {
 }
 
 // La versione game ha un numero suo: va avanti senza toccare quella del portale.
-androidComponents { onVariants(selector().withBuildType("game")) { v -> v.outputs.forEach { it.versionCode.set(13); it.versionName.set("0.6.1-game") } } }
+androidComponents { onVariants(selector().withBuildType("game")) { v -> v.outputs.forEach { it.versionCode.set(14); it.versionName.set("0.7.0-game") } } }
 
 tasks.named("preBuild") { dependsOn(syncAvatar) }
 

@@ -2,8 +2,10 @@
 // © Roberto Di Flumeri
 import { palla as materialePalla } from '../avatar/figura.js';
 import { AT } from '../avatar/rig.js';
+import { Resa, Scia, Particelle } from './resa.js';
 export const clamp = (v, a, b) => (v < a ? a : v > b ? b : v), lerp = (a, b, k) => a + (b - a) * k, sm = (k) => (k = clamp(k, 0, 1)) * k * (3 - 2 * k), dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), TAU = Math.PI * 2;
 const HZ = 30, SEC = 8;
+const ERBA = ['#4d8a35', '#6fa843', '#2f5e22', '#6b5a34'];
 /** Riflessi dell'impianto (fari, tribune, campo) su pelle, stoffa, scarpe e coppa. */
 export function ambiente(T, R, basket) {
   const S = new T.Scene(), m = (c, k) => new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k), side: T.DoubleSide }), via = [], box = (w, h, d, x, y, z, mat) => { const q = new T.Mesh(new T.BoxGeometry(w, h, d), mat); q.position.set(x, y, z); S.add(q); via.push(q); };
@@ -16,17 +18,18 @@ export class Vista {
   /** o: {T, R, campo, rp raggio palla, basket, ui, qualita} */
   constructor(o) {
     Object.assign(this, o); const T = o.T; this.t = 0; this.g = []; this.scena = new T.Scene(); this.scena.background = new T.Color(o.campo.sfondo); this.scena.add(o.campo.g); this.cam = new T.PerspectiveCamera(24, 1, .3, 420);
-    const L = o.campo.luci; this.scena.add(new T.HemisphereLight(...L.hemi)); const s = this.sole = new T.DirectionalLight(L.sole[0], L.sole[1]); s.castShadow = true; s.shadow.mapSize.setScalar(o.qualita ? 2048 : 1024); const m = L.ombra; Object.assign(s.shadow.camera, { left: -m, right: m, top: m, bottom: -m, near: 1, far: 110 }); s.shadow.normalBias = o.basket ? .03 : .06; s.shadow.bias = -.0006; this.dirSole = new T.Vector3(...L.sole[2]); this.scena.add(s, s.target);
-    const c = new T.DirectionalLight('#cfe0ff', o.basket ? 1 : 1.1); c.position.set(-this.dirSole.x, 14, -this.dirSole.z * 1.4 - 8); this.scena.add(c);
-    this.palla = new T.Mesh(new T.SphereGeometry(o.rp, 28, 18), materialePalla(T, o.basket)); this.palla.castShadow = true; this.scena.add(this.palla); this.p = this.palla.position; this.p.set(0, o.rp, 0); this.pv = new T.Vector3(); this.b = { tipo: 'ferma' }; this.prec = new T.Vector3(); this.asse = new T.Vector3(); this.tmp = new T.Vector3(); this.tmp2 = new T.Vector3();
+    const L = o.campo.luci; this.scena.add(new T.HemisphereLight(...L.hemi)); const s = this.sole = new T.DirectionalLight(L.sole[0], L.sole[1]); s.castShadow = true; s.shadow.mapSize.setScalar((o.livello ?? 1) > 1 ? 2048 : 1024); const m = L.ombra; Object.assign(s.shadow.camera, { left: -m, right: m, top: m, bottom: -m, near: 1, far: 110 }); s.shadow.normalBias = o.basket ? .03 : .06; s.shadow.bias = -.0006; this.dirSole = new T.Vector3(...L.sole[2]); this.scena.add(s, s.target);
+    const c = new T.DirectionalLight(L.contro[0], L.contro[1]); c.position.set(...L.contro[2]); this.scena.add(c);
+    this.resa = new Resa(T, o.R, o.livello ?? 1, { basket: o.basket, ...o.campo.resa }); this.scia = new Scia(T, o.basket); this.part = new Particelle(T); this.scena.add(this.scia.m, this.part.m);
+    this.palla = new T.Mesh(new T.SphereGeometry(o.rp, 28, 18), materialePalla(T, o.basket)); this.palla.castShadow = true; this.palla.layers.enable(1); for (const q of o.campo.riflette || []) q.traverse((x) => x.layers.enable(1)); this.scena.traverse((x) => x.isLight && x.layers.enable(1)); this.scena.add(this.palla); this.p = this.palla.position; this.p.set(0, o.rp, 0); this.pv = new T.Vector3(); this.b = { tipo: 'ferma' }; this.prec = new T.Vector3(); this.asse = new T.Vector3(); this.tmp = new T.Vector3(); this.tmp2 = new T.Vector3();
     this.riflessi = ambiente(T, o.R, o.basket);
     const om = this.piedi = new T.InstancedMesh(new T.PlaneGeometry(.44, .44).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: '#000000', alphaMap: sfumo(T), transparent: true, opacity: .62, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }), 64); om.frustumCulled = false; om.count = 0; om.renderOrder = 2; this.scena.add(om); this.mat = new T.Matrix4();
     this.gen = null; this.reg = []; this.regT = 0; this.replay = null; this.mira = new T.Vector3(); this.occhio = new T.Vector3(); this.fov = 24; this.veloce = 1; this.lento = 1; this.lentoV = 1; this.stretta = 0; this.strettaV = 0; this.camera = o.camera || 'tv'; this.taglioCam = true; this.vista = null;
   }
-  entra(G) { this.g.push(G); this.scena.add(G.g); G.g.traverse((m) => { if (m.isMesh && m.material) { if (m.material.transparent) m.castShadow = false; if (m.material.isMeshStandardMaterial && !m.receiveShadow && m.material.vertexColors) { m.material.envMap = this.riflessi.texture; m.material.envMapIntensity = .42; } } }); return G; }
+  entra(G) { if (G.riserva) { G.s = G.riserva.s; G.s0 = undefined; G.fissa = G.fermo = G.guida = G.taglia = G.blocca = G.inPost = false; G.ord = G.meta = G.contatto = G.occhi = G.scia = G.tappe = null; G.sviato = G.scatto = G.copre = 0; G.g.visible = true; G.stile(null); } this.g.push(G); this.scena.add(G.g); G.g.traverse((m) => { m.layers.enable(1); if (m.isMesh && m.material) { if (m.material.transparent) m.castShadow = false; if (m.material.isMeshStandardMaterial && !m.receiveShadow && m.material.vertexColors) { m.material.envMap = this.riflessi.texture; m.material.envMapIntensity = .42; } } }); return G; }
   /** Indice di un canale della posa ('R': mano destra…), per muoverla fotogramma per fotogramma. */
   canale(k) { return AT[k]; }
-  esce(G) { this.g = this.g.filter((x) => x !== G); G.togli(); this.reg.length = 0; }
+  esce(G) { this.g = this.g.filter((x) => x !== G); if (G.riserva) G.g.removeFromParent(); else G.togli(); this.reg.length = 0; }
   di(s) { return this.g.filter((x) => x.s === s); }
   chi(s, i) { return this.g.find((x) => x.s === s && x.i === i); }
 
@@ -55,7 +58,7 @@ export class Vista {
     } else if (b.tipo === 'libera') {
       this.pv.y -= 9.81 * dt; p.addScaledVector(this.pv, dt); if (p.y < r) { p.y = r; if (this.pv.y < -1.1) { this.pv.y *= this.basket ? -.72 : -.55; this.pv.x *= .82; this.pv.z *= .82; this.rimbalza && this.rimbalza(); } else this.pv.y = 0; } if (p.y <= r + .01) { const f = Math.exp(-dt * .75); this.pv.x *= f; this.pv.z *= f; } this.limiti && this.limiti(dt);
     } else if (b.tipo === 'piede') { // conduzione: tocchi a ritmo di corsa, palla sempre poco avanti
-      const G = b.G, s = G.speed, a = s > .6 ? Math.atan2(G.vx, G.vz) : G.yaw, d = .42 + Math.min(.42, s * .07) + Math.max(0, Math.sin(G.fase * TAU * 2)) * Math.min(.34, s * .06), k = Math.min(1, dt * 16), lx = Math.cos(a) * -.08, lz = Math.sin(a) * .08; p.x += (G.pos.x + Math.sin(a) * d + lx - p.x) * k; p.z += (G.pos.z + Math.cos(a) * d + lz - p.z) * k; p.y += (r - p.y) * Math.min(1, dt * 14);
+      const G = b.G, s = G.speed, a = s > .6 ? Math.atan2(G.vx, G.vz) : G.yaw, d = .42 + Math.min(.42, s * .07) + Math.max(0, Math.sin(G.fase * TAU * 2)) * Math.min(.34, s * .06), k = Math.min(1, dt * 16); let vic = null, vd = 2.3; for (const Q of this.g) if (Q.s !== G.s) { const q = dist(Q.pos, G.pos); if (q < vd) { vd = q; vic = Q; } } const la = vic ? -Math.sign((vic.pos.x - G.pos.x) * Math.cos(a) - (vic.pos.z - G.pos.z) * Math.sin(a) || 1) * .2 : -.08; b.lato = (b.lato ?? -.08) + (la - (b.lato ?? -.08)) * Math.min(1, dt * 5); const lx = Math.cos(a) * b.lato, lz = -Math.sin(a) * b.lato; p.x += (G.pos.x + Math.sin(a) * d + lx - p.x) * k; p.z += (G.pos.z + Math.cos(a) * d + lz - p.z) * k; p.y += (r - p.y) * Math.min(1, dt * 14);
     } else if (b.tipo === 'mano') { b.k = Math.min(1, b.k + dt * 9); const v = b.G.manoDi(b.m, this.tmp); if (b.m === 'm') { const a = b.G.yaw; v.x += Math.sin(a) * .05; v.z += Math.cos(a) * .05; } else { const o = b.G.f.bones['lowerarm_' + b.m].getWorldPosition(this.tmp2); o.subVectors(v, o).normalize(); v.addScaledVector(o, .07); v.y += .05; } p.lerp(v, b.k); }
     else if (b.tipo === 'palleggio') { // la mano spinge la palla e la riprende; nel cambio di mano la palla rimbalza davanti e passa dall'altra parte
       const G = b.G, a = G.yaw + G.giro, s = G.speed; b.m2 ??= b.m; b.k = Math.min(1, b.k + dt * 7); const incrocio = b.m2 !== b.m; b.f += dt * (1.5 + Math.min(.55, s * .08) + (b.ritmo || 0) + (incrocio ? .9 : 0)); let f = b.f % 1; const prima = b.pf || 0; b.pf = f;
@@ -72,11 +75,11 @@ export class Vista {
   copione() { if (!this.gen) return; try { if (this.gen.next().done) this.gen = null; } catch (e) { console.error('azione saltata', e.stack || e); this.gen = null; this.replay = null; this.ui.replay(false); this.attende = null; this.saltaEvento && this.saltaEvento(); } }
 
   // ---------- un passo di simulazione ----------
-  sub(dt) {
+  sub(dt, ultimo = true) {
     this.dt = dt; this.t += dt; this.copione(); this.pensa(dt);
-    for (const G of this.g) { const o = G.ord || G.meta; if (o && !(G.clip && !G.clip.esci && !G.clip.o.muove)) { this.muove(G, o, dt); } else if (G.clip) { const f = Math.exp(-dt * (G.clip.n === 'slide' ? 1.6 : 6)); G.vx *= f; G.vz *= f; } if (G.gesto && !G.gesto.o.corre) { const f = Math.exp(-dt * 7); G.vx *= f; G.vz *= f; } const q = (o && o.guarda) ?? G.occhi; if (q === false) G.guarda = null; else if (q) G.guardaVerso(q.x, q.z); else G.guardaVerso(this.p.x, this.p.z); if (G.speed > 5.6 && !q) G.guarda = null; }
-    const L = this.g; this.contatti(dt);
-    const c = this.cam.position; for (const G of L) G.aggiorna(dt, !this.basket && Math.hypot(G.pos.x - c.x, G.pos.z - c.z) > 70); this.muoviPalla(dt);
+    for (const G of this.g) { const o = G.ord || G.meta; if (o && !(G.clip && !G.clip.esci && !G.clip.o.muove)) { this.muove(G, o, dt); } else if (G.clip) { const f = Math.exp(-dt * (G.clip.n === 'slide' ? 1.6 : 6)); G.vx *= f; G.vz *= f; } if (G.gesto && !G.gesto.o.corre) { const f = Math.exp(-dt * 7); G.vx *= f; G.vz *= f; } let q = (o && o.guarda) ?? G.occhi; if (q === this.p && (this.portatore === G || dist(G.pos, this.p) < .8)) q = null; G.preciso = !!q; if (q === false) G.guarda = null; else if (q) G.guardaVerso(q.x, q.z); else if (this.portatore === G || dist(G.pos, this.p) < .9) { const d = this.dir(G.s); G.guardaVerso(this.basket ? 12.4 * d : G.pos.x + d * 9, this.basket ? 0 : G.pos.z * .9); } else G.guardaVerso(this.p.x, this.p.z); if (G.speed > 5.6 && !q) G.guarda = null; }
+    const L = this.g; for (const G of L) if (G.scia) { const s = G.scia; if (this.t >= s.a) G.scia = null; else if (this.t >= s.da) { G.pos.x += s.x * dt; G.pos.z += s.z * dt; } } this.contatti(dt); if (this.arb) this.arb.passo(dt);
+    const c = this.cam.position; this.giro2 = (this.giro2 || 0) + 1; for (let i = 0; i < L.length; i++) { const G = L[i]; G.muoviti(dt); if (!ultimo) continue; if (G.fuori && !G.gesto && !G.clip && (i + this.giro2) % 2) continue; const t = G.dtp; G.dtp = 0; G.aggiorna(t, !this.basket && Math.hypot(G.pos.x - c.x, G.pos.z - c.z) > 70, true); } this.muoviPalla(dt);
     this.regT += dt; if (this.regT > 1 / HZ) { this.regT = Math.min(1 / HZ, this.regT - 1 / HZ); this.registra(); }
   }
   // ---------- coordinazione: strade che si evitano, cambi di direzione con il piede piantato, corpi che si toccano senza attraversarsi ----------
@@ -84,11 +87,11 @@ export class Vista {
   muove(G, o, dt) {
     const dx = o.x - G.pos.x, dz = o.z - G.pos.z, d = Math.hypot(dx, dz); if (d < .12) { G.devia = 0; G.verso(o.x, o.z, 0, dt, o.acc || 8); return; } if (this.inScena) { G.verso(o.x, o.z, o.v, dt, o.acc || 8); return; }
     let ux = dx / d, uz = dz / d, v = o.v; const lat = this.schiva(G, o, ux, uz, d, v); G.devia += (lat - G.devia) * Math.min(1, dt * 9); if (Math.abs(G.devia) > .02) { const x = ux + uz * G.devia, z = uz - ux * G.devia, l = Math.hypot(x, z); ux = x / l; uz = z / l; }
-    const sp = G.speed; if (sp > 2.7 && d > 1.3 && v > 2.4 && !G.gesto && !G.clip && !G.guida && !(G.svolta > this.t)) { let a = Math.atan2(ux, uz) - Math.atan2(G.vx, G.vz); a = Math.atan2(Math.sin(a), Math.cos(a)); if (Math.abs(a) > .95) this.taglia(G, a); }
+    const sp = G.speed; if (sp > 2.7 && d > 1.3 && v > 2.4 && !G.gesto && !G.clip && !G.guida && !(G.svolta > this.t)) { let a = Math.atan2(ux, uz) - Math.atan2(G.vx, G.vz); a = Math.atan2(Math.sin(a), Math.cos(a)); if (Math.abs(a) > 1.2) this.taglia(G, a); }
     if (G.frena > this.t) v = Math.min(v, Math.max(.8, sp * .45)); G.verso(G.pos.x + ux * d, G.pos.z + uz * d, v, dt, G.frena > this.t ? Math.max(o.acc || 8, 13) : o.acc || 8);
   }
   /** Cambio netto di direzione (a > 0: verso la sinistra di chi corre). Gli sport aggiungono quello che succede alla palla. */
-  taglia(G, a) { G.svolta = this.t + 1; G.frena = this.t + .15; if (this.svoltaPalla && this.b.G === G && this.svoltaPalla(G, a)) return; const dir = Math.atan2(G.vx, G.vz); if (G.guarda != null && Math.abs(Math.atan2(Math.sin(G.yaw - dir), Math.cos(G.yaw - dir))) > .9) return; G.fai('pianta' + (a > 0 ? '' : '_s'), { corre: 1, v: 1 + Math.min(.25, G.speed * .03) }); }
+  taglia(G, a) { G.svolta = this.t + 1.1; G.frena = this.t + .15; if (this.svoltaPalla && this.b.G === G && this.svoltaPalla(G, a)) return; const dir = Math.atan2(G.vx, G.vz); if (G.speed < 3.6 || G.piantato > this.t || G.guarda != null && Math.abs(Math.atan2(Math.sin(G.yaw - dir), Math.cos(G.yaw - dir))) > .9) return; G.piantato = this.t + 2.6; G.fai('pianta' + (a > 0 ? '' : '_s'), { corre: 1, v: 1 + Math.min(.25, G.speed * .03) }); }
   /** Quanto spostarsi di lato per non finire addosso a chi si troverà sulla strada tra poco. */
   schiva(G, o, ux, uz, d, v) {
     let lat = 0; const port = this.portatore === G; for (const Q of this.g) {
@@ -106,9 +109,10 @@ export class Vista {
       const vn = (b.vx - a.vx) * nx + (b.vz - a.vz) * nz; if (vn < 0 && !sc) { const k = -vn * .92 / (fa + fb); a.vx -= nx * k * fa; a.vz -= nz * k * fa; b.vx += nx * k * fb; b.vz += nz * k * fb; if (vn < -1.6 && a.s !== b.s) { const u = Math.min(.16, -vn * .035); a.urtoX -= nx * u * fa; a.urtoZ -= nz * u * fa; b.urtoX += nx * u * fb; b.urtoZ += nz * u * fb; } }
     }
   }
+  attori() { return this.arb && this.arb.G.g.visible ? [...this.g, this.arb.G] : this.g; }
   registra() {
-    const f = this.reg.length >= HZ * SEC ? this.reg.shift() : {}; f.t = this.t; f.p = (f.p || this.p.clone()).copy(this.p); f.q = (f.q || this.palla.quaternion.clone()).copy(this.palla.quaternion); f.ev = null; f.g ??= new Map(); for (const k of f.g.keys()) if (!this.g.includes(k)) f.g.delete(k);
-    for (const G of this.g) { const n = G.ossa.length; let a = f.g.get(G); if (!a) f.g.set(G, a = new Float32Array(n * 4 + 9)); for (let i = 0; i < n; i++) G.ossa[i].quaternion.toArray(a, i * 4); const b = G.f.bones.pelvis.position; a.set([b.x, b.y, b.z, G.pos.x, G.pos.y, G.pos.z, G.yaw + G.giro, G.pend[0], G.pend[1]], n * 4); } this.reg.push(f);
+    const L = this.attori(), f = this.reg.length >= HZ * SEC ? this.reg.shift() : {}; f.t = this.t; f.p = (f.p || this.p.clone()).copy(this.p); f.q = (f.q || this.palla.quaternion.clone()).copy(this.palla.quaternion); f.ev = null; f.g ??= new Map(); for (const k of f.g.keys()) if (!L.includes(k)) f.g.delete(k);
+    for (const G of L) { const n = G.ossa.length; let a = f.g.get(G); if (!a) f.g.set(G, a = new Float32Array(n * 4 + 9)); for (let i = 0; i < n; i++) G.ossa[i].quaternion.toArray(a, i * 4); const b = G.f.bones.pelvis.position; a.set([b.x, b.y, b.z, G.pos.x, G.pos.y, G.pos.z, G.yaw + G.giro, G.pend[0], G.pend[1]], n * 4); } this.reg.push(f);
   }
   segnaReplay(f) { if (this.reg.length) this.reg[this.reg.length - 1].ev = f; }
   /** Rivede gli ultimi secondi al rallentatore. vista: funzione (palla, k) che sposta la telecamera. */
@@ -121,8 +125,8 @@ export class Vista {
   }
   /** Avanza la scena di dt secondi reali. */
   passo(dt) {
-    this.lentoV += ((this.veloce > 1 || this.replay ? 1 : this.lento || 1) - this.lentoV) * Math.min(1, dt * 9); const d = dt * this.veloce * this.lentoV; if (this.replay) { this.passoReplay(d); this.dt = d; this.copione(); } else { const n = Math.max(1, Math.ceil(d / .036)); for (let i = 0; i < n && !this.replay; i++) this.sub(d / n); }
-    this.campo.tick(this.t, d); this.riprendi(dt, d);
+    this.lentoV += ((this.veloce > 1 || this.replay ? 1 : this.lento || 1) - this.lentoV) * Math.min(1, dt * 9); const d = dt * this.veloce * this.lentoV; if (this.replay) { this.passoReplay(d); this.dt = d; this.copione(); } else { const n = Math.max(1, Math.ceil(d / .036)); for (let i = 0; i < n && !this.replay; i++) this.sub(d / n, i === n - 1); }
+    this.campo.tick(this.t, d); this.riprendi(dt, d); this.part.U.t.value = this.t; const f = this.b.tipo === 'volo' || this.b.tipo === 'libera'; this.scia.passo(this.p, this.cam, (this.replay ? this.vp > 11 : f && this.vp > (this.basket ? 99 : 14)), dt); this.vp = this.pp ? this.pp.distanceTo(this.p) / Math.max(.001, d) : 0; (this.pp ??= this.p.clone()).copy(this.p);
   }
   // ---------- telecamera ----------
   riprendi(dt) {
@@ -130,12 +134,17 @@ export class Vista {
     this.cam.position.copy(this.occhio); this.cam.lookAt(this.mira); const asp = this.cam.aspect, f = asp < 1.5 ? 2 * Math.atan(Math.tan(this.fov * Math.PI / 360) * Math.min(1.7, 1.5 / asp)) * 180 / Math.PI : this.fov; if (Math.abs(f - this.cam.fov) > .01) { this.cam.fov = f; this.cam.updateProjectionMatrix(); }
     const s = this.sole, c = this.replay ? this.p : this.mira, g = this.basket ? 1 : 2; s.target.position.set(Math.round(c.x / g) * g, 0, Math.round(c.z / g) * g); s.position.copy(s.target.position).add(this.dirSole); s.target.updateMatrixWorld();
   }
-  misura(w, h) { this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); }
+  misura(w, h) { this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); this.resa.misura(w, h); }
+  livelloGrafica(q) { this.resa.livello(q); const v = this.R.getSize(new this.T.Vector2()); this.resa.misura(v.x, v.y); }
+  /** Zolle che schizzano quando un piede morde il prato. */
+  zolle(x, z, vx, vz, n = 10) { if (!this.basket) this.part.getta(n, x, .04, z, { colori: ERBA, lato: .045, vx, vz, su: 2, apre: .9, vita: .9, tipo: 1, raggio: .25 }); }
   /** Ombra morbida dove il piede tocca terra: si stringe e svanisce quando si alza. */
   disegna() {
-    const S = this.scena, M = this.mat, e = M.elements, I = this.piedi; S.updateMatrixWorld(); S.matrixWorldAutoUpdate = false; let n = 0;
-    for (const G of this.g) for (const l of ['ball_l', 'ball_r']) { const b = G.f.bones[l]; if (!b || !G.g.visible || n >= 64) continue; const w = b.matrixWorld.elements, f = G.f.bones['foot_' + l[5]].matrixWorld.elements, h = Math.max(0, w[13] - .03), k = Math.max(0, 1 - h / .45); if (k <= .02) continue; const dx = w[12] - f[12], dz = w[14] - f[14], d = Math.hypot(dx, dz) || 1, c = dz / d, s = dx / d, a = k * (.55 + .45 * k), z = k * 1.05; e[0] = c * a; e[1] = 0; e[2] = -s * a; e[4] = 0; e[5] = 1; e[6] = 0; e[8] = s * z; e[9] = 0; e[10] = c * z; e[12] = (w[12] + f[12]) / 2; e[13] = .012; e[14] = (w[14] + f[14]) / 2; e[15] = 1; I.setMatrixAt(n++, M); }
-    I.count = n; I.instanceMatrix.needsUpdate = true; this.R.render(S, this.cam); S.matrixWorldAutoUpdate = true;
+    const S = this.scena, M = this.mat, e = M.elements, I = this.piedi; this.cam.updateMatrixWorld(); this.fr ??= new this.T.Frustum(); this.sf ??= new this.T.Sphere(); this.fr.setFromProjectionMatrix(M.multiplyMatrices(this.cam.projectionMatrix, this.cam.matrixWorldInverse)); for (const G of this.attori()) { const q = G.g.position; this.sf.center.set(q.x, q.y + 1, q.z); this.sf.radius = 2; G.fuori = !this.fr.intersectsSphere(this.sf); G.f.root.visible = !G.fuori; } S.updateMatrixWorld(); S.matrixWorldAutoUpdate = false; let n = 0;
+    for (const G of this.attori()) if (!G.fuori) for (const l of ['ball_l', 'ball_r']) { const b = G.f.bones[l]; if (!b || !G.g.visible || n >= 64) continue; const w = b.matrixWorld.elements, f = G.f.bones['foot_' + l[5]].matrixWorld.elements, h = Math.max(0, w[13] - .03), k = Math.max(0, 1 - h / .45); if (k <= .02) continue; const dx = w[12] - f[12], dz = w[14] - f[14], d = Math.hypot(dx, dz) || 1, c = dz / d, s = dx / d, a = k * (.55 + .45 * k), z = k * 1.05; e[0] = c * a; e[1] = 0; e[2] = -s * a; e[4] = 0; e[5] = 1; e[6] = 0; e[8] = s * z; e[9] = 0; e[10] = c * z; e[12] = (w[12] + f[12]) / 2; e[13] = .012; e[14] = (w[14] + f[14]) / 2; e[15] = 1; I.setMatrixAt(n++, M); }
+    I.count = n; I.instanceMatrix.needsUpdate = true; this.resa.rendi(S, this.cam, this.inScena && !this.campo.g.visible ? null : this.campo.specchio, !!this.replay); S.matrixWorldAutoUpdate = true;
   }
-  distruggi() { this.gen = null; this.g.forEach((G) => G.togli()); this.g = []; this.campo.togli(); this.sole.shadow.map && this.sole.shadow.map.dispose(); this.riflessi.dispose(); this.piedi.material.alphaMap.dispose(); this.piedi.dispose(); this.scena.traverse((m) => { if (m.isMesh && m.geometry) m.geometry.dispose(); }); }
+  /** Disegna una volta tutto quello che servirà più avanti (riserve, chi allena): così la partita non si ferma a prepararlo. */
+  scalda() { const L = [...(this.riserve || [])].filter((G) => !this.g.includes(G)); for (const G of L) { this.scena.add(G.g); G.g.position.copy(this.mira); G.g.traverse((m) => m.layers.enable(1)); G.f.root.visible = true; } const u = this.scia.m; u.visible = true; this.part.getta(3, this.mira.x, 1, this.mira.z, { colori: ['#ffffff'], lato: .01 }); const tolti = []; this.scena.traverse((m) => { if (m.frustumCulled) { m.frustumCulled = false; tolti.push(m); } }); this.disegna(); for (const m of tolti) m.frustumCulled = true; u.visible = false; for (const G of L) G.g.removeFromParent(); }
+  distruggi() { for (const G of this.riserve || []) if (!this.g.includes(G)) G.togli(); this.gen = null; this.arb && this.arb.togli(); this.g.forEach((G) => G.togli()); this.g = []; this.campo.togli(); this.resa.togli(); this.scia.togli(); this.part.togli(); this.sole.shadow.map && this.sole.shadow.map.dispose(); this.riflessi.dispose(); this.piedi.material.alphaMap.dispose(); this.piedi.dispose(); this.scena.traverse((m) => { if (m.isMesh && m.geometry) m.geometry.dispose(); }); }
 }

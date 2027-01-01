@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Naviga lo Stesso!. © Roberto Di Flumeri -->
+<resources>
+    <string name="app_name">Naviga lo Stesso!</string>
+    <string name="no_app">Nessuna app per aprire questo collegamento</string>
+    <string name="indirizzo">Scrivi un sito o cerca</string>
+    <string name="indietro">Indietro</string>
+    <string name="salva">Salva</string>
+    <string name="salvata">Salvata</string>
+    <string name="salva_con">Salva anche le pagine collegate</string>
+    <string name="salvo">Salvo %1$d di %2$d…</string>
+    <string name="salvate">%1$d pagine nello zaino</string>
+    <string name="copia_del">Senza rete: stai leggendo la copia del %1$s</string>
+    <string name="in_coda">Non è nello zaino. L’ho messa in coda: la salvo appena torna la rete.</string>
+    <string name="senza_rete">Sei senza rete e questa pagina non è nello zaino. L’ho messa in coda.</string>
+    <string name="non_salvata">Questa pagina non si lascia salvare</string>
+</resources>
