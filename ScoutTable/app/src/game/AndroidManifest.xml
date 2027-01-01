@@ -2,7 +2,18 @@
 <!-- Solo per la versione "game", di uso personale: la versione del portale non contiene queste schermate. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-feature android:glEsVersion="0x00030000" android:required="true" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+    <queries>
+        <intent><action android:name="android.media.action.IMAGE_CAPTURE" /></intent>
+    </queries>
     <application>
+        <provider
+            android:name=".game.FotoProvider"
+            android:authorities="${applicationId}.foto"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/foto_volto" />
+        </provider>
         <activity
             android:name=".game.GameActivity"
             android:exported="false"

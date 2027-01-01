@@ -2,6 +2,7 @@
 // © Roberto Di Flumeri
 import { palla as materialePalla } from '../avatar/figura.js';
 import { AT } from '../avatar/rig.js';
+import { BORDO } from './giocatore.js';
 import { Resa, Scia, Particelle } from './resa.js';
 export const clamp = (v, a, b) => (v < a ? a : v > b ? b : v), lerp = (a, b, k) => a + (b - a) * k, sm = (k) => (k = clamp(k, 0, 1)) * k * (3 - 2 * k), dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), TAU = Math.PI * 2;
 const HZ = 30, SEC = 8;
@@ -18,9 +19,11 @@ export class Vista {
   /** o: {T, R, campo, rp raggio palla, basket, ui, qualita} */
   constructor(o) {
     Object.assign(this, o); const T = o.T; this.t = 0; this.g = []; this.scena = new T.Scene(); this.scena.background = new T.Color(o.campo.sfondo); this.scena.add(o.campo.g); this.cam = new T.PerspectiveCamera(24, 1, .3, 420);
-    const L = o.campo.luci; this.scena.add(new T.HemisphereLight(...L.hemi)); const s = this.sole = new T.DirectionalLight(L.sole[0], L.sole[1]); s.castShadow = true; s.shadow.mapSize.setScalar((o.livello ?? 1) > 1 ? 2048 : 1024); const m = L.ombra; Object.assign(s.shadow.camera, { left: -m, right: m, top: m, bottom: -m, near: 1, far: 110 }); s.shadow.normalBias = o.basket ? .03 : .06; s.shadow.bias = -.0006; this.dirSole = new T.Vector3(...L.sole[2]); this.scena.add(s, s.target);
-    const c = new T.DirectionalLight(L.contro[0], L.contro[1]); c.position.set(...L.contro[2]); this.scena.add(c);
-    this.resa = new Resa(T, o.R, o.livello ?? 1, { basket: o.basket, ...o.campo.resa }); this.scia = new Scia(T, o.basket); this.part = new Particelle(T); this.scena.add(this.scia.m, this.part.m);
+    const L = o.campo.luci; const he = new T.HemisphereLight(...L.hemi); this.scena.add(he); const s = this.sole = new T.DirectionalLight(L.sole[0], L.sole[1]); s.castShadow = true; s.shadow.mapSize.setScalar((o.livello ?? 1) > 1 ? 2048 : 1024); const m = L.ombra; Object.assign(s.shadow.camera, { left: -m, right: m, top: m, bottom: -m, near: 1, far: 110 }); s.shadow.normalBias = o.basket ? .03 : .06; s.shadow.bias = -.0006; this.dirSole = new T.Vector3(...L.sole[2]); this.scena.add(s, s.target);
+    const c = new T.DirectionalLight(L.contro[0], L.contro[1]); c.position.set(...L.contro[2]); this.scena.add(c); BORDO.value = new T.Color(L.bordo[0]).multiplyScalar(L.bordo[1]);
+    /** Buio in sala: k da 0 (luci di gara) a 1 (solo i fari colorati). */
+    this.buio = (k) => { this.buioK = k; this.resa.neb?.forEach((n) => n.U.li.value.copy(n.li0).multiplyScalar(1 - k * .85)); he.intensity = L.hemi[2] * (1 - k * .78); s.intensity = L.sole[1] * (1 - k * .8); c.intensity = L.contro[1] * (1 - k * .25); this.campo.show?.(this.t, k); };
+    this.resa = new Resa(T, o.R, o.livello ?? 1, { basket: o.basket, specchia: !!o.campo.specchio, nebbia: o.campo.nebbia, ...o.campo.resa }); this.scia = new Scia(T, o.basket); this.part = new Particelle(T); this.scena.add(this.scia.m, this.part.m);
     this.palla = new T.Mesh(new T.SphereGeometry(o.rp, 28, 18), materialePalla(T, o.basket)); this.palla.castShadow = true; this.palla.layers.enable(1); for (const q of o.campo.riflette || []) q.traverse((x) => x.layers.enable(1)); this.scena.traverse((x) => x.isLight && x.layers.enable(1)); this.scena.add(this.palla); this.p = this.palla.position; this.p.set(0, o.rp, 0); this.pv = new T.Vector3(); this.b = { tipo: 'ferma' }; this.prec = new T.Vector3(); this.asse = new T.Vector3(); this.tmp = new T.Vector3(); this.tmp2 = new T.Vector3();
     this.riflessi = ambiente(T, o.R, o.basket);
     const om = this.piedi = new T.InstancedMesh(new T.PlaneGeometry(.44, .44).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: '#000000', alphaMap: sfumo(T), transparent: true, opacity: .62, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }), 64); om.frustumCulled = false; om.count = 0; om.renderOrder = 2; this.scena.add(om); this.mat = new T.Matrix4();
@@ -58,7 +61,7 @@ export class Vista {
     } else if (b.tipo === 'libera') {
       this.pv.y -= 9.81 * dt; p.addScaledVector(this.pv, dt); if (p.y < r) { p.y = r; if (this.pv.y < -1.1) { this.pv.y *= this.basket ? -.72 : -.55; this.pv.x *= .82; this.pv.z *= .82; this.rimbalza && this.rimbalza(); } else this.pv.y = 0; } if (p.y <= r + .01) { const f = Math.exp(-dt * .75); this.pv.x *= f; this.pv.z *= f; } this.limiti && this.limiti(dt);
     } else if (b.tipo === 'piede') { // conduzione: tocchi a ritmo di corsa, palla sempre poco avanti
-      const G = b.G, s = G.speed, a = s > .6 ? Math.atan2(G.vx, G.vz) : G.yaw, d = .42 + Math.min(.42, s * .07) + Math.max(0, Math.sin(G.fase * TAU * 2)) * Math.min(.34, s * .06), k = Math.min(1, dt * 16); let vic = null, vd = 2.3; for (const Q of this.g) if (Q.s !== G.s) { const q = dist(Q.pos, G.pos); if (q < vd) { vd = q; vic = Q; } } const la = vic ? -Math.sign((vic.pos.x - G.pos.x) * Math.cos(a) - (vic.pos.z - G.pos.z) * Math.sin(a) || 1) * .2 : -.08; b.lato = (b.lato ?? -.08) + (la - (b.lato ?? -.08)) * Math.min(1, dt * 5); const lx = Math.cos(a) * b.lato, lz = -Math.sin(a) * b.lato; p.x += (G.pos.x + Math.sin(a) * d + lx - p.x) * k; p.z += (G.pos.z + Math.cos(a) * d + lz - p.z) * k; p.y += (r - p.y) * Math.min(1, dt * 14);
+      const G = b.G, s = G.speed, a = s > .6 ? Math.atan2(G.vx, G.vz) : G.yaw, d = (this.prima && G === this.io ? 1.15 : .42) + Math.min(.42, s * .07) + Math.max(0, Math.sin(G.fase * TAU * 2)) * Math.min(.34, s * .06), k = Math.min(1, dt * 16); let vic = null, vd = 2.3; for (const Q of this.g) if (Q.s !== G.s) { const q = dist(Q.pos, G.pos); if (q < vd) { vd = q; vic = Q; } } const la = vic ? -Math.sign((vic.pos.x - G.pos.x) * Math.cos(a) - (vic.pos.z - G.pos.z) * Math.sin(a) || 1) * .2 : -.08; b.lato = (b.lato ?? -.08) + (la - (b.lato ?? -.08)) * Math.min(1, dt * 5); const lx = Math.cos(a) * b.lato, lz = -Math.sin(a) * b.lato; p.x += (G.pos.x + Math.sin(a) * d + lx - p.x) * k; p.z += (G.pos.z + Math.cos(a) * d + lz - p.z) * k; p.y += (r - p.y) * Math.min(1, dt * 14);
     } else if (b.tipo === 'mano') { b.k = Math.min(1, b.k + dt * 9); const v = b.G.manoDi(b.m, this.tmp); if (b.m === 'm') { const a = b.G.yaw; v.x += Math.sin(a) * .05; v.z += Math.cos(a) * .05; } else { const o = b.G.f.bones['lowerarm_' + b.m].getWorldPosition(this.tmp2); o.subVectors(v, o).normalize(); v.addScaledVector(o, .07); v.y += .05; } p.lerp(v, b.k); }
     else if (b.tipo === 'palleggio') { // la mano spinge la palla e la riprende; nel cambio di mano la palla rimbalza davanti e passa dall'altra parte
       const G = b.G, a = G.yaw + G.giro, s = G.speed; b.m2 ??= b.m; b.k = Math.min(1, b.k + dt * 7); const incrocio = b.m2 !== b.m; b.f += dt * (1.5 + Math.min(.55, s * .08) + (b.ritmo || 0) + (incrocio ? .9 : 0)); let f = b.f % 1; const prima = b.pf || 0; b.pf = f;
@@ -72,14 +75,14 @@ export class Vista {
   }
 
   /** Fa avanzare la scena; se un'azione si inceppa si passa alla successiva senza fermare la partita. */
-  copione() { if (!this.gen) return; try { if (this.gen.next().done) this.gen = null; } catch (e) { console.error('azione saltata', e.stack || e); this.gen = null; this.replay = null; this.ui.replay(false); this.attende = null; this.saltaEvento && this.saltaEvento(); } }
+  copione() { if (!this.gen) return; try { if (this.gen.next().done) this.gen = null; } catch (e) { console.error('azione saltata', e.stack || e); this.gen = null; this.replay = null; this.ui.replay(false); this.attende = null; if (this.copioneRotto) this.copioneRotto(); else this.saltaEvento && this.saltaEvento(); } }
 
   // ---------- un passo di simulazione ----------
   sub(dt, ultimo = true) {
     this.dt = dt; this.t += dt; this.copione(); this.pensa(dt);
     for (const G of this.g) { const o = G.ord || G.meta; if (o && !(G.clip && !G.clip.esci && !G.clip.o.muove)) { this.muove(G, o, dt); } else if (G.clip) { const f = Math.exp(-dt * (G.clip.n === 'slide' ? 1.6 : 6)); G.vx *= f; G.vz *= f; } if (G.gesto && !G.gesto.o.corre) { const f = Math.exp(-dt * 7); G.vx *= f; G.vz *= f; } let q = (o && o.guarda) ?? G.occhi; if (q === this.p && (this.portatore === G || dist(G.pos, this.p) < .8)) q = null; G.preciso = !!q; if (q === false) G.guarda = null; else if (q) G.guardaVerso(q.x, q.z); else if (this.portatore === G || dist(G.pos, this.p) < .9) { const d = this.dir(G.s); G.guardaVerso(this.basket ? 12.4 * d : G.pos.x + d * 9, this.basket ? 0 : G.pos.z * .9); } else G.guardaVerso(this.p.x, this.p.z); if (G.speed > 5.6 && !q) G.guarda = null; }
     const L = this.g; for (const G of L) if (G.scia) { const s = G.scia; if (this.t >= s.a) G.scia = null; else if (this.t >= s.da) { G.pos.x += s.x * dt; G.pos.z += s.z * dt; } } this.contatti(dt); if (this.arb) this.arb.passo(dt);
-    const c = this.cam.position; this.giro2 = (this.giro2 || 0) + 1; for (let i = 0; i < L.length; i++) { const G = L[i]; G.muoviti(dt); if (!ultimo) continue; if (G.fuori && !G.gesto && !G.clip && (i + this.giro2) % 2) continue; const t = G.dtp; G.dtp = 0; G.aggiorna(t, !this.basket && Math.hypot(G.pos.x - c.x, G.pos.z - c.z) > 70, true); } this.muoviPalla(dt);
+    const c = this.cam.position; this.giro2 = (this.giro2 || 0) + 1; for (let i = 0; i < L.length; i++) { const G = L[i]; G.muoviti(dt); if (!ultimo) continue; if (G.fuori && !G.gesto && !G.clip && (i + this.giro2) % 2) continue; const t = G.dtp; G.dtp = 0; G.aggiorna(t, !this.basket && Math.hypot(G.pos.x - c.x, G.pos.z - c.z) > 70, true); } this.muoviPalla(dt); if (ultimo) this.contattiFini(dt * 1);
     this.regT += dt; if (this.regT > 1 / HZ) { this.regT = Math.min(1 / HZ, this.regT - 1 / HZ); this.registra(); }
   }
   // ---------- coordinazione: strade che si evitano, cambi di direzione con il piede piantato, corpi che si toccano senza attraversarsi ----------
@@ -109,6 +112,21 @@ export class Vista {
       const vn = (b.vx - a.vx) * nx + (b.vz - a.vz) * nz; if (vn < 0 && !sc) { const k = -vn * .92 / (fa + fb); a.vx -= nx * k * fa; a.vz -= nz * k * fa; b.vx += nx * k * fb; b.vz += nz * k * fb; if (vn < -1.6 && a.s !== b.s) { const u = Math.min(.16, -vn * .035); a.urtoX -= nx * u * fa; a.urtoZ -= nz * u * fa; b.urtoX += nx * u * fb; b.urtoZ += nz * u * fb; } }
     }
   }
+  /**
+   * Mani e piedi sul bersaglio: chi tiene la palla la stringe davvero ai lati, chi palleggia la spinge dall'alto, il piede che calcia arriva sul pallone,
+   * portieri, stoppatori e rimbalzisti allungano il braccio verso la palla, chi difende in post appoggia le mani.
+   */
+  contattiFini(dt) {
+    const b = this.b, p = this.p, r = this.rp, v = this.tmp, fly = b.tipo === 'volo' || b.tipo === 'libera'; for (const G of this.g) {
+      if (G.fuori || !G.g.visible) continue; const q = G.gesto, mia = b.G === G && !fly, d3 = Math.hypot(G.pos.x - p.x, G.pos.z - p.z), c = Math.cos(G.yaw + G.giro), n = Math.sin(G.yaw + G.giro); if (d3 > 2.6 && !(G.ik && G.ik.vivo > 0) && !G.contatto) continue; let l = 0, R = 0, tl = null, tr = null, pi = 0, lato = 'r';
+      if (mia && b.tipo === 'mano') { if (b.m === 'm') { l = R = b.k; const k = r * .93; tl = [p.x + c * k, p.y - .01, p.z - n * k]; tr = [p.x - c * k, p.y - .01, p.z + n * k]; } }
+      else if (mia && b.tipo === 'palleggio') { const f = b.f % 1, k = sm((Math.abs(f * 2 - 1) - .55) / .35), t = [p.x, p.y + r * .95, p.z]; if (f > .5 ? b.m2 === 'l' : b.m === 'l') { l = k; tl = t; } else { R = k; tr = t; } }
+      else if (fly && q && /^(tuffo|presa|stoppa|contesta|rimbalzo|ruba|schiaccia|alley|tapin|pugno)/.test(q.n) && Math.abs(q.t - q.G.via) < .3) { for (const s of ['l', 'r']) { const o = G.manoDi(s, v), D = o.distanceTo(p), k = sm((.95 - D) / .6) * (1 - Math.abs(q.t - q.G.via) / .3); if (k > .05) { const e = s === 'l' ? 1 : -1, t = [p.x + c * r * .7 * e, p.y, p.z - n * r * .7 * e]; if (s === 'l') { l = k; tl = t; } else { R = k; tr = t; } } } }
+      if (!this.basket && q && !q.G.aria && /^(tira|passa|alVolo|tacco|rabona|rientro|suola|stop)/.test(q.n)) { const k = 1 - Math.abs(q.t - q.G.via) / .1; if (k > 0 && p.y < 1.1) { const a = G.piede(v, 'r').distanceTo(p), z = G.piede(this.tmp2, 'l').distanceTo(p); lato = a <= z ? 'r' : 'l'; if (Math.min(a, z) < .6) pi = sm(k); } }
+      if (G.contatto && G.posa === 'reggePost') { const A = G.contatto; l = R = .8; const x = A.pos.x - G.pos.x, z = A.pos.z - G.pos.z, L = Math.hypot(x, z) || 1, y = 1.18 * A.H, k = L - .17; tl = [G.pos.x + x / L * k + c * .15, y, G.pos.z + z / L * k - n * .15]; tr = [G.pos.x + x / L * k - c * .15, y - .12, G.pos.z + z / L * k + n * .15]; }
+      const I = G.ik ??= {}; I.L = tl || I.L; I.R = tr || I.R; const wl = G.presa('l', l, dt), wr = G.presa('r', R, dt); I.vivo = wl + wr > .03 || pi ? 1 : 0; if (I.L && wl > .03 && (tl || wl > .1)) G.raggiungi('l', 'mano', ...I.L, tl ? wl : wl * .5); if (I.R && wr > .03 && (tr || wr > .1)) G.raggiungi('r', 'mano', ...I.R, tr ? wr : wr * .5); if (pi) G.raggiungi(lato, 'piede', p.x - n * r * .9, Math.max(.05, p.y - .03), p.z - c * r * .9, pi);
+    }
+  }
   attori() { return this.arb && this.arb.G.g.visible ? [...this.g, this.arb.G] : this.g; }
   registra() {
     const L = this.attori(), f = this.reg.length >= HZ * SEC ? this.reg.shift() : {}; f.t = this.t; f.p = (f.p || this.p.clone()).copy(this.p); f.q = (f.q || this.palla.quaternion.clone()).copy(this.palla.quaternion); f.ev = null; f.g ??= new Map(); for (const k of f.g.keys()) if (!L.includes(k)) f.g.delete(k);
@@ -125,12 +143,12 @@ export class Vista {
   }
   /** Avanza la scena di dt secondi reali. */
   passo(dt) {
-    this.lentoV += ((this.veloce > 1 || this.replay ? 1 : this.lento || 1) - this.lentoV) * Math.min(1, dt * 9); const d = dt * this.veloce * this.lentoV; if (this.replay) { this.passoReplay(d); this.dt = d; this.copione(); } else { const n = Math.max(1, Math.ceil(d / .036)); for (let i = 0; i < n && !this.replay; i++) this.sub(d / n, i === n - 1); }
-    this.campo.tick(this.t, d); this.riprendi(dt, d); this.part.U.t.value = this.t; const f = this.b.tipo === 'volo' || this.b.tipo === 'libera'; this.scia.passo(this.p, this.cam, (this.replay ? this.vp > 11 : f && this.vp > (this.basket ? 99 : 14)), dt); this.vp = this.pp ? this.pp.distanceTo(this.p) / Math.max(.001, d) : 0; (this.pp ??= this.p.clone()).copy(this.p);
+    this.dtReale = dt; this.lentoV += ((this.veloce > 1 || this.replay ? 1 : this.lento || 1) - this.lentoV) * Math.min(1, dt * 9); const d = dt * this.veloce * this.lentoV; if (this.replay) { this.passoReplay(d); this.dt = d; this.copione(); } else { const n = Math.max(1, Math.ceil(d / .036)); for (let i = 0; i < n && !this.replay; i++) this.sub(d / n, i === n - 1); }
+    const B = this.corpoPalla ??= { a: new this.T.Vector3().copy(this.p), b: this.p, r: this.rp }; this.campo.tick(this.t, d, B); B.a.copy(this.p); this.riprendi(dt, d); this.part.U.t.value = this.t; const f = this.b.tipo === 'volo' || this.b.tipo === 'libera'; this.scia.passo(this.p, this.cam, (this.replay ? this.vp > 11 : f && this.vp > (this.basket ? 99 : 14)), dt); this.vp = this.pp ? this.pp.distanceTo(this.p) / Math.max(.001, d) : 0; (this.pp ??= this.p.clone()).copy(this.p);
   }
   // ---------- telecamera ----------
   riprendi(dt) {
-    const o = this.tmp, m = this.tmp2, q = (this.replay ? this.replay.vista : this.vista || this.regia).call(this, o, m, this.replay ? (this.replay.t - this.replay.F[0].t) / (this.replay.F[this.replay.F.length - 1].t - this.replay.F[0].t) : 0) || {}; const k = this.taglioCam ? 1 : 1 - Math.exp(-dt * (q.k || 2.6) * Math.min(2, .6 + this.veloce * .4)); this.taglioCam = false; this.occhio.lerp(o, k); this.mira.lerp(m, k); this.fov += ((q.fov || 24) - this.fov) * (k === 1 ? 1 : 1 - Math.exp(-dt * 1.8));
+    const o = this.tmp, m = this.tmp2, q = (this.replay ? this.replay.vista : this.prima || this.vista || this.regia).call(this, o, m, this.replay ? (this.replay.t - this.replay.F[0].t) / (this.replay.F[this.replay.F.length - 1].t - this.replay.F[0].t) : 0) || {}; const k = this.taglioCam ? 1 : 1 - Math.exp(-dt * (q.k || 2.6) * Math.min(2, .6 + this.veloce * .4)); this.taglioCam = false; this.occhio.lerp(o, k); this.mira.lerp(m, k); this.fov += ((q.fov || 24) - this.fov) * (k === 1 ? 1 : 1 - Math.exp(-dt * 1.8));
     this.cam.position.copy(this.occhio); this.cam.lookAt(this.mira); const asp = this.cam.aspect, f = asp < 1.5 ? 2 * Math.atan(Math.tan(this.fov * Math.PI / 360) * Math.min(1.7, 1.5 / asp)) * 180 / Math.PI : this.fov; if (Math.abs(f - this.cam.fov) > .01) { this.cam.fov = f; this.cam.updateProjectionMatrix(); }
     const s = this.sole, c = this.replay ? this.p : this.mira, g = this.basket ? 1 : 2; s.target.position.set(Math.round(c.x / g) * g, 0, Math.round(c.z / g) * g); s.position.copy(s.target.position).add(this.dirSole); s.target.updateMatrixWorld();
   }
@@ -140,6 +158,7 @@ export class Vista {
   zolle(x, z, vx, vz, n = 10) { if (!this.basket) this.part.getta(n, x, .04, z, { colori: ERBA, lato: .045, vx, vz, su: 2, apre: .9, vita: .9, tipo: 1, raggio: .25 }); }
   /** Ombra morbida dove il piede tocca terra: si stringe e svanisce quando si alza. */
   disegna() {
+    const C = this.campo, q2 = this.resa.q; if (C.pioggia) C.pioggia.segui(this.cam, this.mira, performance.now() / 1e3); if (C.erba) { C.erba.segui(this.cam, this.t, q2 > 0); C.erba.m.geometry.instanceCount = q2 > 1 ? 26000 : 13000; } if (C.fasci) C.fasci.visible = q2 < 1 && !(this.buioK > .9);
     const S = this.scena, M = this.mat, e = M.elements, I = this.piedi; this.cam.updateMatrixWorld(); this.fr ??= new this.T.Frustum(); this.sf ??= new this.T.Sphere(); this.fr.setFromProjectionMatrix(M.multiplyMatrices(this.cam.projectionMatrix, this.cam.matrixWorldInverse)); for (const G of this.attori()) { const q = G.g.position; this.sf.center.set(q.x, q.y + 1, q.z); this.sf.radius = 2; G.fuori = !this.fr.intersectsSphere(this.sf); G.f.root.visible = !G.fuori; } S.updateMatrixWorld(); S.matrixWorldAutoUpdate = false; let n = 0;
     for (const G of this.attori()) if (!G.fuori) for (const l of ['ball_l', 'ball_r']) { const b = G.f.bones[l]; if (!b || !G.g.visible || n >= 64) continue; const w = b.matrixWorld.elements, f = G.f.bones['foot_' + l[5]].matrixWorld.elements, h = Math.max(0, w[13] - .03), k = Math.max(0, 1 - h / .45); if (k <= .02) continue; const dx = w[12] - f[12], dz = w[14] - f[14], d = Math.hypot(dx, dz) || 1, c = dz / d, s = dx / d, a = k * (.55 + .45 * k), z = k * 1.05; e[0] = c * a; e[1] = 0; e[2] = -s * a; e[4] = 0; e[5] = 1; e[6] = 0; e[8] = s * z; e[9] = 0; e[10] = c * z; e[12] = (w[12] + f[12]) / 2; e[13] = .012; e[14] = (w[14] + f[14]) / 2; e[15] = 1; I.setMatrixAt(n++, M); }
     I.count = n; I.instanceMatrix.needsUpdate = true; this.resa.rendi(S, this.cam, this.inScena && !this.campo.g.visible ? null : this.campo.specchio, !!this.replay); S.matrixWorldAutoUpdate = true;

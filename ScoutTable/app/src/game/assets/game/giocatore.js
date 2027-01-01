@@ -31,7 +31,9 @@ function misura(THREE, fig, mixer) {
 }
 
 /** Con la luce ad alta gamma un solo punto fuori scala farebbe un alone: ogni materiale resta entro limiti sensati. */
-function proteggi(m) { if (!m.isMeshStandardMaterial || m.userData.protetto) return; m.userData.protetto = 1; const f = m.onBeforeCompile, k = m.customProgramCacheKey.bind(m); m.onBeforeCompile = (s, r) => { f.call(m, s, r); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', '{ float som = dot(outgoingLight, vec3(1.)); if (!(som >= 0. && som < 60.)) outgoingLight = diffuseColor.rgb * .3; outgoingLight = min(outgoingLight, vec3(1.9)); }\n#include <opaque_fragment>'); }; m.customProgramCacheKey = () => k() + 'px'; }
+/** Luce di taglio sul contorno, che stacca i corpi dal pubblico in ombra. */
+export const BORDO = { value: null };
+function proteggi(m) { if (!m.isMeshStandardMaterial || m.userData.protetto) return; m.userData.protetto = 1; const f = m.onBeforeCompile, k = m.customProgramCacheKey.bind(m); m.onBeforeCompile = (s, r) => { f.call(m, s, r); s.uniforms.uTaglio = BORDO; s.fragmentShader = 'uniform vec3 uTaglio;\n' + s.fragmentShader.replace('#include <opaque_fragment>', '{ outgoingLight += uTaglio * pow(1. - abs(dot(normal, normalize(vViewPosition))), 2.8) * max(0., .4 + .6 * normal.y) * (.25 + diffuseColor.rgb); float som = dot(outgoingLight, vec3(1.)); if (!(som >= 0. && som < 60.)) outgoingLight = diffuseColor.rgb * .3; outgoingLight = min(outgoingLight, vec3(1.9)); }\n#include <opaque_fragment>'); }; m.customProgramCacheKey = () => k() + 'pb'; }
 
 export class Giocatore {
   static async crea(THREE, info, aspetto, divisa, o) { const fig = await creaFigura(THREE, info, aspetto, divisa, o); return new Giocatore(THREE, fig, info); }
@@ -102,7 +104,9 @@ export class Giocatore {
     // busto girato verso chi si guarda
     const tw = this.tw * (this.gesto ? 0 : 1); this.g.position.copy(this.pos); this.g.rotation.set(this.pend[0], this.yaw + this.giro, this.pend[1]);
     if (Math.abs(tw) > .06 && !semplice) { f.root.updateWorldMatrix(true, false); for (const [n, q] of [['spine_01', .2], ['spine_02', .22], ['spine_03', .22], ['neck_01', .16], ['Head', .2]]) { const o = b[n]; o.parent.updateWorldMatrix(true, false); o.parent.getWorldQuaternion(this.q1); this.q2.setFromAxisAngle(this.Y, tw * q); this.q3.copy(this.q1).invert().multiply(this.q2).multiply(this.q1); o.quaternion.premultiply(this.q3); o.updateMatrixWorld(true); } }
-    if (this.vento) { const c = Math.cos(this.yaw), n = Math.sin(this.yaw), q = Math.min(1, dt * 5), v = this.vento, k = this.alt > .1 ? .05 : 0; v.x += ((-(this.vx * c - this.vz * n) * .007 - this.pend[1] * .06) - v.x) * q; v.z += (-(this.vx * n + this.vz * c) * .0075 - v.z) * q; v.y += (k - v.y) * q; v.w = this.fase; }
+    if (this.vento) { const c = Math.cos(this.yaw), n = Math.sin(this.yaw), v = this.vento, V = this.molla ??= [0, 0, 0], lx = this.vx * c - this.vz * n, lz = this.vx * n + this.vz * c, D = Math.min(dt, .05), m = Math.max(1, Math.ceil(D / .012)), h = D / m; // gli orli sono una massa appesa a molle: restano indietro quando si parte, superano e oscillano quando ci si ferma
+      const acx = dt > 0 ? clamp((lx - (this.plx ?? lx)) / dt, -22, 22) : 0, acz = dt > 0 ? clamp((lz - (this.plz ?? lz)) / dt, -22, 22) : 0, vy = dt > 0 ? clamp((this.alt - (this.pal2 ?? this.alt)) / dt, -6, 6) : 0; this.plx = lx; this.plz = lz; this.pal2 = this.alt; const tx = -lx * .007 - this.pend[1] * .06 - acx * .0011 - this.vYaw * .0035, tz = -lz * .0075 - acz * .0012, ty = this.alt > .1 ? .03 - vy * .009 : 0;
+      for (let i = 0; i < m; i++) { V[0] += ((tx - v.x) * 190 - V[0] * 9) * h; V[1] += ((ty - v.y) * 120 - V[1] * 8) * h; V[2] += ((tz - v.z) * 190 - V[2] * 9) * h; v.x = clamp(v.x + V[0] * h, -.085, .085); v.y = clamp(v.y + V[1] * h, -.03, .085); v.z = clamp(v.z + V[2] * h, -.085, .085); } v.w = this.fase; }
     // gesto tecnico: tutto il corpo
     const G = this.gesto; if (G) {
       G.t += dt * G.v; const t = Math.min(G.t, G.G.dur); this.cur.set(this.base); sample(G.c, t, this.cur); const w = sm((G.t - G.da) / .09) * (G.G.resta ? 1 : sm((G.G.dur - t) / .2)); const am = G.o.spinta != null ? G.o.spinta / 1.72 : 1; if (G.o.spinta != null) { const q = this.cur[AT.p] * (am - 1); this.cur[AT.p] += q; if (G.G.terra && t > G.G.terra) { this.cur[AT.l] += q * (1 - this.cur[AT.fl]); this.cur[AT.r] += q * (1 - this.cur[AT.fr]); } } if (G.o.salto != null && this.cur[AT.p + 1] > 0) { const d = this.cur[AT.p + 1] * (1 - G.o.salto); this.cur[AT.p + 1] -= d; this.cur[AT.l + 1] = Math.max(.09, this.cur[AT.l + 1] - d); this.cur[AT.r + 1] = Math.max(.09, this.cur[AT.r + 1] - d); }
@@ -135,6 +139,18 @@ export class Giocatore {
       th.parent.getWorldQuaternion(q0); th.quaternion.copy(q0.invert()).multiply(q1); ca.quaternion.copy(q0.copy(q1).invert()).multiply(q2); fo.quaternion.copy(q0.copy(q2).invert()).multiply(q4);
     }
   }
+  /**
+   * Cinematica inversa generica: porta l'ultimo osso di una catena (braccio o gamba) su un punto del mondo piegando il giunto di mezzo.
+   * w: quanto seguire il punto (0..1); il giunto resta sul suo piano naturale e le misure delle ossa non cambiano.
+   */
+  raggiungi(s, cosa, x, y, z, w) {
+    if (!(w > .01)) return; const b = this.f.bones, br = cosa === 'mano', up = b[(br ? 'upperarm_' : 'thigh_') + s], lo = b[(br ? 'lowerarm_' : 'calf_') + s], en = b[(br ? 'hand_' : 'foot_') + s]; if (!up || !lo || !en) return; const [A, B, C, X, T, U, W] = this.w, [q0, q1, q2, , q4] = this.qw; up.updateWorldMatrix(true, true); A.setFromMatrixPosition(up.matrixWorld); B.setFromMatrixPosition(lo.matrixWorld); C.setFromMatrixPosition(en.matrixWorld);
+    const pal = br ? b['middle_01_' + s] : b['ball_' + s]; if (pal) { W.setFromMatrixPosition(pal.matrixWorld).sub(C); x -= W.x; y -= W.y; z -= W.z; } T.set(x, y, z).sub(C).multiplyScalar(w).add(C); const l1 = A.distanceTo(B), l2 = B.distanceTo(C); U.copy(T).sub(A); let d = U.length(); const mx = (l1 + l2) * .995, mn = Math.abs(l1 - l2) + .03; if (d > mx) { U.multiplyScalar(mx / d); d = mx; } else if (d < mn) { U.multiplyScalar(mn / Math.max(d, 1e-4)); d = mn; }
+    en.getWorldQuaternion(q4); lo.getWorldQuaternion(q2); up.getWorldQuaternion(q1); W.copy(C).sub(A); const d0 = W.length(), an = (k) => Math.acos(clamp((l1 * l1 + l2 * l2 - k * k) / (2 * l1 * l2), -1, 1)); B.sub(A); C.sub(A); X.crossVectors(B, C); if (X.lengthSq() < 1e-7) X.set(Math.cos(this.yaw), 0, -Math.sin(this.yaw)).multiplyScalar(br ? -1 : 1); X.normalize(); q0.setFromAxisAngle(X, an(d0) - an(d)); q2.premultiply(q0); C.sub(B).applyQuaternion(q0).add(B); q0.setFromUnitVectors(C.normalize(), U.normalize()); q1.premultiply(q0); q2.premultiply(q0);
+    up.parent.getWorldQuaternion(q0); up.quaternion.copy(q0.invert()).multiply(q1); lo.quaternion.copy(q0.copy(q1).invert()).multiply(q2); en.quaternion.copy(q0.copy(q2).invert()).multiply(q4); up.updateMatrixWorld(true);
+  }
+  /** Peso morbido di una presa: sale e scende senza scatti. */
+  presa(k, v, dt) { const I = this.ik ??= {}; return (I[k] = (I[k] || 0) + (v - (I[k] || 0)) * Math.min(1, dt * 14)); }
   /** Posizione nel mondo di una mano ('l' o 'r') o del punto tra le due ('m'). */
   manoDi(l, out) { const b = this.f.bones; this.g.updateMatrixWorld(true); if (l === 'm') { b.middle_01_l ? b.middle_01_l.getWorldPosition(out) : b.hand_l.getWorldPosition(out); (b.middle_01_r || b.hand_r).getWorldPosition(this.v1); return out.add(this.v1).multiplyScalar(.5); } return (b['middle_01_' + l] || b['hand_' + l]).getWorldPosition(out); }
   piede(out, l = 'r') { this.g.updateMatrixWorld(true); return this.f.bones['ball_' + l].getWorldPosition(out); }

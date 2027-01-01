@@ -7,10 +7,13 @@ import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.graphics.Bitmap
 import android.graphics.Color
+import android.net.Uri
 import android.os.Bundle
+import android.provider.MediaStore
 import android.util.Base64
 import android.view.WindowManager
 import android.webkit.JavascriptInterface
+import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
@@ -19,6 +22,7 @@ import android.webkit.WebViewClient
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.FileProvider
 import androidx.core.graphics.drawable.toBitmap
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -28,6 +32,7 @@ import androidx.webkit.WebViewAssetLoader
 import coil.imageLoader
 import coil.request.ImageRequest
 import java.io.ByteArrayOutputStream
+import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -42,6 +47,35 @@ class GameActivity : ComponentActivity() {
         val json = ReaderActivity.letto ?: return@registerForActivityResult
         ReaderActivity.letto = null
         if (it.resultCode == Activity.RESULT_OK) chiama("paginaLetta($json, ${JSONObject.quote(sportLetto)})")
+    }
+
+    // La foto per la carriera: dalla fotocamera o dalla galleria, letta solo dalla pagina del gioco.
+    private var attesaFoto: ValueCallback<Array<Uri>>? = null
+    private val fileFoto get() = File(cacheDir, "foto").apply { mkdirs() }.resolve("volto.jpg")
+    private val galleria = registerForActivityResult(ActivityResultContracts.GetContent()) { consegna(it) }
+    private val fotocamera = registerForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
+        consegna(if (ok && fileFoto.length() > 0) uriFoto() else null)
+    }
+
+    private fun uriFoto(): Uri = FileProvider.getUriForFile(this, "$packageName.foto", fileFoto)
+
+    private fun consegna(uri: Uri?) {
+        attesaFoto?.onReceiveValue(uri?.let { arrayOf(it) })
+        attesaFoto = null
+    }
+
+    private val pagina = object : WebChromeClient() {
+        override fun onShowFileChooser(view: WebView, esito: ValueCallback<Array<Uri>>, parametri: FileChooserParams): Boolean {
+            attesaFoto?.onReceiveValue(null)
+            attesaFoto = esito
+            val scatta = parametri.isCaptureEnabled && Intent(MediaStore.ACTION_IMAGE_CAPTURE).resolveActivity(packageManager) != null
+            try {
+                if (scatta) { fileFoto.delete(); fotocamera.launch(uriFoto()) } else galleria.launch("image/*")
+            } catch (e: Exception) { // fotocamera non disponibile: resta la galleria
+                runCatching { galleria.launch("image/*") }.onFailure { consegna(null) }
+            }
+            return true
+        }
     }
 
     private fun chiama(js: String) = web.evaluateJavascript("window.$js", null)
@@ -60,7 +94,7 @@ class GameActivity : ComponentActivity() {
             settings.mediaPlaybackRequiresUserGesture = false
             settings.allowFileAccess = false
             settings.allowContentAccess = false
-            webChromeClient = WebChromeClient()
+            webChromeClient = pagina
             webViewClient = object : WebViewClient() {
                 override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? =
                     assets.shouldInterceptRequest(request.url)
@@ -85,7 +119,7 @@ class GameActivity : ComponentActivity() {
 
     override fun onPause() { web.onPause(); super.onPause() }
 
-    override fun onDestroy() { web.destroy(); super.onDestroy() }
+    override fun onDestroy() { File(cacheDir, "foto").deleteRecursively(); web.destroy(); super.onDestroy() }
 
     private fun schermoIntero(si: Boolean) {
         WindowCompat.setDecorFitsSystemWindows(window, !si)
