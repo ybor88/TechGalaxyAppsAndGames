@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manuale di LION</title><meta name="robots" content="noindex"><link rel="icon" href="../src/icona.png">
+<!-- © Roberto Di Flumeri -->
+<style>
+:root{--n:#0d0c0a;--p:#171510;--f:#373021;--o:#e0ae45;--t:#f2ecdf;--g:#b8ae96;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--n);color:var(--t);font:17px/1.62 "Segoe UI",system-ui,Roboto,sans-serif}
+.g{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1180px;margin:0 auto}
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:26px 18px 40px 22px;border-right:1px solid var(--f);font-size:15px}nav img{width:64px;border-radius:12px}nav b{display:block;letter-spacing:.14em;color:var(--o);font-size:20px;margin:6px 0 14px}nav a{display:block;color:var(--g);text-decoration:none;padding:4px 0}nav a:hover{color:var(--o)}
+main{padding:34px 40px 90px;max-width:860px}h1{font-size:40px;line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}h2{font-size:28px;line-height:1.25;margin:58px 0 10px;padding-top:22px;border-top:1px solid var(--f);color:var(--o)}h3{font-size:20px;margin:30px 0 6px}p,ul,ol{margin:10px 0}li{margin:5px 0}a{color:var(--o)}
+code{font:.9em Consolas,ui-monospace,monospace;background:var(--p);border-radius:5px;padding:2px 6px}pre{font:15px/1.55 Consolas,ui-monospace,monospace;background:var(--p);border:1px solid var(--f);border-radius:10px;padding:14px 16px;overflow:auto;tab-size:2}pre code{all:unset}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:12px 0}td,th{text-align:left;vertical-align:top;border-bottom:1px solid var(--f);padding:8px 12px 8px 0}th{color:var(--g);font-weight:600}kbd{font:14px Consolas,monospace;border:1px solid var(--f);border-bottom-width:2px;border-radius:5px;padding:1px 7px}
+.nota{background:var(--p);border:1px solid var(--f);border-radius:10px;padding:12px 16px}
+.k{color:#e0ae45}.t{color:#7fc8d8}.s{color:#a8cf8e}.n{color:#e8a07c}.c{color:#8f856f;font-style:italic}.a{color:#cf9be0}.u{color:#f0dca8}
+@media(max-width:860px){.g{display:block}nav{position:static;height:auto;border:0;border-bottom:1px solid var(--f);columns:2}nav img,nav b{display:none}main{padding:24px 18px 70px}h1{font-size:32px}}
+@media print{:root{--n:#fff;--p:#f6f3ec;--f:#cfc5b0;--o:#7a5a10;--t:#111;--g:#444;color-scheme:light}nav{display:none}.g{display:block}main{padding:0;max-width:none}body{font-size:11.5pt}pre{white-space:pre-wrap;font-size:9.5pt;break-inside:avoid}h2,h3{break-after:avoid}h2{margin-top:30px}.k{color:#7a5300}.t{color:#0b5f73}.s{color:#2f6212}.n{color:#9a3c0c}.a{color:#6d2b8a}.u{color:#5d4a10}.c{color:#666}tr{break-inside:avoid}}
+</style>
+</head>
+<body><div class="g">
+<nav><img src="../src/icona.png" alt=""><b>LION</b>
+<a href="#inizio">Primi cinque minuti</a><a href="#ide">L'ambiente di sviluppo</a><a href="#basi">Variabili e tipi</a><a href="#controllo">Condizioni e cicli</a><a href="#funzioni">Funzioni</a><a href="#liste">List e Map</a><a href="#classi">Classi</a><a href="#errori">Eccezioni</a><a href="#insieme">Più cose insieme</a><a href="#service">Backend: i service</a><a href="#ui">Frontend: le pagine</a><a href="#micro">Microservizi</a><a href="#dati">Salvare i dati</a><a href="#libreria">Libreria in breve</a><a href="#comandi">Riga di comando</a><a href="#pubblicare">Mettere online</a><a href="#problemi">Se qualcosa non va</a></nav>
+<main>
+<h1>Manuale di LION</h1>
+<p>LION è un linguaggio per scrivere il server e le pagine web di un programma nello stesso progetto. La sintassi somiglia a Java: chi conosce Java, C# o JavaScript lo legge subito.</p>
+<p>Come in Java, il sorgente <code>.lion</code> viene prima controllato e compilato in un file <code>.lionc</code>. Poi lo esegue la macchina virtuale di LION. La stessa macchina virtuale gira sul computer e nel browser.</p>
+
+<h2 id="inizio">Primi cinque minuti</h2>
+<ol>
+<li>Scarica <b>LION per Windows</b> ed estrai la cartella dove vuoi, per esempio in Documenti. Non c'è nulla da installare.</li>
+<li>Fai doppio clic su <b>Avvia LION</b>. Si apre l'ambiente di sviluppo.</li>
+<li>Scegli l'esempio <b>Ciao, LION!</b> e premi <b>Crea</b>.</li>
+<li>Premi <b>Esegui</b>, oppure <kbd>F5</kbd>. Il risultato appare nella console.</li>
+<li>Cambia un testo nel codice e premi di nuovo <b>Esegui</b>.</li>
+</ol>
+<p>Il programma più piccolo è questo. Ogni programma parte da <code>main</code>:</p>
+<pre class="prog"><span class="k">void</span> main() {
+  print(<span class="s">"Ciao, mondo!"</span>);
+}</pre>
+<p class="nota">La prima volta Windows può mostrare l'avviso «PC protetto da Windows», perché il file arriva da Internet e non ha una firma a pagamento. Se lo hai scaricato da AIForge, scegli <b>Ulteriori informazioni</b> e poi <b>Esegui comunque</b>.</p>
+
+<h2 id="ide">L'ambiente di sviluppo</h2>
+<p>A sinistra ci sono i file, al centro il codice e la console, a destra la pagina web del programma, se ne ha una. Il codice si salva da solo mentre scrivi e gli errori appaiono subito, sottolineati in rosso. Un clic sull'errore in basso ti porta alla riga giusta.</p>
+<table>
+<tr><th>Tasto</th><th>Che cosa fa</th></tr>
+<tr><td><kbd>F5</kbd></td><td>Esegue il programma, o lo riavvia</td></tr>
+<tr><td><kbd>Maiusc</kbd>+<kbd>F5</kbd></td><td>Lo ferma</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Spazio</kbd></td><td>Mostra i suggerimenti (arrivano anche da soli mentre scrivi)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>/</kbd></td><td>Trasforma le righe in commento, o il contrario</td></tr>
+<tr><td><kbd>Tab</kbd> e <kbd>Maiusc</kbd>+<kbd>Tab</kbd></td><td>Sposta le righe selezionate a destra o a sinistra</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Salva subito</td></tr>
+</table>
+<p>I progetti sono normali cartelle dentro <b>Progetti LION</b>, nella tua cartella utente. Il pulsante <b>Bytecode</b> mostra le istruzioni prodotte dal compilatore.</p>
+
+<h2 id="basi">Variabili e tipi</h2>
+<pre class="frag"><span class="t">int</span> anni = <span class="n">30</span>;             <span class="c">// numero intero</span>
+<span class="t">double</span> prezzo = <span class="n">9.99</span>;      <span class="c">// numero con la virgola</span>
+<span class="t">bool</span> attivo = <span class="k">true</span>;        <span class="c">// vero o falso</span>
+<span class="t">string</span> nome = <span class="s">"Anna"</span>;      <span class="c">// testo</span>
+<span class="k">var</span> citta = <span class="s">"Napoli"</span>;      <span class="c">// il tipo lo capisce LION</span>
+<span class="k">const</span> <span class="t">double</span> <span class="t">IVA</span> = <span class="n">0.22</span>;   <span class="c">// non si può cambiare</span>
+
+print(<span class="s">"<span class="u">${nome}</span> ha <span class="u">${anni}</span> anni"</span>);       <span class="c">// valori dentro un testo</span>
+print(<span class="s">"Totale: <span class="u">${prezzo * (1 + IVA)}</span>"</span>);</pre>
+<p>Ogni variabile ha un tipo fisso. Scrivere un testo in un <code>int</code> è un errore che vedi prima di eseguire. Un testo su più righe si scrive tra tre virgolette: <code>"""..."""</code>.</p>
+<h3>Conti e conversioni</h3>
+<pre class="frag">print(<span class="n">7</span> / <span class="n">2</span>);              <span class="c">// 3    tra interi il risultato è intero</span>
+print(<span class="n">7</span> / <span class="n">2.0</span>);            <span class="c">// 3.5</span>
+print(<span class="n">7</span> % <span class="n">2</span>);              <span class="c">// 1    il resto</span>
+<span class="t">int</span> n = <span class="s">"42"</span>.toInt();
+<span class="t">double</span> d = <span class="s">"3,5"</span>.toDouble();
+<span class="t">int</span> vicino = <span class="t">Math</span>.round(d);
+print(<span class="n">1234.5.format</span>());    <span class="c">// 1.234,50</span>
+<span class="t">any</span> misto = <span class="n">5</span>;             <span class="c">// any accetta tutto, e si controlla durante l'esecuzione</span>
+<span class="k">if</span> (misto <span class="k">is</span> <span class="t">int</span>) print(<span class="s">"è un numero intero"</span>);</pre>
+<p>Un <code>int</code> arriva a circa 9 milioni di miliardi. Oltre quel limite LION segnala un errore invece di dare un numero sbagliato.</p>
+
+<h2 id="controllo">Condizioni e cicli</h2>
+<pre class="frag"><span class="t">int</span> voto = <span class="n">8</span>;
+<span class="k">if</span> (voto &gt;= <span class="n">9</span>) print(<span class="s">"Ottimo"</span>);
+<span class="k">else</span> <span class="k">if</span> (voto &gt;= <span class="n">6</span>) print(<span class="s">"Bene"</span>);
+<span class="k">else</span> print(<span class="s">"Riprova"</span>);
+
+<span class="k">for</span> (<span class="t">int</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span>; i++) print(i);
+<span class="k">for</span> (<span class="k">var</span> parola <span class="k">in</span> [<span class="s">"uno"</span>, <span class="s">"due"</span>]) print(parola);
+
+<span class="t">int</span> k = <span class="n">3</span>;
+<span class="k">while</span> (k &gt; <span class="n">0</span>) k--;
+<span class="k">do</span> { k++; } <span class="k">while</span> (k &lt; <span class="n">2</span>);
+
+<span class="t">string</span> giudizio = <span class="k">switch</span> (voto) {
+  <span class="k">case</span> <span class="n">10</span>, <span class="n">9</span> -&gt; <span class="s">"ottimo"</span>;
+  <span class="k">case</span> <span class="n">8</span>, <span class="n">7</span> -&gt; <span class="s">"buono"</span>;
+  <span class="k">default</span> -&gt; <span class="s">"sufficiente"</span>;
+};
+print(voto &gt; <span class="n">5</span> ? <span class="s">"promosso"</span> : <span class="s">"bocciato"</span>);</pre>
+<p>Nello <code>switch</code> non serve <code>break</code>: viene eseguito solo il caso giusto. <code>break</code> e <code>continue</code> si usano nei cicli.</p>
+
+<h2 id="funzioni">Funzioni</h2>
+<pre class="prog"><span class="t">int</span> somma(<span class="t">int</span> a, <span class="t">int</span> b) {
+  <span class="k">return</span> a + b;
+}
+<span class="t">int</span> doppio(<span class="t">int</span> x) -&gt; x * <span class="n">2</span>;                     <span class="c">// forma breve</span>
+
+<span class="t">string</span> saluta(<span class="t">string</span> nome, <span class="t">string</span> ora = <span class="s">"giorno"</span>) {   <span class="c">// valore predefinito</span>
+  <span class="k">return</span> <span class="s">"Buon<span class="u">${ora}</span>, <span class="u">${nome}</span>"</span>;
+}
+<span class="t">T</span> ultimo&lt;<span class="t">T</span>&gt;(<span class="t">List</span>&lt;<span class="t">T</span>&gt; lista) -&gt; lista.last();     <span class="c">// vale per ogni tipo</span>
+
+<span class="k">void</span> main() {
+  print(somma(<span class="n">2</span>, <span class="n">3</span>));
+  print(saluta(<span class="s">"Anna"</span>));
+  print(saluta(<span class="s">"Anna"</span>, <span class="s">"asera"</span>));
+  (<span class="t">int</span>) -&gt; <span class="t">int</span> triplo = x -&gt; x * <span class="n">3</span>;             <span class="c">// una funzione in una variabile</span>
+  print(triplo(doppio(<span class="n">4</span>)));
+  print(ultimo([<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>]));
+}</pre>
+
+<h2 id="liste">List e Map</h2>
+<pre class="frag"><span class="t">List</span>&lt;<span class="t">int</span>&gt; numeri = [<span class="n">5</span>, <span class="n">2</span>, <span class="n">9</span>];
+numeri.add(<span class="n">7</span>);
+print(numeri[<span class="n">0</span>]);                  <span class="c">// il primo elemento</span>
+print(numeri.size());
+print(numeri.sorted());
+
+<span class="k">var</span> grandi = numeri.filter(n -&gt; n &gt; <span class="n">4</span>).map(n -&gt; n * <span class="n">10</span>);
+print(grandi);                     <span class="c">// [50, 90, 70]</span>
+print(numeri.sum(n -&gt; n));
+print([<span class="s">"pera"</span>, <span class="s">"fico"</span>].sortBy(s -&gt; s.length()));
+
+<span class="t">Map</span>&lt;<span class="t">string</span>, <span class="t">int</span>&gt; scorte = {<span class="s">"mele"</span>: <span class="n">4</span>, <span class="s">"pere"</span>: <span class="n">0</span>};
+scorte[<span class="s">"uva"</span>] = <span class="n">12</span>;
+<span class="k">for</span> (<span class="k">var</span> frutto <span class="k">in</span> scorte) print(<span class="s">"<span class="u">${frutto}</span>: <span class="u">${scorte[frutto]}</span>"</span>);
+print(scorte.getOr(<span class="s">"kiwi"</span>, <span class="n">0</span>));    <span class="c">// 0 se la chiave non c'è</span></pre>
+<p>Con <code>[ ]</code> una posizione o una chiave che non esiste dà un errore chiaro. Usa <code>has()</code> o <code>getOr()</code> quando non sei sicuro.</p>
+
+<h2 id="classi">Classi</h2>
+<pre class="prog"><span class="k">interface</span> <span class="t">Verso</span> { <span class="t">string</span> verso(); }
+
+<span class="k">abstract</span> <span class="k">class</span> <span class="t">Animale</span> <span class="k">implements</span> <span class="t">Verso</span> {
+  <span class="k">protected</span> <span class="t">string</span> nome;
+  <span class="k">private</span> <span class="k">static</span> <span class="t">int</span> quanti = <span class="n">0</span>;
+  <span class="t">Animale</span>(<span class="t">string</span> nome) { <span class="k">this</span>.nome = nome; quanti++; }
+  <span class="k">static</span> <span class="t">int</span> totale() { <span class="k">return</span> quanti; }
+  <span class="t">string</span> toString() { <span class="k">return</span> <span class="s">"<span class="u">${nome}</span> dice <span class="u">${verso()}</span>"</span>; }
+}
+
+<span class="k">class</span> <span class="t">Cane</span> <span class="k">extends</span> <span class="t">Animale</span> {
+  <span class="t">Cane</span>(<span class="t">string</span> nome) { <span class="k">super</span>(nome); }
+  <span class="k">override</span> <span class="t">string</span> verso() { <span class="k">return</span> <span class="s">"bau"</span>; }
+  <span class="k">void</span> corri() { print(<span class="s">"<span class="u">${nome}</span> corre"</span>); }
+}
+
+<span class="k">enum</span> <span class="t">Taglia</span> { <span class="t">PICCOLA</span>, <span class="t">MEDIA</span>, <span class="t">GRANDE</span> }
+<span class="k">record</span> <span class="t">Punto</span>(<span class="t">int</span> x, <span class="t">int</span> y);        <span class="c">// classe pronta, con confronto per valore</span>
+
+<span class="k">void</span> main() {
+  <span class="t">Animale</span> a = <span class="k">new</span> <span class="t">Cane</span>(<span class="s">"Fido"</span>);
+  print(a);
+  <span class="k">if</span> (a <span class="k">is</span> <span class="t">Cane</span>) a.corri();        <span class="c">// qui a è già un Cane</span>
+  print(<span class="t">Animale</span>.totale());
+  print(<span class="t">Taglia</span>.<span class="t">MEDIA</span>.index());
+  print(<span class="k">new</span> <span class="t">Punto</span>(<span class="n">1</span>, <span class="n">2</span>) == <span class="k">new</span> <span class="t">Punto</span>(<span class="n">1</span>, <span class="n">2</span>));   <span class="c">// true</span>
+}</pre>
+<p>I campi senza valore partono da 0, <code>false</code>, testo vuoto oppure <code>null</code>. Con <code>null</code> aiutano due operatori: <code>persona?.nome</code> non dà errore se <code>persona</code> è null, e <code>nome ?? "ospite"</code> sceglie il secondo valore se il primo è null.</p>
+<p>Per dividere il programma in più file, scrivi in cima <code>import "modelli.lion";</code>.</p>
+
+<h2 id="errori">Eccezioni</h2>
+<pre class="prog"><span class="k">class</span> <span class="t">SaldoBasso</span> <span class="k">extends</span> <span class="t">Exception</span> {
+  <span class="t">SaldoBasso</span>(<span class="t">double</span> manca) { <span class="k">super</span>(<span class="s">"Mancano <span class="u">${manca.format()}</span> €"</span>); }
+}
+
+<span class="k">void</span> paga(<span class="t">double</span> saldo, <span class="t">double</span> prezzo) {
+  <span class="k">if</span> (prezzo &gt; saldo) <span class="k">throw</span> <span class="k">new</span> <span class="t">SaldoBasso</span>(prezzo - saldo);
+  print(<span class="s">"Pagato"</span>);
+}
+
+<span class="k">void</span> main() {
+  <span class="k">try</span> {
+    paga(<span class="n">10</span>, <span class="n">25</span>);
+  } <span class="k">catch</span> (<span class="t">SaldoBasso</span> e) {
+    print(e.message);
+  } <span class="k">catch</span> (<span class="t">Exception</span> e) {
+    print(<span class="s">"Altro problema: <span class="u">${e.message}</span>"</span>);
+  } <span class="k">finally</span> {
+    print(<span class="s">"Operazione conclusa"</span>);
+  }
+}</pre>
+<p>Un'eccezione che nessuno raccoglie ferma il programma e mostra il file e la riga. Le più comuni: <code>NullError</code>, <code>IndexError</code>, <code>KeyError</code>, <code>ArithmeticError</code>, <code>FormatError</code>, <code>FileError</code>, <code>HttpError</code>.</p>
+
+<h2 id="insieme">Più cose insieme</h2>
+<p>In LION non si scrive <code>async</code> né <code>await</code>. Una chiamata di rete o <code>sleep</code> aspetta il risultato, mentre il resto del programma continua.</p>
+<pre class="frag"><span class="k">spawn</span> { sleep(<span class="n">500</span>); print(<span class="s">"dopo"</span>); }       <span class="c">// parte per conto suo</span>
+print(<span class="s">"prima"</span>);
+
+<span class="c">// tre lavori insieme, poi tutti i risultati</span>
+<span class="k">var</span> r = parallel([() -&gt; <span class="n">1</span> + <span class="n">1</span>, () -&gt; <span class="n">2</span> * <span class="n">2</span>, () -&gt; <span class="n">9</span>]);
+print(r);</pre>
+<p>Gira una sola parte alla volta e si cambia solo quando una aspetta. Per questo non servono blocchi sulle variabili condivise.</p>
+
+<h2 id="service">Backend: i service</h2>
+<p>Un <code>service</code> è un pezzo di server. I metodi con <code>@Get</code>, <code>@Post</code>, <code>@Put</code> o <code>@Delete</code> rispondono alle richieste web. Gli altri restano interni.</p>
+<pre class="prog"><span class="k">import</span> lion.<span class="k">service</span>;
+
+<span class="k">class</span> <span class="t">Nota</span> { <span class="t">int</span> id; <span class="t">string</span> testo; }
+
+<span class="k">service</span> <span class="t">Note</span> {
+  <span class="k">private</span> <span class="t">List</span>&lt;<span class="t">Nota</span>&gt; note = [];
+
+  <span class="a">@Get</span>(<span class="s">"/"</span>)
+  <span class="t">List</span>&lt;<span class="t">Nota</span>&gt; tutte() { <span class="k">return</span> note; }
+
+  <span class="a">@Get</span>(<span class="s">"/:id"</span>)
+  <span class="t">Nota</span> una(<span class="t">int</span> id) {
+    <span class="k">var</span> n = note.find(x -&gt; x.id == id);
+    <span class="k">if</span> (n == <span class="k">null</span>) <span class="k">throw</span> <span class="k">new</span> <span class="t">HttpError</span>(<span class="n">404</span>, <span class="s">"Nota non trovata"</span>);
+    <span class="k">return</span> n;
+  }
+
+  <span class="a">@Post</span>(<span class="s">"/"</span>)
+  <span class="t">Nota</span> crea(<span class="t">string</span> testo) {
+    <span class="k">var</span> n = <span class="k">new</span> <span class="t">Nota</span>();
+    n.id = note.size() + <span class="n">1</span>;
+    n.testo = testo;
+    note.add(n);
+    <span class="k">return</span> n;
+  }
+}
+
+<span class="k">void</span> main() { <span class="t">Server</span>.start(<span class="n">8080</span>); }</pre>
+<p>L'indirizzo è <code>/api/</code> più il nome del service in minuscolo: qui <code>http://localhost:8080/api/note</code>. LION trasforma oggetti e liste in JSON e controlla da solo i dati in arrivo. Se manca un parametro o il tipo è sbagliato, chi chiama riceve un errore 400 che spiega il motivo.</p>
+<table>
+<tr><th>Dove si trova il parametro</th><th>Esempio</th></tr>
+<tr><td>Nel percorso</td><td><code>@Get("/:id") Nota una(int id)</code> → <code>/api/note/3</code></td></tr>
+<tr><td>Dopo il <code>?</code>, con Get e Delete</td><td><code>@Get("/cerca") ... cerca(string testo)</code> → <code>/api/note/cerca?testo=pane</code></td></tr>
+<tr><td>Nel corpo JSON, con Post e Put</td><td><code>crea(string testo)</code> → <code>{"testo": "pane"}</code></td></tr>
+<tr><td>Un solo oggetto o lista nel corpo</td><td><code>crea(Nota n)</code> → l'oggetto intero</td></tr>
+</table>
+<p>I campi <code>private</code> non vengono mai inviati. L'intestazione di una richiesta si legge con <code>Request.header("Authorization")</code>.</p>
+
+<h2 id="ui">Frontend: le pagine</h2>
+<p>Una pagina è una classe che estende <code>View</code> e ha <code>@Page</code>. Il metodo <code>render</code> descrive che cosa si vede. Quando un campo cambia, LION aggiorna la pagina da solo.</p>
+<pre class="prog"><span class="k">import</span> lion.ui;
+<span class="k">import</span> lion.<span class="k">service</span>;
+
+<span class="k">service</span> <span class="t">Contatore</span> {
+  <span class="k">private</span> <span class="t">int</span> totale = <span class="n">0</span>;
+  <span class="a">@Get</span>(<span class="s">"/"</span>) <span class="t">int</span> leggi() { <span class="k">return</span> totale; }
+  <span class="a">@Post</span>(<span class="s">"/"</span>) <span class="t">int</span> aumenta(<span class="t">int</span> di) { totale += di; <span class="k">return</span> totale; }
+}
+
+<span class="a">@Page</span>(<span class="s">"/"</span>, <span class="s">"Contatore"</span>)
+<span class="k">class</span> <span class="t">Home</span> <span class="k">extends</span> <span class="t">View</span> {
+  <span class="t">int</span> totale = <span class="n">0</span>;
+
+  <span class="k">override</span> <span class="k">void</span> start() { totale = <span class="t">Contatore</span>.leggi(); }   <span class="c">// all'apertura</span>
+
+  <span class="k">override</span> <span class="t">Element</span> render() {
+    <span class="k">return</span> <span class="t">Page</span>(<span class="s">"Contatore"</span>, [
+      <span class="t">Text</span>(<span class="s">"Valore: <span class="u">${totale}</span>"</span>).size(<span class="n">24</span>).bold(),
+      <span class="t">Row</span>([
+        <span class="t">Button</span>(<span class="s">"+1"</span>, () -&gt; { totale = <span class="t">Contatore</span>.aumenta(<span class="n">1</span>); }),
+        <span class="t">Button</span>(<span class="s">"+10"</span>, () -&gt; { totale = <span class="t">Contatore</span>.aumenta(<span class="n">10</span>); }).kind(<span class="s">"outline"</span>)
+      ])
+    ]);
+  }
+}
+
+<span class="k">void</span> main() { <span class="t">Server</span>.start(<span class="n">8080</span>); }</pre>
+<p>La pagina chiama il service come una classe qualunque. È LION a fare la richiesta web, ad aspettare la risposta e a ricostruire gli oggetti. Il codice dei service resta sul server e non arriva mai nel browser di chi visita.</p>
+<h3>Componenti</h3>
+<table>
+<tr><th>Gruppo</th><th>Che cosa c'è</th></tr>
+<tr><td>Disposizione</td><td><code>Page</code> <code>Column</code> <code>Row</code> <code>Grid(colonne, [...])</code> <code>Card</code> <code>Space</code> <code>Divider</code></td></tr>
+<tr><td>Testi e immagini</td><td><code>Title</code> <code>Subtitle</code> <code>Text</code> <code>Small</code> <code>Code</code> <code>Badge</code> <code>Alert</code> <code>Image</code> <code>Link</code></td></tr>
+<tr><td>Comandi</td><td><code>Button</code> <code>Input</code> <code>Password</code> <code>NumberInput</code> <code>DateInput</code> <code>TextArea</code> <code>Checkbox</code> <code>Select</code> <code>Slider</code></td></tr>
+<tr><td>Dati</td><td><code>Table</code> <code>Items</code> <code>Progress</code> <code>Spinner</code> <code>BarChart</code> <code>LineChart</code> <code>PieChart</code></td></tr>
+<tr><td>Navigazione</td><td><code>NavBar</code> <code>Tabs</code> <code>Dialog</code></td></tr>
+<tr><td>Disegno e giochi</td><td><code>Canvas(larghezza, altezza, pen -> ...)</code> con <code>every(ms, ...)</code></td></tr>
+</table>
+<p>L'aspetto si cambia in catena: <code>.color("gold")</code> <code>.background(...)</code> <code>.size(20)</code> <code>.bold()</code> <code>.padding(12)</code> <code>.width(300)</code> <code>.round(8)</code> <code>.center()</code> <code>.show(condizione)</code>. Con <code>.style("nome-css", "valore")</code> si usa qualsiasi proprietà CSS.</p>
+<h3>Moduli e più pagine</h3>
+<pre class="prog"><span class="k">import</span> lion.ui;
+<span class="k">import</span> lion.<span class="k">service</span>;
+
+<span class="t">Element</span> menu() -&gt; <span class="t">NavBar</span>(<span class="s">"Il mio sito"</span>, {<span class="s">"Home"</span>: <span class="s">"/"</span>, <span class="s">"Scheda"</span>: <span class="s">"/scheda/7"</span>});
+
+<span class="a">@Page</span>(<span class="s">"/"</span>, <span class="s">"Home"</span>)
+<span class="k">class</span> <span class="t">Home</span> <span class="k">extends</span> <span class="t">View</span> {
+  <span class="t">string</span> nome = <span class="s">""</span>;
+  <span class="t">bool</span> aperto = <span class="k">false</span>;
+  <span class="k">override</span> <span class="t">Element</span> render() {
+    <span class="k">return</span> <span class="t">Column</span>([
+      menu(),
+      <span class="t">Page</span>(<span class="s">"Benvenuto"</span>, [
+        <span class="t">Input</span>(<span class="s">"Come ti chiami?"</span>, nome, v -&gt; { nome = v; }).onEnter(() -&gt; { aperto = <span class="k">true</span>; }),
+        <span class="t">Button</span>(<span class="s">"Saluta"</span>, () -&gt; { aperto = <span class="k">true</span>; }),
+        aperto ? <span class="t">Dialog</span>(<span class="s">"Ciao!"</span>, [<span class="t">Text</span>(<span class="s">"Piacere, <span class="u">${nome}</span>"</span>)], () -&gt; { aperto = <span class="k">false</span>; }) : <span class="k">null</span>
+      ])
+    ]);
+  }
+}
+
+<span class="a">@Page</span>(<span class="s">"/scheda/:id"</span>, <span class="s">"Scheda"</span>)
+<span class="k">class</span> <span class="t">Scheda</span> <span class="k">extends</span> <span class="t">View</span> {
+  <span class="k">override</span> <span class="t">Element</span> render() {
+    <span class="k">return</span> <span class="t">Column</span>([menu(), <span class="t">Page</span>(<span class="s">"Scheda <span class="u">${Nav.param("id")}</span>"</span>, [
+      <span class="t">Button</span>(<span class="s">"Torna alla Home"</span>, () -&gt; <span class="t">Nav</span>.go(<span class="s">"/"</span>))
+    ])]);
+  }
+}
+
+<span class="k">void</span> main() {
+  <span class="t">Server</span>.start(<span class="n">8080</span>);
+}</pre>
+<p>I colori di fondo si cambiano in <code>start()</code> con <code>Browser.theme("light")</code>, <code>"blue"</code> oppure <code>"dark"</code>. <code>Browser.color("#3a8dd4")</code> cambia il colore principale.</p>
+<p class="nota">Una parte della pagina con dati propri può essere un'altra <code>View</code>. Tienila in un campo, per esempio <code>Carrello carrello = new Carrello();</code>, e non crearla dentro <code>render</code>: altrimenti riparte da zero a ogni aggiornamento.</p>
+
+<h2 id="micro">Microservizi</h2>
+<p>Con <code>Server.start(8080)</code> tutto gira in un solo processo. Cambia quella riga in <code>Cluster.start(8080)</code> e ogni <code>service</code> parte nel suo processo. Il resto del codice non cambia.</p>
+<pre class="prog"><span class="k">import</span> lion.<span class="k">service</span>;
+
+<span class="k">class</span> <span class="t">Ordine</span> { <span class="t">int</span> id; <span class="t">double</span> totale; }
+
+<span class="a">@Port</span>(<span class="n">9001</span>)
+<span class="k">service</span> <span class="t">Ordini</span> {
+  <span class="k">private</span> <span class="t">int</span> ultimo = <span class="n">0</span>;
+  <span class="a">@Post</span>(<span class="s">"/"</span>)
+  <span class="t">Ordine</span> crea(<span class="t">double</span> totale) {
+    <span class="k">var</span> o = <span class="k">new</span> <span class="t">Ordine</span>();
+    ultimo++;
+    o.id = ultimo;
+    o.totale = totale;
+    <span class="t">Events</span>.publish(<span class="s">"ordine.creato"</span>, o);   <span class="c">// lo annuncia a tutti</span>
+    <span class="k">return</span> o;
+  }
+}
+
+<span class="k">service</span> <span class="t">Statistiche</span> {
+  <span class="k">private</span> <span class="t">double</span> incasso = <span class="n">0</span>;
+  <span class="a">@On</span>(<span class="s">"ordine.creato"</span>) <span class="k">void</span> nuovo(<span class="t">Ordine</span> o) { incasso += o.totale; }
+  <span class="a">@Get</span>(<span class="s">"/"</span>) <span class="t">double</span> totale() { <span class="k">return</span> incasso; }
+}
+
+<span class="k">void</span> main() { <span class="t">Cluster</span>.start(<span class="n">8080</span>); }</pre>
+<ul>
+<li><b>Un solo indirizzo.</b> La porta 8080 riceve tutto e passa ogni richiesta al service giusto. Con <code>@Port</code> scegli tu la porta di un service, altrimenti la sceglie LION.</li>
+<li><b>Chiamate tra service.</b> <code>Catalogo.cerca(3)</code> funziona anche se Catalogo è in un altro processo. Le letture vengono ritentate se il service è occupato.</li>
+<li><b>Riavvio automatico.</b> Se un service si ferma, LION lo riavvia e gli altri continuano. I dati tenuti solo in memoria si perdono: salva quelli importanti.</li>
+<li><b>Controllo.</b> <code>http://localhost:8080/health</code> mostra lo stato di ogni service.</li>
+<li><b>Aiuti.</b> <code>retry(3, () -> ...)</code> ripete un'operazione che può fallire e <code>new Cache&lt;string>(60000)</code> ricorda un risultato per un minuto.</li>
+</ul>
+
+<h2 id="dati">Salvare i dati</h2>
+<p><code>Store</code> salva oggetti e liste in un file JSON dentro la cartella <code>dati</code> del progetto. <code>Db</code> usa un database SQLite. Si usano solo sul server.</p>
+<pre class="prog"><span class="k">import</span> lion.<span class="k">service</span>;
+<span class="k">import</span> lion.db;
+
+<span class="k">class</span> <span class="t">Cliente</span> { <span class="t">int</span> id; <span class="t">string</span> nome; }
+
+<span class="k">service</span> <span class="t">Clienti</span> {
+  <span class="k">private</span> <span class="t">List</span>&lt;<span class="t">Cliente</span>&gt; lista = <span class="t">Store</span>.loadList(<span class="s">"clienti"</span>, <span class="t">Cliente</span>);
+  <span class="a">@Get</span>(<span class="s">"/"</span>) <span class="t">List</span>&lt;<span class="t">Cliente</span>&gt; tutti() { <span class="k">return</span> lista; }
+  <span class="a">@Post</span>(<span class="s">"/"</span>) <span class="k">void</span> aggiungi(<span class="t">Cliente</span> c) { lista.add(c); <span class="t">Store</span>.save(<span class="s">"clienti"</span>, lista); }
+}
+
+<span class="k">void</span> main() {
+  <span class="t">Db</span>.open(<span class="s">"negozio.db"</span>);
+  <span class="t">Db</span>.execute(<span class="s">"CREATE TABLE IF NOT EXISTS clienti (id INTEGER PRIMARY KEY, nome TEXT)"</span>);
+  <span class="t">int</span> id = <span class="t">Db</span>.execute(<span class="s">"INSERT INTO clienti (nome) VALUES (?)"</span>, [<span class="s">"Anna"</span>]);
+  <span class="t">List</span>&lt;<span class="t">Cliente</span>&gt; c = <span class="t">Db</span>.queryAs(<span class="s">"SELECT * FROM clienti WHERE id = ?"</span>, [id], <span class="t">Cliente</span>);
+  print(c[<span class="n">0</span>].nome);
+}</pre>
+<p class="nota">Nelle query metti sempre i valori al posto dei <code>?</code>. Se li incolli nel testo della query, qualcuno può scrivere un nome che cancella i dati. Le password si salvano con <code>Crypto.hashPassword(p)</code> e si controllano con <code>Crypto.checkPassword(p, hash)</code>.</p>
+
+<h2 id="libreria">Libreria in breve</h2>
+<table>
+<tr><th>Modulo</th><th>Funzioni principali</th></tr>
+<tr><td><code>string</code></td><td>length upper lower trim contains startsWith endsWith indexOf sub replace split padLeft toInt toDouble isNumber chars matches capitalize</td></tr>
+<tr><td><code>List</code></td><td>size add insert removeAt remove contains first last pop slice join sorted reversed map filter reduce find any all count sum sort sortBy groupBy maxBy minBy removeIf forEach</td></tr>
+<tr><td><code>Map</code></td><td>size get getOr put has remove keys values forEach map</td></tr>
+<tr><td><code>Math</code></td><td>sqrt pow abs min max floor ceil round roundTo sin cos PI; per gli interi iabs imin imax</td></tr>
+<tr><td><code>Random</code></td><td>next range chance id</td></tr>
+<tr><td><code>Time</code></td><td>now date clock iso parse year month day weekday hour minute</td></tr>
+<tr><td><code>Json</code></td><td>stringify read <code>parse(testo, Classe)</code> <code>parseList(testo, Classe)</code></td></tr>
+<tr><td><code>Http</code></td><td>get getText post request, per usare servizi di altri</td></tr>
+<tr><td><code>Files</code></td><td>read write append exists delete list mkdir (solo server)</td></tr>
+<tr><td><code>Console</code>, <code>System</code></td><td>read write; env args exit</td></tr>
+<tr><td><code>Nav</code>, <code>Browser</code></td><td>go back param path; toast save load theme color key download (solo pagine)</td></tr>
+</table>
+<p>Scrivendo il nome di un modulo e un punto, l'editor mostra tutte le funzioni con i loro parametri.</p>
+
+<h2 id="comandi">Riga di comando</h2>
+<p>Dalla cartella di LION, oppure da qualsiasi cartella se la aggiungi al <code>PATH</code> di Windows:</p>
+<table>
+<tr><th>Comando</th><th>Che cosa fa</th></tr>
+<tr><td><code>lion new Negozio microservizi</code></td><td>Crea un progetto da un esempio</td></tr>
+<tr><td><code>lion check main.lion</code></td><td>Controlla gli errori senza eseguire</td></tr>
+<tr><td><code>lion build main.lion</code></td><td>Compila in <code>build/main.lionc</code></td></tr>
+<tr><td><code>lion run main.lion</code></td><td>Compila ed esegue</td></tr>
+<tr><td><code>lion run build/main.lionc</code></td><td>Esegue un programma già compilato</td></tr>
+<tr><td><code>lion dis main.lion</code></td><td>Mostra il bytecode</td></tr>
+<tr><td><code>lion ide</code></td><td>Apre l'ambiente di sviluppo</td></tr>
+</table>
+
+<h2 id="pubblicare">Mettere online</h2>
+<ol>
+<li>Compila con <code>lion build main.lion</code>.</li>
+<li>Copia sul server la cartella di LION e il file <code>.lionc</code>. Il sorgente non serve. Su Linux serve Node.js 22.13 o successivo e il comando è <code>node node/lion.js run main.lionc</code>.</li>
+<li>LION risponde solo allo stesso computer. Mettigli davanti un server web con HTTPS, per esempio Nginx o Caddy, che inoltri le richieste alla porta 8080. Per aprirlo direttamente alla rete locale scrivi <code>Server.host("0.0.0.0");</code> prima di <code>Server.start</code>.</li>
+</ol>
+<p class="nota">Serve un server su cui si possono avviare programmi, come un VPS. Gli spazi web con solo PHP non bastano. LION non aggiunge un accesso con password ai service: se i dati sono riservati, controlla tu chi chiama.</p>
+
+<h2 id="problemi">Se qualcosa non va</h2>
+<table>
+<tr><th>Messaggio</th><th>Che cosa fare</th></tr>
+<tr><td>La porta 8080 è già occupata</td><td>Ferma l'altro programma, o usa un altro numero in <code>Server.start(8090)</code></td></tr>
+<tr><td>Per usare 'Button' aggiungi in cima al file...</td><td>Aggiungi l'<code>import</code> indicato</td></tr>
+<tr><td>Files.read funziona solo sul server</td><td>Sposta quella chiamata in un metodo di un <code>service</code> e chiamalo dalla pagina</td></tr>
+<tr><td>'x' può finire senza return</td><td>Aggiungi <code>return</code> anche nei casi che mancano</td></tr>
+<tr><td>La pagina non cambia</td><td>Cambia un campo della <code>View</code>, non una variabile creata dentro <code>render</code></td></tr>
+<tr><td>L'IDE non si apre</td><td>Copia nel browser l'indirizzo scritto nella finestra nera</td></tr>
+</table>
+<p>LION 1.0 esegue il bytecode istruzione per istruzione. Va bene per siti, servizi, strumenti e piccoli giochi. Per calcoli molto pesanti Java e C# sono più veloci.</p>
+<p>© Roberto Di Flumeri</p>
+</main></div></body></html>

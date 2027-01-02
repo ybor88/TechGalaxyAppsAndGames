@@ -1,0 +1,57 @@
+// Negozio a microservizi: gateway, tre service e una pagina che li usa tutti.
+import lion.ui;
+import lion.service;
+import "modelli.lion";
+import "servizi.lion";
+
+@Page("/", "Negozio LION")
+class Negozio extends View {
+  List<Prodotto> prodotti = [];
+  List<Ordine> ordini = [];
+  List<Avviso> avvisi = [];
+  bool pronto = false;
+
+  override void start() {
+    carica();
+    pronto = true;
+    every(3000, () -> { avvisi = Avvisi.tutti(); });
+  }
+
+  void carica() {
+    prodotti = Catalogo.tutti();
+    ordini = Ordini.tutti();
+    avvisi = Avvisi.tutti();
+  }
+
+  void compra(Prodotto p) {
+    try {
+      var o = Ordini.crea(p.id, 1);
+      Browser.toast("Ordine ${o.id} confermato: ${o.totale.format()} €");
+    } catch (HttpError e) {
+      Browser.toast(e.message);
+    }
+    sleep(150);
+    carica();
+  }
+
+  override Element render() {
+    if (!pronto) return Page("Negozio LION", [Spinner("Contatto i microservizi...")]);
+    return Page("Negozio LION", [
+      Grid(3, prodotti.map(p -> Card([
+        Subtitle(p.nome),
+        Text("${p.prezzo.format()} €").bold().color("var(--oro)"),
+        Small("${p.scorte} disponibili"),
+        Button("Compra", () -> compra(p)).disabled(p.scorte == 0)
+      ]))),
+      Subtitle("Ordini"),
+      Table(["N.", "Prodotto", "Quantità", "Totale"], ordini.map(o -> [o.id, o.nome, o.quantita, "${o.totale.format()} €"])),
+      Subtitle("Avvisi in tempo reale"),
+      avvisi.isEmpty() ? Small("Ancora nessun avviso") : Items(avvisi.map(a -> "${a.ora}  ${a.testo}"))
+    ]);
+  }
+}
+
+void main() {
+  // un processo per ogni service e il gateway sulla porta 8080
+  Cluster.start(8080);
+}

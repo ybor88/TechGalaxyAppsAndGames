@@ -1,0 +1,2 @@
+{ "name": "lion", "version": "1.0.0", "description": "LION - Code like a king", "type": "module", "author": "Roberto Di Flumeri", "private": true,
+  "scripts": { "test": "node test/prova.js" } }

@@ -1,0 +1,11 @@
+// LION – libreria lion.db: Store (archivi JSON) e Db (SQLite). © Roberto Di Flumeri
+// Archivio pronto all'uso: una lista di oggetti salvata su disco, con un campo id assegnato da solo.
+class Repository<T> {
+  private string nome; private List<T> dati; private (T) -> int leggiId; private (T, int) -> void scriviId;
+  Repository(string name, Class<T> type, (T) -> int getId, (T, int) -> void setId) { nome = name; leggiId = getId; scriviId = setId; dati = Store.loadList(name, type); }
+  List<T> all() { return dati; }
+  T find(int id) { return dati.find(x -> leggiId(x) == id); }
+  T add(T x) { int m = 0; for (var d in dati) m = Math.imax(m, leggiId(d)); scriviId(x, m + 1); dati.add(x); save(); return x; }
+  bool delete(int id) { bool tolto = dati.removeIf(x -> leggiId(x) == id) > 0; if (tolto) save(); return tolto; }
+  void save() { Store.save(nome, dati); }
+}

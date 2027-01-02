@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="it" data-modo="online">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LION – Code like a king</title>
+<meta name="description" content="LION: linguaggio di programmazione per backend e frontend, con compilatore, macchina virtuale e ambiente di sviluppo.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0c0a">
+<link rel="icon" href="src/icona.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="ide/ide.css">
+</head>
+<body data-vista="codice">
+<header>
+  <img src="src/icona.png" alt="" width="34" height="34"><b class="marca">LION</b>
+  <button id="bProgetti" class="secondo" aria-haspopup="dialog"><span id="nomeProgetto">Progetti</span> <span aria-hidden="true">▾</span></button>
+  <span class="spazio"></span>
+  <button id="bEsegui" title="Esegui (F5)">▶ Esegui</button>
+  <button id="bFerma" class="secondo" hidden title="Ferma (Maiusc+F5)">■ Ferma</button>
+  <button id="bByte" class="secondo largo" title="Mostra le istruzioni della macchina virtuale">Bytecode</button>
+  <button id="bScarica" class="secondo largo">Scarica</button>
+  <a id="manuale" class="secondo bottone" href="manuale/index.html" target="_blank" rel="noopener">Manuale</a>
+</header>
+<nav class="viste" aria-label="Viste"><button data-v="file">File</button><button data-v="codice">Codice</button><button data-v="console">Console</button><button data-v="pagina">Pagina</button></nav>
+<main>
+  <aside id="file"><div class="testata"><h2>File</h2><button id="bNuovoFile" class="icona" title="Nuovo file" aria-label="Nuovo file">+</button></div><ul id="elenco"></ul><div id="infoModo"></div></aside>
+  <section id="codice" aria-label="Codice">
+    <div id="editor"></div>
+    <div id="stato" role="status"><span id="esito">Pronto</span><span id="dove">Riga 1, colonna 1</span></div>
+  </section>
+  <section id="console" aria-label="Console">
+    <div class="testata"><h2>Console</h2><button id="bPulisci" class="link">Pulisci</button></div>
+    <div id="uscita" tabindex="0"></div>
+    <form id="ingresso"><label for="riga" aria-label="Testo per il programma">›</label><input id="riga" autocomplete="off" placeholder="Scrivi qui quando il programma chiede qualcosa"><button class="secondo">Invia</button></form>
+  </section>
+  <section id="pagina" aria-label="Pagina del programma"><div class="testata"><h2>Pagina</h2><span id="url"></span><button id="bRicarica" class="link">Ricarica</button><button id="bApri" class="link">Apri nel browser</button></div><div id="cornice"><p>Esegui un programma con una pagina, per esempio «Lista delle attività», e la vedrai qui.</p></div></section>
+</main>
+<footer>© Roberto Di Flumeri · LION 1.0</footer>
+<dialog id="finestra"></dialog>
+<script type="module" src="ide/ide.js"></script>
+</body>
+</html>

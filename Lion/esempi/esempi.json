@@ -1,0 +1,9 @@
+[
+ {"id":"ciao","nome":"Ciao, LION!","info":"Le basi: variabili, liste, classi e funzioni","file":["main.lion"],"tipo":"console"},
+ {"id":"indovina","nome":"Indovina il numero","info":"Un gioco da tastiera con input ed eccezioni","file":["main.lion"],"tipo":"console"},
+ {"id":"attivita","nome":"Lista delle attività","info":"Backend e pagina web nello stesso file","file":["main.lion"],"tipo":"web"},
+ {"id":"microservizi","nome":"Negozio a microservizi","info":"Tre service, eventi e un cruscotto","file":["main.lion","modelli.lion","servizi.lion"],"tipo":"web"},
+ {"id":"grafici","nome":"Cruscotto spese","info":"Moduli, tabelle e grafici","file":["main.lion"],"tipo":"web"},
+ {"id":"gioco","nome":"Il salto del leone","info":"Un gioco disegnato con Canvas","file":["main.lion"],"tipo":"web"},
+ {"id":"rubrica","nome":"Rubrica con database","info":"SQLite e query, solo sul computer","file":["main.lion"],"tipo":"web","soloPc":true}
+]

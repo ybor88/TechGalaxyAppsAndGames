@@ -133,6 +133,13 @@ class GameActivity : ComponentActivity() {
         @JavascriptInterface
         fun pronta() = Unit
 
+        /** La carriera arrivata da un backup, da rimettere nella memoria della pagina; vuoto se non ce n'è. */
+        @JavascriptInterface
+        fun importata(): String = ArchivioCarriera.fileImportato(this@GameActivity).takeIf { it.exists() }?.readText().orEmpty()
+
+        @JavascriptInterface
+        fun importataOk() { ArchivioCarriera.fileImportato(this@GameActivity).delete() }
+
         /** Apre la pagina della squadra nel lettore: accessi e controlli del sito li fa l'utente. */
         @JavascriptInterface
         fun apri(url: String, sport: String) = runOnUiThread {

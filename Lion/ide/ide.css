@@ -1,0 +1,42 @@
+/* LION IDE. © Roberto Di Flumeri */
+:root{--nero:#0d0c0a;--p1:#14120e;--p2:#1d1a14;--filo:#373021;--oro:#e0ae45;--oro2:#8a6a25;--testo:#f2ecdf;--tenue:#aba189;--err:#ff8a75;--ok:#86d49d;--mono:"Cascadia Code",Consolas,ui-monospace,"DejaVu Sans Mono",monospace;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;margin:0}body{background:var(--nero);color:var(--testo);font:15px/1.45 "Segoe UI",system-ui,Roboto,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+header{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--filo);background:var(--p1)}header img{border-radius:8px}
+.marca{font-size:19px;letter-spacing:.14em;color:var(--oro);margin-right:8px}.spazio{flex:1}
+button,.bottone{font:inherit;font-weight:600;color:#191305;background:var(--oro);border:1px solid var(--oro);border-radius:8px;padding:7px 15px;min-height:38px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button:hover,.bottone:hover{filter:brightness(1.12)}.secondo{background:transparent;color:var(--testo);border-color:var(--filo);font-weight:500}button:disabled{opacity:.45;cursor:default}
+.link{background:none;border:0;color:var(--oro);padding:4px 8px;min-height:30px;font-weight:500}.icona{background:none;border:0;color:var(--oro);font-size:20px;padding:0 10px;min-height:30px}
+:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+#nomeProgetto{max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.viste{display:none}
+main{flex:1;display:grid;min-height:0;grid-template:minmax(0,1fr) minmax(130px,32%)/200px minmax(0,1fr) minmax(0,42%);grid-template-areas:"file codice pagina" "file console pagina"}
+main>*{min-width:0;min-height:0;display:flex;flex-direction:column}
+#file{grid-area:file;border-right:1px solid var(--filo);background:var(--p1)}#codice{grid-area:codice}#console{grid-area:console;border-top:1px solid var(--filo);background:var(--p1)}#pagina{grid-area:pagina;border-left:1px solid var(--filo)}
+body.soloConsole main{grid-template-columns:200px minmax(0,1fr) 0}body.soloConsole #pagina{display:none}
+.testata{display:flex;align-items:center;gap:6px;padding:6px 8px 6px 14px;min-height:40px;flex:none}.testata h2{font-size:14px;margin:0;font-weight:600;color:var(--tenue);margin-right:auto}#url{font:13px var(--mono);color:var(--tenue);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#elenco{list-style:none;margin:0;padding:0 6px;overflow:auto;flex:1}#elenco li{display:flex}#elenco button{background:none;border:0;color:var(--testo);font-weight:400;text-align:left}#elenco .f{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;justify-content:flex-start;padding:6px 8px}#elenco [aria-current=true]{background:var(--p2);border-radius:6px}#elenco [aria-current=true] .f{color:var(--oro)}#elenco .m{padding:0 8px;color:var(--tenue)}#elenco .ko:after{content:"●";color:var(--err);margin-left:auto;font-size:11px}
+#infoModo{padding:12px 14px;font-size:13px;color:var(--tenue);border-top:1px solid var(--filo)}#infoModo a{color:var(--oro)}
+#editor{flex:1;min-height:0;position:relative;overflow:auto;background:var(--nero);font:15px/23px var(--mono);tab-size:2}
+.ed{position:relative;min-height:100%;min-width:max-content;display:flex}.nr{position:sticky;left:0;z-index:3;background:var(--nero);color:#6d6450;text-align:right;padding:10px 12px 60px 14px;user-select:none;white-space:pre;min-width:54px}.nr .e{color:var(--err);font-weight:700}
+.area{position:relative;flex:1;min-width:0}.area pre,.area textarea{margin:0;padding:10px 40px 60px 6px;font:inherit;white-space:pre;tab-size:2;letter-spacing:0;font-variant-ligatures:none}.area pre{pointer-events:none;min-height:100%}.area textarea{position:absolute;inset:0;width:100%;height:100%;border:0;resize:none;background:transparent;color:transparent;caret-color:var(--oro);outline:0;overflow:hidden;z-index:2}.area textarea::selection{background:#7a5c2088}
+.k{color:#e0ae45}.t{color:#7fc8d8}.s{color:#a8cf8e}.n{color:#e8a07c}.c{color:#857b66;font-style:italic}.a{color:#cf9be0}.u{color:#f0dca8}.er{text-decoration:underline wavy var(--err);text-underline-offset:4px;text-decoration-skip-ink:none}
+#stato{display:flex;justify-content:space-between;gap:16px;padding:5px 14px;border-top:1px solid var(--filo);font-size:13px;color:var(--tenue);background:var(--p1);flex:none}#esito{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:default}#esito.ko{color:var(--err);cursor:pointer}#esito.ok{color:var(--ok)}#dove{white-space:nowrap}
+.sugg{position:absolute;z-index:9;background:var(--p2);border:1px solid var(--oro2);border-radius:8px;max-height:230px;width:min(460px,86vw);overflow:auto;padding:4px;box-shadow:0 8px 24px #000a;font-size:14px;line-height:1.4}.sugg div{display:flex;gap:14px;padding:4px 8px;border-radius:5px;cursor:pointer}.sugg [aria-selected=true]{background:#4a3a16}.sugg small{color:var(--tenue);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:auto}
+#uscita{flex:1;overflow:auto;padding:2px 14px 10px;font:14px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}#uscita .err{color:var(--err)}#uscita .inf{color:var(--tenue)}#uscita .ing{color:var(--oro)}#uscita .vai{cursor:pointer;text-decoration:underline dotted}
+#ingresso{display:flex;gap:8px;align-items:center;padding:6px 10px;border-top:1px solid var(--filo);flex:none}#ingresso label{color:var(--oro);font-weight:700}#ingresso input{flex:1;min-width:0;font:14px var(--mono);background:var(--nero);color:var(--testo);border:1px solid var(--filo);border-radius:7px;padding:7px 10px}#ingresso.attesa input{border-color:var(--oro)}#ingresso::placeholder{color:var(--tenue)}
+#cornice{flex:1;min-height:0;display:grid;background:var(--nero)}#cornice iframe{border:0;width:100%;height:100%}#cornice p{color:var(--tenue);place-self:center;max-width:34ch;text-align:center;padding:20px}
+footer{font-size:12.5px;color:var(--tenue);padding:4px 14px;border-top:1px solid var(--filo);background:var(--p1)}
+dialog{background:var(--p1);color:var(--testo);border:1px solid var(--oro2);border-radius:14px;padding:22px;width:min(760px,94vw);max-height:88dvh;overflow:auto}dialog::backdrop{background:#000b}dialog h2{margin:0 0 4px;font-size:22px}dialog h3{margin:20px 0 8px;font-size:16px}dialog p{color:var(--tenue);margin:0 0 14px}dialog .righe{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end;margin-top:16px}
+dialog input{font:inherit;width:100%;background:var(--nero);color:var(--testo);border:1px solid var(--filo);border-radius:8px;padding:9px 12px;margin-top:5px}dialog pre{font:13px/1.5 var(--mono);background:var(--nero);padding:14px;border-radius:8px;overflow:auto;max-height:58dvh;margin:0}
+.modelli{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.modelli button{display:block;text-align:left;white-space:normal;background:var(--p2);border-color:var(--filo);color:var(--testo);padding:10px 12px;font-weight:400}.modelli button b{display:block;color:var(--oro)}.modelli small{color:var(--tenue)}
+.miei{list-style:none;margin:0;padding:0}.miei li{display:flex;gap:6px;border-top:1px solid var(--filo)}.miei .secondo{flex:1;border:0;justify-content:flex-start}.miei .link{color:var(--tenue)}.accoglie{display:flex;gap:16px;align-items:center;margin-bottom:10px}.accoglie img{width:84px;height:84px;border-radius:14px}
+@media(max-width:1000px){.largo{display:none}main{grid-template-columns:160px minmax(0,1fr) minmax(0,42%)}}
+@media(max-width:760px){
+ header{padding:6px 10px;gap:7px}.marca{display:none}header button,.bottone{padding:6px 11px}#nomeProgetto{max-width:24vw}
+ .viste{display:grid;grid-template-columns:repeat(4,1fr);background:var(--p1);border-bottom:1px solid var(--filo)}.viste button{background:none;border:0;border-radius:0;color:var(--tenue);justify-content:center;min-height:42px;font-weight:500;padding:0}
+ main,body.soloConsole main{display:block}main>*{display:none;height:100%;border:0!important}body[data-vista=file] #file,body[data-vista=codice] #codice,body[data-vista=console] #console,body[data-vista=pagina] #pagina{display:flex!important}
+ body[data-vista=file] [data-v=file],body[data-vista=codice] [data-v=codice],body[data-vista=console] [data-v=console],body[data-vista=pagina] [data-v=pagina]{color:var(--oro);box-shadow:inset 0 -2px var(--oro)}
+ body.attivo #manuale{display:none}
+ #editor{font-size:16px;line-height:24px}footer{display:none}
+}

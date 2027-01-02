@@ -1,0 +1,20 @@
+LION 1.0 - Code like a king
+© Roberto Di Flumeri
+
+COME SI USA
+1. Estrai tutta la cartella (non aprire i file da dentro lo ZIP).
+2. Doppio clic su "Avvia LION".
+3. Scegli un esempio, premi Crea e poi Esegui.
+
+Il manuale è in "Manuale LION.pdf" e nel pulsante Manuale dell'IDE.
+I tuoi progetti sono nella cartella "Progetti LION" del tuo utente:
+aggiornare o cancellare LION non li tocca.
+
+"Crea collegamento sul desktop" mette l'icona di LION sul desktop.
+Dalla riga di comando: lion run main.lion   (elenco completo: lion)
+
+Serve Windows 10 o 11 a 64 bit. Non si installa nulla: per togliere LION
+basta cancellare la cartella.
+
+Questo pacchetto contiene Node.js (cartella runtime), distribuito con la
+sua licenza: vedi runtime\LICENSE.

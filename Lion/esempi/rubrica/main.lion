@@ -1,0 +1,71 @@
+// Rubrica con database SQLite: il file rubrica.db nasce nella cartella del progetto.
+import lion.ui;
+import lion.service;
+import lion.db;
+
+class Contatto {
+  int id;
+  string nome;
+  string telefono;
+}
+
+service Rubrica {
+  // il blocco si apre alla prima richiesta
+  private bool pronta = false;
+
+  private void apri() {
+    if (pronta) return;
+    Db.open("rubrica.db");
+    Db.execute("CREATE TABLE IF NOT EXISTS contatti (id INTEGER PRIMARY KEY, nome TEXT NOT NULL, telefono TEXT NOT NULL)");
+    pronta = true;
+  }
+
+  @Get("/")
+  List<Contatto> cerca(string testo = "") {
+    apri();
+    // i valori vanno sempre al posto dei ?, mai dentro il testo della query
+    return Db.queryAs("SELECT id, nome, telefono FROM contatti WHERE nome LIKE ? ORDER BY nome", ["%${testo}%"], Contatto);
+  }
+
+  @Post("/")
+  int aggiungi(string nome, string telefono) {
+    apri();
+    if (nome.trim().isEmpty()) throw new HttpError(400, "Manca il nome");
+    return Db.execute("INSERT INTO contatti (nome, telefono) VALUES (?, ?)", [nome.trim(), telefono.trim()]);
+  }
+
+  @Delete("/:id")
+  void elimina(int id) { apri(); Db.execute("DELETE FROM contatti WHERE id = ?", [id]); }
+}
+
+@Page("/", "Rubrica")
+class Home extends View {
+  List<Contatto> lista = [];
+  string testo = "";
+  string nome = "";
+  string telefono = "";
+
+  override void start() { lista = Rubrica.cerca(); }
+
+  void aggiungi() {
+    try {
+      Rubrica.aggiungi(nome, telefono);
+      nome = ""; telefono = "";
+      lista = Rubrica.cerca(testo);
+    } catch (HttpError e) { Browser.toast(e.message); }
+  }
+
+  override Element render() {
+    return Page("Rubrica", [
+      Card([
+        Row([Input("Nome", nome, v -> { nome = v; }), Input("Telefono", telefono, v -> { telefono = v; }).onEnter(() -> aggiungi())]),
+        Button("Aggiungi contatto", () -> aggiungi())
+      ]),
+      Input("Cerca", testo, v -> { testo = v; lista = Rubrica.cerca(v); }),
+      lista.isEmpty() ? Small("Nessun contatto") : Table(["Nome", "Telefono", ""], lista.map(c -> [c.nome, c.telefono,
+        Button("Elimina", () -> { Rubrica.elimina(c.id); lista = Rubrica.cerca(testo); }).kind("ghost")]))
+    ]).maxWidth(720);
+  }
+}
+
+void main() { Server.start(8080); }

@@ -16,7 +16,7 @@ export class Stoffa {
   /** palla: {a: prima, b: adesso, r} nelle coordinate della stoffa, oppure null. */
   passo(dt, palla) {
     this.t += dt; if (palla) { const g = this.scatola ??= this.cerca(), b = palla.b, m = palla.r + .35; if (b.x > g[0] - m && b.x < g[3] + m && b.y > g[1] - m && b.y < g[4] + m && b.z > g[2] - m && b.z < g[5] + m) this.sveglia = Math.max(this.sveglia, this.o.sonno); else palla = null; }
-    if (this.sveglia <= 0 || dt <= 0) return false; this.sveglia -= dt; const n = Math.min(4, Math.ceil(dt / .0125)), h = Math.min(.0167, dt / n); for (let i = 0; i < n; i++) this.sub(h, palla, i / n, (i + 1) / n); this.scrivi(); return true;
+    if (this.sveglia <= 0 || dt <= 0) return false; this.sveglia -= dt; const pa = this.o.filo ? .0125 : .017, n = Math.min(this.o.filo ? 3 : 2, Math.ceil(dt / pa)), h = Math.min(.0167, dt / n); for (let i = 0; i < n; i++) this.sub(h, palla, i / n, (i + 1) / n); this.scrivi(); return true;
   }
   cerca() { const r = this.r, g = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]; for (let i = 0; i < r.length; i++) { const c = i % 3; if (r[i] < g[c]) g[c] = r[i]; if (r[i] > g[c + 3]) g[c + 3] = r[i]; } return g; }
   sub(h, B, k0, k1) {
@@ -29,7 +29,7 @@ export class Stoffa {
     }
     const lim = 26; for (let i = 0; i < n; i++) if (w[i]) { const j = i * 3; for (let c = 0; c < 3; c++) { let v = (p[j + c] - q[j + c]) / h; if (!(v > -1e3 && v < 1e3)) { p[j + c] = this.r[j + c]; v = 0; } s[j + c] = v > lim ? lim : v < -lim ? -lim : v; } }
   }
-  scrivi() { const P = this.geo.attributes.position, a = P.array, { vi, p } = this; for (let i = 0; i < vi.length; i++) { const j = vi[i] * 3; a[i * 3] = p[j]; a[i * 3 + 1] = p[j + 1]; a[i * 3 + 2] = p[j + 2]; } P.needsUpdate = true; this.geo.computeVertexNormals(); }
+  scrivi() { const P = this.geo.attributes.position, a = P.array, { vi, p } = this; for (let i = 0; i < vi.length; i++) { const j = vi[i] * 3; a[i * 3] = p[j]; a[i * 3 + 1] = p[j + 1]; a[i * 3 + 2] = p[j + 2]; } P.needsUpdate = true; if (!this.o.filo || !(this.giroN = ((this.giroN || 0) + 1) % 6)) this.geo.computeVertexNormals(); }
 }
 
 /** Drappo appeso o bandiera: griglia di nodi pronta da simulare. o: {w, h, nx, ny, lato: 'sinistra' | 'alto', ...Stoffa} */

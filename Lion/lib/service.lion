@@ -1,0 +1,21 @@
+// LION – libreria lion.service: microservizi. © Roberto Di Flumeri
+// Le parti principali (service, @Get, @Post, @Put, @Delete, @On, Server, Cluster, Events, Request) fanno parte del linguaggio.
+
+// Ripete un'operazione che può fallire, aspettando un po' di più ogni volta.
+T retry<T>(int times, () -> T job) {
+  int attesa = 200;
+  for (int i = 1; i < times; i++) { try { return job(); } catch (Exception e) { sleep(attesa); attesa = attesa * 2; } }
+  return job();
+}
+// Ricorda un risultato per un certo numero di millisecondi.
+class Cache<T> {
+  private Map<string, T> valori = {};
+  private Map<string, int> scadenze = {};
+  private int durata;
+  Cache(int ms) { durata = ms; }
+  T get(string key, () -> T load) {
+    if (valori.has(key) && scadenze.get(key) > Time.now()) return valori[key];
+    var v = load(); valori.put(key, v); scadenze.put(key, Time.now() + durata); return v;
+  }
+  void clear() { valori.clear(); scadenze.clear(); }
+}

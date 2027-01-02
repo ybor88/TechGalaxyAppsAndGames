@@ -103,7 +103,8 @@ fun DriveBackupDialog(onDismiss: () -> Unit) {
                         tr("and source links, the images and photos picked ", "e link delle fonti, le immagini e le foto scelte ") +
                         tr("by hand from the gallery and the Holders and NBA vs world data. Crests and photos taken from ", "a mano dalla galleria e i dati di Detentori e NBA vs mondo. Stemmi e foto presi da ") +
                         tr("the internet reload by themselves from their sites. Importing replaces ", "internet si ricaricano da soli dai loro siti. L'importazione sostituisce ") +
-                        tr("the data on the phone.", "i dati presenti sul telefono."),
+                        tr("the data on the phone.", "i dati presenti sul telefono.") +
+                        (if (BackupManager.conCarriera) tr("\n\nIf you created a career, it is saved too, with your photo and its matches.", "\n\nSe hai creato una carriera viene salvata anche quella, con la tua foto e le sue partite.") else ""),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.padding(top = 16.dp),
                 )

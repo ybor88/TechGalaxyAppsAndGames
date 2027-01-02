@@ -1,0 +1,57 @@
+// Il primo programma in LION. Premi Esegui (F5) e guarda la console.
+
+enum Ruolo { RE, GUARDIANO, CUCCIOLO }
+
+class Leone {
+  string nome;
+  int anni;
+  Ruolo ruolo;
+
+  Leone(string nome, int anni, Ruolo ruolo) {
+    this.nome = nome;
+    this.anni = anni;
+    this.ruolo = ruolo;
+  }
+
+  string saluto() {
+    return switch (ruolo) {
+      case RE -> "Sono ${nome}, il re!";
+      case GUARDIANO -> "Sono ${nome} e proteggo il branco.";
+      case CUCCIOLO -> "Io sono ${nome}, ho ${anni} anni!";
+    };
+  }
+}
+
+int fattoriale(int n) {
+  if (n <= 1) return 1;
+  return n * fattoriale(n - 1);
+}
+
+void main() {
+  print("Ciao, LION!");
+
+  // una lista di oggetti e un ciclo
+  List<Leone> branco = [
+    new Leone("Leo", 9, Ruolo.RE),
+    new Leone("Zara", 7, Ruolo.GUARDIANO),
+    new Leone("Kito", 2, Ruolo.CUCCIOLO)
+  ];
+  for (var l in branco) print(l.saluto());
+
+  // funzioni sulle liste
+  var adulti = branco.filter(l -> l.anni > 2).map(l -> l.nome);
+  print("Adulti: ${adulti.join(" e ")}");
+  print("Età totale: ${branco.sum(l -> l.anni)}");
+
+  // un ciclo classico e una funzione ricorsiva
+  for (int i = 1; i <= 5; i++) {
+    print("${i}! = ${fattoriale(i)}");
+  }
+
+  // gli errori si gestiscono con try e catch
+  try {
+    print(10 / (branco.size() - 3));
+  } catch (ArithmeticError e) {
+    print("Errore gestito: ${e.message}");
+  }
+}

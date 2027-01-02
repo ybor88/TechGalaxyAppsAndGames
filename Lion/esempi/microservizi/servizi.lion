@@ -1,0 +1,61 @@
+// Tre microservizi indipendenti. Con Cluster.start ognuno gira in un processo suo.
+import lion.service;
+import "modelli.lion";
+
+service Catalogo {
+  private List<Prodotto> prodotti = [
+    new Prodotto(1, "Corona d'oro", 49.90, 5),
+    new Prodotto(2, "Tazza del re", 12.50, 20),
+    new Prodotto(3, "Mantello rosso", 89.00, 2)
+  ];
+
+  @Get("/") List<Prodotto> tutti() { return prodotti; }
+
+  @Get("/:id")
+  Prodotto uno(int id) {
+    return prodotti.find(p -> p.id == id) ?? throw404("Prodotto ${id} non trovato");
+  }
+
+  // toglie le scorte solo se bastano
+  @Post("/:id/preleva")
+  Prodotto preleva(int id, int quantita) {
+    var p = uno(id);
+    if (quantita < 1) throw new HttpError(400, "La quantità deve essere almeno 1");
+    if (p.scorte < quantita) throw new HttpError(409, "Di ${p.nome} ne restano ${p.scorte}");
+    p.scorte -= quantita;
+    return p;
+  }
+
+  private Prodotto throw404(string m) { throw new HttpError(404, m); }
+}
+
+service Ordini {
+  private List<Ordine> ordini = [];
+
+  @Get("/") List<Ordine> tutti() { return ordini; }
+
+  @Post("/")
+  Ordine crea(int prodotto, int quantita) {
+    var p = Catalogo.preleva(prodotto, quantita);   // chiamata a un altro microservizio
+    var o = new Ordine();
+    o.id = ordini.size() + 1;
+    o.prodotto = p.id;
+    o.nome = p.nome;
+    o.quantita = quantita;
+    o.totale = Math.roundTo(p.prezzo * quantita, 2);
+    ordini.add(o);
+    Events.publish("ordine.creato", o);             // avvisa chi è interessato
+    return o;
+  }
+}
+
+service Avvisi {
+  private List<Avviso> avvisi = [];
+
+  @Get("/") List<Avviso> tutti() { return avvisi.reversed(); }
+
+  @On("ordine.creato")
+  void nuovoOrdine(Ordine o) {
+    avvisi.add(new Avviso(Time.clock(), "Ordine ${o.id}: ${o.quantita} × ${o.nome}"));
+  }
+}

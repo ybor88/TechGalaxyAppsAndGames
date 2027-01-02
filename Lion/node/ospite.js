@@ -1,0 +1,28 @@
+// LION – servizi del computer per i programmi: file, database, crittografia, tastiera. © Roberto Di Flumeri
+import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import readline from 'node:readline';
+import { Guasto } from '../src/vm.js'; import { leggiJson } from '../src/libreria.js';
+
+const fileErr = (e, p) => { const m = { ENOENT: `Il file '${p}' non esiste`, EACCES: `Non ho il permesso di usare '${p}'`, EPERM: `Non ho il permesso di usare '${p}'`, EISDIR: `'${p}' è una cartella`, ENOTDIR: `'${p}' non è una cartella` }[e.code] || e.message; throw new Guasto('FileError', m); };
+const fai = (p, f) => { try { return f(); } catch (e) { fileErr(e, p); } };
+export function scriviSicuro(f, t) { const q = `${f}.${process.pid}.tmp`; fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(q, t); for (let i = 0; ; i++) { try { fs.renameSync(q, f); return; } catch (e) { if (i > 20) { fs.rmSync(q, { force: true }); throw e; } Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 15); } } }
+
+export function nativiComputer({ dir, argomenti = [] }) {
+  let rl = null, righe = [], attese = [], chiuso = false; const R = p => path.resolve(dir, p); const nomeStore = n => { if (!/^[\p{L}\d_-]{1,80}$/u.test(n)) throw new Guasto('FileError', `Nome di archivio non valido: '${n}'. Usa lettere, numeri, - e _`); return path.join(dir, 'dati', n + '.json'); };
+  let db = null, dbAperto = ''; const aperto = () => db || (() => { throw new Guasto('DbError', 'Il database non è aperto: chiama prima Db.open("nome.db")'); })(); const val = l => (l || []).map(x => typeof x === 'boolean' ? (x ? 1 : 0) : x === null || typeof x === 'number' || typeof x === 'string' ? x : (() => { throw new Guasto('DbError', 'Nei valori di una query vanno solo testi, numeri, bool e null'); })());
+  const sql = f => { try { return f(); } catch (e) { if (e instanceof Guasto) throw e; throw new Guasto('DbError', e.message); } }; const righeSql = (s, v) => sql(() => aperto().prepare(s).all(...val(v)).map(r => ({ ...r })));
+  return {
+    'Console.read': (vm, p) => { if (p) process.stdout.write(p); if (!rl) { rl = readline.createInterface({ input: process.stdin }); rl.on('line', l => { const a = attese.shift(); if (a) a(l); else righe.push(l); if (!attese.length) process.stdin.pause(); }); rl.on('close', () => { chiuso = true; attese.splice(0).forEach(a => a('')); }); } if (righe.length) return righe.shift(); if (chiuso) return ''; process.stdin.resume(); return new Promise(r => attese.push(r)); },
+    'Files.read': (vm, p) => fai(p, () => fs.readFileSync(R(p), 'utf8')), 'Files.write': (vm, p, t) => fai(p, () => { fs.mkdirSync(path.dirname(R(p)), { recursive: true }); fs.writeFileSync(R(p), t); }), 'Files.append': (vm, p, t) => fai(p, () => fs.appendFileSync(R(p), t)), 'Files.exists': (vm, p) => fs.existsSync(R(p)),
+    'Files.delete': (vm, p) => fai(p, () => fs.unlinkSync(R(p))), 'Files.list': (vm, p) => fai(p, () => fs.readdirSync(R(p)).sort()), 'Files.mkdir': (vm, p) => fai(p, () => { fs.mkdirSync(R(p), { recursive: true }); }),
+    'Crypto.sha256': (vm, t) => crypto.createHash('sha256').update(t).digest('hex'), 'Crypto.token': (vm, n) => crypto.randomBytes(Math.max(1, Math.min(1024, n))).toString('base64url'),
+    'Crypto.hashPassword': (vm, p) => { const s = crypto.randomBytes(16); return new Promise((ok, no) => crypto.scrypt(p, s, 32, (e, k) => e ? no(e) : ok(`scrypt$${s.toString('base64url')}$${k.toString('base64url')}`))); },
+    'Crypto.checkPassword': (vm, p, h) => { const [t, s, k] = String(h).split('$'); if (t !== 'scrypt' || !s || !k) return false; const a = Buffer.from(k, 'base64url'); return new Promise((ok, no) => crypto.scrypt(p, Buffer.from(s, 'base64url'), 32, (e, b) => e ? no(e) : ok(a.length === b.length && crypto.timingSafeEqual(a, b)))); },
+    'System.env': (vm, n, a) => process.env[n] ?? a, 'System.args': () => argomenti.slice(), 'System.exit': (vm, c) => { process.exit(c); }, 'System.platform': () => process.platform === 'win32' ? 'windows' : process.platform,
+    'Store.save': (vm, n, v) => { const f = nomeStore(n); fai(n, () => scriviSicuro(f, JSON.stringify(vm.aJson(v), null, 1))); }, 'Store.load': (vm, n) => { const f = nomeStore(n); return fs.existsSync(f) ? vm.daJson(leggiJson(fai(n, () => fs.readFileSync(f, 'utf8')))) : null; },
+    'Store.loadList': (vm, n, t) => { const f = nomeStore(n); return fs.existsSync(f) ? vm.daJson(leggiJson(fai(n, () => fs.readFileSync(f, 'utf8'))), `List<${t}>`) : []; }, 'Store.exists': (vm, n) => fs.existsSync(nomeStore(n)), 'Store.delete': (vm, n) => { fs.rmSync(nomeStore(n), { force: true }); },
+    'Db.open': async (vm, p) => { const { DatabaseSync } = await import('node:sqlite'); if (db && dbAperto === p) return null; db?.close(); sql(() => { db = new DatabaseSync(p === ':memory:' ? p : R(p)); db.exec('PRAGMA busy_timeout=3000'); }); dbAperto = p; return null; },
+    'Db.query': (vm, s, v) => righeSql(s, v).map(r => vm.daJson(r)), 'Db.queryAs': (vm, s, v, t) => righeSql(s, v).map(r => { const c = vm.nomi.get(t); if (c) for (const f of c.cam) if (f.t === 'bool' && typeof r[f.n] === 'number') r[f.n] = r[f.n] !== 0; return vm.daJson(r, t); }),
+    'Db.execute': (vm, s, v) => sql(() => { const r = aperto().prepare(s).run(...val(v)); return /^\s*insert/i.test(s) ? Number(r.lastInsertRowid) : Number(r.changes); }), 'Db.close': () => { db?.close(); db = null; },
+    'Request.header': (vm, n) => vm.ora.req?.testate?.[n.toLowerCase()] ?? '', 'Request.method': vm => vm.ora.req?.metodo ?? '', 'Request.path': vm => vm.ora.req?.percorso ?? '', 'Request.query': (vm, n) => vm.ora.req?.query?.get(n) ?? '',
+  };
+}

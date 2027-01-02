@@ -1,0 +1,131 @@
+// LION – libreria grafica per il web: lion.ui. © Roberto Di Flumeri
+
+class Element {
+  string tag; string text; string key;
+  Map<string, any> props = {};
+  Map<string, string> css = {};
+  Map<string, any> events = {};
+  List<Element> children = [];
+  Element(string tag, List<Element> children = null) { this.tag = tag; if (children != null) this.children = children; }
+
+  Element prop(string name, any value) { props.put(name, value); return this; }
+  Element style(string name, string value) { css.put(name, value); return this; }
+  Element on(string event, any action) { events.put(event, action); return this; }
+  Element id(string key) { this.key = key; return this; }
+  Element color(string c) { return style("color", c); }
+  Element background(string c) { return style("background", c); }
+  Element size(int px) { return style("font-size", "${px}px"); }
+  Element width(int px) { return style("width", "${px}px"); }
+  Element height(int px) { return style("height", "${px}px"); }
+  Element maxWidth(int px) { return style("max-width", "${px}px"); }
+  Element padding(int px) { return style("padding", "${px}px"); }
+  Element margin(int px) { return style("margin", "${px}px"); }
+  Element gap(int px) { return style("gap", "${px}px"); }
+  Element round(int px) { return style("border-radius", "${px}px"); }
+  Element border(string c) { return style("border", "1px solid " + c); }
+  Element bold() { return style("font-weight", "700"); }
+  Element italic() { return style("font-style", "italic"); }
+  Element center() { return style("text-align", "center").style("align-items", "center").style("justify-content", "center"); }
+  Element grow() { return style("flex", "1 1 0"); }
+  Element right() { return style("margin-left", "auto"); }
+  Element hint(string t) { return prop("title", t); }
+  Element disabled(bool v = true) { return prop("disabled", v); }
+  Element show(bool v) { return v ? this : style("display", "none"); }
+  Element kind(string name) { return prop("kind", name); }
+  Element onClick(() -> void f) { return on("click", f); }
+  Element onEnter(() -> void f) { return on("enter", f); }
+}
+
+// Una parte dell'interfaccia con i suoi dati: quando i dati cambiano, LION ridisegna da solo.
+abstract class View extends Element {
+  private bool avviata = false;
+  View() { super("view"); }
+  void start() {}
+  abstract Element render();
+  void __avvia() { if (!avviata) { avviata = true; spawn start(); } }
+}
+
+Element __espandi(Element e) {
+  if (e == null) return new Element("nulla");
+  if (e is View) { e.__avvia(); var r = __espandi(e.render()); if (r.key == "" && e.key != "") r.key = e.key; return r; }
+  List<Element> l = []; bool diversi = false;
+  for (var c in e.children) { var r = __espandi(c); if (r != c) diversi = true; l.add(r); }
+  if (!diversi) return e;
+  var n = new Element(e.tag, l); n.text = e.text; n.key = e.key; n.props = e.props; n.css = e.css; n.events = e.events; return n;
+}
+
+Element __testo(string tag, string t) { var e = new Element(tag); e.text = t; return e; }
+
+// ---- disposizione ----
+Element Column(List<Element> children) { return new Element("column", children); }
+Element Row(List<Element> children) { return new Element("row", children); }
+Element Grid(int columns, List<Element> children) { return new Element("grid", children).prop("columns", columns); }
+Element Card(List<Element> children) { return new Element("card", children); }
+Element Page(string title, List<Element> children) { List<Element> l = [Title(title)]; l.addAll(children); return new Element("page", l); }
+Element Space(int px = 16) { return new Element("space").height(px); }
+Element Divider() { return new Element("divider"); }
+// ---- testi e immagini ----
+Element Title(string text) { return __testo("title", text); }
+Element Subtitle(string text) { return __testo("subtitle", text); }
+Element Text(any text) { return __testo("text", "${text}"); }
+Element Small(any text) { return __testo("small", "${text}"); }
+Element Code(string text) { return __testo("code", text); }
+Element Badge(any text) { return __testo("badge", "${text}"); }
+Element Image(string url, string description = "") { return new Element("image").prop("src", url).prop("alt", description); }
+Element Link(string text, string address) { return __testo("link", text).prop("href", address); }
+Element Alert(string text, string kind = "info") { return __testo("alert", text).kind(kind); }
+// ---- comandi ----
+Element Button(string text, () -> void action) { return __testo("button", text).on("click", action); }
+Element Input(string label, string value, (string) -> void change) { return new Element("input").prop("label", label).prop("value", value).on("input", change); }
+Element Password(string label, string value, (string) -> void change) { return Input(label, value, change).prop("type", "password"); }
+Element NumberInput(string label, double value, (double) -> void change) { return new Element("input").prop("label", label).prop("type", "number").prop("value", value).on("number", change); }
+Element DateInput(string label, string value, (string) -> void change) { return Input(label, value, change).prop("type", "date"); }
+Element TextArea(string label, string value, (string) -> void change) { return new Element("textarea").prop("label", label).prop("value", value).on("input", change); }
+Element Checkbox(string label, bool value, (bool) -> void change) { return new Element("checkbox").prop("label", label).prop("checked", value).on("check", change); }
+Element Select(string label, string value, List<string> options, (string) -> void change) { return new Element("select").prop("label", label).prop("value", value).prop("options", options).on("input", change); }
+Element Slider(string label, double value, double min, double max, (double) -> void change) { return new Element("slider").prop("label", label).prop("value", value).prop("min", min).prop("max", max).on("number", change); }
+// ---- dati ----
+Element Items(List<any> values) { List<Element> l = []; for (var v in values) l.add(__testo("item", "${v}")); return new Element("items", l); }
+Element Table(List<string> headers, List<List<any>> rows) {
+  List<Element> t = []; List<Element> h = []; for (var x in headers) h.add(__testo("th", x)); t.add(new Element("tr", h));
+  for (var r in rows) { List<Element> c = []; for (var v in r) { if (v is Element) c.add(new Element("td", [v])); else c.add(__testo("td", "${v}")); } t.add(new Element("tr", c)); }
+  return new Element("table", t);
+}
+Element Progress(double value, double max = 100) { return new Element("progress").prop("value", value).prop("max", max); }
+Element Spinner(string text = "Un momento...") { return __testo("spinner", text); }
+Element BarChart(List<string> labels, List<double> values) { return new Element("chart").prop("type", "bar").prop("labels", labels).prop("values", values); }
+Element LineChart(List<string> labels, List<double> values) { return new Element("chart").prop("type", "line").prop("labels", labels).prop("values", values); }
+Element PieChart(List<string> labels, List<double> values) { return new Element("chart").prop("type", "pie").prop("labels", labels).prop("values", values); }
+// ---- navigazione e finestre ----
+Element NavBar(string title, Map<string, string> links) {
+  List<Element> l = [__testo("brand", title)]; for (var t in links) l.add(Link(t, links[t]).prop("nav", true)); return new Element("navbar", l);
+}
+Element Tabs(List<string> names, int current, (int) -> void change) {
+  List<Element> l = []; int i = 0;
+  for (var n in names) { int q = i; l.add(__testo("tab", n).prop("active", q == current).onClick(() -> { change(q); })); i++; }
+  return new Element("tabs", l);
+}
+Element Dialog(string title, List<Element> children, () -> void close) {
+  List<Element> l = [Row([Subtitle(title), Button("✕", close).kind("ghost").right().hint("Chiudi")])]; l.addAll(children);
+  return new Element("dialog", [new Element("card", l)]).on("close", close);
+}
+// ---- disegno ----
+class Pen {
+  List<List<any>> ops = [];
+  string fill = "#d4a43a"; string stroke = "#d4a43a"; double line = 2;
+  Pen color(string c) { fill = c; stroke = c; return this; }
+  Pen thickness(double px) { line = px; return this; }
+  void clear(string c) { ops.add(["clear", c]); }
+  void rect(double x, double y, double w, double h) { ops.add(["rect", fill, x, y, w, h]); }
+  void box(double x, double y, double w, double h) { ops.add(["box", stroke, line, x, y, w, h]); }
+  void circle(double x, double y, double r) { ops.add(["circle", fill, x, y, r]); }
+  void ring(double x, double y, double r) { ops.add(["ring", stroke, line, x, y, r]); }
+  void segment(double x1, double y1, double x2, double y2) { ops.add(["line", stroke, line, x1, y1, x2, y2]); }
+  void polygon(List<double> points) { ops.add(["poly", fill, points]); }
+  void text(any t, double x, double y, int size = 16) { ops.add(["text", fill, "${t}", x, y, size]); }
+}
+Element Canvas(int width, int height, (Pen) -> void draw) { var p = new Pen(); draw(p); return new Element("canvas").prop("w", width).prop("h", height).prop("ops", p.ops); }
+// Nel disegno si può sapere dove si tocca: Canvas(...).on("point", (double x, double y) -> ...)
+// Ripete un'azione ogni tot millisecondi finché si resta nella pagina.
+void every(int ms, () -> void action) { spawn { while (true) { sleep(ms); action(); } } }
+void after(int ms, () -> void action) { spawn { sleep(ms); action(); } }

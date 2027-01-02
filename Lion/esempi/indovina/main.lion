@@ -1,0 +1,32 @@
+// Indovina il numero: scrivi la risposta nella casella sotto la console.
+
+int chiediNumero(string domanda) {
+  while (true) {
+    string testo = Console.read(domanda);
+    try {
+      return testo.toInt();
+    } catch (FormatError e) {
+      print("Scrivi un numero intero, per esempio 42.");
+    }
+  }
+}
+
+void main() {
+  int segreto = Random.range(1, 100);
+  int tentativi = 0;
+  print("Ho pensato un numero da 1 a 100.");
+
+  while (true) {
+    int n = chiediNumero("Il tuo numero: ");
+    tentativi++;
+    if (n == segreto) {
+      print("Esatto! Ci sei riuscito in ${tentativi} tentativi.");
+      break;
+    }
+    print(n < segreto ? "Più alto." : "Più basso.");
+    if (tentativi == 10) {
+      print("Basta così: era ${segreto}.");
+      return;
+    }
+  }
+}

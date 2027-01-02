@@ -1,0 +1,92 @@
+// Lista delle attività: il service gira sul server, la pagina nel browser.
+// Il collegamento tra i due lo fa LION: basta scrivere Attivita.metodo().
+import lion.ui;
+import lion.service;
+import lion.db;
+
+class Cosa {
+  int id;
+  string testo;
+  bool fatta;
+}
+
+// ---------- SERVER ----------
+service Attivita {
+  private List<Cosa> cose = Store.loadList("attivita", Cosa);
+
+  @Get("/")
+  List<Cosa> tutte() { return cose; }
+
+  @Post("/")
+  Cosa aggiungi(string testo) {
+    if (testo.trim().isEmpty()) throw new HttpError(400, "Scrivi qualcosa prima di aggiungere");
+    var c = new Cosa();
+    c.id = cose.reduce(0, (m, x) -> Math.imax(m, x.id)) + 1;
+    c.testo = testo.trim();
+    cose.add(c);
+    salva();
+    return c;
+  }
+
+  @Put("/:id")
+  void cambia(int id, bool fatta) {
+    var c = cose.find(x -> x.id == id);
+    if (c == null) throw new HttpError(404, "Questa attività non c'è più");
+    c.fatta = fatta;
+    salva();
+  }
+
+  @Delete("/:id")
+  void elimina(int id) {
+    cose.removeIf(x -> x.id == id);
+    salva();
+  }
+
+  private void salva() { Store.save("attivita", cose); }
+}
+
+// ---------- PAGINA ----------
+@Page("/", "Le mie attività")
+class Home extends View {
+  List<Cosa> cose = [];
+  string nuova = "";
+  string errore = "";
+
+  override void start() { cose = Attivita.tutte(); }
+
+  void aggiungi() {
+    try {
+      Attivita.aggiungi(nuova);
+      nuova = "";
+      errore = "";
+      cose = Attivita.tutte();
+    } catch (HttpError e) {
+      errore = e.message;
+    }
+  }
+
+  override Element render() {
+    int fatte = cose.count(c -> c.fatta);
+    return Page("Le mie attività", [
+      Row([
+        Input("Che cosa devi fare?", nuova, v -> { nuova = v; }).onEnter(() -> aggiungi()),
+        Button("Aggiungi", () -> aggiungi()).style("align-self", "flex-end")
+      ]),
+      Alert(errore, "error").show(errore != ""),
+      Progress(fatte, Math.max(1, cose.size())).show(!cose.isEmpty()),
+      Small(cose.isEmpty() ? "Nessuna attività: aggiungi la prima." : "${fatte} di ${cose.size()} completate"),
+      Column(cose.map(c -> riga(c)))
+    ]).maxWidth(640);
+  }
+
+  Element riga(Cosa c) {
+    return Card([Row([
+      Checkbox(c.testo, c.fatta, v -> { c.fatta = v; Attivita.cambia(c.id, v); }).grow(),
+      Button("Elimina", () -> { Attivita.elimina(c.id); cose = Attivita.tutte(); }).kind("ghost")
+    ])]).padding(10).id("cosa${c.id}");
+  }
+}
+
+void main() {
+  Server.start(8080);
+}

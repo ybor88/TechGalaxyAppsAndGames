@@ -1,0 +1,33 @@
+// LION IDE online – esegue i programmi nel browser, server compreso. © Roberto Di Flumeri
+import { Vm, Guasto } from '../src/vm.js'; import { Instrada, prepara, risposta } from '../src/servizi.js'; import { Schermo } from '../src/schermo.js'; import { codifica, decodifica } from '../src/bytecode.js';
+const b64 = a => btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, ''); const un64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+export class Motore {
+  // su: { testo(t, tipo, senzaCapo), pagina(attiva, url), attesa(bool), fine(ok) }
+  constructor(prog, web, { nome, file, cornice, css, su }) {
+    this.su = su; this.cornice = cornice; this.css = css; this.file = new Map(file); this.pre = `lion-dati:${nome}:`; this.web = web; const io = this; let porta = 8080;
+    const st = { get: n => localStorage.getItem(io.pre + n), set: (n, v) => { try { localStorage.setItem(io.pre + n, v); } catch { throw new Guasto('FileError', 'Lo spazio del browser è finito'); } } }; const nome_ = n => { if (!/^[\p{L}\d_-]{1,80}$/u.test(n)) throw new Guasto('FileError', `Nome di archivio non valido: '${n}'. Usa lettere, numeri, - e _`); return n; };
+    const f = p => { const q = p.replace(/^\.\//, ''); if (!io.file.has(q)) throw new Guasto('FileError', `Il file '${p}' non esiste`); return q; }; const solo = () => { throw new Guasto('DbError', 'Il database SQLite funziona nella versione di LION per computer'); };
+    const via = async p => { if (io.server) throw new Guasto('RuntimeError', 'Il server è già attivo'); porta = p; io.server = true; await io.apriPagina(porta); return null; };
+    const derive = async (p, s) => b64(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: s, iterations: 210000 }, await crypto.subtle.importKey('raw', new TextEncoder().encode(p), 'PBKDF2', false, ['deriveBits']), 256));
+    const nativi = {
+      'Server.start': (v, p) => via(p), 'Cluster.start': (v, p) => { io.su.testo('Nel browser i service girano insieme; nella versione per computer ognuno ha il suo processo.', 'inf'); return via(p); }, 'Server.stop': () => { io.server = false; io.schermo?.chiudi(); io.schermo = null; io.su.pagina(false); }, 'Server.host': () => {}, 'Server.staticFiles': () => {},
+      'Events.publish': (v, a, d) => { const j = JSON.parse(JSON.stringify(v.aJson(d))); setTimeout(() => io.instrada.evento(a, j), 0); },
+      'Store.save': (v, n, x) => { st.set(nome_(n), JSON.stringify(v.aJson(x))); }, 'Store.load': (v, n) => { const t = st.get(nome_(n)); return t === null ? null : v.daJson(JSON.parse(t)); }, 'Store.loadList': (v, n, t) => { const x = st.get(nome_(n)); return x === null ? [] : v.daJson(JSON.parse(x), `List<${t}>`); }, 'Store.exists': (v, n) => st.get(nome_(n)) !== null, 'Store.delete': (v, n) => { localStorage.removeItem(io.pre + nome_(n)); },
+      'Files.read': (v, p) => io.file.get(f(p)), 'Files.write': (v, p, t) => { io.file.set(p, t); }, 'Files.append': (v, p, t) => { io.file.set(p, (io.file.get(p) || '') + t); }, 'Files.exists': (v, p) => io.file.has(p), 'Files.delete': (v, p) => { io.file.delete(f(p)); }, 'Files.list': () => [...io.file.keys()].sort(), 'Files.mkdir': () => {},
+      'Db.open': solo, 'Db.query': solo, 'Db.queryAs': solo, 'Db.execute': solo, 'Db.close': () => {},
+      'Crypto.sha256': async (v, t) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(x => x.toString(16).padStart(2, '0')).join(''), 'Crypto.token': (v, n) => b64(crypto.getRandomValues(new Uint8Array(Math.max(1, Math.min(1024, n))))), 'Crypto.hashPassword': async (v, p) => { const s = crypto.getRandomValues(new Uint8Array(16)); return `pbkdf2$${b64(s)}$${await derive(p, s)}`; }, 'Crypto.checkPassword': async (v, p, h) => { const [t, s, k] = h.split('$'); return t === 'pbkdf2' && await derive(p, un64(s)) === k; },
+      'Request.header': (v, n) => v.ora.req?.testate?.[n.toLowerCase()] ?? '', 'Request.method': v => v.ora.req?.metodo ?? '', 'Request.path': v => v.ora.req?.percorso ?? '', 'Request.query': (v, n) => v.ora.req?.query?.get(n) ?? '',
+    };
+    this.vm = new Vm(decodifica(codifica(prog)), { nativi, fetta: 14, dove: 'nella versione online', stampa: (t, senza) => su.testo(t, 'out', senza), stampaErrore: t => su.testo(t, 'err'), erroreFibra: e => su.testo(this.vm.descriviErrore(e), 'err'), pulisci: () => su.pulisci?.(), leggi: p => { if (p) su.testo(p, 'out', true); su.attesa(true); return new Promise(r => { io.aspetta = r; }); } }); this.instrada = new Instrada(this.vm);
+  }
+  async avvia() { try { await this.vm.principale(); if (!this.server) this.fine(true); } catch (e) { this.su.testo(this.vm.descriviErrore(e), 'err'); if (!this.server) this.fine(false); } }
+  ingresso(t) { const r = this.aspetta; if (!r) return false; this.aspetta = null; this.su.attesa(false); this.su.testo(t, 'ing'); r(t); return true; }
+  fine(ok) { if (this.chiuso) return; this.chiuso = true; this.su.fine(ok); }
+  ferma() { this.vm.spegni(); this.schermo?.chiudi(); this.su.attesa(false); this.fine(true); }
+  async apriPagina(porta) {
+    const c = this.cornice; const fr = document.createElement('iframe'); fr.title = 'Pagina del programma'; c.replaceChildren(fr); const d = fr.contentDocument; d.open(); d.write('<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;height:100%;background:#0d0c0a}#app{min-height:100%}</style></head><body><div id="app"></div></body></html>'); d.close(); const l = d.createElement('link'); l.rel = 'stylesheet'; l.href = new URL(this.css, location.href).href; d.head.append(l); this.url = '/'; this.porta = porta; this.su.pagina(true, `http://localhost:${porta}/`);
+    const pre = this.pre + 'pagina:'; this.schermo = new Schermo(decodifica(codifica(this.web)), d.getElementById('app'), { stampa: t => this.su.testo(t, 'out'), errore: t => this.su.testo(t, 'err'), memoria: { getItem: k => localStorage.getItem(pre + k), setItem: (k, v) => localStorage.setItem(pre + k, v) }, vai: p => { this.su.pagina(true, `http://localhost:${porta}${p}`); },
+      remoto: async (vm, c2, n, a) => { const p = prepara(vm, c2, n, a); const u = new URL(p.percorso, 'http://x'); const r = await this.instrada.gestisci({ metodo: p.metodo, percorso: u.pathname, query: u.searchParams, corpo: p.corpo, testate: {} }); return risposta(vm, c2, n, r.stato, r.corpo, p.ret); } }); await this.schermo.avvia('/');
+  }
+  ricarica() { if (!this.server) return; this.schermo?.chiudi(); this.apriPagina(this.porta); }
+}

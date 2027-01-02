@@ -1,0 +1,64 @@
+// LION – libreria di base scritta in LION. © Roberto Di Flumeri
+
+class Exception {
+  string message;
+  string trace;
+  Exception(string message = "") { this.message = message; }
+  string toString() { return message; }
+}
+class RuntimeError extends Exception {}
+class NullError extends RuntimeError {}
+class IndexError extends RuntimeError {}
+class KeyError extends RuntimeError {}
+class CastError extends RuntimeError {}
+class ArithmeticError extends RuntimeError {}
+class StackError extends RuntimeError {}
+class FormatError extends RuntimeError {}
+class JsonError extends RuntimeError {}
+class FileError extends RuntimeError {}
+class DbError extends RuntimeError {}
+class AssertError extends RuntimeError {}
+class NetworkError extends RuntimeError {}
+// Errore HTTP: nei service si lancia con new HttpError(404, "Non trovato"), nelle pagine si riceve con catch
+class HttpError extends NetworkError {
+  int status;
+  HttpError(int status, string message = "") { super(message); this.status = status; }
+}
+
+// ---- List ----
+List<R> List_map<T, R>(List<T> self, (T) -> R f) { List<R> r = []; for (var x in self) r.add(f(x)); return r; }
+List<T> List_filter<T>(List<T> self, (T) -> bool f) { List<T> r = []; for (var x in self) if (f(x)) r.add(x); return r; }
+void List_forEach<T>(List<T> self, (T) -> void f) { for (var x in self) f(x); }
+R List_reduce<T, R>(List<T> self, R start, (R, T) -> R f) { var a = start; for (var x in self) a = f(a, x); return a; }
+bool List_any<T>(List<T> self, (T) -> bool f) { for (var x in self) if (f(x)) return true; return false; }
+bool List_all<T>(List<T> self, (T) -> bool f) { for (var x in self) if (!f(x)) return false; return true; }
+int List_count<T>(List<T> self, (T) -> bool f) { int n = 0; for (var x in self) if (f(x)) n++; return n; }
+T List_find<T>(List<T> self, (T) -> bool f) { for (var x in self) if (f(x)) return x; return null as any as T; }
+int List_findIndex<T>(List<T> self, (T) -> bool f) { int i = 0; for (var x in self) { if (f(x)) return i; i++; } return -1; }
+double List_sum<T>(List<T> self, (T) -> double f) { double s = 0; for (var x in self) s += f(x); return s; }
+int List_removeIf<T>(List<T> self, (T) -> bool f) { int n = 0; int i = 0; while (i < self.size()) { if (f(self[i])) { self.removeAt(i); n++; } else i++; } return n; }
+T List_maxBy<T>(List<T> self, (T) -> double f) { if (self.isEmpty()) throw new IndexError("maxBy() su una lista vuota"); var m = self[0]; var v = f(m); for (var x in self) { var q = f(x); if (q > v) { v = q; m = x; } } return m; }
+T List_minBy<T>(List<T> self, (T) -> double f) { if (self.isEmpty()) throw new IndexError("minBy() su una lista vuota"); var m = self[0]; var v = f(m); for (var x in self) { var q = f(x); if (q < v) { v = q; m = x; } } return m; }
+Map<K, List<T>> List_groupBy<T, K>(List<T> self, (T) -> K f) { Map<K, List<T>> m = {}; for (var x in self) { var k = f(x); if (!m.has(k)) m.put(k, []); m.get(k).add(x); } return m; }
+// ordinamento stabile (fusione): confronto negativo, zero o positivo
+List<T> List_sort<T>(List<T> self, (T, T) -> int f) {
+  int n = self.size(); var a = self.copy(); var b = self.copy();
+  for (int w = 1; w < n; w = w * 2) {
+    for (int i = 0; i < n; i = i + 2 * w) {
+      int l = i; int m = Math.imin(i + w, n); int r = m; int fine = Math.imin(i + 2 * w, n); int k = i;
+      while (k < fine) { if (l < m && (r >= fine || f(a[l], a[r]) <= 0)) { b[k] = a[l]; l++; } else { b[k] = a[r]; r++; } k++; }
+    }
+    var t = a; a = b; b = t;
+  }
+  return a;
+}
+List<T> List_sortBy<T>(List<T> self, (T) -> any f, bool descending = false) {
+  List<any> chiavi = []; List<int> posti = []; int i = 0;
+  for (var x in self) { chiavi.add(f(x)); posti.add(i); i++; }
+  int verso = descending ? -1 : 1;
+  var ord = List_sort(posti, (a, b) -> chiavi[a] < chiavi[b] ? -verso : chiavi[a] > chiavi[b] ? verso : 0);
+  List<T> r = []; for (var p in ord) r.add(self[p]); return r;
+}
+// ---- Map ----
+void Map_forEach<K, V>(Map<K, V> self, (K, V) -> void f) { for (var k in self) f(k, self[k]); }
+List<R> Map_map<K, V, R>(Map<K, V> self, (K, V) -> R f) { List<R> r = []; for (var k in self) r.add(f(k, self[k])); return r; }

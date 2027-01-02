@@ -1,0 +1,27 @@
+// I dati scambiati tra i service e con le pagine.
+
+class Prodotto {
+  int id;
+  string nome;
+  double prezzo;
+  int scorte;
+  Prodotto(int id = 0, string nome = "", double prezzo = 0, int scorte = 0) {
+    this.id = id;
+    this.nome = nome;
+    this.prezzo = prezzo;
+    this.scorte = scorte;
+  }
+}
+
+enum Stato { CONFERMATO, SPEDITO }
+
+class Ordine {
+  int id;
+  int prodotto;
+  string nome;
+  int quantita;
+  double totale;
+  Stato stato = Stato.CONFERMATO;
+}
+
+record Avviso(string ora, string testo);

@@ -175,8 +175,8 @@ private fun ExtraCard() {
             verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
         ) {
             Icon(Icons.Default.SportsEsports, contentDescription = null, tint = Color(0xFF2FD07A), modifier = Modifier.size(32.dp))
-            Text("Game", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 18.sp)
-            Text(tr("Simulate a match", "Simula una partita"), color = Color.White.copy(alpha = 0.8f), fontSize = 13.sp)
+            Text(tr("Career", "Carriera"), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+            Text(tr("Live your matches in first person", "Vivi le tue partite in prima persona"), color = Color.White.copy(alpha = 0.8f), fontSize = 13.sp)
         }
     }
 }

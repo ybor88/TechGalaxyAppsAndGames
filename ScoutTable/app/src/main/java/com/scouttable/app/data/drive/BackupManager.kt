@@ -14,6 +14,16 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
+ * Dati del gioco da mettere nel backup. La versione del portale non ha il gioco: lì nessuno la realizza,
+ * e una carriera trovata in un backup viene ignorata senza errori.
+ */
+interface ArchivioGioco {
+    /** I dati creati dall'utente, oppure null se non ce ne sono. */
+    suspend fun leggi(context: Context): String?
+    suspend fun scrivi(context: Context, json: String)
+}
+
+/**
  * Backup/ripristino di tutti i dati dell'app come un unico file, tramite il selettore di sistema
  * Android (Storage Access Framework): l'utente sceglie "Google Drive" come cartella di
  * destinazione/origine esattamente come farebbe salvando una foto o un PDF da qualsiasi app.
@@ -31,12 +41,20 @@ import kotlinx.coroutines.withContext
  *   altro telefono sparivano;
  * - tutti i file "competitions_*.json": Detentori, vetrine dei premi, game (partite, tornei, albi,
  *   bacheche, squadre salvate), più "NBA vs mondo" (stessa cartella "competitions/" dello zip);
+ * - se l'app è la versione con il gioco, la carriera creata ("carriera/carriera.json", vedi [ArchivioGioco]);
  * - le impostazioni salvate con DataStore (cartella "datastore/": revisione, avvisi di fine stagione).
  * Così, importandolo su un nuovo dispositivo, si ritrovano tutti i dati dell'ultimo salvataggio.
  * Gli stemmi e le foto presi da internet sono URL e si ricaricano da soli. I backup del formato
  * precedente (il solo file del database) restano importabili.
  */
 object BackupManager {
+
+    private val gioco: ArchivioGioco? by lazy {
+        runCatching { Class.forName("com.scouttable.app.game.ArchivioCarriera").getDeclaredConstructor().newInstance() as ArchivioGioco }.getOrNull()
+    }
+    /** Vero nella versione con il gioco: serve al testo della finestra di backup. */
+    val conCarriera: Boolean get() = gioco != null
+    private const val GAME_ENTRY = "carriera/carriera.json"
 
     const val BACKUP_MIME_TYPE = "application/zip"
     const val BACKUP_FILE_NAME = "scouttable_backup.zip"
@@ -69,6 +87,7 @@ object BackupManager {
             ScoutTableDatabase.get(context).openHelper.writableDatabase
                 .query("PRAGMA wal_checkpoint(FULL)").use { it.moveToFirst() }
 
+            val carriera = gioco?.leggi(context)
             val output = context.contentResolver.openOutputStream(destination) ?: error("Impossibile scrivere nel file scelto.")
             ZipOutputStream(output).use { zip ->
                 zip.putFile(DB_ENTRY, dbFile)
@@ -77,6 +96,11 @@ object BackupManager {
                     ?.forEach { zip.putFile(COMPETITIONS_PREFIX + it.name, it) }
                 File(context.filesDir, DATASTORE_DIR).listFiles()?.filter { it.isFile }
                     ?.forEach { zip.putFile(DATASTORE_PREFIX + it.name, it) }
+                if (carriera != null) {
+                    zip.putNextEntry(ZipEntry(GAME_ENTRY))
+                    zip.write(carriera.toByteArray())
+                    zip.closeEntry()
+                }
             }
             Unit
         }
@@ -110,7 +134,7 @@ object BackupManager {
         }
     }
 
-    private fun importZip(context: Context, stream: InputStream) {
+    private suspend fun importZip(context: Context, stream: InputStream) {
         // Prima si estrae tutto in una cartella temporanea: se il file non è un backup valido
         // (manca il database) i dati attuali non vengono toccati.
         val staging = File(context.cacheDir, "backup_import").apply { deleteRecursively(); mkdirs() }
@@ -120,7 +144,7 @@ object BackupManager {
                     val name = entry.name
                     // Solo i nomi previsti, senza percorsi: un file con "../" non deve poter
                     // scrivere fuori dalla cartella dell'app.
-                    val allowed = name == DB_ENTRY ||
+                    val allowed = name == DB_ENTRY || name == GAME_ENTRY ||
                         (name.startsWith(LOGOS_PREFIX) || name.startsWith(COMPETITIONS_PREFIX) || name.startsWith(DATASTORE_PREFIX)) &&
                         !name.contains("..") && name.count { it == '/' } == 1
                     if (!entry.isDirectory && allowed) {
@@ -143,6 +167,7 @@ object BackupManager {
                 file.copyTo(File(File(context.filesDir, DATASTORE_DIR).apply { mkdirs() }, file.name), overwrite = true)
             }
             relinkLogoPaths(context)
+            File(staging, GAME_ENTRY).takeIf { it.exists() }?.let { gioco?.scrivi(context, it.readText()) }
         } finally {
             staging.deleteRecursively()
         }

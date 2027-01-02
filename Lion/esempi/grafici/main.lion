@@ -1,0 +1,77 @@
+// Cruscotto delle spese: solo pagina web, i dati restano nel browser.
+import lion.ui;
+import lion.service;
+
+class Spesa {
+  string voce;
+  string categoria;
+  double euro;
+  Spesa(string voce = "", string categoria = "", double euro = 0) {
+    this.voce = voce;
+    this.categoria = categoria;
+    this.euro = euro;
+  }
+}
+
+const List<string> CATEGORIE = ["Casa", "Cibo", "Trasporti", "Svago"];
+
+@Page("/", "Cruscotto spese")
+class Cruscotto extends View {
+  List<Spesa> spese = [
+    new Spesa("Affitto", "Casa", 620),
+    new Spesa("Mercato", "Cibo", 185.40),
+    new Spesa("Treno", "Trasporti", 74),
+    new Spesa("Cinema", "Svago", 27.50)
+  ];
+  string voce = "";
+  string categoria = "Cibo";
+  double euro = 10;
+  int scheda = 0;
+
+  override void start() {
+    string salvate = Browser.load("spese");
+    if (!salvate.isEmpty()) spese = Json.parseList(salvate, Spesa);
+  }
+
+  void aggiungi() {
+    if (voce.trim().isEmpty() || euro <= 0) { Browser.toast("Scrivi la voce e un importo maggiore di zero"); return; }
+    spese.add(new Spesa(voce.trim(), categoria, Math.roundTo(euro, 2)));
+    voce = "";
+    Browser.save("spese", Json.stringify(spese));
+  }
+
+  override Element render() {
+    var totali = CATEGORIE.map(c -> spese.filter(s -> s.categoria == c).sum(s -> s.euro));
+    double totale = spese.sum(s -> s.euro);
+    return Page("Cruscotto spese", [
+      Grid(3, [
+        numero("Totale", "${totale.format()} €"),
+        numero("Voci", "${spese.size()}"),
+        numero("Media", "${(totale / Math.imax(1, spese.size())).format()} €")
+      ]),
+      Card([
+        Subtitle("Nuova spesa"),
+        Row([
+          Input("Voce", voce, v -> { voce = v; }).onEnter(() -> aggiungi()),
+          Select("Categoria", categoria, CATEGORIE, v -> { categoria = v; }),
+          NumberInput("Euro", euro, v -> { euro = v; })
+        ]),
+        Button("Aggiungi", () -> aggiungi())
+      ]),
+      Card([
+        Tabs(["Colonne", "Torta", "Elenco"], scheda, i -> { scheda = i; }),
+        switch (scheda) {
+          case 0 -> BarChart(CATEGORIE, totali);
+          case 1 -> PieChart(CATEGORIE, totali);
+          default -> Table(["Voce", "Categoria", "Euro"], spese.map(s -> [s.voce, s.categoria, s.euro.format()]));
+        }
+      ])
+    ]);
+  }
+
+  Element numero(string nome, string valore) { return Card([Small(nome), Text(valore).size(26).bold().color("var(--oro)")]); }
+}
+
+void main() {
+  Server.start(8080);
+}

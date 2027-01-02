@@ -1,0 +1,84 @@
+// Il salto del leone: salta le rocce con Spazio, freccia su oppure un tocco.
+import lion.ui;
+import lion.service;
+
+class Roccia {
+  double x;
+  double alta;
+  Roccia(double x, double alta) { this.x = x; this.alta = alta; }
+}
+
+@Page("/", "Il salto del leone")
+class Gioco extends View {
+  double y = 0;          // altezza del leone dal suolo
+  double spinta = 0;
+  double tempo = 0;
+  int punti = 0;
+  int record = 0;
+  bool vivo = false;
+  List<Roccia> rocce = [];
+
+  override void start() {
+    string r = Browser.load("record");
+    if (r.isNumber()) record = r.toInt();
+    every(20, () -> passo());
+  }
+
+  void tocco() {
+    if (!vivo) { vivo = true; y = 0; spinta = 0; punti = 0; tempo = 0; rocce = [new Roccia(700, 40)]; }
+    else if (y == 0) spinta = 12;
+  }
+
+  void passo() {
+    if (Browser.key(" ") || Browser.key("ArrowUp")) { if (!vivo || y == 0) tocco(); }
+    if (!vivo) return;
+    tempo++;
+    y += spinta;
+    spinta -= 0.62;
+    if (y <= 0) { y = 0; spinta = 0; }
+    double corsa = 5 + punti * 0.12;
+    for (var r in rocce) r.x -= corsa;
+    if (rocce[0].x < -40) { rocce.removeAt(0); punti++; }
+    if (rocce.isEmpty() || rocce.last().x < 380) rocce.add(new Roccia(Random.range(660, 900), Random.range(28, 58)));
+    for (var r in rocce) {
+      if (r.x < 116 && r.x + 30 > 74 && y < r.alta - 6) fine();
+    }
+  }
+
+  void fine() {
+    vivo = false;
+    if (punti > record) { record = punti; Browser.save("record", "${record}"); }
+  }
+
+  void disegna(Pen p) {
+    p.clear("#17130b");
+    p.color("#f0b93a").circle(540, 62, 30);
+    p.color("#3a2d14").polygon([0.0, 250, 150, 130, 300, 250]);
+    p.color("#2d2310").polygon([220.0, 250, 420, 110, 640, 250]);
+    p.color("#6b5220").rect(0, 250, 640, 50);
+    for (var r in rocce) p.color("#8d877b").polygon([r.x, 250, r.x + 8, 250 - r.alta, r.x + 24, 250 - r.alta + 4, r.x + 32, 250]);
+    double b = 250 - y;
+    double passo = vivo && y == 0 ? Math.sin(tempo * 0.5) * 6 : 0;
+    p.color("#c98f2c").thickness(6);
+    p.segment(80, b - 14, 80 + passo, b);
+    p.segment(106, b - 14, 106 - passo, b);
+    p.rect(74, b - 34, 38, 22);
+    p.segment(74, b - 30, 60, b - 42);
+    p.color("#7a4a14").circle(116, b - 36, 17);
+    p.color("#e5ab45").circle(119, b - 36, 11);
+    p.color("#17130b").circle(123, b - 39, 2);
+    p.color("#f5efe2").text("Punti ${punti}   Record ${record}", 16, 24, 18);
+    if (!vivo) p.text("Tocca o premi Spazio per partire", 190, 150, 20);
+  }
+
+  override Element render() {
+    return Page("Il salto del leone", [
+      Canvas(640, 300, p -> disegna(p)).on("point", (x, y) -> { tocco(); }),
+      Small("Spazio, freccia su o un tocco per saltare.")
+    ]).maxWidth(700);
+  }
+}
+
+void main() {
+  Server.start(8080);
+}
