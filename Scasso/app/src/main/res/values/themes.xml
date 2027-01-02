@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scasso. © Roberto Di Flumeri -->
+<resources>
+    <color name="page_bg">#17110d</color>
+    <color name="icon_bg">#17110d</color>
+    <style name="Theme.Gioco" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/page_bg</item>
+        <item name="android:colorAccent">#FF6A1A</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

@@ -77,7 +77,7 @@ class Corpo:
             d = smax(d, -ell(P, (g * ex, ey + .004, .215 if not s.ad else .185), (.048, .042, .045)), .03); d = smin(d, ell(P, (g * ex, ey, .138 if not s.ad else .112), (.046, .044, .034)), .012)
             d = smin(d, cap(P, (g * (ex - .035), ey + .058, .165 if not s.ad else .14), (g * (ex + .04), ey + .055, .135 if not s.ad else .115), .016), .03)
             # orecchie
-            k = 1.0 if not s.ad else .95; q = P - A3(g * (.186 if not s.ad else .153), -.028, -.008); c, n = np.cos(g * .62), np.sin(g * .62); q = np.stack([q[:, 0] * c + q[:, 2] * n, q[:, 1], -q[:, 0] * n + q[:, 2] * c], 1) / k; e = ell(q, (g * .012, 0, 0), (.019, .050, .034)); e = smax(e, -ell(q, (g * .030, .006, .004), (.018, .034, .021)), .010); e = smin(e, ell(q, (g * .016, -.036, .006), (.012, .014, .012)), .01); e = smin(e, ell(q, (g * .012, -.004, .018), (.010, .012, .008)), .008); d = smin(d, e * k, .014)
+            k = .95 if s.ad else 1.34 if s.n == 'lelio' else 1.08; ga = g * (.62 if s.ad else .50); q = P - A3(g * (.190 if not s.ad else .153), -.028 if s.ad else -.040, -.008); c, n = np.cos(ga), np.sin(ga); q = np.stack([q[:, 0] * c + q[:, 2] * n, q[:, 1], -q[:, 0] * n + q[:, 2] * c], 1) / k; e = ell(q, (g * .012, 0, 0), (.019, .050, .034)); e = smax(e, -ell(q, (g * .030, .006, .004), (.018, .034, .021)), .010); e = smin(e, ell(q, (g * .016, -.036, .006), (.012, .014, .012)), .01); e = smin(e, ell(q, (g * .012, -.004, .018), (.010, .012, .008)), .008); d = smin(d, e * k, .014)
         if s.ad: d = smin(d, cap(P, (0, .01, .145), (0, -.045, .172), .014, .020), .024); d = smin(d, ell(P, (0, -.048, .168), (.024, .019, .022)), .01); [d := smin(d, ell(P, (g * .020, -.052, .156), (.013, .012, .014)), .008) for g in (1, -1)]
         else: d = smin(d, cap(P, (0, -.03, .165), (0, -.066, .186), .010, .015), .026); d = smin(d, ell(P, (0, -.070, .186), (.022, .0175, .020)), .012); [d := smin(d, ell(P, (g * .019, -.075, .178), (.012, .010, .012)), .008) for g in (1, -1)]
         by = -.106 if s.ad else -.14; d = smin(d, ell(P, (0, by, .135 if s.ad else .148), (.052, .030, .024)), .03); d = smax(d, -ell(P, (0, by - .034, .205 if not s.ad else .178), (.05, .012, .022)), .025); return d
@@ -166,45 +166,61 @@ def capelli(s):  # ciuffi: nastri bombati che seguono la testa, dalla radice all
     R = np.random.default_rng(5 if s.n == 'lelio' else 11 if s.n == 'saverio' else 3); f = s.cranio; n = s.n; V, N_, T, C = [], [], [], []; s.fili = []
     col = RGB({'lelio': '#4a3022', 'saverio': '#7c4c2e', 'maestro': '#2c1f1a'}[n]); gr = lambda P: (lambda g: g / np.linalg.norm(g, axis=1)[:, None])(np.stack([f(P + e) - f(P - e) for e in np.eye(3) * 1e-3], 1))
     def posa(P, h): 
-        for _ in range(4): P = P - gr(P) * (f(P) - h)[:, None]
+        for _ in range(4): P = P - gr(P) * (f(P) - h - vol(P))[:, None]
         return P
     az = lambda P: np.arctan2(P[:, 0], P[:, 2])
     def linea(a):  # attaccatura: altezza al variare dell'angolo (0 davanti)
         a = abs(a)
         if n == 'maestro': return np.interp(a, [0, .35, .7, .95, 1.12, 1.3, 1.55, 1.8, 2.3, 3.2], [.152, .142, .128, .118, -.01, -.03, .035, -.02, -.085, -.10])
-        return np.interp(a, [0, .5, .85, 1.05, 1.22, 1.38, 1.6, 1.85, 2.3, 3.2], [.128, .122, .105, .05, -.045, -.03, .038, -.03, -.095, -.115])
+        return np.interp(a, [0, .5, .85, 1.05, 1.22, 1.38, 1.6, 1.85, 2.3, 3.2], [.190, .176, .130, .05, -.045, -.03, .050, -.02, -.095, -.115] if n == 'lelio' else [.158, .150, .118, .05, -.045, -.03, .038, -.03, -.095, -.115])
     s.linea = linea
-    def calotta(P): d = f(P) - (.011 if n != 'maestro' else .006) ; b = (linea(az(P)) - P[:, 1]) * .8; return smax(smax(d, b, .012), -(f(P) + .012), .004)
+    def vol(P):  # quanto stanno alti i capelli sopra la testa: poco ai lati, di piu' in cima, niente all'attaccatura
+        if n == 'maestro': return 0 * P[:, 0]
+        y = P[:, 1]; al = y - linea(az(P)); tp = ss(.02, .22, y); d = np.exp(-(az(P) / .9) ** 2); h = (.020 + .030 * tp) if n == 'lelio' else (.026 + .038 * tp + .012 * ss(.1, .2, y) * ss(-.05, .1, P[:, 0])); return h * ss(-.005, .075, al) * (1 - .35 * d * ss(.16, .10, y))
+    s.vol = vol
+    def calotta(P): d = f(P) - vol(P) - (.007 if n != 'maestro' else .006) ; b = (linea(az(P)) - P[:, 1]) * .8; return smax(smax(d, b, .012), -(f(P) - vol(P) * .5 + .012), .004)
     s.calotta = calotta
-    crown = A3(.02, .195, -.095) if n != 'maestro' else A3(0, .2, -.08); tot = {'lelio': 320, 'saverio': 290, 'maestro': 190}[n]; k = 0; i = 0
+    crown = A3(.02, .195, -.095) if n != 'maestro' else A3(0, .2, -.08); tot = {'lelio': 520, 'saverio': 430, 'maestro': 190}[n]; k = 0; i = 0
     while k < tot and i < 4000:
         i += 1; u = (i * .7548776662) % 1; v = (i * .5698402910) % 1; y = 1 - u * 1.62; a = v * 2 * np.pi; r = np.sqrt(max(0, 1 - y * y)); p = posa(A3(np.sin(a) * r, y, np.cos(a) * r)[None] * .19 + A3(0, .03, -.01), .004)[0]; aa = np.arctan2(p[0], p[2]); ym = linea(aa); alto = p[1] - ym
         if alto < .004: continue
         nn = gr(p[None])[0]; out = p - crown; fl = out - (out @ nn) * nn; fl /= max(np.linalg.norm(fl), 1e-4); davanti = np.exp(-(aa / .75) ** 2) * ss(-.02, .1, p[1]); rnd = R.normal(size=3)
-        if n == 'lelio': fl = fl + A3(.28, 0, .25) * davanti + rnd * .10; lung = .088 + .035 * R.random() + .01 * davanti; larg = .0088 + .0045 * R.random(); alza = .007 + .010 * R.random(); punta = .010 * R.random() + .006 * davanti; lung = min(lung, max(.03, alto + (.034 if abs(aa) < 1 else .018) * (.4 + R.random())))
-        elif n == 'saverio': top = ss(.12, .2, p[1]); fl = fl + A3(-1.15, .12, .1) * davanti + A3(-.25, 0, .2) * top + rnd * .12; lung = .115 + .045 * R.random() + .02 * davanti; larg = .0110 + .006 * R.random(); alza = .014 + .020 * R.random() * (.4 + top); punta = (.012 + .04 * R.random() ** 2) * (.3 + top); lung = min(lung, max(.045, alto + (.040 if abs(aa) < 1.0 else .030) * (.5 + R.random())) * (1.5 if abs(aa) < 1 else 1))
+        if n == 'lelio': fl = fl + A3(.28, 0, .25) * davanti + rnd * .10; lung = .088 + .035 * R.random() + .01 * davanti; larg = .0100 + .0060 * R.random(); alza = .004 + .005 * R.random(); punta = (.004 + .020 * R.random() ** 3) * (1 - .8 * davanti); lung = lung * (1.35 if abs(aa) > 1.1 else 1); lung = min(lung, max(.022, alto + (.0 if abs(aa) < .95 else .018 * (.4 + R.random()))))
+        elif n == 'saverio': top = ss(.12, .2, p[1]); fl = fl + A3(1.0, .05, .1) * davanti + A3(.45, 0, .15) * top + rnd * .12; lung = .115 + .045 * R.random() + .02 * davanti; larg = .0125 + .0075 * R.random(); alza = .006 + .008 * R.random(); punta = (.004 + .050 * R.random() ** 3 * ss(-.05, .1, p[0])) * (.25 + top) * (1 - .6 * davanti); lung = min(lung, max(.028, alto + (.004 if abs(aa) < .95 else .028 * (.5 + R.random()))) * (1.5 if abs(aa) < 1 and alto > .05 else 1))
         else: fl = fl + rnd * .12 + A3(0, 0, .3) * davanti; lung = .050 + .016 * R.random(); larg = .0095; alza = .003 + .004 * R.random(); punta = .004 * davanti; lung = min(lung, alto + .008)
         fl -= (fl @ nn) * nn; fl /= np.linalg.norm(fl); k += 1; M = 5; P = [p]; d = fl
         for j in range(M):
             q = P[-1] + d * lung / M; t = (j + 1) / M; h = .004 + alza * np.sin(np.pi * min(1, t * .75 + .1)) + punta * t ** 3; q = posa(q[None], h)[0]; g = gr(q[None])[0]; d = d + A3(0, -.05 if n != 'maestro' else 0, 0); d = d - (d @ g) * g * (1 - .5 * t); d /= np.linalg.norm(d); P.append(q)
-        P = np.array(P); K = 5; base = sum(len(x) for x in V); tono = .91 + .2 * R.random(); vs, ns, cs = [], [], []
+        P = np.array(P); K = 5; base = sum(len(x) for x in V); caso = .85 * R.random(); tono = .91 + .2 * R.random(); vs, ns, cs = [], [], []
         for j in range(M + 1):
-            t = j / M; g = gr(P[j][None])[0]; tan = P[min(M, j + 1)] - P[max(0, j - 1)]; tan /= np.linalg.norm(tan); b = np.cross(g, tan); b /= np.linalg.norm(b); g = np.cross(tan, b); w = larg * (.95 + .25 * np.sin(np.pi * t)) * (1 - t ** 2.6) ** .75 + .0005; z = w * .40
-            for q in range(K): a = q / K * 2 * np.pi; co, si = np.cos(a), np.sin(a); cr = 1 + .10 * np.cos(3 * a); s.fili.append((.5 + .5 * co, t)); vs.append(P[j] + b * co * w * cr + g * si * z); v_ = b * co / w + g * si / z; ns.append(v_ / np.linalg.norm(v_)); cs.append(col * tono * lerp(.86, 1.06, ss(0, .6, t)) * lerp(.78, 1.03, ss(-.6, .5, si)) * (1 + .22 * max(0, t - .6) * (n != 'maestro')))
+            t = j / M; g = gr(P[j][None])[0]; tan = P[min(M, j + 1)] - P[max(0, j - 1)]; tan /= np.linalg.norm(tan); b = np.cross(g, tan); b /= np.linalg.norm(b); g = np.cross(tan, b); w = larg * (.95 + .25 * np.sin(np.pi * t)) * (1 - t ** 2.6) ** .75 + .0005; z = w * (.40 if n == 'maestro' else .24)
+            for q in range(K): a = q / K * 2 * np.pi; co, si = np.cos(a), np.sin(a); cr = 1 + .10 * np.cos(3 * a); s.fili.append((caso + .14 * (.5 + .5 * co), t) if n != 'maestro' else (.5 + .5 * co, t)); vs.append(P[j] + b * co * w * cr + g * si * z); v_ = b * co / w + g * si / z; ns.append(v_ / np.linalg.norm(v_)); cs.append(col * tono * lerp(.86, 1.06, ss(0, .6, t)) * lerp(.78, 1.03, ss(-.6, .5, si)) * (1 + .22 * max(0, t - .6) * (n != 'maestro')))
         V.append(np.array(vs)); N_.append(np.array(ns)); C.append(np.array(cs)); ff = []
         for j in range(M):
             for q in range(K): a, b_, c, e = base + j * K + q, base + j * K + (q + 1) % K, base + (j + 1) * K + (q + 1) % K, base + (j + 1) * K + q; ff += [(a, b_, c), (a, c, e)]
         T.append(np.array(ff))
-    V, N_, T, C = map(np.vstack, (V, N_, T, C)); v, nn, t = rete(calotta, (-.22, -.16, -.23), (.22, .24, .22), .0115); c = np.tile(col * .82, (len(v), 1)); s.fili += [(.5, .5)] * len(v); T = np.vstack([T, t + len(V)]); V = np.vstack([V, v]); N_ = np.vstack([N_, nn]); C = np.vstack([C, c]); m = s.m['testa']
+    def ciuffo(pts, larg):
+        q_ = np.asarray(pts, float); q_ = np.vstack([2 * q_[0] - q_[1], q_, 2 * q_[-1] - q_[-2]]); p = np.array([.5 * (2 * q_[i] + (q_[i + 1] - q_[i - 1]) * u + (2 * q_[i - 1] - 5 * q_[i] + 4 * q_[i + 1] - q_[i + 2]) * u * u + (3 * q_[i] - q_[i - 1] - 3 * q_[i + 1] + q_[i + 2]) * u ** 3) for i in range(1, len(q_) - 2) for u in np.linspace(0, 1, 5)[:-1]] + [q_[-2]]); M = len(p) - 1; K = 6; base = sum(len(x) for x in V); caso = .85 * R.random(); vs, ns, cs, ff = [], [], [], []
+        for j in range(M + 1):
+            t = j / M; tan = p[min(M, j + 1)] - p[max(0, j - 1)]; tan /= np.linalg.norm(tan); g = p[j] - A3(0, .05, -.02); g -= (g @ tan) * tan; g /= np.linalg.norm(g); b = np.cross(g, tan); w = larg * np.sin(np.pi * (.22 + .78 * t)) ** .8 + .0005; z = w * .45
+            for q in range(K): a = q / K * 2 * np.pi; co, si = np.cos(a), np.sin(a); s.fili.append((caso + .14 * (.5 + .5 * co), t)); vs.append(p[j] + b * co * w + g * si * z); v_ = b * co / w + g * si / z; ns.append(v_ / np.linalg.norm(v_)); cs.append(col * lerp(.9, 1.35, t))
+        for j in range(M):
+            for q in range(K): a, b_, c, e = base + j * K + q, base + j * K + (q + 1) % K, base + (j + 1) * K + (q + 1) % K, base + (j + 1) * K + q; ff += [(a, b_, c), (a, c, e)]
+        V.append(np.array(vs)); N_.append(np.array(ns)); C.append(np.array(cs)); T.append(np.array(ff))
+    if n == 'saverio':
+        for pts, l in [([(-.05, .21, .03), (-.085, .275, .03), (-.075, .315, .04), (-.02, .335, .05)], .030), ([(-.08, .19, .02), (-.135, .24, .02), (-.145, .29, .03), (-.11, .325, .04)], .018), ([(.02, .225, .06), (.08, .27, .07), (.12, .285, .07), (.15, .315, .06)], .026), ([(.05, .215, .05), (.12, .25, .05), (.17, .26, .05), (.205, .29, .04)], .026), ([(.08, .195, .03), (.15, .225, .03), (.20, .22, .03), (.235, .245, .02)], .024), ([(.10, .17, .07), (.16, .195, .07), (.205, .18, .06), (.235, .195, .05)], .020)]: ciuffo(pts, l)
+    if n == 'lelio':
+        for pts, l in [([(-.02, .225, .03), (-.07, .258, .04), (-.12, .262, .04)], .016), ([(.05, .225, .03), (.01, .262, .05), (-.04, .272, .05)], .016), ([(.07, .21, .02), (.12, .242, .02), (.16, .238, .02)], .016), ([(.10, .18, .02), (.155, .205, .02), (.195, .19, .02)], .015)]: ciuffo(pts, l)
+    V, N_, T, C = map(np.vstack, (V, N_, T, C)); v, nn, t = rete(calotta, (-.27, -.16, -.28), (.27, .32, .27), .0125); c = np.tile(col * .82, (len(v), 1)); s.fili += [(abs((x * 2.2) % 2 - 1), np.clip(r * 2.2, 0, 1)) for x, r in zip(az(v), np.linalg.norm(v - crown, axis=1))]; T = np.vstack([T, t + len(V)]); V = np.vstack([V, v]); N_ = np.vstack([N_, nn]); C = np.vstack([C, c]); m = s.m['testa']
     e1, e2 = V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]; gira = (np.cross(e1, e2) * N_[T].sum(1)).sum(1) < 0; T[gira] = T[gira][:, ::-1]
     return V * m + s.H, N_, T, C
 
 def crea(n):
-    s = Corpo(n); m = s.m; q = m['q']; P_ = []; pelle = RGB({'lelio': '#eeb08a', 'maestro': '#dba27a', 'saverio': '#f0b48c'}[n]); bianco = RGB('#f6f2ea'); hc = .0108 if not s.ad else .0132
+    s = Corpo(n); m = s.m; q = m['q']; P_ = []; pelle = RGB({'lelio': '#eea072', 'maestro': '#dba27a', 'saverio': '#f3aa7e'}[n]); bianco = RGB('#f6f2ea'); hc = .0108 if not s.ad else .0132
     def agg(nome, f, lo, hi, h, colore, ossa, gruppo='corpo', tipo=0, uv=None, r=.52): v, nn, t = rete(f, lo, hi, h * r); v, nn, c, t = snellisci(v, nn, colore(v, nn), t, int(len(t) * r * r * .62), .02); P_.append(dict(nome=nome, f=f, v=v, n=nn, t=t, c=c, ossa=ossa, g=gruppo, tipo=tipo, uv=uv)); print(' ', nome, len(v))
     Wx = m['sh'] + (m['bt'] + m['bs'] + .14 * q) * np.sin(s.BR * G); H = s.H; tt = m['testa']; cost = lambda c: (lambda v, nn: np.tile(c, (len(v), 1)))
     def ctesta(v, nn):
-        L = (v - H) / tt; c = np.tile(pelle, (len(v), 1)); rosso = RGB('#e0705a'); o = ss(.172, .20, abs(L[:, 0])) if not s.ad else ss(.14, .165, abs(L[:, 0])); c = lerp(c, rosso, (o * .28)[:, None]); c[:] *= 1
+        L = (v - H) / tt; c = np.tile(pelle, (len(v), 1)); rosso = RGB('#e0705a'); o = ss(.172, .20, abs(L[:, 0])) if not s.ad else ss(.14, .165, abs(L[:, 0])); c = lerp(c, rosso, (o * (.28 if s.ad else .42))[:, None]); c[:] *= 1
         if s.ad: a = abs(np.arctan2(L[:, 0], L[:, 2])); y = L[:, 1]; ba = ss(.06, -.10, y + .0 * a) * ss(-.27, -.235, y) * ss(.80, .95, a) * ss(1.45, 1.25, a) + ss(-.165, -.20, y) * ss(1.3, .9, a) * ss(-.255, -.225, y) * ss(.02, .05, L[:, 2]); c = lerp(c, RGB('#4a342a'), np.clip(ba, 0, 1)[:, None] * .78)
         return c
     agg('testa', s.pelle_testa, (-.25 * tt, s.T[1] + m['tor'] - .06, -.25 * tt), (.25 * tt, H[1] + .25 * tt, .25 * tt), .0098 * tt, ctesta, ['capo', 'collo', 'torso'], 'testa', 1)
@@ -227,7 +243,7 @@ def crea(n):
             return c
         agg('maglia', s.maglia, s.T + A3(-.14, -.08, -.13), s.T + A3(.14, .34, .14), .0108, lambda v, nn: np.where((np.linalg.norm((v - s.T) - A3(0, .30, .004), axis=1)[:, None] < .074) & ((v - s.T)[:, 1:2] > .262), nav, A3(.97, .965, .95)), ['torso', 'bacino'], uv='maglia')
         agg('felpa', s.felpa, (-Wx, s.T[1] - .11, -.19), (Wx, s.T[1] + .37, .16), .0102, cf, ['torso', 'bacino', 'bL', 'gL', 'bR', 'gR'], uv='felpa')
-        agg('calzoni', s.calzoni, (-.2, .02, -.12), (.2, s.hip + .07, .12), .0105, lambda v, nn: np.tile(nav, (len(v), 1)), ['bacino', 'cL', 'kL', 'cR', 'kR'])
+        agg('calzoni', s.calzoni, (-.2, .02, -.12), (.2, s.hip + .07, .12), .0105, lambda v, nn: np.where(np.any([(s.loc(v, 'c' + o)[:, 0] * g > .025) & (abs(s.loc(v, 'c' + o)[:, 2] - .004) < .0075) for o, g in (('L', 1), ('R', -1))], 0)[:, None], A3(.93, .94, .96), nav), ['bacino', 'cL', 'kL', 'cR', 'kR'])
         def cz(v, nn): T = v - s.T; c = np.tile(ara, (len(v), 1)); c[(T[:, 2] < -.205)] = mar; c[(T[:, 2] > -.10)] = mar; c[(T[:, 1] > .195) & (T[:, 2] < -.118)] = blu; return c
         agg('zaino', s.zaino, s.T + A3(-.14, .02, -.26), s.T + A3(.14, .35, .13), .0098, cz, ['torso'])
         for o in 'LR':
@@ -259,7 +275,7 @@ def crea(n):
         p['ao'] = np.clip(ao, .18, 1)
         # coordinate del disegno: viso, stampa davanti, toppe
         v = p['v']; uv = np.tile(A3(.995, .995), (len(v), 1)); T = v - s.T
-        if p['g'] == 'testa': L = (v - H) / tt; z = ss(.12, .40, p['n'][:, 2]); uv = np.stack([(L[:, 0] + .24) / .48, (.21 - L[:, 1]) / .48], 1); uv[:, 0] = np.where(p['n'][:, 2] < .02, .5 + np.sign(L[:, 0]) * .49, uv[:, 0]); uv = np.clip(uv, .01, .99)
+        if p['g'] == 'testa': L = (v - H) / tt; z = ss(.12, .40, p['n'][:, 2]); uv = np.stack([(L[:, 0] + .24) / .48, (.21 - L[:, 1]) / .48], 1); uv = np.clip(uv, .01, .99)
         elif p['g'] == 'capelli': uv = np.array(s.fili)
         elif p['uv']: k = m['tor'] / .33; X = .16 * m['tx']; u = (T[:, 0] + X) / (2 * X); u = np.where(p['n'][:, 2] < .1, np.where(T[:, 0] > 0, .99, .01), u); w = (T[:, 1] + .06) / (.40 * k); uv = np.stack([np.clip(u, .01, .99) * .5, 1 - np.clip(w, .01, .99)], 1)
         if p['uv'] in ('giacca', 'felpa'): # manica: la toppa sta sul lato esterno, in alto
@@ -280,7 +296,13 @@ def crea(n):
     # --- disegni sui vestiti ---
     W = 1024; im = Image.new('RGBA', (W * 2, W), (255, 255, 255, 0)); d = ImageDraw.Draw(im)
     if s.gi:
-        x, y = W * .70, W * (1 - .60); d.ellipse((x - 58, y - 58, x + 58, y + 58), fill='#c8202c'); d.ellipse((x - 46, y - 46, x + 46, y + 46), outline='#ffffff', width=6); d.polygon([(x + 30 * np.sin(a * np.pi / 5) * (1 if a % 2 == 0 else .42), y - 30 * np.cos(a * np.pi / 5) * (1 if a % 2 == 0 else .42)) for a in range(10)], fill='#ffffff'); x, y = W * 1.5, W * .42; d.rounded_rectangle((x - 120, y - 46, x + 120, y + 46), 22, fill='#c8202c'); [d.rounded_rectangle((x - 92 + i * 66, y - 20, x - 44 + i * 66, y + 20), 9, fill='#ffffff') for i in range(3)]
+        x, y = W * .70, W * (1 - .60)
+        if n == 'lelio':
+            from PIL import ImageFont; ft = ImageFont.truetype('C:/Windows/Fonts/ariblk.ttf', 74); px_ = x - 112
+            for ch, co in zip('LELIO', ('#2f9a3c', '#2f9a3c', '#f2b81f', '#e07a1c', '#c8202c')): d.text((px_, y - 60), ch, font=ft, fill=co); px_ += ft.getlength(ch)
+            d.line((x - 108, y + 44, x + 108, y + 36), fill='#2f9a3c', width=6)
+        else: d.ellipse((x - 58, y - 58, x + 58, y + 58), fill='#c8202c'); d.ellipse((x - 46, y - 46, x + 46, y + 46), outline='#ffffff', width=6); d.polygon([(x + 30 * np.sin(a * np.pi / 5) * (1 if a % 2 == 0 else .42), y - 30 * np.cos(a * np.pi / 5) * (1 if a % 2 == 0 else .42)) for a in range(10)], fill='#ffffff')
+        x, y = W * 1.5, W * .42; d.rounded_rectangle((x - 120, y - 46, x + 120, y + 46), 22, fill='#c8202c'); [d.rounded_rectangle((x - 92 + i * 66, y - 20, x - 44 + i * 66, y + 20), 9, fill='#ffffff') for i in range(3)]
     else:
         B = [(14, -62), (-34, 10), (-4, 8), (-22, 64), (36, -14), (4, -10), (30, -62)]
         for (ox, oy, k, c) in ((92, 20, 6.4, '#1d2742'), (0, 0, 6.4, '#f0701c'), (-92, -10, 3.6, '#1d2742')): d.polygon([(W * .5 + ox + a * k, W * .47 + oy + b * k) for a, b in B], fill=c)

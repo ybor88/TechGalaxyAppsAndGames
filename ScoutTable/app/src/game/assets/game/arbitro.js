@@ -25,7 +25,7 @@ class Arbitro {
     // gira al largo da chi gioca
     let x = o.x, z = o.z; for (const Q of V.g) { const dx = G.pos.x - Q.pos.x, dz = G.pos.z - Q.pos.z, l = Math.hypot(dx, dz); if (l < 1.5 && l > .01 && !(c && c.vicino)) { x += dx / l * (1.5 - l) * 2; z += dz / l * (1.5 - l) * 2; } }
     const d = Math.hypot(x - G.pos.x, z - G.pos.z); if (d > (this.va ? .3 : 1.4) || (c && d > .3)) { this.va = true; G.verso(x, z, d > 6 ? Math.max(o.v, 5.4) : d > 2.5 ? Math.min(o.v, 4) : 1.7, dt, 7); } else { this.va = false; G.vx *= .86; G.vz *= .86; }
-    G.guardaVerso(verso.x, verso.z); G.preciso = !!c; const pronto = !c || !c.carta || d < .8; G.stile(posa && pronto ? posa : null); this.carta.visible = !!(c && c.carta && pronto && G.posaK > .5); const q = V.cam.position; G.aggiorna(dt, Math.hypot(G.pos.x - q.x, G.pos.z - q.z) > 70);
+    G.guardaVerso(verso.x, verso.z); G.preciso = !!c; const pronto = !c || !c.carta || d < .8; G.stile(posa && pronto ? posa : null); this.carta.visible = !!(c && c.carta && pronto && G.posaK > .5); const q = V.cam.position; this.att = (this.att || 0) + dt; if (!c && (this.n = (this.n || 0) + 1) % (G.fuori ? 5 : 2)) { G.pos.x += G.vx * dt; G.pos.z += G.vz * dt; G.g.position.x = G.pos.x; G.g.position.z = G.pos.z; this.gia = true; return; } const da = this.att; this.att = 0; if (this.gia) { G.pos.x += G.vx * dt; G.pos.z += G.vz * dt; } G.aggiorna(da, Math.hypot(G.pos.x - q.x, G.pos.z - q.z) > 70, this.gia); this.gia = false;
   }
   togli() { this.carta.geometry.dispose(); this.carta.material.dispose(); this.G.togli(); }
 }
